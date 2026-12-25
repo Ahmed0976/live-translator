@@ -929,6 +929,63 @@
       .profile-grid .profile-field:last-child { grid-column:1 / -1; }
       .profile-save-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
       .profile-state { color:var(--teal); font-size:14px; font-weight:800; }
+      /* active-profile switch on the main screen: one small pill */
+      .active-profile-wrap {
+        display:inline-flex; align-items:center; gap:6px; flex:none; min-width:0;
+        max-width:52%; background:var(--panel); border:1px solid var(--line);
+        border-radius:999px; padding:4px 6px 4px 12px; min-height:38px;
+      }
+      .active-profile-wrap svg { width:17px; height:17px; flex:none; color:var(--amber); }
+      .active-profile-wrap select {
+        min-width:0; max-width:190px; background:transparent; color:var(--text);
+        border:none; font-family:inherit; font-size:13.5px; font-weight:800;
+        padding:4px 2px; cursor:pointer; text-overflow:ellipsis;
+      }
+      .active-profile-wrap select:focus-visible { outline:2px solid var(--teal); outline-offset:2px; border-radius:8px; }
+      .active-profile-wrap select option { background:var(--panel-2); color:var(--text); }
+      /* saved field profiles in settings */
+      .profile-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+      .profile-chip {
+        display:flex; flex-direction:column; align-items:flex-start; gap:1px;
+        min-height:52px; padding:8px 14px; border-radius:15px; text-align:start;
+        border:2px solid var(--line); background:var(--panel); color:var(--text);
+        font-size:15px; font-weight:800; line-height:1.35; max-width:100%;
+      }
+      .profile-chip { max-width:min(100%, 340px); }
+      .profile-chip small {
+        color:var(--muted); font-size:12.5px; font-weight:700;
+        max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      }
+      .profile-chip.active { border-color:var(--amber); background:rgba(251,191,36,.12); }
+      .profile-chip.active small { color:var(--amber); }
+      .profile-manage-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+      .profile-manage-row .action-btn { min-height:46px; font-size:14.5px; padding:8px 16px; }
+      .profile-delete-btn { color:var(--danger); }
+      .profile-delete-btn.confirm { background:rgba(248,113,113,.16); border-color:rgba(248,113,113,.6); color:#fecaca; }
+      .profile-delete-btn:disabled { opacity:.4; cursor:not-allowed; }
+      /* ---------- one clear X on everything that opens ---------- */
+      .has-close { position:relative; }
+      .panel-close {
+        position:absolute; top:9px; inset-inline-end:9px; z-index:5;
+        width:42px; height:42px; border-radius:50%; flex:none;
+        display:grid; place-items:center;
+        border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+        font-size:22px; font-weight:800; line-height:1; padding:0;
+      }
+      .panel-close:hover { border-color:rgba(248,113,113,.65); color:#fecaca; }
+      .webview-note.has-close, .record-note.has-close, .model-box.has-close,
+      .alert.has-close, .pip-note.has-close, .player-box.has-close,
+      .alt-panel.has-close, .diag-panel.has-close { padding-inline-end:60px; }
+      .tab-panel.has-close { padding-top:56px; }
+      #tabHistory.has-close { padding-top:48px; }
+      .answer-box.has-close, .summary-box.has-close { padding-top:56px; }
+      .reply-panel.has-close .reply-head { padding-inline-end:48px; }
+      .meeting-state.has-close { padding-inline-end:44px; }
+      .meeting-state .panel-close { width:36px; height:36px; top:-8px; inset-inline-end:0; font-size:19px; }
+      details.help { position:relative; }
+      details.help .help-close { top:56px; }
+      .profile-prompt-x { width:42px; height:42px; font-size:21px; }
+      body.mini-mode .active-profile-wrap { max-width:56%; }
     </style>
   </head>
   <body>
@@ -942,9 +999,15 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           الشاشة منورة
         </span>
+        <label class="active-profile-wrap" title="المجال المفعّل — الردود والمقابلة والمصطلحات على حسبه">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span class="sr-only">المجال المفعّل</span>
+          <select id="activeProfileSelect" aria-label="المجال المفعّل"></select>
+        </label>
       </div>
 
-      <div class="webview-note" id="webviewNote" role="note">
+      <div class="webview-note has-close" id="webviewNote" role="note">
+        <button type="button" class="panel-close" data-close="webviewNote" aria-label="اقفل التنبيه">×</button>
         <b id="webviewTitle">انت فاتح الصفحة من جوه تطبيق.</b>
         <span id="webviewBody">لو المايك اتقفل هنا، البدائل في «الإعدادات» تحت.</span>
       </div>
@@ -996,16 +1059,18 @@
           <span>مستوى صوت الاجتماع</span>
           <span class="level-track"><span class="level-fill" id="meetingLevelFill" style="display:block"></span></span>
         </div>
-        <div class="meeting-state" id="meetingState" role="status" aria-live="polite"></div>
-        <div class="pip-note" id="pipNote" role="note"></div>
-      <div class="record-note" id="recordNote" role="note">
+        <div class="meeting-state has-close" id="meetingState" role="status" aria-live="polite"></div>
+        <div class="pip-note has-close" id="pipNote" role="note"></div>
+      <div class="record-note has-close" id="recordNote" role="note">
+        <button type="button" class="panel-close" data-close="recordNote" aria-label="اقفل التنبيه">×</button>
         <b>تسجيل جملة:</b> دوس «اتكلم عربي»، قول جملتك، ودوس تاني عشان تترجم.
       </div>
-      <div class="model-box" id="modelBox" role="status" aria-live="polite">
+      <div class="model-box has-close" id="modelBox" role="status" aria-live="polite">
+        <button type="button" class="panel-close" data-close="modelBox" aria-label="اقفل">×</button>
         <div class="m-label" id="modelLabel">بيجهّز نموذج الصوت…</div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="modelProgress"></div></div>
       </div>
-      <div class="alert" id="alert" role="alert"></div>
+      <div class="alert has-close" id="alert" role="alert"></div>
 
       <section class="panel live-panel" id="livePanel" aria-label="الترجمة الحية">
         <div class="live-grid">
@@ -1053,7 +1118,8 @@
           </button>
         </div>
 
-        <div class="player-box" id="playerBox">
+        <div class="player-box has-close" id="playerBox">
+          <button type="button" class="panel-close" data-close-player aria-label="اقفل المشغّل">×</button>
           <div class="p-label">الصوت مش راضي يشتغل لوحده هنا — دوس تشغيل ▶ عشان تسمع النطق:</div>
           <audio id="fallbackPlayer" controls playsinline preload="auto" referrerpolicy="no-referrer"></audio>
         </div>
@@ -1069,13 +1135,13 @@
         </div>
       </section>
 
-      <section class="panel reply-panel" id="replyPanel" aria-label="اقتراح رد جاهز">
+      <section class="panel reply-panel has-close" id="replyPanel" aria-label="اقتراح رد جاهز">
         <div class="reply-head">
           <div>
             <h2 class="section-title" id="replyTitle" style="margin-top:0">رد مقترح</h2>
             <p class="reply-q" id="replyQuestion"></p>
           </div>
-          <button type="button" class="clear-history" id="btnReplyClose">اقفل</button>
+          <button type="button" class="panel-close" id="btnReplyClose" aria-label="اقفل الرد المقترح">×</button>
         </div>
         <div class="reply-grid" id="replyGrid"></div>
       </section>
@@ -1095,15 +1161,18 @@
         <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false">الملخص</button>
       </div>
 
-      <section class="panel tab-panel" id="tabPhrases" data-tabpanel="phrases" aria-label="جمل سريعة للاجتماع" hidden>
+      <section class="panel tab-panel has-close" id="tabPhrases" data-tabpanel="phrases" aria-label="جمل سريعة للاجتماع" hidden>
+        <button type="button" class="panel-close" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button>
         <div class="phrases" id="phrases"></div>
       </section>
 
-      <section class="panel tab-panel" id="interviewPanel" data-tabpanel="interview" aria-label="وضع المقابلة" hidden>
+      <section class="panel tab-panel has-close" id="interviewPanel" data-tabpanel="interview" aria-label="وضع المقابلة" hidden>
+        <button type="button" class="panel-close" data-close-tab="interview" aria-label="اقفل المقابلة">×</button>
         <div class="filter-row" id="interviewFilters" role="group" aria-label="تصنيف أسئلة المقابلة"></div>
         <div class="interview-grid">
           <div class="q-list" id="questionList"></div>
-          <div class="answer-box" id="answerBox" aria-live="polite">
+          <div class="answer-box has-close" id="answerBox" aria-live="polite">
+            <button type="button" class="panel-close" data-close-answer aria-label="امسح الإجابة">×</button>
             <div class="answer-q" id="answerQuestion">اختر سؤال من القائمة…</div>
             <div class="answer-en" id="answerEnglish" dir="ltr" lang="en">Your ready answer will appear here, big and clear.</div>
             <div class="answer-ar" id="answerArabic"></div>
@@ -1123,7 +1192,8 @@
         <div class="phrases" id="linkingPhrases"></div>
       </section>
 
-      <div class="tab-panel" id="tabHistory" data-tabpanel="history" hidden>
+      <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
+      <button type="button" class="panel-close" data-close-tab="history" aria-label="اقفل المحادثة">×</button>
       <div class="history-head">
         <h2 class="section-title">المحادثة</h2>
         <button type="button" class="clear-history" id="btnClearHistory" hidden>امسح الكل</button>
@@ -1132,14 +1202,16 @@
       <div class="history" id="history"></div>
       </div>
 
-      <section class="panel tab-panel" id="summaryPanel" data-tabpanel="summary" aria-label="تلخيص الاجتماع" hidden>
+      <section class="panel tab-panel has-close" id="summaryPanel" data-tabpanel="summary" aria-label="تلخيص الاجتماع" hidden>
+        <button type="button" class="panel-close" data-close-tab="summary" aria-label="اقفل الملخص">×</button>
         <div class="feature-head">
           <button type="button" class="action-btn primary" id="btnSummary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             لخّص الاجتماع
           </button>
         </div>
-        <div class="summary-box" id="summaryBox">
+        <div class="summary-box has-close" id="summaryBox">
+          <button type="button" class="panel-close" data-close="summaryBox" aria-label="اقفل الملخص المكتوب">×</button>
           <div class="summary-output" id="summaryOutput" dir="rtl"></div>
           <div class="summary-actions">
             <button type="button" class="action-btn primary" id="btnCopySummary">انسخ الملخص</button>
@@ -1155,9 +1227,18 @@
           <h2>الإعدادات</h2>
           <button type="button" class="settings-close" id="btnSettingsClose" aria-label="اقفل الإعدادات">×</button>
         </div>
-        <h3 class="settings-h" style="margin-top:2px">مجالك وملفك</h3>
-        <p class="profile-note">الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب مجالك وأدواتك. بيتحفظ على الجهاز ده بس.</p>
+        <h3 class="settings-h" style="margin-top:2px">مجالاتي</h3>
+        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
+        <div class="profile-chips" id="profileList" role="group" aria-label="مجالاتي المحفوظة"></div>
+        <div class="profile-manage-row">
+          <button type="button" class="action-btn" id="btnProfileNew">+ مجال جديد</button>
+          <button type="button" class="action-btn profile-delete-btn" id="btnProfileDelete">احذف المجال المفعّل</button>
+        </div>
         <div class="profile-form">
+          <label class="profile-field">
+            <span>اسم المجال (عشان تفرّقه)</span>
+            <input type="text" id="profileLabel" placeholder="مثال: مجالي الرئيسي / مجال فرعي" autocomplete="off" />
+          </label>
           <label class="profile-field">
             <span>المجال</span>
             <select id="profileField">
@@ -1197,7 +1278,7 @@
             <input type="text" id="profileTools" placeholder="Terraform, Ansible, AWS" autocomplete="off" />
           </label>
           <div class="profile-save-row">
-            <button type="button" class="action-btn primary" id="btnProfileSave">احفظ مجالي</button>
+            <button type="button" class="action-btn primary" id="btnProfileSave">احفظ المجال ده</button>
             <span class="profile-state" id="profileState" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -1226,7 +1307,8 @@
           </div>
           <div class="accuracy-state" id="accuracyState" role="status" aria-live="polite">شغال دلوقتي بالنموذج السريع.</div>
         </div>
-      <section class="alt-panel" id="altPanel" aria-label="طرق شغالة لو المايك مقفول هنا">
+      <section class="alt-panel has-close" id="altPanel" aria-label="طرق شغالة لو المايك مقفول هنا">
+        <button type="button" class="panel-close" data-close="altPanel" aria-label="اقفل البدائل">×</button>
         <h2>المايك مقفول على الصفحة هنا؟ دي طرق شغالة من مكانك</h2>
         <p>مش محتاج تخرج ولا تنشر حاجة. <b>أسهل طريقة: مايك الكيبورد</b> — الكيبورد تطبيق لوحده وإذن المايك بتاعه شغال حتى جوه واتساب، فهتتكلم والنص هيتكتب قدامك وبعدين يترجم.</p>
         <div class="alt-actions">
@@ -1255,7 +1337,8 @@
         </ol>
         <input type="file" id="audioFileInput" accept="audio/*" hidden />
       </section>
-      <section class="diag-panel" id="diagPanel" aria-label="فحص المايك">
+      <section class="diag-panel has-close" id="diagPanel" aria-label="فحص المايك">
+        <button type="button" class="panel-close" data-close="diagPanel" aria-label="اقفل فحص المايك">×</button>
         <h2 id="diagTitle">فحص المايك</h2>
         <p id="diagSummary">الفحص ده بيوريك بالظبط المتصفح اللي فاتح منه الصفحة سامح بإيه وقافل إيه، واسم الخطأ الحقيقي لو المايك اترفض.</p>
         <div class="diag-rows" id="diagRows"></div>
@@ -1301,6 +1384,7 @@
           <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="help-body">
+          <button type="button" class="panel-close help-close" data-close-help aria-label="اقفل المساعدة">×</button>
           <h3>التشغيل على اللاب</h3>
           <ol>
             <li>افتح الصفحة دي في <b>Google Chrome على اللاب</b>، وحط نافذة الاجتماع (Zoom أو Meet) في نص الشاشة وصفحة المترجم في النص التاني، أو على شاشة تانية لو عندك.</li>
@@ -1428,7 +1512,7 @@
         /* Floating overlay (Document Picture-in-Picture) state: the latest
            heard English + Arabic, and the latest Arabic reply + English,
            mirrored live into the always-on-top window. */
-        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", replyQ: "", replyEn: "", replyAr: "" };
+        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", replyQ: "", replyEn: "", replyAr: "", replyMeaning: "" };
         var pipWindow = null;
         var pipEls = {};
         var pipResumeMeeting = false;
@@ -1561,24 +1645,78 @@
             workEn: "my daily work", workAr: "شغلي اليومي",
             terms: [], misheardEn: [], misheardAr: [] }
         };
+        /* Several saved field profiles (main + secondary...), one
+           active at a time. Everything downstream reads userProfile,
+           which always points at the ACTIVE profile object, so the
+           reply engine, terminology correction and interview follow
+           the switch with no other changes. The old single profile
+           (v1) migrates in as the main profile, and v1 keeps being
+           written with the active profile for older copies. */
         var PROFILE_KEY = "liveTranslatorProfile.v1";
-        var userProfile = { field: "devops", customField: "", name: "Ahmed", nameAr: "أحمد",
-          title: "", tools: "", location: "Egypt", locationAr: "مصر", setupDone: false };
+        var PROFILES_KEY = "liveTranslatorProfiles.v2";
+        var profiles = [];
+        var activeProfileId = "";
+        var userProfile = null;
         var profileWasStored = false;
+        function newProfileId() {
+          return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        }
+        function makeProfile(label) {
+          return { id: newProfileId(), label: label || "مجالي الرئيسي",
+            field: "devops", customField: "", name: "Ahmed", nameAr: "أحمد",
+            title: "", tools: "", location: "Egypt", locationAr: "مصر", setupDone: false };
+        }
+        function cleanProfile(raw, fallbackLabel) {
+          if (!raw || !FIELD_PROFILES[raw.field]) return null;
+          var p = makeProfile(fallbackLabel);
+          ["id", "label", "field", "customField", "name", "nameAr", "title",
+           "tools", "location", "locationAr"].forEach(function (k) {
+            if (typeof raw[k] === "string" && raw[k]) p[k] = raw[k];
+          });
+          p.setupDone = !!raw.setupDone;
+          return p;
+        }
         try {
-          var storedProfile = window.localStorage.getItem(PROFILE_KEY);
-          if (storedProfile) {
-            var parsedProfile = JSON.parse(storedProfile);
-            if (parsedProfile && FIELD_PROFILES[parsedProfile.field]) {
-              userProfile = Object.assign(userProfile, parsedProfile);
-              profileWasStored = true;
+          var storedProfiles = window.localStorage.getItem(PROFILES_KEY);
+          if (storedProfiles) {
+            var parsedProfiles = JSON.parse(storedProfiles);
+            if (parsedProfiles && Array.isArray(parsedProfiles.profiles)) {
+              parsedProfiles.profiles.forEach(function (raw) {
+                var p = cleanProfile(raw, "مجال محفوظ");
+                if (p) profiles.push(p);
+              });
+              if (profiles.length) {
+                activeProfileId = parsedProfiles.activeId || "";
+                profileWasStored = true;
+              }
+            }
+          }
+          if (!profiles.length) {
+            var storedProfile = window.localStorage.getItem(PROFILE_KEY);
+            if (storedProfile) {
+              var migrated = cleanProfile(JSON.parse(storedProfile), "مجالي الرئيسي");
+              if (migrated) { profiles = [migrated]; profileWasStored = true; }
             }
           }
         } catch (e) { /* storage unavailable: defaults for this session */ }
+        if (!profiles.length) profiles = [makeProfile("مجالي الرئيسي")];
+        userProfile = profiles.filter(function (p) { return p.id === activeProfileId; })[0] || profiles[0];
+        activeProfileId = userProfile.id;
         function saveProfile() {
-          try { window.localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile)); }
-          catch (e) { /* session-only profile */ }
           profileWasStored = true;
+          try {
+            window.localStorage.setItem(PROFILES_KEY,
+              JSON.stringify({ profiles: profiles, activeId: activeProfileId }));
+            window.localStorage.setItem(PROFILE_KEY, JSON.stringify(userProfile));
+          } catch (e) { /* session-only profiles */ }
+        }
+        function profileFieldLabel(p) {
+          var def = FIELD_PROFILES[p.field] || FIELD_PROFILES.devops;
+          var custom = (p.customField || "").trim();
+          return p.field === "custom" && custom ? custom : def.labelAr;
+        }
+        function profileLabel(p) {
+          return (p.label || "").trim() || profileFieldLabel(p);
         }
         function fieldDef() { return FIELD_PROFILES[userProfile.field] || FIELD_PROFILES.devops; }
         function profileToolsList() {
@@ -1713,9 +1851,24 @@
           overlayState.status = text;
           syncPipStatus();
         }
+        function appendCloseButton(el, closeId, label) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "panel-close";
+          b.textContent = "×";
+          b.setAttribute("aria-label", label || "اقفل");
+          b.setAttribute("data-close", closeId);
+          el.appendChild(b);
+        }
         function showAlert(html) {
           alertEl.innerHTML = html;
+          appendCloseButton(alertEl, "alert", "اقفل التنبيه");
           alertEl.classList.add("show");
+        }
+        function showPipNote(html) {
+          pipNote.innerHTML = html;
+          appendCloseButton(pipNote, "pipNote", "اقفل التنبيه");
+          pipNote.classList.add("show");
         }
         function hideAlert() {
           alertEl.classList.remove("show");
@@ -4635,7 +4788,10 @@
         var meetingLastTextAt = 0;
         var meetingModelErrorShown = false;
 
-        function setMeetingState(text) { meetingState.textContent = text; }
+        function setMeetingState(text) {
+          meetingState.textContent = text;
+          if (text) appendCloseButton(meetingState, "meetingState", "اقفل رسالة صوت الاجتماع");
+        }
 
         function updateMeetingUI() {
           btnMeetingAudio.classList.toggle("active", meetingActive);
@@ -6296,6 +6452,7 @@
           overlayState.replyQ = "";
           overlayState.replyEn = "";
           overlayState.replyAr = "";
+          overlayState.replyMeaning = "";
           if (typeof syncPip === "function") syncPip();
         }
         function recentReplyContext(currentQuestion) {
@@ -6374,6 +6531,7 @@
           });
           replyPanel.classList.add("show");
           overlayState.replyQ = question;
+          overlayState.replyMeaning = arabicMeaning || "";
           overlayState.replyEn = replies[1] ? replies[1][0] : replies[0][0];
           overlayState.replyAr = replies[1] ? replies[1][1] : replies[0][1];
           syncPip();
@@ -6803,8 +6961,7 @@
         }
         function showPipFallback(err) {
           var code = err && err.name ? " (" + err.name + ")" : "";
-          pipNote.innerHTML = "<b>النافذة العائمة مش متاحة هنا" + escapeHtml(code) + ".</b> محتاجة Chrome على اللاب. البديل: «الوضع المصغّر» من الإعدادات، وحط النافذة جنب الاجتماع (Win + سهم).";
-          pipNote.classList.add("show");
+          showPipNote("<b>النافذة العائمة مش متاحة هنا" + escapeHtml(code) + ".</b> محتاجة Chrome على اللاب. البديل: «الوضع المصغّر» من الإعدادات، وحط النافذة جنب الاجتماع (Win + سهم).");
           pipNote.scrollIntoView({ behavior: "smooth", block: "center" });
           toast("النافذة العائمة مش متاحة هنا — البديل في الإعدادات");
         }
@@ -7139,8 +7296,7 @@
           btnMiniMode.textContent = on ? "ارجع للشكل الكامل" : "الوضع المصغّر";
           if (on) {
             try { window.resizeTo(500, 760); } catch (e) { /* tabs ignore this */ }
-            pipNote.innerHTML = "<b>الوضع المصغّر شغال.</b> حط النافذة جنب الاجتماع (Win + سهم). للإلغاء: الإعدادات ← الوضع المصغّر.";
-            pipNote.classList.add("show");
+            showPipNote("<b>الوضع المصغّر شغال.</b> حط النافذة جنب الاجتماع (Win + سهم). للإلغاء: الإعدادات ← الوضع المصغّر.");
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
             pipNote.classList.remove("show");
@@ -7192,8 +7348,60 @@
           var openName = showTab("summary", true);
           if (openName) $("summaryPanel").scrollIntoView({ behavior: "smooth", block: "start" });
         });
+        /* ---- saved field profiles: switch / create / rename / delete.
+           Editing always edits the ACTIVE profile only; the others
+           keep their own field, title, tools and name untouched. ---- */
+        var profileDeleteArmed = false;
+        var profileDeleteTimer = null;
+        function resetAnswerBox() {
+          currentAnswer = "";
+          answerQuestion.textContent = "اختر سؤال من القائمة…";
+          answerEnglish.textContent = "Your ready answer will appear here, big and clear.";
+          $("answerArabic").textContent = "";
+          btnAnswerSpeak.disabled = true;
+          btnAnswerCopy.disabled = true;
+          var selected = questionList.querySelectorAll(".q-btn.selected");
+          selected.forEach(function (b) { b.classList.remove("selected"); });
+        }
+        function renderProfileSwitcher() {
+          var select = $("activeProfileSelect");
+          select.innerHTML = "";
+          profiles.forEach(function (prof) {
+            var opt = document.createElement("option");
+            opt.value = prof.id;
+            opt.textContent = profileFieldLabel(prof) + " — " + profileLabel(prof);
+            select.appendChild(opt);
+          });
+          select.value = activeProfileId;
+          select.title = "المجال المفعّل: " + profileLabel(userProfile) +
+            " (" + profileFieldLabel(userProfile) + ") — الردود والمقابلة والمصطلحات على حسبه";
+          var list = $("profileList");
+          list.innerHTML = "";
+          profiles.forEach(function (prof) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "profile-chip" + (prof.id === activeProfileId ? " active" : "");
+            chip.setAttribute("aria-pressed", prof.id === activeProfileId ? "true" : "false");
+            var name = document.createElement("span");
+            name.textContent = profileLabel(prof) + (prof.id === activeProfileId ? " ✓ مفعّل" : "");
+            var sub = document.createElement("small");
+            sub.textContent = profileFieldLabel(prof) +
+              ((prof.tools || "").trim() ? " · " + prof.tools.trim() : "");
+            chip.appendChild(name);
+            chip.appendChild(sub);
+            chip.addEventListener("click", function () { applyProfileSwitch(prof.id, true); });
+            list.appendChild(chip);
+          });
+          var del = $("btnProfileDelete");
+          del.disabled = profiles.length <= 1;
+          if (!profileDeleteArmed) {
+            del.textContent = "احذف المجال المفعّل";
+            del.classList.remove("confirm");
+          }
+        }
         function fillProfileForm() {
           var P = profileSummary();
+          $("profileLabel").value = userProfile.label || "";
           $("profileField").value = userProfile.field;
           $("customFieldRow").hidden = userProfile.field !== "custom";
           $("profileCustomField").value = userProfile.customField || "";
@@ -7202,8 +7410,90 @@
           $("profileLocation").value = userProfile.location || "";
           $("profileTools").value = profileToolsList().join(", ");
           $("profileState").textContent = profileWasStored
-            ? "مجالك الحالي: " + fieldDef().labelAr : "";
+            ? "المفعّل دلوقتي: " + profileLabel(userProfile) + " (" + profileFieldLabel(userProfile) + ")" : "";
+          renderProfileSwitcher();
         }
+        function refreshProfileDependents() {
+          renderInterview();
+          resetAnswerBox();
+          /* A reply already on screen must answer in the new field. */
+          if (replyPanel.classList.contains("show") && overlayState.replyQ) {
+            showReplySuggestion(overlayState.replyQ, overlayState.replyMeaning);
+          }
+        }
+        function applyProfileSwitch(id, announce) {
+          var target = profiles.filter(function (prof) { return prof.id === id; })[0];
+          if (!target) return;
+          var changed = target.id !== activeProfileId;
+          userProfile = target;
+          activeProfileId = target.id;
+          profileDeleteArmed = false;
+          clearTimeout(profileDeleteTimer);
+          saveProfile();
+          fillProfileForm();
+          if (changed) {
+            refreshProfileDependents();
+            if (announce) {
+              toast("المجال المفعّل: " + profileLabel(userProfile) +
+                " (" + profileFieldLabel(userProfile) + ")");
+            }
+          }
+        }
+        $("activeProfileSelect").addEventListener("change", function () {
+          applyProfileSwitch($("activeProfileSelect").value, true);
+        });
+        $("btnProfileNew").addEventListener("click", function () {
+          var prev = userProfile;
+          var label = profiles.length === 1 ? "مجال فرعي" : "مجال جديد " + (profiles.length + 1);
+          var prof = makeProfile(label);
+          /* Same person: carry name/location over, start from a field
+             not already saved so its tools come pre-filled. */
+          prof.name = prev.name; prof.nameAr = prev.nameAr;
+          prof.location = prev.location; prof.locationAr = prev.locationAr;
+          var used = profiles.map(function (x) { return x.field; });
+          var fresh = Object.keys(FIELD_PROFILES).filter(function (k) {
+            return k !== "custom" && used.indexOf(k) < 0;
+          })[0];
+          if (fresh) {
+            prof.field = fresh;
+            prof.title = FIELD_PROFILES[fresh].title || "";
+            prof.tools = (FIELD_PROFILES[fresh].tools || []).join(", ");
+          }
+          prof.setupDone = true;
+          profiles.push(prof);
+          applyProfileSwitch(prof.id, false);
+          $("profileState").textContent = "مجال جديد اتعمل واتفعّل — اختر مجاله وأدواته ودوس «احفظ المجال ده»";
+          $("profileLabel").focus({ preventScroll: true });
+          $("profileLabel").select();
+          toast("اتعمل مجال جديد: " + label);
+        });
+        $("btnProfileDelete").addEventListener("click", function () {
+          if (profiles.length <= 1) return;
+          var del = $("btnProfileDelete");
+          if (!profileDeleteArmed) {
+            profileDeleteArmed = true;
+            del.textContent = "متأكد؟ دوس تاني عشان تحذف «" + profileLabel(userProfile) + "»";
+            del.classList.add("confirm");
+            clearTimeout(profileDeleteTimer);
+            profileDeleteTimer = setTimeout(function () {
+              profileDeleteArmed = false;
+              renderProfileSwitcher();
+            }, 5000);
+            return;
+          }
+          clearTimeout(profileDeleteTimer);
+          profileDeleteArmed = false;
+          var removed = userProfile;
+          profiles = profiles.filter(function (prof) { return prof.id !== removed.id; });
+          userProfile = profiles[0];
+          activeProfileId = userProfile.id;
+          saveProfile();
+          fillProfileForm();
+          refreshProfileDependents();
+          $("profileState").textContent = "اتحذف «" + profileLabel(removed) +
+            "» ✓ المفعّل دلوقتي: " + profileLabel(userProfile);
+          toast("اتحذف المجال، والمفعّل دلوقتي: " + profileLabel(userProfile));
+        });
         $("profileField").addEventListener("change", function () {
           var key = $("profileField").value;
           var def = FIELD_PROFILES[key] || FIELD_PROFILES.devops;
@@ -7213,6 +7503,7 @@
           $("profileState").textContent = "";
         });
         $("btnProfileSave").addEventListener("click", function () {
+          userProfile.label = $("profileLabel").value.trim() || profileFieldLabel(userProfile);
           userProfile.field = $("profileField").value;
           userProfile.customField = $("profileCustomField").value.trim();
           userProfile.name = $("profileName").value.trim() || userProfile.name;
@@ -7224,11 +7515,14 @@
           userProfile.setupDone = true;
           saveProfile();
           $("profilePrompt").hidden = true;
-          $("profileState").textContent = "اتحفظ ✓ مجالك: " + fieldDef().labelAr;
-          renderInterview();
-          toast("اتحفظ مجالك: " + fieldDef().labelAr);
+          fillProfileForm();
+          refreshProfileDependents();
+          $("profileState").textContent = "اتحفظ ✓ " + profileLabel(userProfile) +
+            " (" + profileFieldLabel(userProfile) + ") وهو المفعّل";
+          toast("اتحفظ المجال: " + profileLabel(userProfile));
         });
         $("btnProfilePrompt").addEventListener("click", function () {
+          fillProfileForm();
           openSettings();
           $("profileField").focus({ preventScroll: true });
         });
@@ -7240,6 +7534,42 @@
         if (!profileWasStored && !userProfile.setupDone) {
           $("profilePrompt").hidden = false;
         }
+        renderProfileSwitcher();
+
+        /* ---- one clear X closes whatever opened, back to the clean
+           main screen with nothing left over ---- */
+        document.addEventListener("click", function (e) {
+          var tabBtn = e.target.closest ? e.target.closest("[data-close-tab]") : null;
+          if (tabBtn) {
+            var name = tabBtn.getAttribute("data-close-tab");
+            var panel = document.querySelector('[data-tabpanel="' + name + '"]');
+            if (panel && !panel.hidden) showTab(name, true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
+          if (e.target.closest && e.target.closest("[data-close-player]")) {
+            try { fallbackPlayer.pause(); } catch (err) { /* already stopped */ }
+            $("playerBox").classList.remove("show");
+            return;
+          }
+          if (e.target.closest && e.target.closest("[data-close-answer]")) {
+            resetAnswerBox();
+            return;
+          }
+          if (e.target.closest && e.target.closest("[data-close-help]")) {
+            $("helpBox").removeAttribute("open");
+            return;
+          }
+          var closeBtn = e.target.closest ? e.target.closest("[data-close]") : null;
+          if (!closeBtn) return;
+          var id = closeBtn.getAttribute("data-close");
+          var el = $(id);
+          if (!el) return;
+          if (id === "meetingState") { el.textContent = ""; return; }
+          el.classList.remove("show");
+          if (id === "alert" || id === "pipNote") el.innerHTML = "";
+          if (id === "summaryBox") { summaryOutput.textContent = ""; lastSummaryText = ""; }
+        });
         $("btnSettings").addEventListener("click", function () {
           fillProfileForm();
           openSettings();
