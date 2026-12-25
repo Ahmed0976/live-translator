@@ -1326,6 +1326,15 @@
         border:1px solid var(--line); font-family:inherit; font-size:16px; font-weight:700;
       }
       .speaker-rename input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+      .speaker-rename .action-btn { min-height:48px; }
+      .speaker-delete-btn {
+        color:#fecaca !important; border-color:rgba(248,113,113,.6) !important;
+        background:rgba(248,113,113,.10) !important;
+      }
+      .speaker-delete-btn.confirm {
+        background:rgba(248,113,113,.28) !important; color:#fff !important;
+        border-color:var(--danger) !important;
+      }
       .live-speaker-chip {
         display:inline-flex; align-items:center; gap:7px;
         font-size:12.5px; font-weight:800; border-radius:999px;
@@ -1459,6 +1468,35 @@
       .kb-progress-row .kb-p-name { font-weight:800; }
       .kb-progress-row .kb-p-status { color:var(--muted); display:block; }
       .kb-progress-row.error .kb-p-status { color:#fecaca; }
+      /* ---------- file <-> project linking: suggestion, never auto ---------- */
+      .kb-chips { display:flex; flex-wrap:wrap; gap:7px; }
+      .kb-chip {
+        display:inline-flex; align-items:center; min-height:32px;
+        border:1px solid var(--line); border-radius:999px; padding:4px 12px;
+        background:var(--panel); color:var(--muted);
+        font-size:12.5px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
+      }
+      .kb-chip.tool { border-color:rgba(45,212,191,.55); color:var(--teal); }
+      .kb-chip.linked { border-color:rgba(251,191,36,.65); color:var(--amber); }
+      .kb-chip.warn { border-color:rgba(251,191,36,.65); color:#fde68a; }
+      .kb-link-box {
+        border:1px solid rgba(251,191,36,.55); border-radius:14px;
+        padding:12px; background:rgba(251,191,36,.07);
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .kb-link-box.legacy { border-color:rgba(248,113,113,.55); background:rgba(248,113,113,.07); }
+      .kb-link-box p { margin:0; color:var(--text); font-size:14px; font-weight:700; line-height:1.75; }
+      .kb-link-box p b { color:var(--amber); }
+      .kb-link-box.legacy p b { color:#fecaca; }
+      .kb-link-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; }
+      .kb-link-actions .action-btn { flex:1 1 150px; justify-content:center; min-height:48px; font-size:14.5px; padding:9px 14px; }
+      .kb-link-actions .kb-project-select { flex:1 1 190px; min-height:48px; }
+      .kb-unlink-btn { color:#fecaca; border-color:rgba(248,113,113,.55) !important; }
+      .kb-progress-row .kb-link-box { margin-top:10px; }
+      .kb-p-text .kb-link-box p { font-size:13.5px; }
+      @media (max-width:560px) {
+        .kb-link-actions .action-btn, .kb-link-actions .kb-project-select { flex-basis:100%; }
+      }
       /* ---------- extracted tools in the GitHub review ---------- */
       .gh-tools-box {
         border:1px solid rgba(45,212,191,.45); border-radius:14px;
@@ -1560,12 +1598,13 @@
       </section>
 
       <section class="speaker-bar" id="speakerBar" aria-label="المتحدثون">
-        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">كل صوت ليه متحدث ثابت (١–٤) وبصمة صوت محفوظة على جهازك — سمّيه بـ✎ والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وبعده. دوس على متحدث عشان الجملة الجاية تتنسب له، و⚙ للدمج أو الفصل لو حصل لخبطة.</span></div>
+        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">كل صوت ليه متحدث ثابت (١–٤) وبصمة صوت محفوظة على جهازك — سمّيه بـ✎ والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وبعده، ومن نفس المكان تقدر تحذف المتحدث واسمه. دوس على متحدث عشان الجملة الجاية تتنسب له، و⚙ للدمج أو الفصل لو حصل لخبطة.</span></div>
         <div class="speaker-chips" id="speakerChips"></div>
-        <form class="speaker-rename" id="speakerRename" hidden>
+        <form class="speaker-rename" id="speakerRename" hidden aria-label="تعديل اسم المتحدث">
           <input type="text" id="speakerRenameInput" placeholder="اسم المتحدث — مثال: Ahmed" autocomplete="off" aria-label="اسم المتحدث" />
           <button type="submit" class="action-btn primary" id="btnSpeakerRenameSave">احفظ الاسم</button>
           <button type="button" class="action-btn" id="btnSpeakerRenameCancel">إلغاء</button>
+          <button type="button" class="action-btn speaker-delete-btn" id="btnSpeakerDelete">احذف المتحدث</button>
         </form>
         <div class="speaker-manage" id="speakerManage" hidden aria-label="دمج أو فصل متحدث">
           <p id="speakerManageText"></p>
@@ -1903,12 +1942,12 @@
           </div>
 </section>
 <section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — الردود بتتاخد منها لو مش مركّز على مشروع. محفوظة على جهازك بس.</p></div></div>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — <b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيقترح مشروع بس لو الأداة مستخدمة فيه فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
           <div class="kb-dropzone" id="kbDropZone" aria-label="ضيف ملفات كتير مرة واحدة — اختار أو اسحب وافلت">
             <button type="button" class="action-btn primary kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات كتير مرة واحدة</button>
-            <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان CV وملفات الشركة. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
+            <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان CV وملفات الشركة. بعد الرفع هنقولك <b>الأداة اللي اتعرفت</b> و<b>المشروع المقترح لو الأداة مستخدمة فيه فعلاً</b>، وانت <b>تأكد الربط أو تغيّره أو تسيب الملف عام</b> — الـ CV والملفات العامة بتفضل <b>من غير مشروع</b>. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
           </div>
           <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل — تقدر تختار كذا ملف مرة واحدة" />
           <div class="kb-progress" id="kbProgressList" aria-live="polite" aria-label="حالة إضافة كل ملف"></div>
@@ -2063,7 +2102,7 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). لو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه، الرد هييجي من المشروع نفسه. ولو مش مختار مشروع، الرد هييجي من ملفاتك، ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو ملف أداة أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الـ CV والملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. الربط القديم اللي مش مؤكد بيبان عليه تنبيه وزر <b>فك الربط</b>، والردود بتحترم الربط المؤكد بس. لو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه، الرد هييجي من المشروع نفسه أو من ملف مربوط بيه بتأكيدك، مش من ملف عام. ولو مش مختار مشروع، الرد هييجي من ملفاتك، ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك المركّز بالظبط، من غير ما يعدد باقي الأدوات. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
@@ -2511,6 +2550,243 @@
           });
           return out;
         }
+        /* ---- file <-> project linking: verified, never assumed ----
+           A file is NEVER labelled as belonging to the focused
+           project just because it was uploaded while that project
+           was focused. A tool file only gets a SUGGESTED project
+           when that tool is actually in the project's tools list
+           or its written details, and the link exists only after
+           the user confirms it (or picks a project himself).
+           CV / general files stay profile-level (unlinked) unless
+           the user explicitly links them. Links saved by older
+           versions have no confirmation record, so they are shown
+           as unverified with an easy unlink, and replies treat
+           them as general until the user confirms them. */
+        function normalizeToolName(name) {
+          return String(name || "").toLowerCase()
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .replace(/[^a-z0-9\u0600-\u06FF+#.]+/g, " ")
+            .replace(/\s+/g, " ").trim();
+        }
+        var KB_TOOL_ALIASES_AR = {
+          "ترافورم": "Terraform", "تيرافورم": "Terraform",
+          "أنسابل": "Ansible", "انسابل": "Ansible",
+          "بروميثيوس": "Prometheus", "جرافانا": "Grafana",
+          "كوبرنيتس": "Kubernetes", "دوكر": "Docker",
+          "لينكس": "Linux", "جيت هب": "GitHub"
+        };
+        function projectUsesTool(project, tool) {
+          if (!project || !tool) return false;
+          var wanted = normalizeToolName(tool);
+          if (!wanted) return false;
+          var listed = projectToolsList(project).some(function (t) {
+            return normalizeToolName(t) === wanted;
+          });
+          if (listed) return true;
+          var details = " " + normalizeToolName(
+            (project.did || "") + " " + (project.result || "") + " " +
+            (project.didAr || "") + " " + (project.resultAr || "")) + " ";
+          if (details.indexOf(" " + wanted + " ") >= 0) return true;
+          /* Arabic spelling of the tool in the details counts too. */
+          return Object.keys(KB_TOOL_ALIASES_AR).some(function (alias) {
+            return KB_TOOL_ALIASES_AR[alias] === tool &&
+              details.indexOf(alias) >= 0;
+          });
+        }
+        function kbCandidateToolNames() {
+          var names = ["Terraform", "Ansible", "Kubernetes", "Docker",
+            "Prometheus", "Grafana", "Alertmanager", "GitHub Actions",
+            "CI/CD", "AWS", "Azure", "GCP", "Linux", "Jenkins", "GitLab",
+            "GitHub", "Helm", "Argo CD", "Vault", "Nginx", "MySQL",
+            "PostgreSQL", "Redis", "Kafka", "Python", "Bash", "Git",
+            "Networking", "Jira", "CloudTrail", "EC2", "IAM", "VPC",
+            "Bastion", "S3", "CloudWatch", "Node Exporter", "systemd",
+            "JavaScript", "TypeScript", "React", "Node.js", "SQL",
+            "Pandas", "NumPy", "TensorFlow", "PyTorch", "Excel",
+            "Power BI", "Tableau", "SEO", "Google Ads", "Meta Ads",
+            "Google Analytics", "CRM", "Salesforce", "HubSpot",
+            "Zendesk", "Freshdesk", "AutoCAD", "SolidWorks", "MATLAB"];
+          if (typeof KNOWN_TOOL_NAMES !== "undefined" &&
+              Array.isArray(KNOWN_TOOL_NAMES))
+            KNOWN_TOOL_NAMES.forEach(function (n) {
+              if (names.indexOf(n) < 0) names.push(n);
+            });
+          if (typeof FIELD_PROFILES !== "undefined")
+            Object.keys(FIELD_PROFILES).forEach(function (key) {
+              (FIELD_PROFILES[key].tools || []).forEach(function (n) {
+                if (names.indexOf(n) < 0) names.push(n);
+              });
+            });
+          if (userProfile) {
+            profileToolsList().forEach(function (n) {
+              if (names.indexOf(n) < 0) names.push(n);
+            });
+            allProfileProjects().forEach(function (p) {
+              projectToolsList(p).forEach(function (n) {
+                if (names.indexOf(n) < 0) names.push(n);
+              });
+            });
+          }
+          /* Longest first, so "GitHub Actions" wins over "GitHub". */
+          return names.filter(function (n) {
+            return normalizeToolName(n).length >= 2;
+          }).sort(function (a, b) {
+            return normalizeToolName(b).length - normalizeToolName(a).length;
+          });
+        }
+        function kbToolsInName(baseName) {
+          var padded = " " + normalizeToolName(baseName) + " ";
+          var found = [];
+          kbCandidateToolNames().forEach(function (tool) {
+            var norm = normalizeToolName(tool);
+            if (padded.indexOf(" " + norm + " ") >= 0 &&
+                found.indexOf(tool) < 0) found.push(tool);
+          });
+          Object.keys(KB_TOOL_ALIASES_AR).forEach(function (alias) {
+            if (String(baseName || "").indexOf(alias) >= 0 &&
+                found.indexOf(KB_TOOL_ALIASES_AR[alias]) < 0)
+              found.push(KB_TOOL_ALIASES_AR[alias]);
+          });
+          /* A longer name already covers the shorter one inside it. */
+          return found.filter(function (tool) {
+            return !found.some(function (other) {
+              return other !== tool &&
+                normalizeToolName(other).indexOf(normalizeToolName(tool)) >= 0;
+            });
+          });
+        }
+        function kbClassifyFile(name, text) {
+          var base = String(name || "").replace(/\.[a-z0-9]+$/i, "");
+          var normBase = normalizeToolName(base);
+          var head = String(text || "").slice(0, 20000);
+          var headLower = head.toLowerCase();
+          var isCvName = /(^| )(cv|resume|résumé)( |$)/.test(" " + normBase + " ") ||
+            normBase.indexOf("curriculum vitae") >= 0 ||
+            /سيرة ذاتية|السيرة الذاتية/.test(base);
+          if (isCvName)
+            return { kind: "cv", detectedTool: "", detectedTools: [] };
+          var nameTools = kbToolsInName(base);
+          if (nameTools.length)
+            return { kind: "tool", detectedTool: nameTools.length === 1 ? nameTools[0] : "",
+                     detectedTools: nameTools };
+          var projects = userProfile ? allProfileProjects() : [];
+          var namedProject = projects.filter(function (p) {
+            var pName = normalizeToolName(p.name || "");
+            return pName.length >= 3 &&
+              (" " + normBase + " ").indexOf(" " + pName + " ") >= 0;
+          })[0] || null;
+          if (namedProject)
+            return { kind: "project", detectedTool: "", detectedTools: [],
+                     detectedProjectId: namedProject.id };
+          var generalName = /(^| )(tools|skills|languages|company|handbook|policies|policy|about us|job description)( |$)/.test(" " + normBase + " ") ||
+            /أدوات|مهارات|شركة|لغات/.test(base);
+          if (generalName)
+            return { kind: "general", detectedTool: "", detectedTools: [] };
+          /* CV by content: several CV sections together, not one
+             stray word. A CV mentions many tools; that must never
+             turn it into a tool file for one of them. */
+          var cvSections = [
+            /professional summary|summary of qualifications|career objective/,
+            /work experience|professional experience|employment history/,
+            /\beducation\b|university|bachelor/,
+            /technical skills|core skills|\bskills\b/,
+            /contact|email|phone|linkedin/
+          ].filter(function (re) { return re.test(headLower.slice(0, 6000)); }).length;
+          if (cvSections >= 3 || /curriculum vitae/.test(headLower.slice(0, 2000)))
+            return { kind: "cv", detectedTool: "", detectedTools: [] };
+          if (/^\s*(tools|skills|languages|about (the )?company)\b/m.test(headLower.slice(0, 800)))
+            return { kind: "general", detectedTool: "", detectedTools: [] };
+          /* No tool in the name: only a clearly dominant tool in
+             the content counts as a tool file. */
+          var counts = [];
+          kbCandidateToolNames().forEach(function (tool) {
+            var norm = normalizeToolName(tool);
+            if (norm.length < 3) return;
+            var re = new RegExp("\\b" + norm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+              .replace(/ /g, "\\s+") + "\\b", "gi");
+            var m = headLower.match(re);
+            if (m && m.length >= 3) counts.push({ tool: tool, count: m.length });
+          });
+          counts.sort(function (a, b) { return b.count - a.count; });
+          if (counts.length) {
+            var top = counts[0], second = counts[1];
+            var dominated = !second || top.count >= second.count * 1.8 + 2;
+            var contained = second &&
+              normalizeToolName(top.tool).indexOf(normalizeToolName(second.tool)) >= 0;
+            if (dominated || contained)
+              return { kind: "tool", detectedTool: top.tool,
+                       detectedTools: [top.tool] };
+          }
+          return { kind: "unknown", detectedTool: "", detectedTools: [] };
+        }
+        function kbFileClassification(file) {
+          if (!file) return { kind: "unknown", detectedTool: "", detectedTools: [] };
+          if (file._linkClass) return file._linkClass;
+          var cls;
+          if (file.fileKind) {
+            cls = { kind: file.fileKind,
+              detectedTool: file.detectedTool || "",
+              detectedTools: file.detectedTools && file.detectedTools.length
+                ? file.detectedTools.slice()
+                : (file.detectedTool ? [file.detectedTool] : []),
+              detectedProjectId: file.detectedProjectId || "" };
+          } else {
+            cls = kbClassifyFile(file.name, file.text || "");
+          }
+          file._linkClass = cls;
+          return cls;
+        }
+        /* The full link picture for one file: what it is, whether
+           it is really (confirmably) linked, whether an old
+           unverified link is hanging on it, and which project —
+           if any — may be suggested because the tool is truly
+           used there. */
+        function kbFileLinkInfo(file) {
+          var cls = kbFileClassification(file);
+          var projects = userProfile ? allProfileProjects() : [];
+          var byId = {};
+          projects.forEach(function (p) { byId[p.id] = p; });
+          var decision = file.linkDecision ||
+            (file.projectId ? "legacy" : "pending");
+          var confirmed = decision === "explicit" || decision === "confirmed";
+          var linkedProject = file.projectId ? (byId[file.projectId] || null) : null;
+          var effectiveProjectId = confirmed && linkedProject ? linkedProject.id : "";
+          var matching = [];
+          if (cls.kind === "tool" && cls.detectedTools.length) {
+            matching = projects.filter(function (p) {
+              return cls.detectedTools.every(function (tool) {
+                return projectUsesTool(p, tool);
+              });
+            });
+          } else if (cls.kind === "project" && cls.detectedProjectId &&
+                     byId[cls.detectedProjectId]) {
+            matching = [byId[cls.detectedProjectId]];
+          }
+          var focus = userProfile ? focusedProject() : null;
+          var suggested = null;
+          if (matching.length) {
+            suggested = matching.filter(function (p) {
+              return focus && p.id === focus.id;
+            })[0] || matching[0];
+          }
+          return {
+            kind: cls.kind,
+            detectedTool: cls.detectedTool || "",
+            detectedTools: cls.detectedTools || [],
+            decision: decision,
+            confirmed: confirmed,
+            linkedProject: linkedProject,
+            effectiveProjectId: effectiveProjectId,
+            legacy: !!file.projectId && !confirmed,
+            orphan: !!file.projectId && !linkedProject,
+            matchingProjects: matching,
+            suggestedProject: suggested,
+            showSuggestion: !file.projectId && decision !== "none" && !!suggested
+          };
+        }
+        function kbEffectiveProjectId(file) {
+          return kbFileLinkInfo(file).effectiveProjectId;
+        }
         var PROJECT_STOP = { the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, from: 1,
           into: 1, your: 1, you: 1, have: 1, has: 1, had: 1, did: 1, does: 1, what: 1,
           when: 1, where: 1, which: 1, about: 1, tell: 1, describe: 1, explain: 1,
@@ -2766,9 +3042,15 @@
           }
           return ensureSentence(c.charAt(0).toUpperCase() + c.slice(1));
         }
-        function toolFileSentence(tool) {
-          if (!scopedKnowledgeFiles().length) return null;
-          var hit = searchKnowledge(tool, { tools: [tool] });
+        function toolFileSentence(tool, project) {
+          /* A project answer may only quote a file the user has
+             confirmed as belonging to THAT project. A general /
+             unlinked tool file (or one linked elsewhere) is never
+             presented as work done in this project. */
+          var scope = project ? { tools: [tool], projectId: project.id }
+                              : { tools: [tool] };
+          if (!scopedKnowledgeFiles(scope).length) return null;
+          var hit = searchKnowledge(tool, scope);
           if (!hit) return null;
           var relevance = (hit.hits || []).concat(hit.queryWords || [], [tool]);
           var pool = kbCleanSentences(hit.chunk, relevance);
@@ -2803,6 +3085,10 @@
            configured the servers") is completed by the file/profile
            specifics instead of standing alone as filler. */
         function toolSpecificSentence(project, tool) {
+          /* A tool that is not actually in this project's tools or
+             details gets no project sentence at all — not from the
+             built-in story, and not from an unlinked file. */
+          if (project && !projectUsesTool(project, tool)) return null;
           var projectSentence = "";
           if (project) {
             var clause = isolateToolClause(project.did || "", tool) ||
@@ -2821,7 +3107,7 @@
                      source: { kind: "project", name: project.name || "my project",
                        focused: !!(focusedProject() && focusedProject().id === project.id) } };
           }
-          var fromFile = toolFileSentence(tool);
+          var fromFile = toolFileSentence(tool, project);
           if (fromFile && fromFile.sentence.length > projectSentence.length) return fromFile;
           var fromProfile = toolProfileSentence(tool, project);
           if (fromProfile.length > projectSentence.length) {
@@ -2849,10 +3135,7 @@
         };
         function toolWorkReplies(project, tool, intent) {
           var specific = toolSpecificSentence(project, tool);
-          var inProject = !!(project && (projectToolsList(project).some(function (t) {
-              return t.toLowerCase() === tool.toLowerCase();
-            }) || wordInText(tool.toLowerCase(),
-              ((project.did || "") + " " + (project.result || "")).toLowerCase())));
+          var inProject = projectUsesTool(project, tool);
           if (!specific) {
             if (!inProject) return null;
             /* Known precisely, nothing invented: it is in his stack,
@@ -2945,7 +3228,11 @@
         }
         function kbStorable(f) {
           return { id: f.id, profileId: f.profileId, projectId: f.projectId || "",
-            name: f.name, ext: f.ext, size: f.size, addedAt: f.addedAt, text: f.text };
+            name: f.name, ext: f.ext, size: f.size, addedAt: f.addedAt, text: f.text,
+            fileKind: f.fileKind || "", detectedTool: f.detectedTool || "",
+            detectedTools: Array.isArray(f.detectedTools) ? f.detectedTools.slice() : [],
+            detectedProjectId: f.detectedProjectId || "",
+            linkDecision: f.linkDecision || "" };
         }
         function kbWithChunks(record) {
           record.chunks = kbChunks(record.text || "");
@@ -3028,12 +3315,21 @@
         function activeKnowledgeFiles() {
           return kbCache[activeProfileId] || [];
         }
-        /* Focus scope: general files (CV, company, tools list) always
-           count; a file assigned to another project does not. */
-        function scopedKnowledgeFiles() {
+        /* Focus scope, respecting confirmed links only: general
+           files (CV, company, tools list — and old unverified
+           links, until the user confirms them) always count; a
+           file confirmed as belonging to another project does
+           not. options.projectId narrows to files confirmed as
+           belonging to that one project (project answers);
+           options.generalOnly narrows to unlinked files. */
+        function scopedKnowledgeFiles(options) {
+          options = options || {};
           var focus = focusedProject();
           return activeKnowledgeFiles().filter(function (f) {
-            return !focus || !f.projectId || f.projectId === focus.id;
+            var effective = kbEffectiveProjectId(f);
+            if (options.projectId) return effective === options.projectId;
+            if (options.generalOnly) return !effective;
+            return !focus || !effective || effective === focus.id;
           });
         }
         /* ---- repairing extracted file text ----
@@ -3251,7 +3547,7 @@
            never pulls a random passage into the reply. */
         function searchKnowledge(query, options) {
           options = options || {};
-          var files = scopedKnowledgeFiles();
+          var files = scopedKnowledgeFiles(options);
           if (!files.length) return null;
           var qWords = kbWords(query);
           (options.extraTerms || []).forEach(function (term) {
@@ -3288,7 +3584,7 @@
                 if (nameWords[w]) score += 3;
               });
               if (!hits.length) return;
-              if (focus && file.projectId === focus.id) score += 2;
+              if (focus && kbEffectiveProjectId(file) === focus.id) score += 2;
               score -= Math.min(2, Math.floor(chunk.length / 220));
               /* A chunk with a clean complete sentence about the
                  topic beats a fragmented one with more keywords:
@@ -5975,6 +6271,7 @@
         var lastSpeakerId = null;
         var lastUtteranceEndedAt = 0;
         var renamingSpeakerId = null;
+        var speakerDeleteArmed = false;
         var managingSpeakerId = null;
         var lastSpeakerAssignment = null;
         /* A speaker is a stable identity: the name the user gives
@@ -6029,7 +6326,7 @@
           return speakers.filter(function (sp) { return sp.id === id; })[0] || null;
         }
         function speakerLabel(sp) {
-          if (!sp) return "متحدث ١";
+          if (!sp) return "متحدث";
           return sp.name || ("متحدث " + arabicNumeral(speakers.indexOf(sp) + 1));
         }
         function saveSpeakers() {
@@ -6151,6 +6448,85 @@
           updateLiveSpeakerChip(id);
           renderSpeakers();
         }
+        function openSpeakerRename(id) {
+          var sp = getSpeaker(id);
+          if (!sp || !speakerRename) return;
+          renamingSpeakerId = sp.id;
+          speakerDeleteArmed = false;
+          var delBtn = $("btnSpeakerDelete");
+          if (delBtn) {
+            delBtn.textContent = "احذف المتحدث";
+            delBtn.classList.remove("confirm");
+            delBtn.setAttribute("aria-label",
+              "احذف " + speakerLabel(sp) + " واسمه وبصمة صوته");
+          }
+          speakerRenameInput.value = sp.name || "";
+          speakerRename.hidden = false;
+          speakerRenameInput.focus();
+          speakerRenameInput.select();
+        }
+        /* Cancel/save/delete all end here: the form closes once,
+           the editing state is cleared, and nothing reopens it.
+           Focus is dropped instead of returned to the ✎ button,
+           so a keyboard activation cannot immediately reopen it. */
+        function closeSpeakerRename() {
+          renamingSpeakerId = null;
+          speakerDeleteArmed = false;
+          var delBtn = $("btnSpeakerDelete");
+          if (delBtn) {
+            delBtn.textContent = "احذف المتحدث";
+            delBtn.classList.remove("confirm");
+          }
+          if (speakerRename) speakerRename.hidden = true;
+          if (speakerRenameInput) speakerRenameInput.value = "";
+          if (document.activeElement &&
+              speakerRename && speakerRename.contains(document.activeElement))
+            document.activeElement.blur();
+        }
+        /* Delete a speaker outright: name and saved voice profile
+           are removed, and utterances that were his become
+           unassigned ("متحدث") instead of keeping a deleted name.
+           If he was the only speaker, a fresh unnamed متحدث ١
+           takes the slot so listening can continue. */
+        function deleteSpeaker(id) {
+          var sp = getSpeaker(id);
+          if (!sp) { closeSpeakerRename(); return null; }
+          var label = speakerLabel(sp);
+          if (typeof historyData !== "undefined")
+            historyData.forEach(function (entry) {
+              if (entry.speakerId === sp.id) {
+                entry.speakerId = null;
+                entry.speakerConfidence = null;
+              }
+            });
+          if (typeof utteranceBuffer !== "undefined" &&
+              utteranceBuffer && utteranceBuffer.speakerId === sp.id) {
+            utteranceBuffer.speakerId = null;
+            utteranceBuffer.speakerConfidence = null;
+          }
+          if (lastSpeakerAssignment &&
+              lastSpeakerAssignment.speakerId === sp.id)
+            lastSpeakerAssignment = null;
+          speakers = speakers.filter(function (x) { return x.id !== sp.id; });
+          speakers.forEach(function (x, i) {
+            x.color = SPEAKER_COLORS[i % SPEAKER_COLORS.length];
+          });
+          if (managingSpeakerId === sp.id) closeSpeakerManage();
+          closeSpeakerRename();
+          if (!speakers.length) createSpeaker("");
+          var fallback = speakers[0] || null;
+          if (currentSpeakerId === sp.id || !getSpeaker(currentSpeakerId))
+            currentSpeakerId = fallback ? fallback.id : null;
+          if (manualNextSpeakerId === sp.id) manualNextSpeakerId = null;
+          if (lastSpeakerId === sp.id || !getSpeaker(lastSpeakerId))
+            lastSpeakerId = currentSpeakerId;
+          saveSpeakers();
+          renderSpeakers();
+          updateLiveSpeakerChip(currentSpeakerId);
+          toast("اتحذف " + label +
+            " واسمه وبصمة صوته — جمله اللي فاتت بقت من غير متحدث");
+          return true;
+        }
         function renderSpeakers() {
           if (!speakerChips) return;
           if (!speakers.length) ensureSpeaker();
@@ -6184,11 +6560,10 @@
             edit.className = "speaker-chip-edit";
             edit.textContent = "✎";
             edit.setAttribute("aria-label", "سمّي " + speakerLabel(sp));
-            edit.addEventListener("click", function () {
-              renamingSpeakerId = sp.id;
-              speakerRename.hidden = false;
-              speakerRenameInput.value = sp.name || "";
-              speakerRenameInput.focus();
+            edit.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              openSpeakerRename(sp.id);
             });
             var manage = document.createElement("button");
             manage.type = "button";
@@ -6233,11 +6608,21 @@
                     ? "ثقة نسبة الجملة لـ" + speakerLabel(sp) + ": " +
                       entry.speakerConfidence + "%"
                     : speakerLabel(sp);
+              } else {
+                /* Deleted / unassigned: never keep showing the old
+                   deleted name on the utterance. */
+                entry.speakerChip.style.setProperty("--sp-color", "#6b7f9f");
+                entry.speakerChipName.textContent = "متحدث";
+                entry.speakerChip.title = "الجملة دي من غير متحدث — اختر متحدث من القائمة لو عايز تنسبها لحد";
               }
             }
             if (entry.speakerSelect) {
-              var value = entry.speakerId;
+              var value = getSpeaker(entry.speakerId) ? entry.speakerId : "";
               entry.speakerSelect.textContent = "";
+              var noneOpt = document.createElement("option");
+              noneOpt.value = "";
+              noneOpt.textContent = "من غير متحدث";
+              entry.speakerSelect.appendChild(noneOpt);
               speakers.forEach(function (sp2) {
                 var opt = document.createElement("option");
                 opt.value = sp2.id;
@@ -6256,19 +6641,44 @@
         }
         speakerRename.addEventListener("submit", function (e) {
           e.preventDefault();
+          e.stopPropagation();
           var sp = getSpeaker(renamingSpeakerId);
-          if (!sp) { speakerRename.hidden = true; return; }
+          if (!sp) { closeSpeakerRename(); return; }
           sp.name = speakerRenameInput.value.trim().slice(0, 40);
           saveSpeakers();
-          speakerRename.hidden = true;
-          renamingSpeakerId = null;
+          closeSpeakerRename();
           renderSpeakers();
           updateLiveSpeakerChip(currentSpeakerId);
           toast(sp.name ? ("بقى اسمه " + sp.name) : "رجع لاسم " + speakerLabel(sp));
         });
-        $("btnSpeakerRenameCancel").addEventListener("click", function () {
-          speakerRename.hidden = true;
-          renamingSpeakerId = null;
+        $("btnSpeakerRenameCancel").addEventListener("click", function (e) {
+          /* Cancel means cancel: close once, keep the old name,
+             and do not let the click bubble anywhere that could
+             reopen the editor. */
+          e.preventDefault();
+          e.stopPropagation();
+          closeSpeakerRename();
+        });
+        $("btnSpeakerDelete").addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var sp = getSpeaker(renamingSpeakerId);
+          if (!sp) { closeSpeakerRename(); return; }
+          if (!speakerDeleteArmed) {
+            speakerDeleteArmed = true;
+            this.textContent = "متأكد؟ احذف " + speakerLabel(sp) + " واسمه";
+            this.setAttribute("aria-label", this.textContent);
+            this.classList.add("confirm");
+            return;
+          }
+          deleteSpeaker(sp.id);
+        });
+        speakerRename.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            closeSpeakerRename();
+          }
         });
         /* Merge two speakers that turned out to be one person, or
            split one speaker that mixed two voices. History,
@@ -6434,6 +6844,13 @@
            future utterances from that voice keep the right name. */
         function correctEntrySpeaker(entry, value) {
           var old = getSpeaker(entry.speakerId);
+          if (!value) {
+            entry.speakerId = null;
+            entry.speakerConfidence = null;
+            renderSpeakers();
+            toast("الجملة دي بقت من غير متحدث");
+            return null;
+          }
           var target = value === "__new__" ? createSpeaker("") : getSpeaker(value);
           if (!target) return null;
           entry.speakerId = target.id;
@@ -9423,14 +9840,18 @@
              - A focused (selected) project answers questions about
                what he did in that project — including "what did
                you do with Terraform in your project?" — from that
-               project's own complete English sentences, never
-               from a file.
-             - With nothing selected, the answer comes from his
-               knowledge files first (clean complete English
+               project's own complete English sentences, or from a
+               file the user confirmed belongs to that project.
+               A general / unlinked file is never quoted as work
+               done in a project it is not linked to.
+             - With nothing selected, a general answer comes from
+               his knowledge files first (clean complete English
                sentences only; headings and reversed/scrambled
                Arabic file text are ignored), and only when no
                file has a usable sentence does it fall back to a
-               saved project / the profile below.
+               saved project / the profile below. A question about
+               a named / matched project searches only files
+               confirmed as belonging to that project.
              - With a focused project, only a general question
                that is not about that project (a tool he did not
                use in it, the company, his education) may still
@@ -9438,11 +9859,7 @@
              The card names the source in one minimal English line. */
           var focusProj = focusedProject();
           var routeProj = focusProj || matchedProj;
-          var toolInFocusProj = !!(tool && focusProj &&
-            (projectToolsList(focusProj).some(function (t) {
-              return t.toLowerCase() === tool.toLowerCase();
-            }) || wordInText(tool.toLowerCase(),
-              ((focusProj.did || "") + " " + (focusProj.result || "")).toLowerCase())));
+          var toolInFocusProj = projectUsesTool(focusProj, tool);
           var mentionsProject = /\b(your|the|this|that)\s+(graduation\s+)?projects?\b|graduation project/i
             .test(a.text) ||
             !!(routeProj && routeProj.name &&
@@ -9510,8 +9927,25 @@
             "monitoring", "salary", "salaryAndStart", "availability", "remote",
             "timezone", "location", "onCall", "contractType", "visa",
             "englishLevel", "clarify", "statementTool"];
+          /* A question about a specific project (named, or a tool
+             actually used in the matched project) may only quote
+             files confirmed as belonging to that project. General
+             questions keep searching the general files, so an
+             unlinked Terraform file still answers a general
+             Terraform question — as a file, not as a project. */
+          var kbScopeProj = null;
+          if (mentionsProject) kbScopeProj = routeProj || firstProj;
+          else if (matchedProj && tool && projectUsesTool(matchedProj, tool) &&
+                   ["toolExperience", "toolUse", "toolWhy",
+                    "project", "experience"].indexOf(a.intent) >= 0)
+            kbScopeProj = matchedProj;
+          else if (matchedProj &&
+                   ["project", "results", "challenge", "learned"]
+                     .indexOf(a.intent) >= 0)
+            kbScopeProj = matchedProj;
+          var kbScope = kbScopeProj ? { projectId: kbScopeProj.id } : {};
           if (!projectSpecific && KB_INTENTS.indexOf(a.intent) >= 0 &&
-              scopedKnowledgeFiles().length) {
+              scopedKnowledgeFiles(kbScope).length) {
             var kbExtra = [];
             if (["toolsUsed", "experience"].indexOf(a.intent) >= 0)
               kbExtra = (focusProj ? projectToolsList(focusProj) : P.tools)
@@ -9526,7 +9960,8 @@
               kbExtra = ["company", "team", "product", "mission", "values"];
             else if (a.intent === "education")
               kbExtra = ["university", "degree", "graduated", "studied"];
-            var kbHit = searchKnowledge(a.text, { tools: a.tools, extraTerms: kbExtra });
+            var kbHit = searchKnowledge(a.text, { tools: a.tools, extraTerms: kbExtra,
+              projectId: kbScope.projectId || "" });
             if (kbHit) {
               var kbReplies = knowledgeReplies(kbHit, a.intent);
               if (kbReplies && a.intent === "toolCompare" &&
@@ -12704,6 +13139,186 @@
           el.textContent = message || "";
           el.classList.toggle("error", !!isError);
         }
+        function kbKindLabel(info) {
+          if (info.kind === "cv") return "CV عام";
+          if (info.kind === "general") return "ملف عام";
+          if (info.kind === "project") return "ملف مشروع";
+          if (info.kind === "tool")
+            return "ملف أداة: " + (info.detectedTools.join(" + ") || info.detectedTool);
+          return "ملف عام";
+        }
+        function kbUploadLinkMessage(file) {
+          var info = kbFileLinkInfo(file);
+          if (info.effectiveProjectId && info.linkedProject)
+            return "فضل مربوط بمشروع «" + (info.linkedProject.name || "") +
+              "» بتأكيدك السابق.";
+          if (info.showSuggestion && info.suggestedProject)
+            return "اتعرف كـ" + kbKindLabel(info) + " — و" +
+              (info.detectedTools.length
+                ? "الأداة مستخدمة فعلاً" : "الاسم مطابق") +
+              " في مشروع «" + (info.suggestedProject.name || "") +
+              "»، فاقترحنا ربطه بيه تحت. لسه مش مربوط لحد ما تأكد بنفسك.";
+          if (info.kind === "cv")
+            return "اتعرف كـ CV عام — مش مربوط بأي مشروع.";
+          if (info.kind === "tool" && info.detectedTools.length)
+            return "اتعرف كـ" + kbKindLabel(info) + " — الأداة مش موجودة في أدوات أي مشروع عندك ولا في تفاصيله، فمش هيتربط بأي مشروع. تقدر تربطه بنفسك من القائمة لو عايز.";
+          if (info.kind === "general")
+            return "ملف عام — مش مربوط بأي مشروع.";
+          return "مش مربوط بأي مشروع — تقدر تربطه بنفسك من القائمة لو عايز.";
+        }
+        /* The only way a link is created or removed: the user
+           confirms a suggestion, picks a project himself, leaves
+           the file general, or unlinks it. Nothing here runs on
+           upload by itself. */
+        function setKnowledgeFileLink(file, projectId, decision) {
+          var info = kbFileLinkInfo(file);
+          file.fileKind = info.kind;
+          file.detectedTool = info.detectedTool;
+          file.detectedTools = info.detectedTools.slice();
+          file.projectId = projectId || "";
+          file.linkDecision = decision ||
+            (file.projectId ? "explicit" : "none");
+          var project = file.projectId
+            ? allProfileProjects().filter(function (p) {
+                return p.id === file.projectId;
+              })[0] : null;
+          var message = project
+            ? "«" + file.name + "» بقى مربوط بمشروع «" +
+              (project.name || "") + "» بتأكيدك."
+            : "«" + file.name + "» بقى عام — مش مربوط بأي مشروع.";
+          return kbWriteRecord(file).then(function () {
+            kbSetState(message, false);
+            toast(project ? "اتربط الملف بالمشروع بتأكيدك"
+                          : "الملف بقى عام من غير مشروع");
+          }).catch(function () {
+            kbSetState("معرفتش أحفظ ربط الملف «" + file.name +
+              "» على الجهاز — جرّب تاني.", true);
+          }).then(function () {
+            renderKnowledge();
+            refreshProfileDependents();
+            /* The upload-progress copy of the suggestion box
+               settles into the same final status. */
+            var boxes = document.querySelectorAll(
+              '[data-kb-link-box="' + file.id + '"]');
+            Array.prototype.forEach.call(boxes, function (box) {
+              box.className = "kb-link-box";
+              box.textContent = "";
+              var p = document.createElement("p");
+              p.textContent = message;
+              box.appendChild(p);
+            });
+          });
+        }
+        function buildKbProjectSelect(file, info, placeholder) {
+          var assign = document.createElement("select");
+          assign.className = "kb-project-select";
+          assign.setAttribute("aria-label",
+            "اربط الملف ده بمشروع بنفسك، أو سيبه عام");
+          if (placeholder) {
+            var ph = document.createElement("option");
+            ph.value = "__choose__";
+            ph.textContent = placeholder;
+            assign.appendChild(ph);
+          }
+          var general = document.createElement("option");
+          general.value = "";
+          general.textContent = "من غير مشروع (عام)";
+          assign.appendChild(general);
+          allProfileProjects().forEach(function (p) {
+            var opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = "مشروع: " + ((p.name || "").trim() || "من غير اسم");
+            assign.appendChild(opt);
+          });
+          assign.value = placeholder ? "__choose__"
+            : (info.effectiveProjectId || "");
+          assign.addEventListener("change", function () {
+            if (assign.value === "__choose__") return;
+            setKnowledgeFileLink(file, assign.value || "",
+              assign.value ? "explicit" : "none");
+          });
+          return assign;
+        }
+        /* Suggestion / unverified-link box with confirm, change
+           and none. Returns null when there is nothing to decide
+           (already confirmed, or general with no suggestion). */
+        function buildKbLinkBox(file) {
+          var info = kbFileLinkInfo(file);
+          if (!info.legacy && !info.orphan && !info.showSuggestion)
+            return null;
+          var box = document.createElement("div");
+          box.className = "kb-link-box" + (info.legacy || info.orphan ? " legacy" : "");
+          box.setAttribute("data-kb-link-box", file.id);
+          var text = document.createElement("p");
+          var actions = document.createElement("div");
+          actions.className = "kb-link-actions";
+          function addButton(label, className, handler) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "action-btn " + (className || "");
+            btn.textContent = label;
+            btn.addEventListener("click", handler);
+            actions.appendChild(btn);
+            return btn;
+          }
+          if (info.orphan) {
+            text.textContent = "الملف ده كان مربوط بمشروع اتحذف، فالربط ده مش صالح. الردود بتعامله كملف عام لحد ما تقرر.";
+            addButton("فك الربط — خليه عام", "kb-unlink-btn", function () {
+              setKnowledgeFileLink(file, "", "none");
+            });
+          } else if (info.legacy && info.linkedProject) {
+            var linkedName = info.linkedProject.name || "من غير اسم";
+            var reason;
+            if (info.kind === "cv" || info.kind === "general")
+              reason = "ده " + kbKindLabel(info) +
+                "، لكنه مربوط من قبل بمشروع «" + linkedName +
+                "» من غير تأكيد مسجل منك.";
+            else if (info.kind === "tool" && info.detectedTools.length &&
+                     !info.matchingProjects.some(function (p) {
+                       return p.id === info.linkedProject.id;
+                     }))
+              reason = "اتعرف كـ" + kbKindLabel(info) + "، والأداة مش باينة في أدوات مشروع «" +
+                linkedName + "» ولا في تفاصيله، فالربط القديم ده غالباً غلط.";
+            else
+              reason = "الملف ده مربوط من قبل بمشروع «" + linkedName +
+                "» من غير تأكيد مسجل منك" +
+                (info.kind === "tool" && info.detectedTools.length
+                  ? "، مع إن الأداة مستخدمة فعلاً في المشروع ده" : "") + ".";
+            text.textContent = reason +
+              " الردود بتعامله كملف عام لحد ما تأكد الربط بنفسك أو تفكه.";
+            addButton("فك الربط — خليه عام", "kb-unlink-btn", function () {
+              setKnowledgeFileLink(file, "", "none");
+            });
+            addButton("أكد الربط بـ «" + linkedName + "»", "primary", function () {
+              setKnowledgeFileLink(file, info.linkedProject.id, "confirmed");
+            });
+          } else if (info.showSuggestion && info.suggestedProject) {
+            var suggestedName = info.suggestedProject.name || "من غير اسم";
+            text.textContent = "اتعرف كـ" + kbKindLabel(info) + ". " +
+              (info.detectedTools.length
+                ? "الأداة دي مستخدمة فعلاً في مشروع «" + suggestedName +
+                  "» (في أدواته أو تفاصيله)، فبنقترح ربط الملف بيه."
+                : "اسم الملف مطابق لمشروع «" + suggestedName +
+                  "»، فبنقترح ربطه بيه.") +
+              " لسه مش مربوط — الربط بيحصل بس لو أكدت." +
+              (info.matchingProjects.length > 1
+                ? " الأداة مستخدمة كمان في " +
+                  (info.matchingProjects.length - 1) +
+                  " مشروع تاني، تقدر تغيّر من القائمة."
+                : "");
+            addButton("أكد الربط بـ «" + suggestedName + "»", "primary", function () {
+              setKnowledgeFileLink(file, info.suggestedProject.id, "confirmed");
+            });
+            addButton("سيبه عام — من غير مشروع", "", function () {
+              setKnowledgeFileLink(file, "", "none");
+            });
+          }
+          actions.appendChild(buildKbProjectSelect(file, info,
+            "غيّر المشروع…"));
+          box.appendChild(text);
+          box.appendChild(actions);
+          return box;
+        }
         function renderKnowledge() {
           var list = $("knowledgeList");
           if (!list) return;
@@ -12754,6 +13369,45 @@
               " · " + (file.text || "").length.toLocaleString("ar-EG") + " حرف اتقرأ" +
               (when ? " · اتضاف " + when : "") + " · محفوظ على الجهاز ده بس";
             card.appendChild(meta);
+            var info = kbFileLinkInfo(file);
+            var chips = document.createElement("div");
+            chips.className = "kb-chips";
+            var kindChip = document.createElement("span");
+            kindChip.className = "kb-chip" +
+              (info.kind === "tool" ? " tool" : "");
+            kindChip.textContent = kbKindLabel(info);
+            chips.appendChild(kindChip);
+            var linkChip = document.createElement("span");
+            if (info.effectiveProjectId && info.linkedProject) {
+              linkChip.className = "kb-chip linked";
+              linkChip.textContent = "مربوط بمشروع: " +
+                (info.linkedProject.name || "من غير اسم") + " ✓ بتأكيدك";
+            } else if (info.orphan) {
+              linkChip.className = "kb-chip warn";
+              linkChip.textContent = "ربط قديم لمشروع اتحذف — محتاج قرارك";
+            } else if (info.legacy && info.linkedProject) {
+              linkChip.className = "kb-chip warn";
+              linkChip.textContent = "ربط قديم غير مؤكد: " +
+                (info.linkedProject.name || "من غير اسم");
+            } else if (info.showSuggestion) {
+              linkChip.className = "kb-chip warn";
+              linkChip.textContent = "لسه مش مربوط بمشروع — فيه اقتراح تحت";
+            } else {
+              linkChip.className = "kb-chip";
+              linkChip.textContent = "عام — مش مربوط بمشروع";
+            }
+            chips.appendChild(linkChip);
+            card.appendChild(chips);
+            if (info.kind === "tool" && info.detectedTools.length &&
+                !info.matchingProjects.length && !info.effectiveProjectId &&
+                !info.legacy) {
+              var noMatch = document.createElement("div");
+              noMatch.className = "kb-meta";
+              noMatch.textContent = "الأداة دي مش موجودة في أدوات أي مشروع عندك ولا في تفاصيله، فمش هيتربط بأي مشروع لوحده.";
+              card.appendChild(noMatch);
+            }
+            var linkBox = buildKbLinkBox(file);
+            if (linkBox) card.appendChild(linkBox);
             var actions = document.createElement("div");
             actions.className = "kb-actions";
             var viewBtn = document.createElement("button");
@@ -12763,34 +13417,25 @@
             viewBtn.setAttribute("data-kb-view", file.id);
             viewBtn.setAttribute("aria-expanded", "false");
             actions.appendChild(viewBtn);
-            var assignLabel = document.createElement("label");
-            assignLabel.className = "kb-meta";
-            assignLabel.textContent = "يخص: ";
-            var assign = document.createElement("select");
-            assign.className = "kb-project-select";
-            assign.setAttribute("aria-label", "الملف ده يخص أنهي مشروع؟");
-            var general = document.createElement("option");
-            general.value = "";
-            general.textContent = "كل المشاريع (عام: CV / شركة / أدوات)";
-            assign.appendChild(general);
-            allProfileProjects().forEach(function (p) {
-              var opt = document.createElement("option");
-              opt.value = p.id;
-              opt.textContent = "مشروع: " + ((p.name || "").trim() || "من غير اسم");
-              assign.appendChild(opt);
-            });
-            assign.value = file.projectId || "";
-            assign.addEventListener("change", function () {
-              file.projectId = assign.value || "";
-              kbWriteRecord(file).catch(function () {
-                kbSetState("معرفتش أحفظ تغيير مشروع الملف «" + file.name + "» على الجهاز.", true);
+            if (!linkBox) {
+              var assignLabel = document.createElement("label");
+              assignLabel.className = "kb-meta";
+              assignLabel.textContent = "ربط المشروع: ";
+              assignLabel.appendChild(buildKbProjectSelect(file, info, ""));
+              actions.appendChild(assignLabel);
+            }
+            if (file.projectId && !linkBox) {
+              var unlinkBtn = document.createElement("button");
+              unlinkBtn.type = "button";
+              unlinkBtn.className = "action-btn kb-unlink-btn";
+              unlinkBtn.textContent = "فك الربط";
+              unlinkBtn.setAttribute("aria-label",
+                "فك ربط الملف ده بالمشروع وخليه عام");
+              unlinkBtn.addEventListener("click", function () {
+                setKnowledgeFileLink(file, "", "none");
               });
-              refreshProfileDependents();
-              kbSetState("«" + file.name + "» بقى " +
-                (file.projectId ? "خاص بالمشروع المختار." : "عام لكل المشاريع."), false);
-            });
-            assignLabel.appendChild(assign);
-            actions.appendChild(assignLabel);
+              actions.appendChild(unlinkBtn);
+            }
             card.appendChild(actions);
             var snippetWrap = document.createElement("div");
             snippetWrap.className = "kb-snippet-wrap";
@@ -12994,23 +13639,51 @@
               }, 0);
               if (othersChars + text.length > KB_MAX_TOTAL_CHARS)
                 throw new Error("مجموع نصوص ملفات المجال ده وصل للحد (مليون حرف) — احذف ملف قديم الأول.");
-              var focus = profileId === activeProfileId ? focusedProject() : null;
+              /* No auto-linking, ever: a new file starts unlinked
+                 whatever project is focused. Only a link the user
+                 previously confirmed survives a same-name update;
+                 an old unverified link is dropped and re-decided
+                 through the suggestion box. CV / general files
+                 are decided general up front. */
+              var cls = kbClassifyFile(file.name, text);
+              var keepConfirmed = !!(existing && existing.projectId &&
+                (existing.linkDecision === "explicit" ||
+                 existing.linkDecision === "confirmed") &&
+                allProfileProjects().some(function (p) {
+                  return p.id === existing.projectId;
+                }));
+              var droppedLegacy = !!(existing && existing.projectId &&
+                !keepConfirmed);
               var record = { id: existing ? existing.id : newProfileId(),
                 profileId: profileId,
-                projectId: existing ? (existing.projectId || "") : (focus ? focus.id : ""),
+                projectId: keepConfirmed ? existing.projectId : "",
                 name: file.name, ext: ext, size: file.size,
-                addedAt: Date.now(), text: text };
+                addedAt: Date.now(), text: text,
+                fileKind: cls.kind,
+                detectedTool: cls.detectedTool || "",
+                detectedTools: (cls.detectedTools || []).slice(),
+                detectedProjectId: cls.detectedProjectId || "",
+                linkDecision: keepConfirmed ? existing.linkDecision
+                  : (existing && existing.linkDecision === "none" ? "none"
+                    : (cls.kind === "cv" || cls.kind === "general"
+                        ? "none" : "pending")) };
               return kbWriteRecord(record).then(function () {
                 kbCache[profileId] = (kbCache[profileId] || [])
                   .filter(function (f) { return f.id !== record.id; })
                   .concat([kbWithChunks(record)]);
                 kbLoaded[profileId] = true;
-                return "اتضاف «" + file.name + "» ✓ (" +
-                  text.length.toLocaleString("ar-EG") + " حرف)" +
-                  (existing ? " — وحلّ مكان النسخة القديمة اللي بنفس الاسم" : "") +
-                  (record.projectId ? " — واتربط بالمشروع المركّز عليه" : "") +
-                  (truncated ? " — واتاخد أول 200 ألف حرف بس عشان الحجم" : "") +
-                  ". الردود هتتدوّر فيه من دلوقتي.";
+                var saved = (kbCache[profileId] || []).filter(function (f) {
+                  return f.id === record.id;
+                })[0] || record;
+                return { fileId: record.id,
+                  message: "اتضاف «" + file.name + "» ✓ (" +
+                    text.length.toLocaleString("ar-EG") + " حرف)" +
+                    (existing ? " — وحلّ مكان النسخة القديمة اللي بنفس الاسم" : "") +
+                    (droppedLegacy
+                      ? " — وشلنا الربط القديم غير المؤكد بالمشروع" : "") +
+                    (truncated ? " — واتاخد أول 200 ألف حرف بس عشان الحجم" : "") +
+                    ". " + kbUploadLinkMessage(saved) +
+                    " الردود هتتدوّر فيه من دلوقتي." };
               }).catch(function (err) {
                 if (err && /^(النوع|الملف أكبر|وصلت|ملقيتش|مجموع|معرفتش)/.test(err.message || "")) throw err;
                 throw new Error("معرفتش أحفظ الملف على الجهاز — ممكن مساحة التخزين مليانة. احذف ملفات قديمة وجرّب تاني.");
@@ -13051,7 +13724,7 @@
             row.appendChild(icon);
             row.appendChild(text);
             if (list) list.appendChild(row);
-            return { row: row, icon: icon, status: status };
+            return { row: row, icon: icon, status: status, text: text };
           });
           function setRow(i, state, iconText, statusText) {
             var r = rows[i];
@@ -13069,10 +13742,20 @@
           files.forEach(function (file, i) {
             chain = chain.then(function () {
               setRow(i, "working", "◌", "بيقرأ الملف ويحفظه على جهازك…");
-              return processKnowledgeFile(file, profileId).then(function (message) {
+              return processKnowledgeFile(file, profileId).then(function (result) {
                 succeeded++;
-                setRow(i, "done", "✓", message);
-                if (profileId === activeProfileId) renderKnowledge();
+                setRow(i, "done", "✓", result.message);
+                if (profileId === activeProfileId) {
+                  renderKnowledge();
+                  /* The suggestion decision is right here in the
+                     upload row too: detected tool, suggested
+                     project, confirm / change / none. */
+                  var saved = activeKnowledgeFiles().filter(function (f) {
+                    return f.id === result.fileId;
+                  })[0];
+                  var box = saved ? buildKbLinkBox(saved) : null;
+                  if (box && rows[i].text) rows[i].text.appendChild(box);
+                }
               }).catch(function (err) {
                 failed++;
                 setRow(i, "error", "✕",
@@ -13094,7 +13777,10 @@
               (failed
                 ? " وفيه " + failed + (failed === 1 ? " ملف" : " ملفات") +
                   " معرفناش نضيفه — السبب مكتوب جنبه فوق، وملفاتك اللي كانت موجودة زي ما هي."
-                : " ملفاتك اللي كانت موجودة فضلت زي ما هي."),
+                : " ملفاتك اللي كانت موجودة فضلت زي ما هي.") +
+              (succeeded
+                ? " أي اقتراح ربط بمشروع ظاهر تحت ملفه، ومش هيتنفذ إلا لو أكدته بنفسك."
+                : ""),
               succeeded === 0);
             if (profileId === activeProfileId) {
               renderKnowledge();
@@ -13502,9 +14188,46 @@
               return kbWithChunks({ id: f.id || newProfileId(),
                 profileId: activeProfileId, projectId: f.projectId || "",
                 name: f.name, ext: "pdf", size: 0, addedAt: Date.now(),
-                text: f.text });
+                text: f.text,
+                fileKind: f.fileKind || "",
+                detectedTool: f.detectedTool || "",
+                detectedTools: f.detectedTools || [],
+                detectedProjectId: f.detectedProjectId || "",
+                /* A test file handed a projectId counts as the
+                   user's confirmed link unless it says otherwise
+                   (e.g. linkDecision:"legacy" for old links). */
+                linkDecision: f.linkDecision ||
+                  (f.projectId ? "explicit" : "") });
             });
             kbLoaded[activeProfileId] = true;
+            renderKnowledge();
+          },
+          classifyFile: kbClassifyFile,
+          fileLinkInfo: function (name) {
+            var f = activeKnowledgeFiles().filter(function (x) {
+              return x.name === name;
+            })[0];
+            if (!f) return null;
+            var info = kbFileLinkInfo(f);
+            return { kind: info.kind, detectedTool: info.detectedTool,
+              detectedTools: info.detectedTools,
+              decision: info.decision, legacy: info.legacy,
+              effectiveProjectId: info.effectiveProjectId,
+              linkedProject: info.linkedProject ? info.linkedProject.name : "",
+              suggestedProject: info.suggestedProject
+                ? info.suggestedProject.name : "",
+              showSuggestion: info.showSuggestion };
+          },
+          knowledgeFiles: function () {
+            return activeKnowledgeFiles().map(function (f) {
+              var info = kbFileLinkInfo(f);
+              return { id: f.id, name: f.name, projectId: f.projectId || "",
+                kind: info.kind, detectedTools: info.detectedTools,
+                decision: info.decision,
+                effectiveProjectId: info.effectiveProjectId,
+                suggestedProject: info.suggestedProject
+                  ? info.suggestedProject.name : "" };
+            });
           },
           setFocus: function (projectId) {
             userProfile.focusProjectId = projectId || "";
@@ -13545,7 +14268,24 @@
           },
           mergeSpeakers: mergeSpeakers,
           splitSpeaker: splitSpeaker,
+          deleteSpeaker: deleteSpeaker,
+          openSpeakerRename: openSpeakerRename,
+          closeSpeakerRename: closeSpeakerRename,
+          speakerRenameOpen: function () {
+            return !!speakerRename && !speakerRename.hidden;
+          },
+          addHistory: function (original, translated, speakerId) {
+            return addHistory(original, translated, "en", "ar",
+              speakerId, 100, null).speakerId;
+          },
+          historySpeakers: function () {
+            return historyData.map(function (e) {
+              return { speakerId: e.speakerId || null,
+                label: speakerLabel(getSpeaker(e.speakerId)) };
+            });
+          },
           resetSpeakers: function () {
+            closeSpeakerRename();
             speakers = [];
             currentSpeakerId = null;
             manualNextSpeakerId = null;
