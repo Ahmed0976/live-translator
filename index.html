@@ -1227,6 +1227,126 @@
         .active-profile-wrap { max-width:100%; }
         .status { flex:1 1 100%; }
       }
+      /* ---------- pinned phrases ---------- */
+      .pinned-strip {
+        background:var(--panel); border:1px solid rgba(251,191,36,.45);
+        border-radius:18px; padding:12px 14px; margin-bottom:10px;
+      }
+      .pinned-strip[hidden] { display:none; }
+      .pinned-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .pinned-head > span:first-child { font-size:16px; font-weight:800; color:var(--amber); }
+      .pinned-head-sub { color:var(--muted); font-size:13px; }
+      .pinned-chips { display:flex; flex-wrap:wrap; gap:8px; }
+      .pinned-chip {
+        display:inline-flex; align-items:stretch; overflow:hidden;
+        border:1px solid rgba(251,191,36,.5); background:rgba(251,191,36,.10);
+        border-radius:999px;
+      }
+      .pinned-chip-main {
+        border:none; background:transparent; color:var(--text);
+        min-height:46px; padding:10px 6px 10px 16px;
+        font-size:15.5px; font-weight:700; line-height:1.4; text-align:start;
+      }
+      .pinned-chip-x {
+        border:none; background:transparent; color:var(--amber);
+        min-width:38px; font-size:18px; font-weight:800; line-height:1; padding:0 8px 0 4px;
+      }
+      .pinned-chip:hover { background:rgba(251,191,36,.18); }
+      .pinned-manager {
+        border:1px solid rgba(251,191,36,.4); border-radius:16px;
+        padding:14px; margin-bottom:16px; background:rgba(251,191,36,.05);
+      }
+      .pinned-manager h3 { font-size:16.5px; font-weight:800; margin:0; color:var(--amber); }
+      .pinned-manager .pm-sub { color:var(--muted); font-size:13.5px; line-height:1.65; margin:3px 0 12px; }
+      .pinned-empty { color:var(--faint); font-size:14.5px; line-height:1.75; margin:0 0 12px; }
+      .pinned-empty[hidden] { display:none; }
+      .pinned-list { display:flex; flex-direction:column; gap:9px; margin-bottom:14px; }
+      .pinned-list:empty { display:none; }
+      .pinned-row {
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        background:var(--bg-2); border:1px solid var(--line);
+        border-radius:14px; padding:11px 14px;
+      }
+      .pinned-row-text { flex:1; min-width:200px; }
+      .pinned-row-ar { font-size:16px; font-weight:800; line-height:1.55; overflow-wrap:anywhere; }
+      .pinned-row-en { color:var(--muted); font-size:14.5px; line-height:1.6; overflow-wrap:anywhere; }
+      .pinned-row-actions { display:flex; gap:8px; flex-wrap:wrap; }
+      .pin-form { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; }
+      .pin-form label { display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:800; color:var(--muted); min-width:0; }
+      .pin-form input {
+        width:100%; min-height:50px; padding:11px 13px; border-radius:13px;
+        background:var(--panel); color:var(--text); border:1px solid var(--line);
+        font-family:inherit; font-size:16px; font-weight:600;
+      }
+      .pin-form input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+      .pin-form .action-btn { min-height:50px; justify-content:center; }
+      .action-btn.pinned-active { border-color:rgba(251,191,36,.7); background:rgba(251,191,36,.14); color:var(--amber); }
+      .h-btn.pinned-active { border-color:rgba(251,191,36,.7); color:var(--amber); }
+      body.mini-mode .pinned-strip { display:none !important; }
+      @media (max-width:720px) {
+        .pin-form { grid-template-columns:1fr; }
+        .pinned-row-actions .h-btn { flex:1 1 auto; justify-content:center; }
+      }
+      /* ---------- speakers ---------- */
+      .speaker-bar {
+        background:var(--panel); border:1px solid var(--line);
+        border-radius:18px; padding:12px 14px; margin-bottom:10px;
+      }
+      .speaker-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .speaker-head > span:first-child { font-size:16px; font-weight:800; }
+      .speaker-head-sub { color:var(--muted); font-size:12.5px; line-height:1.6; }
+      .speaker-chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .speaker-chip {
+        display:inline-flex; align-items:stretch; overflow:hidden;
+        border:2px solid var(--line); background:var(--panel-2);
+        border-radius:999px;
+      }
+      .speaker-chip.active { border-color:var(--sp-color,#2dd4bf); background:rgba(255,255,255,.06); }
+      .speaker-chip-main {
+        display:inline-flex; align-items:center; gap:8px;
+        border:none; background:transparent; color:var(--text);
+        min-height:44px; padding:9px 6px 9px 14px;
+        font-size:15px; font-weight:800;
+      }
+      .speaker-dot { width:12px; height:12px; border-radius:50%; background:var(--sp-color,#2dd4bf); flex:none; }
+      .speaker-chip-edit {
+        border:none; background:transparent; color:var(--muted);
+        min-width:36px; font-size:15px; padding:0 10px 0 2px;
+      }
+      .speaker-add {
+        min-height:44px; padding:9px 16px; border-radius:999px;
+        border:1px dashed rgba(148,178,255,.45); background:transparent;
+        color:var(--muted); font-size:14.5px; font-weight:800;
+      }
+      .speaker-rename { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+      .speaker-rename[hidden] { display:none; }
+      .speaker-rename input {
+        flex:1; min-width:160px; min-height:48px; padding:10px 13px;
+        border-radius:13px; background:var(--bg-2); color:var(--text);
+        border:1px solid var(--line); font-family:inherit; font-size:16px; font-weight:700;
+      }
+      .speaker-rename input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+      .live-speaker-chip {
+        display:inline-flex; align-items:center; gap:7px;
+        font-size:12.5px; font-weight:800; border-radius:999px;
+        padding:3px 11px; border:1.5px solid var(--sp-color,#2dd4bf);
+        color:var(--text); background:rgba(255,255,255,.05);
+      }
+      .live-speaker-chip[hidden] { display:none; }
+      .live-speaker-chip .speaker-dot { width:9px; height:9px; }
+      .h-speaker {
+        display:inline-flex; align-items:center; gap:6px;
+        font-size:12px; font-weight:800; border-radius:999px;
+        padding:2px 10px; border:1.5px solid var(--sp-color,#2dd4bf);
+      }
+      .h-speaker .speaker-dot { width:8px; height:8px; }
+      .h-speaker-select {
+        background:var(--panel-2); color:var(--muted);
+        border:1px solid var(--line); border-radius:999px;
+        min-height:38px; padding:6px 10px; font-family:inherit;
+        font-size:13px; font-weight:700; max-width:170px;
+      }
+      body.mini-mode .speaker-bar { display:none !important; }
     </style>
   </head>
   <body>
@@ -1303,6 +1423,21 @@
         <button type="button" class="profile-prompt-x" id="btnProfileDismiss" aria-label="اقفل التنبيه">×</button>
       </div>
 
+      <section class="pinned-strip" id="pinnedStrip" aria-label="جملك المثبتة" hidden>
+        <div class="pinned-head"><span>جملك المثبتة</span><span class="pinned-head-sub">دوس على الجملة تظهر وتتنطق على طول</span></div>
+        <div class="pinned-chips" id="pinnedChips"></div>
+      </section>
+
+      <section class="speaker-bar" id="speakerBar" aria-label="المتحدثون">
+        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">فصل تقريبي بالصوت والوقفات — دوس على متحدث عشان الجملة الجاية تتنسب له، و✎ عشان تسميه (Ahmed، Mohamed…)</span></div>
+        <div class="speaker-chips" id="speakerChips"></div>
+        <form class="speaker-rename" id="speakerRename" hidden>
+          <input type="text" id="speakerRenameInput" placeholder="اسم المتحدث — مثال: Ahmed" autocomplete="off" aria-label="اسم المتحدث" />
+          <button type="submit" class="action-btn primary" id="btnSpeakerRenameSave">احفظ الاسم</button>
+          <button type="button" class="action-btn" id="btnSpeakerRenameCancel">إلغاء</button>
+        </form>
+      </section>
+
       <div class="level-row" id="meetingLevelRow" aria-hidden="true">
           <span>مستوى صوت الاجتماع</span>
           <span class="level-track"><span class="level-fill" id="meetingLevelFill" style="display:block"></span></span>
@@ -1326,6 +1461,7 @@
             <div class="field-label">
               <span>اللي اتقال</span>
               <span class="lang-chip" id="srcChip">ENGLISH</span>
+              <span class="live-speaker-chip" id="liveSpeakerChip" hidden><span class="speaker-dot"></span><span id="liveSpeakerName"></span></span>
               <span class="edited-badge" id="srcEditedBadge" hidden>معدّل ✎</span>
               <button type="button" class="edit-btn is-waiting" id="btnEditSource" aria-label="عدّل الكلام اللي اتقال" title="صلّح كلمة غلط في الكلام اللي اتقال">✎ عدّل الكلمة الغلط</button>
             </div>
@@ -1377,6 +1513,10 @@
           <button type="button" class="action-btn" id="btnCopy" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             انسخ
+          </button>
+          <button type="button" class="action-btn" id="btnPin" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg>
+            <span id="btnPinLabel">ثبّت الجملة</span>
           </button>
           <button type="button" class="action-btn" id="btnSuggestReply">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -1432,7 +1572,19 @@
       </div>
 
       <section class="panel tab-panel has-close" id="tabPhrases" data-tabpanel="phrases" aria-label="جمل سريعة للاجتماع" hidden>
-<div class="panel-head"><div class="ph-text"><h2>جمل سريعة</h2><p>دوس على الجملة تسمع نطقها وتظهر ترجمتها فوق.</p></div><button type="button" class="panel-close static" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="phraseSearch" placeholder="دوّر في الجمل السريعة…" aria-label="دوّر في الجمل السريعة…" data-search-for="phrases" data-search-items=".phrase" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="phraseSearch" aria-label="امسح البحث" hidden>×</button></div>
+<div class="panel-head"><div class="ph-text"><h2>جمل سريعة</h2><p>دوس على الجملة تسمع نطقها وتظهر ترجمتها فوق.</p></div><button type="button" class="panel-close static" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button></div>
+        <div class="pinned-manager" id="pinnedManager">
+          <h3>جملك المثبتة</h3>
+          <p class="pm-sub">جمل بتقولها دايماً، محفوظة فوق على الشاشة الرئيسية بضغطة واحدة. ثبّت أي جملة من زرار «ثبّت الجملة» جنب الترجمة أو من سجل المحادثة، أو اكتب جملة جديدة هنا.</p>
+          <div class="pinned-list" id="pinnedList"></div>
+          <p class="pinned-empty" id="pinnedEmpty">لسه مفيش جمل مثبتة — اكتب أول جملة تحت، واكتبها بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده.</p>
+          <form class="pin-form" id="pinForm">
+            <label>الجملة بالعربي<input type="text" id="pinAr" dir="rtl" placeholder="مثال: أنا متاح أبدأ من الأسبوع الجاي" autocomplete="off" /></label>
+            <label>بالإنجليزي (اختياري)<input type="text" id="pinEn" dir="ltr" placeholder="I am available to start next week." autocomplete="off" /></label>
+            <button type="submit" class="action-btn primary" id="btnPinAdd">ثبّت الجملة</button>
+          </form>
+        </div>
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="phraseSearch" placeholder="دوّر في الجمل السريعة…" aria-label="دوّر في الجمل السريعة…" data-search-for="phrases" data-search-items=".phrase" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="phraseSearch" aria-label="امسح البحث" hidden>×</button></div>
         <div class="phrases" id="phrases"></div>
         <p class="search-empty" id="phraseSearchEmpty" hidden>مفيش جملة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
       </section>
@@ -1623,6 +1775,17 @@
           </div>
           <div class="accuracy-state" id="accuracyState" role="status" aria-live="polite">شغال دلوقتي بالنموذج السريع.</div>
         </div>
+        <div class="accuracy-box" aria-label="انتظار الوقفات أثناء السماع">
+          <div class="accuracy-title">الوقفات أثناء السماع — استنى قد إيه قبل قفل الجملة؟</div>
+          <p class="accuracy-sub">لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه، الصفحة <b>مش هتقفل الجملة</b>: هتفضل سامعة ومستنية يكمل، واللي يقوله بعد الوقفة هيتضم لنفس الجملة، والترجمة الحية هتفضل ظاهرة وهو بيكمل. الجملة بتتقفل بس بعد سكوت أطول من كدا، أو لما تدوس وقف بنفسك. ولو الجملة خلصت بعلامة نهاية، الانتظار بيبقى أقصر شوية.</p>
+          <div class="accuracy-row" role="group" aria-label="اختر زمن انتظار الوقفة">
+            <button type="button" class="accuracy-btn" data-pause-ms="6000" aria-pressed="false">٦ ثواني<small>قفل أسرع للجمل</small></button>
+            <button type="button" class="accuracy-btn" data-pause-ms="9000" aria-pressed="false">٩ ثواني<small>الافتراضي — وقفة التفكير متقطعش الجملة</small></button>
+            <button type="button" class="accuracy-btn" data-pause-ms="12000" aria-pressed="false">١٢ ثانية<small>للكلام البطيء والوقفات الطويلة</small></button>
+            <button type="button" class="accuracy-btn" data-pause-ms="15000" aria-pressed="false">١٥ ثانية<small>أطول انتظار قبل قفل الجملة</small></button>
+          </div>
+          <div class="accuracy-state" id="pauseState" role="status" aria-live="polite"></div>
+        </div>
       <section class="alt-panel has-close" id="altPanel" aria-label="طرق شغالة لو المايك مقفول هنا">
         <button type="button" class="panel-close" data-close="altPanel" aria-label="اقفل البدائل">×</button>
         <h2>المايك مقفول على الصفحة هنا؟ دي طرق شغالة من مكانك</h2>
@@ -1717,14 +1880,19 @@
           <h3>وضع المقابلة وتلخيص الاجتماع</h3>
           <p>قبل أي مقابلة، افتح <b>«وضع المقابلة»</b> واتدرب على الأسئلة المتوقعة وإجاباتها الجاهزة وجمل الربط بصوت عالي. وبعد أي اجتماع، دوس <b>«لخّص الاجتماع»</b> عشان يطلع لك ملخص بالعربي من سجل المحادثة: اللي اتقال، القرارات، والمطلوب منك، وتقدر تنسخه أو تنزّله ملف نصي.</p>
           <h3>الترجمة بالمعنى مش حرفية</h3>
-          <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. كل جملة بتتترجم لوحدها مع مراعاة الجملة اللي قبلها، فالضماير والمعنى بيبقوا مظبوطين.</p>
+          <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
+          <h3>الوقفات وفصل المتحدثين</h3>
+          <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
+          <p>وكل جملة بتتنسب لمتحدث — <b>متحدث ١، متحدث ٢، متحدث ٣</b> — كل واحد بلون، بفصل <b>تقريبي</b> من نبرة الصوت وطابعه لما الصفحة تقدر تسمع الصوت نفسه، وبالوقفات وتبادل الأدوار لما متقدرش. دوس على أي متحدث فوق عشان الجملة الجاية تتنسب له، ودوس <b>✎</b> عشان تسميه باسمه الحقيقي زي Ahmed أو Mohamed، ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في سجل المحادثة. الأسماء بتفضل محفوظة في السجل وفي ملخص الاجتماع.</p>
+          <h3>جملك المثبتة</h3>
+          <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها في تبويب <b>«جمل سريعة»</b> تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة بتظهر فوق على الشاشة الرئيسية، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
           <h3>النافذة العائمة والضغط على الكلمات</h3>
           <p>دوس أيقونة <b>«النافذة العائمة»</b> (أو اختصار <b>O</b>) وهتظهر نافذة مترجم صغيرة فوق Zoom أو Meet وفوق فيديو الشرح حتى والكاميرا شغالة، فيها اللي بيتقال وترجمته وخانة تتكلم أو تكتب فيها عربي فيطلع الإنجليزي قدامك على طول. ولو وقفت معاك كلمة، <b>دوس عليها</b> في أي نص — اللي اتقال، الترجمة، سجل المحادثة، أو إجابات المقابلة — هيظهر كارت فيه معناها وزرار سماعة تسمع نطقها. النافذة العائمة محتاجة Chrome على اللاب؛ لو مش متاحة عندك، «الوضع المصغّر» من الإعدادات بيخلي الصفحة صغيرة تحطها جنب الاجتماع.</p>
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
           <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). لو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه، الرد هييجي من المشروع نفسه. ولو مش مختار مشروع، الرد هييجي من ملفاتك، ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
-          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
+          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك المركّز بالظبط، من غير ما يعدد باقي الأدوات. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
             <li>اتكلم بجمل قصيرة وواضحة وقريب من المايك، وسيب وقفة صغيرة بين كل جملة والتانية عشان الترجمة تطلع على طول.</li>
@@ -1774,6 +1942,14 @@
         var originalEl = $("original"), translationEl = $("translation");
         var srcChip = $("srcChip"), dstChip = $("dstChip");
         var btnPlay = $("btnPlay"), btnCopy = $("btnCopy"), btnClear = $("btnClear");
+        var btnPin = $("btnPin"), btnPinLabel = $("btnPinLabel");
+        var pinnedStrip = $("pinnedStrip"), pinnedChips = $("pinnedChips");
+        var pinnedList = $("pinnedList"), pinnedEmpty = $("pinnedEmpty");
+        var pinForm = $("pinForm"), pinArInput = $("pinAr"), pinEnInput = $("pinEn"), btnPinAdd = $("btnPinAdd");
+        var speakerChips = $("speakerChips"), speakerRename = $("speakerRename");
+        var speakerRenameInput = $("speakerRenameInput");
+        var liveSpeakerChip = $("liveSpeakerChip"), liveSpeakerName = $("liveSpeakerName");
+        var pauseState = $("pauseState");
         var autoSpeakEl = $("autoSpeak");
         var manualInput = $("manualInput"), btnManual = $("btnManual"), manualLabel = $("manualLabel");
         var phrasesEl = $("phrases");
@@ -1999,11 +2175,11 @@
         function seedDevOpsProject() {
           return { id: "seed-secure-cloud-infra", name: "secure-cloud-infra",
             did: "I built a secure cloud infrastructure on AWS for my graduation project: " +
-              "Terraform created the VPC, private subnets, Security Groups and servers as code, " +
-              "Ansible configured the servers, and I set up Prometheus and Grafana monitoring with " +
+              "Terraform created the VPC, private subnets, Security Groups, EC2 servers, IAM roles and CloudTrail as code, " +
+              "Ansible configured the servers by installing packages and setting up services, and I set up Prometheus and Grafana monitoring with " +
               "Alertmanager sending Telegram alerts. Access goes through a Bastion host, and " +
               "CloudTrail records the account activity",
-            didAr: "بنيت بنية سحابية آمنة على AWS لمشروع تخرجي: Terraform أنشأ الـ VPC والشبكات الفرعية الخاصة والـ Security Groups والسيرفرات ككود، وAnsible ضبط السيرفرات، وجهزت مراقبة Prometheus وGrafana مع Alertmanager بيبعت تنبيهات على تيليجرام. الدخول من خلال Bastion، وCloudTrail بيسجل نشاط الحساب",
+            didAr: "بنيت بنية سحابية آمنة على AWS لمشروع تخرجي: Terraform أنشأ الـ VPC والشبكات الفرعية الخاصة والـ Security Groups وسيرفرات EC2 وصلاحيات IAM وCloudTrail ككود، وAnsible ضبط السيرفرات بتثبيت الحزم وضبط الخدمات، وجهزت مراقبة Prometheus وGrafana مع Alertmanager بيبعت تنبيهات على تيليجرام. الدخول من خلال Bastion، وCloudTrail بيسجل نشاط الحساب",
             tools: "AWS, Terraform, Ansible, Prometheus, Grafana, Alertmanager, CloudTrail, Linux",
             result: "The application and monitoring servers stay in private subnets, not exposed to " +
               "the internet, and I get a Telegram alert immediately when a metric crosses a threshold",
@@ -2022,6 +2198,16 @@
           ["name", "did", "didAr", "tools", "result", "resultAr"].forEach(function (k) {
             if (typeof raw[k] === "string") p[k] = raw[k].slice(0, 900);
           });
+          /* The seeded project gained the specific per-tool work
+             (EC2, IAM, CloudTrail, packages/services). Upgrade a
+             stored copy only while it still holds the old seed
+             wording untouched — his own edits are never replaced. */
+          if (p.id === "seed-secure-cloud-infra" &&
+              p.did.indexOf("Terraform created the VPC, private subnets, Security Groups and servers as code") >= 0) {
+            var freshSeed = seedDevOpsProject();
+            p.did = freshSeed.did;
+            p.didAr = freshSeed.didAr;
+          }
           return p;
         }
         function cleanProfile(raw, fallbackLabel) {
@@ -2315,6 +2501,209 @@
           return [[shortEn, shortAr, source], [politeEn, politeAr, source],
                   [detailEn, detailAr, source]];
         }
+        /* ---- one tool asked = only that tool's specific work ----
+           A Terraform question answers with the exact part he built
+           with Terraform in the project (the VPC, subnets, Security
+           Groups, EC2, CloudTrail...) and never lists the other
+           tools. The specific clause is pulled from the project's
+           own details first, then his linked files, then the known
+           tool story; a clause that drags other tools in with it is
+           isolated down to this tool's part or dropped. */
+        /*TOOLWORK-START*/
+        var SINGLE_TOOL_OTHERS = ["Terraform", "Ansible", "Prometheus", "Grafana",
+          "Alertmanager", "Kubernetes", "Docker", "Jenkins", "GitHub Actions",
+          "CI/CD", "GitLab", "GitHub", "Git", "Helm", "Argo CD", "Vault",
+          "Nginx", "MySQL", "PostgreSQL", "Redis", "Kafka", "Python", "Bash",
+          "Linux", "AWS", "Azure", "GCP", "CloudTrail", "EC2", "IAM", "VPC",
+          "Bastion", "S3", "CloudWatch", "Telegram", "Networking"];
+        function otherToolsIn(sentence, tool) {
+          var lower = String(sentence || "").toLowerCase();
+          return SINGLE_TOOL_OTHERS.filter(function (name) {
+            if (name.toLowerCase() === String(tool || "").toLowerCase()) return false;
+            /* Resources he built WITH the asked tool are the specific
+               work itself, not other tools being listed. */
+            if ((tool === "Terraform" || tool === "AWS") &&
+                ["EC2", "IAM", "CloudTrail", "VPC", "Bastion", "S3", "CloudWatch"]
+                  .indexOf(name) >= 0) return false;
+            if (tool === "Alertmanager" && name === "Telegram") return false;
+            if (tool === "GitHub" && name === "Git") return false;
+            return wordInText(name.toLowerCase(), lower);
+          });
+        }
+        var TOOL_ACTION_VERBS = "created|built|configured|installed|deployed|provisioned|managed|manages|collects|collected|sends|sending|records|recorded|handles|handled|monitors|monitored|automates|automated|used|uses|using|set up|sets up|runs|running|stores|stored|protects|protected|designed|wrote|written";
+        function splitToolClauses(sentence) {
+          var boundary = new RegExp(
+            ",\\s+(?=(?:and\\s+)?(?:I|[A-Z][A-Za-z0-9]+(?:\\s[A-Z][A-Za-z]+)?)\\s+(?:" +
+            TOOL_ACTION_VERBS + ")\\b)" +
+            "|\\s+and\\s+(?=(?:I|[A-Z][A-Za-z0-9]+(?:\\s[A-Z][A-Za-z]+)?)\\s+(?:" +
+            TOOL_ACTION_VERBS + ")\\b)" +
+            "|;\\s*", "g");
+          return String(sentence || "").split(boundary)
+            .map(function (c) { return c.trim().replace(/^and\\s+/i, ""); })
+            .filter(Boolean);
+        }
+        function isolateToolClause(text, tool) {
+          var sentences = kbSentences(String(text || ""));
+          for (var i = 0; i < sentences.length; i++) {
+            var sentence = sentences[i];
+            if (!wordInText(tool.toLowerCase(), sentence.toLowerCase())) continue;
+            /* "I built X on AWS: Terraform created..." — the part
+               after the colon holds the per-tool clauses. */
+            var colon = sentence.indexOf(":");
+            var body = colon >= 0 &&
+              wordInText(tool.toLowerCase(), sentence.slice(colon).toLowerCase())
+              ? sentence.slice(colon + 1).trim() : sentence;
+            var clauses = splitToolClauses(body);
+            for (var j = 0; j < clauses.length; j++) {
+              if (wordInText(tool.toLowerCase(), clauses[j].toLowerCase())) {
+                return clauses[j].replace(/\.$/, "").trim();
+              }
+            }
+            return body.replace(/\.$/, "").trim();
+          }
+          return "";
+        }
+        function firstPersonToolClause(clause, tool, project) {
+          var c = String(clause || "").trim().replace(/\.$/, "");
+          if (!c) return "";
+          var name = project && project.name ? projectNameQuoted(project) : "";
+          var m = c.match(new RegExp("^" + escapeRegExp(tool) +
+            "\\s+(" + TOOL_ACTION_VERBS + ")\\s+(.+)$", "i"));
+          if (m) {
+            var verb = m[1].toLowerCase(), rest = m[2].trim();
+            var past = { created: "created", built: "built", configured: "configured",
+              installed: "installed", deployed: "deployed", provisioned: "provisioned",
+              managed: "managed", collected: "collected", recorded: "recorded",
+              handled: "handled", monitored: "monitored", automated: "automated",
+              designed: "designed", wrote: "wrote", stored: "stored",
+              protected: "protected", used: "used" };
+            var base = { manages: "manage", collects: "collect", sends: "send",
+              sending: "send", records: "record", handles: "handle",
+              monitors: "monitor", automates: "automate", uses: "use",
+              using: "use", runs: "run", running: "run", stores: "store",
+              protects: "protect", "sets up": "set up" };
+            if (past[verb]) return ensureSentence("With " + tool + ", I " + past[verb] + " " + rest);
+            if (base[verb]) return ensureSentence("I use " + tool + " to " + base[verb] + " " + rest);
+            if (verb === "set up") return ensureSentence("With " + tool + ", I set up " + rest);
+          }
+          if (/^I\b/.test(c)) {
+            /* Name the project instead of a bare "in my project". */
+            if (name) c = c.replace(/\bin my project\b/i, "in " + name)
+                           .replace(/\bmy project\b/i, name);
+            return ensureSentence(c);
+          }
+          return ensureSentence(c.charAt(0).toUpperCase() + c.slice(1));
+        }
+        function toolFileSentence(tool) {
+          if (!scopedKnowledgeFiles().length) return null;
+          var hit = searchKnowledge(tool, { tools: [tool] });
+          if (!hit) return null;
+          var relevance = (hit.hits || []).concat(hit.queryWords || [], [tool]);
+          var pool = kbCleanSentences(hit.chunk, relevance);
+          if (hit.second) pool = pool.concat(kbCleanSentences(hit.second.chunk, relevance));
+          var actionRe = new RegExp("\\b(?:" + TOOL_ACTION_VERBS + ")\\b", "i");
+          for (var i = 0; i < pool.length; i++) {
+            var sentence = pool[i];
+            if (!wordInText(tool.toLowerCase(), sentence.toLowerCase())) continue;
+            if (!actionRe.test(sentence)) continue;
+            var clause = isolateToolClause(sentence, tool);
+            if (!clause || otherToolsIn(clause, tool).length) continue;
+            return { sentence: firstPersonToolClause(clause, tool, null),
+                     source: { kind: "file", name: hit.file.name } };
+          }
+          return null;
+        }
+        function toolProfileSentence(tool, project) {
+          var profile = (typeof TOOL_PROFILE !== "undefined") ? TOOL_PROFILE[tool] : null;
+          if (!profile || !profile.known) return "";
+          if (!userProfile || userProfile.field !== "devops") return "";
+          var text = profile.useEn;
+          if (project && project.name) {
+            text = text.replace(/\bIn my project\b/, "In " + projectNameQuoted(project))
+                       .replace(/\bin my project\b/, "in " + projectNameQuoted(project))
+                       .replace(/\bmy graduation project\b/i, projectNameQuoted(project))
+                       .replace(/\bmy project\b/i, projectNameQuoted(project));
+          }
+          return otherToolsIn(text, tool).length ? "" : ensureSentence(text);
+        }
+        /* The one specific sentence for this tool, with its source.
+           Project details first; a thin project clause ("Ansible
+           configured the servers") is completed by the file/profile
+           specifics instead of standing alone as filler. */
+        function toolSpecificSentence(project, tool) {
+          var projectSentence = "";
+          if (project) {
+            var clause = isolateToolClause(project.did || "", tool) ||
+                         isolateToolClause(project.result || "", tool);
+            if (clause && !otherToolsIn(clause, tool).length) {
+              projectSentence = firstPersonToolClause(clause, tool, project);
+              if (project.name && projectSentence.indexOf(project.name) < 0 &&
+                  !/^With /.test(projectSentence) && !/^I use /.test(projectSentence)) {
+                projectSentence = "In " + projectNameQuoted(project) + ", " +
+                  projectSentence.charAt(0).toLowerCase() + projectSentence.slice(1);
+              }
+            }
+          }
+          if (projectSentence.length >= 70) {
+            return { sentence: projectSentence,
+                     source: { kind: "project", name: project.name || "my project",
+                       focused: !!(focusedProject() && focusedProject().id === project.id) } };
+          }
+          var fromFile = toolFileSentence(tool);
+          if (fromFile && fromFile.sentence.length > projectSentence.length) return fromFile;
+          var fromProfile = toolProfileSentence(tool, project);
+          if (fromProfile.length > projectSentence.length) {
+            return { sentence: fromProfile,
+                     source: project ? { kind: "project", name: project.name || "my project",
+                       focused: !!(focusedProject() && focusedProject().id === project.id) } : null };
+          }
+          if (projectSentence) {
+            return { sentence: projectSentence,
+                     source: { kind: "project", name: project.name || "my project",
+                       focused: !!(focusedProject() && focusedProject().id === project.id) } };
+          }
+          if (fromFile) return fromFile;
+          if (fromProfile) return { sentence: fromProfile, source: null };
+          return null;
+        }
+        var TOOL_WHY = {
+          "Terraform": "I chose Terraform for that part because the infrastructure had to be documented in code and rebuilt the same way every time, not created manually.",
+          "Ansible": "I chose Ansible for that part because every server had to end up configured exactly the same way, without manual steps I could forget.",
+          "Prometheus": "I chose Prometheus for that part because I needed the metrics collected continuously, so a problem shows up in the numbers before it reaches users.",
+          "Grafana": "I chose Grafana for that part because the health of every server had to be visible in one place, not checked server by server.",
+          "Alertmanager": "I chose Alertmanager for that part because I needed to know about a problem immediately, not discover it later.",
+          "AWS": "I chose AWS for that part because I needed real cloud networking and servers I could design, secure, and rebuild with code.",
+          "CloudTrail": "I chose CloudTrail for that part because every action on the account had to be recorded and auditable."
+        };
+        function toolWorkReplies(project, tool, intent) {
+          var specific = toolSpecificSentence(project, tool);
+          var inProject = !!(project && (projectToolsList(project).some(function (t) {
+              return t.toLowerCase() === tool.toLowerCase();
+            }) || wordInText(tool.toLowerCase(),
+              ((project.did || "") + " " + (project.result || "")).toLowerCase())));
+          if (!specific) {
+            if (!inProject) return null;
+            /* Known precisely, nothing invented: it is in his stack,
+               and no specific part is written down yet. */
+            var stackSentence = "In " + projectNameQuoted(project) + ", " + tool +
+              " is one of the tools I built and used myself in that project.";
+            var stackSource = { kind: "project", name: project.name || "my project",
+              focused: !!(focusedProject() && focusedProject().id === project.id) };
+            return [[stackSentence, "", stackSource],
+                    ["Yes. " + stackSentence, "", stackSource],
+                    [stackSentence, "", stackSource]];
+          }
+          var main = specific.sentence;
+          var why = TOOL_WHY[tool] ||
+            ("I chose " + tool + " for that part because it made that work documented and repeatable instead of manual.");
+          var lead = intent === "toolExperience" ? "Yes. " : "";
+          var polite = intent === "toolWhy" ? main + " " + why : lead + main;
+          var detail = main + " " + why;
+          return [[main, "", specific.source],
+                  [polite, "", specific.source],
+                  [detail, "", specific.source]];
+        }
+        /*TOOLWORK-END*/
         /* Honest redirect: asked about something no saved project
            covers. Name his real project instead of inventing one. */
         function noSuchProjectReplies(topicWords) {
@@ -3520,7 +3909,59 @@
            context on its own line and only the new line's translation is
            shown, so references resolve correctly. */
         var translateCache = new Map();
-        var prevSentence = { en: "", ar: "" };
+        /* Conversation context, kept in BOTH languages: every finished
+           turn is remembered as it was said and as it was translated,
+           so the next sentence — whichever side says it — is translated
+           with the last few turns in its own language in front of it.
+           That is what makes pronouns and references ("it", "that one",
+           "هو", "دي") resolve to the right thing. */
+        var conversationContext = { en: [], ar: [] };
+
+        function contextWords(text) {
+          return String(text || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ")
+            .split(/\s+/).filter(Boolean);
+        }
+        function pushContext(lang, text) {
+          var clean = String(text || "").trim().slice(0, 300);
+          if (!clean || !conversationContext[lang]) return;
+          var list = conversationContext[lang];
+          var last = list[list.length - 1];
+          if (last) {
+            if (last === clean) return;
+            /* A corrected re-say of the same sentence replaces the old
+               wording instead of leaving both in the context. */
+            var a = contextWords(last), b = contextWords(clean), shared = 0;
+            var seen = {};
+            a.forEach(function (w) { seen[w] = 1; });
+            b.forEach(function (w) { if (seen[w]) shared++; });
+            if (b.length && shared / Math.max(a.length, b.length) > 0.7) {
+              list[list.length - 1] = clean;
+              return;
+            }
+          }
+          list.push(clean);
+          while (list.length > 6) list.shift();
+        }
+        function rememberPair(original, translated, from, to) {
+          pushContext(from, original);
+          if (translated) pushContext(to, translated);
+        }
+        function rememberSentence(text, from) { pushContext(from, text); }
+        function resetConversationContext() {
+          conversationContext.en = [];
+          conversationContext.ar = [];
+        }
+        function conversationContextLines(from, clean) {
+          var lines = [], total = 0;
+          var list = conversationContext[from] || [];
+          for (var i = list.length - 1; i >= 0 && lines.length < 3; i--) {
+            if (list[i] === clean) continue;
+            if (total + list[i].length > 420) break;
+            lines.unshift(list[i]);
+            total += list[i].length;
+          }
+          return lines;
+        }
 
         function chunkText(text, maxLen) {
           if (text.length <= maxLen) return [text];
@@ -4176,28 +4617,168 @@
           return out;
         }
 
-        function protectTerms(text) {
-          var saved = [];
-          var out = text;
-          var allTerms = PROTECTED_TERMS.concat(fieldDef().terms || [], profileToolsList(), profileProjectTools());
-          allTerms.forEach(function (term) {
-            var pattern = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g");
-            out = out.replace(pattern, function () {
-              var token = "XTERM" + saved.length + "X";
-              saved.push(term);
-              return token;
-            });
-          });
-          return { text: out, saved: saved };
+        /* Names, numbers and codes must come through translation
+           byte-for-byte: a person's name, an IP, a version, a file
+           name, a commit hash or "95%" is information, not language.
+           Everything that looks like one is swapped for a placeholder
+           token before the text is sent and restored exactly after —
+           known tools/terms, the user's own name and project names,
+           capitalised names, acronyms, emails, links, IPs, paths,
+           file names, versions, hashes, identifiers, flags and every
+           number (with its unit, currency, date or time). */
+        /*PROTECT-START*/
+        var NAME_STOPWORDS = {};
+        ("the this that it we you he she they i in on at for with and but if when what how why " +
+         "can could would should do does did is are was were my our your his her their a an to from as by so then now " +
+         "today tomorrow yesterday please thanks thank yes no okay ok well first second third finally also just let " +
+         "monday tuesday wednesday thursday friday saturday sunday january february march april may june july august " +
+         "september october november december english arabic").split(" ")
+          .forEach(function (w) { NAME_STOPWORDS[w] = 1; });
+
+        function escapeRegExp(s) {
+          return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         }
 
-        function restoreTerms(text, saved) {
-          var out = text;
-          saved.forEach(function (term, i) {
-            out = out.replace(new RegExp("XTERM\\s?" + i + "\\s?X", "gi"), term);
+        function protectTerms(text, from, currentStart) {
+          var spans = [];
+          function add(start, end, restore) {
+            if (end > start) spans.push({ start: start, end: end, restore: restore || text.slice(start, end) });
+          }
+          function scan(re, restoreFn, trimEnd) {
+            var m;
+            re.lastIndex = 0;
+            while ((m = re.exec(text)) !== null) {
+              if (!m[0]) { re.lastIndex++; continue; }
+              var end = m.index + m[0].length;
+              if (trimEnd) {
+                var trimmed = m[0].replace(/[.,;:!?؟)"'\]]+$/, "");
+                if (trimmed) end = m.index + trimmed.length;
+              }
+              add(m.index, end, restoreFn ? restoreFn(m, text.slice(m.index, end)) : null);
+            }
+          }
+
+          /* Code and machine-readable things first: longest match wins
+             when spans overlap, so an IP inside a URL or a version
+             inside a file name is never double-protected. */
+          scan(/`[^`\n]+`/g, function (m) { return m[0].slice(1, -1); });
+          scan(/\b(?:https?:\/\/|www\.)[^\s]+/gi, null, true);
+          scan(/\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b/g);
+          scan(/\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?\b/g);
+          scan(/(?:[\w.-]+\/)+[\w.-]+/g, null, true);
+          scan(/\b[\w-]+\.(?:tf|tfvars|ya?ml|json|sh|bash|py|js|ts|tsx|jsx|md|txt|pdf|docx|csv|log|env|pem|key|conf|cfg|ini|toml|lock|sql|html|css|xml)\b/gi);
+          scan(/\bv?\d+\.\d+(?:\.\d+)?(?:[-+][\w.]+)?\b/g);
+          scan(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/gi);
+          scan(/--[a-z][\w-]*/g);
+          scan(/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/g);
+          scan(/\b[a-z][a-z0-9]+(?:_[a-z0-9]+)+\b/g);
+          scan(/\b[a-z]+(?:[A-Z][a-z0-9]*)+\b/g);
+          scan(/\b[a-z0-9]+(?:-[a-z0-9]+){2,}\b/g);
+
+          /* Numbers keep their exact digits: amounts, percents, dates,
+             times, sizes and plain counts, Latin or Arabic-Indic. */
+          scan(/[$€£]\s?\d[\d,]*(?:\.\d+)?/g);
+          scan(/\b\d+(?:\.\d+)?\s?(?:%|GB|MB|KB|TB|PB|ms|GHz|MHz|kHz|Mbps|Gbps)(?![A-Za-z0-9])/g);
+          scan(/\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b/g);
+          scan(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[AaPp][Mm])?\b/g);
+          scan(/\b\d[\d,]*(?:\.\d+)?\b/g);
+          scan(/[٠-٩]+(?:[.,٫][٠-٩]+)?٪?/g);
+
+          /* Known tools/terms, the field's terms, his own tools, his
+             name and his project names — restored with the exact
+             spelling he uses, whatever case was heard. */
+          var known = PROTECTED_TERMS.concat(fieldDef().terms || [],
+            profileToolsList(), profileProjectTools());
+          if (userProfile) {
+            if (userProfile.name) known.push(userProfile.name);
+            (userProfile.projects || []).forEach(function (pr) {
+              if (pr && pr.name) known.push(pr.name);
+            });
+          }
+          known = known.filter(function (t, i) {
+            return t && String(t).trim().length > 1 && known.indexOf(t) === i;
+          }).sort(function (a, b) { return b.length - a.length; });
+          if (known.length) {
+            var termRe = new RegExp("\\b(?:" + known.map(escapeRegExp).join("|") + ")\\b", "gi");
+            var canonical = {};
+            known.forEach(function (t) { canonical[String(t).toLowerCase()] = t; });
+            scan(termRe, function (m) { return canonical[m[0].toLowerCase()] || m[0]; });
+          }
+          /* His Arabic name becomes his Latin name in English output,
+             and stays Arabic in Arabic output. */
+          if (userProfile && userProfile.nameAr && userProfile.name) {
+            var nameArRe = new RegExp(escapeRegExp(userProfile.nameAr), "g");
+            scan(nameArRe, function () { return from === "ar" ? userProfile.name : userProfile.nameAr; });
+          }
+
+          if (from === "ar") {
+            /* English words inside his Arabic are names/tools he said
+               on purpose: keep every one exactly as written. */
+            scan(/[A-Za-z][A-Za-z0-9]*(?:[-._\/][A-Za-z0-9]+)*/g);
+          } else {
+            /* Arabic names inside English stay Arabic. */
+            scan(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g);
+            /* Capitalised names: multi-word anywhere, single word when
+               it is not opening a sentence and not an ordinary word.
+               The context separator also opens a sentence. */
+            function atSentenceStart(index) {
+              var before = text.slice(0, index).replace(/\s+$/, "");
+              return !before || /[.!?؟]$/.test(before) || /@@@$/.test(before);
+            }
+            var multiRe = /\b[A-Z][a-z]+(?:\s+(?:[A-Z][a-z]+|of|the|de|bin|al))+\b/g, mm;
+            while ((mm = multiRe.exec(text)) !== null) {
+              var words = mm[0].split(/\s+/), start = mm.index;
+              while (words.length > 1 && NAME_STOPWORDS[words[0].toLowerCase()]) {
+                start += words[0].length + 1;
+                words.shift();
+              }
+              if (words.length < 2) continue;
+              if (words.every(function (w) { return NAME_STOPWORDS[w.toLowerCase()]; })) continue;
+              add(start, mm.index + mm[0].length, null);
+            }
+            var singleRe = /\b[A-Z][a-z]{2,}\b/g, sm;
+            while ((sm = singleRe.exec(text)) !== null) {
+              if (NAME_STOPWORDS[sm[0].toLowerCase()]) continue;
+              if (atSentenceStart(sm.index)) continue;
+              add(sm.index, sm.index + sm[0].length, null);
+            }
+            scan(/\b[A-Z]{2,}(?:-[A-Z0-9]+)?\b/g);
+          }
+
+          /* Merge: earliest span wins, longest wins ties, overlaps go. */
+          spans.sort(function (a, b) {
+            return a.start - b.start || (b.end - b.start) - (a.end - a.start);
+          });
+          var saved = [], currentSaved = [], out = "", cursor = 0;
+          spans.forEach(function (span) {
+            if (span.start < cursor) return;
+            out += text.slice(cursor, span.start);
+            if (typeof currentStart === "number" && span.start >= currentStart) {
+              currentSaved.push(saved.length);
+            }
+            out += "XTERM" + saved.length + "X";
+            saved.push(span.restore);
+            cursor = span.end;
+          });
+          out += text.slice(cursor);
+          return { text: out, saved: saved, currentSaved: currentSaved };
+        }
+
+        function restoreTerms(text, saved, currentSaved) {
+          var out = String(text || "").replace(/X\s?TERM\s?(\d+)\s?X/gi, function (m, i) {
+            var v = saved[Number(i)];
+            return v == null ? m : v;
+          });
+          /* If the service dropped a placeholder for a number/code/name
+             from THIS sentence, the value is appended rather than lost:
+             an IP or version he needs is never silently swallowed. */
+          (currentSaved || saved.map(function (_, i) { return i; })).forEach(function (i) {
+            var v = saved[i];
+            if (v && /[\d@\/_.-]/.test(v) && out.indexOf(v) < 0) out += " (" + v + ")";
           });
           return out;
         }
+        /*PROTECT-END*/
 
         /* Clear, Egyptian-friendly Arabic: fix literal artifacts and keep
            the technical word he will hear in the meeting. */
@@ -4312,35 +4893,39 @@
 
         function needsContext(text, from) {
           if (text.length <= 70) return true;
-          if (from === "en") return /\b(it|that|this|they|them|he|she|his|her|hers|their|theirs|we|us|our|there|one|those|these)\b/i.test(text);
-          return /(ده|دي|دول|هو|هي|هم|هما|إحنا|احنا|كدا|كده|اللي|نفس|كمان)/.test(text);
+          if (from === "en") return /\b(it|that|this|they|them|he|she|him|his|her|hers|their|theirs|we|us|our|ours|there|one|ones|those|these|same|itself)\b/i.test(text);
+          return /(ده|دي|دول|هو|هي|هم|هما|إحنا|احنا|كدا|كده|اللي|نفس|كمان|عليه|عليها|فيه|فيها|منه|منها|ليه|ليها)/.test(text);
         }
 
         function translate(text, from, to, opts) {
           opts = opts || {};
           var clean = (text || "").trim();
           if (!clean) return Promise.resolve("");
-          var prepared = normalizePronounsForTranslation(from === "en"
-            ? applyReplacements(clean, EN_MEANING)
-            : applyReplacements(clean, AR_MEANING), from);
-          var useContext = !opts.noContext && !!prevSentence[from] &&
-            prevSentence[from] !== clean && needsContext(clean, from);
-          var contextPrepared = "";
-          if (useContext) {
-            contextPrepared = normalizePronounsForTranslation(from === "en"
-              ? applyReplacements(prevSentence[from], EN_MEANING)
-              : applyReplacements(prevSentence[from], AR_MEANING), from);
+          function prepare(t) {
+            return normalizePronounsForTranslation(from === "en"
+              ? applyReplacements(t, EN_MEANING)
+              : applyReplacements(t, AR_MEANING), from);
           }
-          var key = from + "|" + to + "|" + (useContext ? contextPrepared + "\n" : "") + prepared;
+          var prepared = prepare(clean);
+          /* Translate with the conversation in front of the sentence:
+             the last turns (in this sentence's language) go first,
+             then a separator line, then the sentence itself. Only the
+             part after the separator is shown. Long self-contained
+             text skips context — it carries its own. */
+          var contextLines = opts.noContext ? [] : conversationContextLines(from, clean);
+          var useContext = contextLines.length > 0 &&
+            (needsContext(clean, from) || clean.length <= 220);
+          var contextPrepared = useContext ? contextLines.map(prepare).join("\n") : "";
+          var key = from + "|" + to + "|" + (useContext ? contextPrepared + "\n@@@\n" : "") + prepared;
           if (translateCache.has(key)) {
             var hit = translateCache.get(key);
             translateCache.delete(key);
             translateCache.set(key, hit);
             return Promise.resolve(hit);
           }
-          var protectedText = protectTerms(
-            (useContext ? contextPrepared + "\n" : "") + prepared
-          );
+          var sendRaw = useContext ? contextPrepared + "\n@@@\n" + prepared : prepared;
+          var protectedText = protectTerms(sendRaw, from,
+            useContext ? contextPrepared.length + 5 : 0);
           var sendText = protectedText.text;
           return viaGoogleClient(sendText, from, to, "gtx", opts.signal)
             .catch(function (err) {
@@ -4352,12 +4937,17 @@
               return viaMyMemory(sendText, from, to, opts.signal);
             })
             .then(function (out) {
-              var restored = restoreTerms(out, protectedText.saved);
-              var result = restored;
+              var segment = out;
               if (useContext) {
-                var lines = restored.split("\n").filter(function (l) { return l.trim(); });
-                result = lines.length > 1 ? lines[lines.length - 1].trim() : restored.trim();
+                var parts = out.split(/@@@/);
+                if (parts.length > 1) {
+                  segment = parts.slice(1).join("@@@").trim();
+                } else {
+                  var lines = out.split("\n").filter(function (l) { return l.trim(); });
+                  segment = lines.length > 1 ? lines[lines.length - 1].trim() : out.trim();
+                }
               }
+              var result = restoreTerms(segment, protectedText.saved, protectedText.currentSaved);
               result = fixPronounsAfterTranslation(result, clean, to);
               result = to === "ar" ? polishArabic(result, clean) : polishEnglish(result, clean);
               if (translateCache.size >= 300) {
@@ -4367,11 +4957,6 @@
               return result;
             });
         }
-
-        function rememberSentence(text, from) {
-          if (text && text.trim()) prevSentence[from] = text.trim();
-        }
-
 
         /* ============ display ============ */
         var lastRenderedOriginal = null;
@@ -4527,6 +5112,7 @@
             canEdit && editingField !== "source" ? "false" : "true");
           btnEditTranslation.setAttribute("aria-disabled",
             canEditTranslation && editingField !== "translation" ? "false" : "true");
+          if (typeof updatePinButton === "function") updatePinButton();
           srcEditedBadge.hidden = !(livePair && livePair.sourceEdited);
           dstEditedBadge.hidden = !(livePair && livePair.translationEdited);
           editHint.hidden = !canEdit;
@@ -4641,7 +5227,7 @@
             if (generation !== queueGeneration || livePair !== pair) return;
             pair.translated = out;
             pair.pending = false;
-            rememberSentence(text, pair.from);
+            rememberPair(text, out, pair.from, pair.to);
             renderTranslation(out, pair.to, false);
             syncHistoryEntry();
             updateEditUI();
@@ -4689,12 +5275,12 @@
         });
 
         function clearScreen() {
+          cancelUtteranceBuffer();
           livePair = null;
           closeEditor();
           translateSeq++;
           queueGeneration++;
-          prevSentence.en = "";
-          prevSentence.ar = "";
+          resetConversationContext();
           lastFinalOriginal = "";
           lastFinalAt = 0;
           lastInterimSent = "";
@@ -5047,13 +5633,15 @@
 
         var historyData = [];
 
-        function addHistory(original, translated, from, to) {
+        function addHistory(original, translated, from, to, speakerId) {
           historyEmpty.hidden = true;
           btnClearHistory.hidden = false;
           var entry = {
             original: original, translated: translated, from: from, to: to,
+            speakerId: speakerId || assignSpeakerForSegment(null, "manual"),
             time: new Date(), sourceEdited: false, translationEdited: false,
-            origEl: null, transEl: null, editedBadge: null
+            origEl: null, transEl: null, editedBadge: null,
+            speakerChip: null, speakerChipName: null, speakerSelect: null
           };
           historyData.push(entry);
           while (historyData.length > 60) historyData.shift();
@@ -5070,6 +5658,16 @@
           time.className = "h-time";
           time.textContent = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
           meta.appendChild(dir);
+          var speakerChip = document.createElement("span");
+          speakerChip.className = "h-speaker";
+          var speakerDot = document.createElement("span");
+          speakerDot.className = "speaker-dot";
+          var speakerChipName = document.createElement("span");
+          speakerChip.appendChild(speakerDot);
+          speakerChip.appendChild(speakerChipName);
+          entry.speakerChip = speakerChip;
+          entry.speakerChipName = speakerChipName;
+          meta.appendChild(speakerChip);
           meta.appendChild(time);
           var editedBadge = document.createElement("span");
           editedBadge.className = "h-edited";
@@ -5102,14 +5700,42 @@
           copyBtn.className = "h-btn";
           copyBtn.innerHTML = ICON_COPY + " انسخها";
           copyBtn.addEventListener("click", function () { copyText(entry.translated); });
+          var pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "h-btn";
+          pinBtn.textContent = "ثبّتها";
+          pinBtn.addEventListener("click", function () {
+            var pair = pairFromEntry(entry);
+            if (pair) togglePinPair(pair.ar, pair.en);
+          });
+          entry.pinBtn = pinBtn;
+          var speakerSelect = document.createElement("select");
+          speakerSelect.className = "h-speaker-select";
+          speakerSelect.setAttribute("aria-label", "صحّح متحدث الجملة دي");
+          speakerSelect.title = "صحّح متحدث الجملة دي";
+          entry.speakerSelect = speakerSelect;
+          speakerSelect.addEventListener("change", function () {
+            if (speakerSelect.value === "__new__") {
+              var created = createSpeaker("");
+              entry.speakerId = created.id;
+            } else {
+              entry.speakerId = speakerSelect.value;
+            }
+            lastSpeakerId = entry.speakerId;
+            renderSpeakers();
+            toast("الجملة دي بقت من " + speakerLabel(getSpeaker(entry.speakerId)));
+          });
+          actions.appendChild(speakerSelect);
           actions.appendChild(playBtn);
           actions.appendChild(copyBtn);
+          actions.appendChild(pinBtn);
 
           item.appendChild(meta);
           item.appendChild(orig);
           item.appendChild(trans);
           item.appendChild(actions);
           historyEl.insertBefore(item, historyEl.firstChild);
+          refreshHistorySpeakerControls();
           // Cap the DOM so a long meeting never makes the page heavy.
           while (historyEl.children.length > 60) {
             historyEl.removeChild(historyEl.lastChild);
@@ -5125,13 +5751,535 @@
         var sentenceQueue = Promise.resolve();
         var queueGeneration = 0;
 
+        /* ============ pauses + speakers ============
+           A 1-3 second pause mid-sentence must not close the
+           utterance: finished recognition segments are buffered,
+           the live interim translation keeps showing while waiting,
+           and speech after the pause is appended to the SAME
+           utterance. It is finalized only after a longer silence
+           (configurable, default 9s; shorter after a sentence-ending
+           mark), on manual stop, or when the speaker clearly changes.
+           Each utterance is labelled with a speaker (متحدث ١/٢/٣,
+           renameable) by approximate in-browser voice clustering —
+           pitch and timbre features from the audio where the page
+           can hear it (meeting capture, recording, a parallel mic
+           analyser) — with pause/turn-taking plus manual switching
+           as the fallback. It is approximate, and the UI says so;
+           any utterance's speaker can be corrected in the history. */
+        /*PAUSE-SPEAKER-START*/
+        var PAUSE_WAIT_KEY = "liveTranslatorPauseWaitMs.v1";
+        var pauseWaitMsSetting = 9000;
+        try {
+          var storedPause = Number(window.localStorage.getItem(PAUSE_WAIT_KEY));
+          if ([6000, 9000, 12000, 15000].indexOf(storedPause) >= 0) pauseWaitMsSetting = storedPause;
+        } catch (e) { /* default stays */ }
+        function pauseWaitFor(text, configuredMs) {
+          var configured = configuredMs || pauseWaitMsSetting;
+          /* Sentence clearly ended: still wait well past a 1-3s
+             thinking pause, just not the full silence. */
+          if (/[.!?؟…]["')\]]?\s*$/.test(String(text || "").trim())) {
+            return Math.max(4000, Math.min(6000, Math.round(configured * 0.55)));
+          }
+          return configured;
+        }
+        function joinUtterance(buffer, segment) {
+          var a = String(buffer || "").trim();
+          var b = String(segment || "").trim();
+          if (!a) return b;
+          if (!b) return a;
+          if (a === b || a.endsWith(" " + b)) return a;
+          if (b.startsWith(a + " ")) return b;
+          return (a + " " + b).replace(/\s+([.,!?؟;:])/g, "$1").replace(/\s{2,}/g, " ");
+        }
+
+        var SPEAKER_COLORS = ["#2dd4bf", "#a78bfa", "#fbbf24", "#f472b6"];
+        var SPEAKERS_KEY = "liveTranslatorSpeakers.v1";
+        var speakers = [];
+        var currentSpeakerId = null;
+        var manualNextSpeakerId = null;
+        var lastSpeakerId = null;
+        var lastUtteranceEndedAt = 0;
+        var renamingSpeakerId = null;
+        try {
+          var storedSpeakers = JSON.parse(window.localStorage.getItem(SPEAKERS_KEY) || "[]");
+          if (Array.isArray(storedSpeakers)) {
+            speakers = storedSpeakers.slice(0, 4).map(function (x, i) {
+              return { id: String(x.id || ("sp" + (i + 1))),
+                       name: typeof x.name === "string" ? x.name.slice(0, 40) : "",
+                       color: SPEAKER_COLORS[i % SPEAKER_COLORS.length],
+                       centroid: null, count: 0 };
+            });
+          }
+        } catch (e) { speakers = []; }
+        function arabicNumeral(n) {
+          return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
+        }
+        function getSpeaker(id) {
+          return speakers.filter(function (sp) { return sp.id === id; })[0] || null;
+        }
+        function speakerLabel(sp) {
+          if (!sp) return "متحدث ١";
+          return sp.name || ("متحدث " + arabicNumeral(speakers.indexOf(sp) + 1));
+        }
+        function saveSpeakers() {
+          try {
+            window.localStorage.setItem(SPEAKERS_KEY, JSON.stringify(
+              speakers.map(function (sp) { return { id: sp.id, name: sp.name }; })));
+          } catch (e) { /* names still work this session */ }
+        }
+        function createSpeaker(name) {
+          if (speakers.length >= 4) return speakers[speakers.length - 1];
+          var sp = { id: "sp" + Date.now() + "-" + speakers.length,
+                     name: name || "",
+                     color: SPEAKER_COLORS[speakers.length % SPEAKER_COLORS.length],
+                     centroid: null, count: 0 };
+          speakers.push(sp);
+          saveSpeakers();
+          renderSpeakers();
+          return sp;
+        }
+        function ensureSpeaker() {
+          return speakers[0] || createSpeaker("");
+        }
+        function updateLiveSpeakerChip(id) {
+          var sp = getSpeaker(id);
+          if (!sp) { liveSpeakerChip.hidden = true; return; }
+          liveSpeakerChip.hidden = false;
+          liveSpeakerChip.style.setProperty("--sp-color", sp.color);
+          liveSpeakerName.textContent = speakerLabel(sp);
+        }
+        function setCurrentSpeaker(id, manual) {
+          var sp = getSpeaker(id);
+          if (!sp) return;
+          currentSpeakerId = id;
+          if (manual) manualNextSpeakerId = id;
+          updateLiveSpeakerChip(id);
+          renderSpeakers();
+        }
+        function renderSpeakers() {
+          if (!speakerChips) return;
+          if (!speakers.length) ensureSpeaker();
+          speakerChips.textContent = "";
+          speakers.forEach(function (sp) {
+            var chip = document.createElement("span");
+            chip.className = "speaker-chip" +
+              ((manualNextSpeakerId || currentSpeakerId) === sp.id ? " active" : "");
+            chip.style.setProperty("--sp-color", sp.color);
+            var main = document.createElement("button");
+            main.type = "button";
+            main.className = "speaker-chip-main";
+            main.setAttribute("aria-label", "الجملة الجاية من " + speakerLabel(sp));
+            var dot = document.createElement("span");
+            dot.className = "speaker-dot";
+            main.appendChild(dot);
+            main.appendChild(document.createTextNode(speakerLabel(sp)));
+            main.addEventListener("click", function () {
+              setCurrentSpeaker(sp.id, true);
+              toast("الجملة الجاية هتتنسب لـ " + speakerLabel(sp));
+            });
+            var edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "speaker-chip-edit";
+            edit.textContent = "✎";
+            edit.setAttribute("aria-label", "سمّي " + speakerLabel(sp));
+            edit.addEventListener("click", function () {
+              renamingSpeakerId = sp.id;
+              speakerRename.hidden = false;
+              speakerRenameInput.value = sp.name || "";
+              speakerRenameInput.focus();
+            });
+            chip.appendChild(main);
+            chip.appendChild(edit);
+            speakerChips.appendChild(chip);
+          });
+          if (speakers.length < 4) {
+            var add = document.createElement("button");
+            add.type = "button";
+            add.className = "speaker-add";
+            add.textContent = "+ متحدث";
+            add.addEventListener("click", function () {
+              var sp = createSpeaker("");
+              setCurrentSpeaker(sp.id, true);
+              toast("اتضاف " + speakerLabel(sp) + " — الجملة الجاية هتتنسب له");
+            });
+            speakerChips.appendChild(add);
+          }
+          refreshHistorySpeakerControls();
+        }
+        function refreshHistorySpeakerControls() {
+          if (typeof historyData === "undefined") return;
+          historyData.forEach(function (entry) {
+            if (entry.speakerChip) {
+              var sp = getSpeaker(entry.speakerId);
+              if (sp) {
+                entry.speakerChip.style.setProperty("--sp-color", sp.color);
+                entry.speakerChipName.textContent = speakerLabel(sp);
+              }
+            }
+            if (entry.speakerSelect) {
+              var value = entry.speakerId;
+              entry.speakerSelect.textContent = "";
+              speakers.forEach(function (sp2) {
+                var opt = document.createElement("option");
+                opt.value = sp2.id;
+                opt.textContent = speakerLabel(sp2);
+                entry.speakerSelect.appendChild(opt);
+              });
+              if (speakers.length < 4) {
+                var newOpt = document.createElement("option");
+                newOpt.value = "__new__";
+                newOpt.textContent = "+ متحدث جديد";
+                entry.speakerSelect.appendChild(newOpt);
+              }
+              entry.speakerSelect.value = value;
+            }
+          });
+        }
+        speakerRename.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var sp = getSpeaker(renamingSpeakerId);
+          if (!sp) { speakerRename.hidden = true; return; }
+          sp.name = speakerRenameInput.value.trim().slice(0, 40);
+          saveSpeakers();
+          speakerRename.hidden = true;
+          renamingSpeakerId = null;
+          renderSpeakers();
+          updateLiveSpeakerChip(currentSpeakerId);
+          toast(sp.name ? ("بقى اسمه " + sp.name) : "رجع لاسم " + speakerLabel(sp));
+        });
+        $("btnSpeakerRenameCancel").addEventListener("click", function () {
+          speakerRename.hidden = true;
+          renamingSpeakerId = null;
+        });
+
+        /* Voice features: mean pitch, pitch spread, spectral shape
+           (mel-band energies), brightness and zero-crossing rate,
+           from the voiced frames only. */
+        function extractVoiceFeatures(samples, sampleRate) {
+          if (!samples || !samples.length || !sampleRate) return null;
+          var frameSize = Math.round(sampleRate * 0.064);
+          var hop = Math.round(sampleRate * 0.1);
+          var bandFreqs = [200, 300, 450, 650, 900, 1200, 1600, 2100, 2800, 3700, 4800, 6200];
+          var pitches = [], bandSums = bandFreqs.map(function () { return 0; });
+          var centroidSum = 0, zcrSum = 0, voiced = 0;
+          var minLag = Math.floor(sampleRate / 400), maxLag = Math.ceil(sampleRate / 70);
+          for (var start = 0; start + frameSize <= samples.length; start += hop) {
+            var sumSq = 0, crossings = 0;
+            for (var i = 0; i < frameSize; i++) {
+              var v = samples[start + i];
+              sumSq += v * v;
+              if (i > 0 && (v >= 0) !== (samples[start + i - 1] >= 0)) crossings++;
+            }
+            var rms = Math.sqrt(sumSq / frameSize);
+            if (rms < 0.015) continue;
+            voiced++;
+            zcrSum += crossings / frameSize;
+            var energies = bandFreqs.map(function (freq) {
+              var w = 2 * Math.PI * freq / sampleRate;
+              var coeff = 2 * Math.cos(w), s0 = 0, s1 = 0, s2 = 0;
+              for (var j = 0; j < frameSize; j++) {
+                s0 = samples[start + j] + coeff * s1 - s2;
+                s2 = s1; s1 = s0;
+              }
+              return Math.max(1e-9, s1 * s1 + s2 * s2 - coeff * s1 * s2);
+            });
+            var totalE = 0, weighted = 0;
+            energies.forEach(function (e2, idx) {
+              bandSums[idx] += Math.log(e2);
+              totalE += e2;
+              weighted += bandFreqs[idx] * e2;
+            });
+            if (totalE > 0) centroidSum += (weighted / totalE) / 8000;
+            var bestLag = -1, bestCorr = 0;
+            for (var lag = minLag; lag <= maxLag; lag++) {
+              var corr = 0, norm = 0;
+              for (var k = 0; k + lag < frameSize; k += 2) {
+                corr += samples[start + k] * samples[start + k + lag];
+                norm += samples[start + k] * samples[start + k];
+              }
+              var score = norm > 0 ? corr / norm : 0;
+              if (score > bestCorr) { bestCorr = score; bestLag = lag; }
+            }
+            if (bestLag > 0 && bestCorr > 0.55) pitches.push(sampleRate / bestLag);
+          }
+          if (voiced < 3 || pitches.length < 2) return null;
+          pitches.sort(function (a, b) { return a - b; });
+          var medianPitch = pitches[Math.floor(pitches.length / 2)];
+          var pitchMean = pitches.reduce(function (a, b) { return a + b; }, 0) / pitches.length;
+          var pitchStd = Math.sqrt(pitches.reduce(function (a, b) {
+            return a + (b - pitchMean) * (b - pitchMean);
+          }, 0) / pitches.length) / Math.max(1, pitchMean);
+          var bands = bandSums.map(function (x) { return x / voiced; });
+          var bandMean = bands.reduce(function (a, b) { return a + b; }, 0) / bands.length;
+          var bandStd = Math.sqrt(bands.reduce(function (a, b) {
+            return a + (b - bandMean) * (b - bandMean);
+          }, 0) / bands.length) || 1;
+          var vector = [Math.log2(medianPitch / 150) * 1.2,
+                        Math.min(1, pitchStd) * 0.5,
+                        (centroidSum / voiced) * 1.5,
+                        (zcrSum / voiced) * 2];
+          bands.forEach(function (x) { vector.push(((x - bandMean) / bandStd) * 0.35); });
+          return vector;
+        }
+        function voiceDistance(a, b) {
+          if (!a || !b || a.length !== b.length) return Infinity;
+          var sum = 0;
+          for (var i = 0; i < a.length; i++) sum += (a[i] - b[i]) * (a[i] - b[i]);
+          return Math.sqrt(sum);
+        }
+        var SPEAKER_DISTANCE_THRESHOLD = 0.75;
+        function assignSpeakerByVoice(features) {
+          var best = null, bestDist = Infinity;
+          speakers.forEach(function (sp) {
+            if (!sp.centroid) return;
+            var d = voiceDistance(features, sp.centroid);
+            if (d < bestDist) { bestDist = d; best = sp; }
+          });
+          var chosen = null;
+          if (best && bestDist <= SPEAKER_DISTANCE_THRESHOLD) {
+            chosen = best;
+          } else {
+            chosen = speakers.filter(function (sp) { return !sp.centroid; })[0] ||
+                     (speakers.length < 4 ? createSpeaker("") : best);
+          }
+          if (chosen) {
+            if (!chosen.centroid) {
+              chosen.centroid = features.slice();
+              chosen.count = 1;
+            } else {
+              var alpha = Math.min(0.25, 1 / (chosen.count + 1));
+              chosen.centroid = chosen.centroid.map(function (x, i) {
+                return x + (features[i] - x) * alpha;
+              });
+              chosen.count++;
+            }
+          }
+          return chosen;
+        }
+        function assignSpeakerForSegment(features, source) {
+          var chosen = null;
+          if (manualNextSpeakerId && getSpeaker(manualNextSpeakerId)) {
+            chosen = getSpeaker(manualNextSpeakerId);
+            manualNextSpeakerId = null;
+            if (features && !chosen.centroid) {
+              chosen.centroid = features.slice();
+              chosen.count = 1;
+            }
+          } else if (features) {
+            chosen = assignSpeakerByVoice(features);
+          }
+          if (!chosen) {
+            /* No audio to cluster (typed, or recognition without a
+               mic tap): turn-taking fallback — a long silence after
+               the last utterance in a multi-speaker conversation
+               most likely means the other person started. */
+            ensureSpeaker();
+            var gap = lastUtteranceEndedAt ? Date.now() - lastUtteranceEndedAt : 0;
+            if (speakers.length >= 2 && gap >= 7000 && lastSpeakerId &&
+                source !== "manual") {
+              chosen = speakers.filter(function (sp) { return sp.id !== lastSpeakerId; })[0] ||
+                       getSpeaker(currentSpeakerId) || speakers[0];
+            } else {
+              chosen = getSpeaker(currentSpeakerId) || speakers[0];
+            }
+          }
+          currentSpeakerId = chosen.id;
+          lastSpeakerId = chosen.id;
+          updateLiveSpeakerChip(chosen.id);
+          renderSpeakers();
+          return chosen.id;
+        }
+
+        /* Parallel mic tap for voice features while Chrome's
+           recognition runs (it gives text only, no audio). Best
+           effort: if the tap is refused, turn-taking + manual
+           switching still label every utterance. */
+        var speakerMicStream = null, speakerMicSource = null;
+        var speakerAnalyser = null, speakerMicTimer = null;
+        var speakerMicFrames = [], speakerMicRate = 48000;
+        function startSpeakerMicCapture() {
+          if (speakerMicStream || !navigator.mediaDevices ||
+              !navigator.mediaDevices.getUserMedia) return;
+          navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true }
+          }).then(function (stream) {
+            if (!wantListening) {
+              stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+              return;
+            }
+            var Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return;
+            if (!audioCtx) audioCtx = new Ctor();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            speakerMicStream = stream;
+            speakerMicRate = audioCtx.sampleRate || 48000;
+            speakerMicSource = audioCtx.createMediaStreamSource(stream);
+            speakerAnalyser = audioCtx.createAnalyser();
+            speakerAnalyser.fftSize = 2048;
+            speakerMicSource.connect(speakerAnalyser);
+            speakerMicFrames = [];
+            var frame = new Float32Array(speakerAnalyser.fftSize);
+            speakerMicTimer = setInterval(function () {
+              if (!speakerAnalyser) return;
+              speakerAnalyser.getFloatTimeDomainData(frame);
+              var sum = 0;
+              for (var i = 0; i < frame.length; i++) sum += frame[i] * frame[i];
+              if (Math.sqrt(sum / frame.length) > 0.012) {
+                speakerMicFrames.push(new Float32Array(frame));
+                while (speakerMicFrames.length > 300) speakerMicFrames.shift();
+              }
+            }, 100);
+          }).catch(function () { /* fallback labelling still works */ });
+        }
+        function stopSpeakerMicCapture() {
+          clearInterval(speakerMicTimer);
+          speakerMicTimer = null;
+          if (speakerMicSource) {
+            try { speakerMicSource.disconnect(); } catch (e) { /* ignore */ }
+            speakerMicSource = null;
+          }
+          speakerAnalyser = null;
+          if (speakerMicStream) {
+            speakerMicStream.getTracks().forEach(function (t) {
+              try { t.stop(); } catch (e) { /* ignore */ }
+            });
+            speakerMicStream = null;
+          }
+          speakerMicFrames = [];
+        }
+        function takeSpeakerMicFeatures() {
+          if (!speakerMicFrames.length) return null;
+          var total = 0;
+          speakerMicFrames.forEach(function (f) { total += f.length; });
+          var merged = new Float32Array(total), offset = 0;
+          speakerMicFrames.forEach(function (f) { merged.set(f, offset); offset += f.length; });
+          speakerMicFrames = [];
+          return extractVoiceFeatures(merged, speakerMicRate);
+        }
+
+        /* The utterance being built across pauses. */
+        var utteranceBuffer = { text: "", from: "", to: "", source: "",
+                                speakerId: null, timer: null, lastSegment: "",
+                                lastSegmentAt: 0 };
+        var utteranceFlushOnNextSegment = false;
+        function armUtteranceTimer() {
+          clearTimeout(utteranceBuffer.timer);
+          if (!utteranceBuffer.text) return;
+          utteranceBuffer.timer = setTimeout(function () {
+            flushUtterance("silence");
+          }, pauseWaitFor(utteranceBuffer.text));
+        }
+        function noteUtteranceActivity() {
+          /* Speech is still coming: the silence clock restarts, so
+             a thinking pause never closes the utterance. */
+          if (utteranceBuffer.text) armUtteranceTimer();
+        }
+        function cancelUtteranceBuffer() {
+          clearTimeout(utteranceBuffer.timer);
+          utteranceBuffer.text = "";
+          utteranceBuffer.from = "";
+          utteranceBuffer.source = "";
+          utteranceBuffer.speakerId = null;
+          utteranceBuffer.lastSegment = "";
+        }
+        function flushUtterance(reason) {
+          clearTimeout(utteranceBuffer.timer);
+          if (!utteranceBuffer.text) return null;
+          var text = utteranceBuffer.text;
+          var from = utteranceBuffer.from, to = utteranceBuffer.to;
+          var speakerId = utteranceBuffer.speakerId;
+          cancelUtteranceBuffer();
+          lastUtteranceEndedAt = Date.now();
+          var job = handleFinalSentence(text, from, to, { speakerId: speakerId });
+          if (pipResumeMeeting && from === "ar" && reason !== "cancel") {
+            pipResumeMeeting = false;
+            clearTimeout(pipSpeakTimer);
+            setTimeout(function () {
+              stopRecognition(true);
+              mode = "listen";
+              updateModeUI();
+              if (typeof meetingActive !== "undefined" && meetingActive) {
+                utteranceFlushOnNextSegment = false;
+                resumeMeetingCapture();
+                setStatus("listening", "بيسمع صوت الاجتماع… الترجمة بتظهر جملة جملة");
+              }
+              syncPip();
+            }, 60);
+          }
+          return job;
+        }
+        function bufferUtteranceSegment(text, from, to, source, features) {
+          var segment = String(text || "").trim();
+          if (!segment) return;
+          var now = Date.now();
+          if (segment === utteranceBuffer.lastSegment &&
+              now - utteranceBuffer.lastSegmentAt < 2500 &&
+              utteranceBuffer.text) return;
+          var speakerId = assignSpeakerForSegment(features || null, source);
+          if (utteranceBuffer.text &&
+              (utteranceBuffer.from !== from || utteranceBuffer.source !== source ||
+               utteranceBuffer.speakerId !== speakerId)) {
+            flushUtterance("turn");
+          }
+          utteranceBuffer.text = joinUtterance(utteranceBuffer.text, segment);
+          utteranceBuffer.from = from;
+          utteranceBuffer.to = to;
+          utteranceBuffer.source = source;
+          utteranceBuffer.speakerId = speakerId;
+          utteranceBuffer.lastSegment = segment;
+          utteranceBuffer.lastSegmentAt = now;
+          lastFinalOriginal = utteranceBuffer.text;
+          renderOriginal(utteranceBuffer.text, "");
+          /* Live interim translation while waiting for the speaker
+             to continue — the utterance stays open. */
+          scheduleInterimTranslation(utteranceBuffer.text, from, to);
+          if (from === "en") maybeSuggestReply(utteranceBuffer.text, "", false);
+          if (source === "meeting" && utteranceFlushOnNextSegment) {
+            flushUtterance("manual-stop");
+            return;
+          }
+          if (utteranceBuffer.text.length > 600) {
+            flushUtterance("long");
+            return;
+          }
+          setStatus("listening", from === "en"
+            ? "بيسمع… وقفة قصيرة مش هتقفل الجملة، مستني يكمل"
+            : "بيسمعك… وقفة قصيرة مش هتقفل الجملة، كمل كلامك");
+          armUtteranceTimer();
+        }
+        function updatePauseUI() {
+          document.querySelectorAll("[data-pause-ms]").forEach(function (btn) {
+            var active = Number(btn.getAttribute("data-pause-ms")) === pauseWaitMsSetting;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          pauseState.textContent = "شغال دلوقتي: الجملة بتتقفل بعد سكوت " +
+            arabicNumeral(pauseWaitMsSetting / 1000) +
+            " ثواني (وأقصر شوية لو الجملة خلصت بعلامة نهاية)، أو لما توقف بنفسك.";
+        }
+        document.querySelectorAll("[data-pause-ms]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            pauseWaitMsSetting = Number(btn.getAttribute("data-pause-ms")) || 9000;
+            try { window.localStorage.setItem(PAUSE_WAIT_KEY, String(pauseWaitMsSetting)); }
+            catch (e) { /* session only */ }
+            updatePauseUI();
+            armUtteranceTimer();
+            toast("انتظار الوقفة بقى " + arabicNumeral(pauseWaitMsSetting / 1000) + " ثواني");
+          });
+        });
+        updatePauseUI();
+        renderSpeakers();
+        /*PAUSE-SPEAKER-END*/
+
         function handleFinalSentence(text, from, to, opts) {
           opts = opts || {};
           text = correctTranscript(text, from);
           var generation = queueGeneration;
           lastFinalOriginal = text;
           var pair = { original: text, translated: "", from: from, to: to,
+            speakerId: opts.speakerId || assignSpeakerForSegment(null, "manual"),
             sourceEdited: false, translationEdited: false, history: null, pending: true };
+          updateLiveSpeakerChip(pair.speakerId);
           livePair = pair;
           closeEditor();
           renderOriginal(text, "");
@@ -5143,11 +6291,15 @@
             if (generation !== queueGeneration) return "";
             return translate(text, from, to).then(function (out) {
               if (generation !== queueGeneration) return out;
-              rememberSentence(text, from);
+              rememberPair(text, out, from, to);
               if (from === "en") { overlayState.heardEn = text; overlayState.heardAr = out; }
               else { overlayState.speakAr = text; overlayState.speakEn = out; }
               renderTranslation(out, to, false);
-              var entry = addHistory(text, out, from, to);
+              var entry = addHistory(text, out, from, to, pair.speakerId);
+              if (utteranceBuffer.text) {
+                scheduleInterimTranslation(utteranceBuffer.text,
+                  utteranceBuffer.from, utteranceBuffer.to);
+              }
               if (livePair === pair) {
                 pair.translated = out;
                 pair.history = entry;
@@ -5178,11 +6330,11 @@
         /* Interim preview: debounced, and any older preview request is
            aborted so fast speech never piles up requests or jank. */
         var interimController = null;
-        function scheduleInterimTranslation(interimText) {
+        function scheduleInterimTranslation(interimText, fromArg, toArg) {
           clearTimeout(interimTimer);
           var text = interimText.trim();
           if (text.length < 4 || text === lastInterimSent) return;
-          var from = MODES[mode].from, to = MODES[mode].to;
+          var from = fromArg || MODES[mode].from, to = toArg || MODES[mode].to;
           interimTimer = setTimeout(function () {
             lastInterimSent = text;
             if (interimController) {
@@ -5194,8 +6346,9 @@
               signal: interimController ? interimController.signal : null,
               noContext: true
             }).then(function (out) {
-              if (seq === translateSeq && isListening && !editingField &&
-                  !(livePair && (livePair.translationEdited || livePair.pending))) renderTranslation(out, to, true);
+              if (seq === translateSeq && !editingField &&
+                  (isListening || meetingActive || utteranceBuffer.text) &&
+                  !(livePair && livePair.translationEdited)) renderTranslation(out, to, true);
             }).catch(function () { /* preview is best-effort */ });
           }, 250);
         }
@@ -5246,6 +6399,10 @@
         }
 
         function stopRecognition(keepWakeLock) {
+          if (!keepWakeLock) {
+            flushUtterance("manual-stop");
+            stopSpeakerMicCapture();
+          }
           wantListening = false;
           isListening = false;
           clearTimeout(restartTimer);
@@ -5300,33 +6457,25 @@
               var transcript = result[0] && result[0].transcript ? result[0].transcript.trim() : "";
               if (!transcript) continue;
               if (result.isFinal) {
-                var now = Date.now();
-                if (transcript === lastFinalOriginal && now - lastFinalAt < 2500) continue;
-                lastFinalAt = now;
-                handleFinalSentence(transcript, MODES[mode].from, MODES[mode].to);
-                if (pipResumeMeeting && mode === "speak") {
-                  // One Arabic reply from the floating window while meeting
-                  // audio is captured: stop the mic, resume the meeting.
-                  pipResumeMeeting = false;
-                  clearTimeout(pipSpeakTimer);
-                  setTimeout(function () {
-                    stopRecognition(true);
-                    mode = "listen";
-                    updateModeUI();
-                    if (meetingActive) {
-                      resumeMeetingCapture();
-                      setStatus("listening", "بيسمع صوت الاجتماع… الترجمة بتظهر جملة جملة");
-                    }
-                    syncPip();
-                  }, 60);
-                }
+                /* A finished segment is not a finished utterance:
+                   buffer it across 1-3s pauses, append what comes
+                   next to the same utterance, and finalize only
+                   after the longer configured silence, a speaker
+                   change, or a manual stop. */
+                lastFinalAt = Date.now();
+                bufferUtteranceSegment(transcript, MODES[mode].from, MODES[mode].to,
+                  "mic", takeSpeakerMicFeatures());
               } else {
                 interim += (interim ? " " : "") + transcript;
               }
             }
             if (interim) {
-              renderOriginal(lastFinalOriginal, interim);
-              scheduleInterimTranslation(interim);
+              noteUtteranceActivity();
+              var shownFinal = utteranceBuffer.text || lastFinalOriginal;
+              renderOriginal(shownFinal, interim);
+              scheduleInterimTranslation(
+                joinUtterance(utteranceBuffer.text, interim),
+                MODES[mode].from, MODES[mode].to);
             }
           };
 
@@ -5406,6 +6555,7 @@
             }
           };
 
+          startSpeakerMicCapture();
           try {
             rec.start();
           } catch (e) {
@@ -5768,6 +6918,7 @@
           updateModeUI();
           setStatus("working", "بيحوّل صوتك لنص…");
           var startedAt = Date.now();
+          var cleanedSamplesForSpeaker = null;
           if (modelReady) {
             showModelBox("بيحوّل صوتك لنص على جهازك…", null);
           } else {
@@ -5801,6 +6952,7 @@
             }
             var choiceAtStart = modelChoice;
             var cleaned = cleanAudioSamples(samples);
+            cleanedSamplesForSpeaker = cleaned;
             return loadWhisper().then(function (pipe) {
               showModelBox("بيحوّل صوتك لنص على جهازك…", null);
               var t0 = Date.now();
@@ -5824,7 +6976,9 @@
             }
             mode = capturedMode;
             updateModeUI();
-            return handleFinalSentence(text, MODES[capturedMode].from, MODES[capturedMode].to);
+            return handleFinalSentence(text, MODES[capturedMode].from, MODES[capturedMode].to,
+              { speakerId: assignSpeakerForSegment(
+                  extractVoiceFeatures(cleanedSamplesForSpeaker, 16000), "record") });
           }).catch(function (err) {
             if (err && (err.code === "quiet" || err.code === "empty")) {
               setStatus("ready", "مسمعتش كلام واضح — جرب تاني");
@@ -6078,9 +7232,11 @@
           stopSpeaking();
           mode = nextMode;
           wantListening = true;
-          lastFinalOriginal = "";
+          if (!(livePair && livePair.pending)) {
+            lastFinalOriginal = "";
+            renderOriginal("", "");
+          }
           lastInterimSent = "";
-          renderOriginal("", "");
           updateModeUI();
           setStatus("working", "بيفتح المايك…");
           // Small delay lets the previous recognition session fully close.
@@ -6140,6 +7296,7 @@
           historyData = [];
           historyEmpty.hidden = false;
           btnClearHistory.hidden = true;
+          resetConversationContext();
           summaryBox.classList.remove("show");
           summaryOutput.textContent = "";
           lastSummaryText = "";
@@ -6164,6 +7321,7 @@
             return;
           }
           hideAlert();
+          flushUtterance("manual-typed");
           // Typed text carries its own direction: Arabic typed while the
           // page is set to English->Arabic (or the reverse) must still
           // translate the way the user wrote it, not come back unchanged.
@@ -6206,16 +7364,19 @@
           btn.addEventListener("click", function () {
             if (isTranscribing) { toast("استنى ثواني، بيحوّل صوتك لنص دلوقتي"); return; }
             cancelRecording();
-            if (wantListening) stopRecognition();
+            cancelUtteranceBuffer();
+            if (wantListening) stopRecognition(true);
+            stopSpeakerMicCapture();
             mode = "speak";
             updateModeUI();
             translateSeq++;
             queueGeneration++;
-            rememberSentence(pair[0], "ar");
+            rememberPair(pair[0], pair[1], "ar", "en");
             lastFinalOriginal = pair[0];
             overlayState.speakAr = pair[0];
             overlayState.speakEn = pair[1];
-            var phraseEntry = addHistory(pair[0], pair[1], "ar", "en");
+            var phraseEntry = addHistory(pair[0], pair[1], "ar", "en",
+              assignSpeakerForSegment(null, "manual"));
             livePair = { original: pair[0], translated: pair[1], from: "ar", to: "en",
               sourceEdited: false, translationEdited: false, history: phraseEntry, pending: false };
             closeEditor();
@@ -6229,6 +7390,202 @@
           });
           phrasesEl.appendChild(btn);
         });
+
+        /* ============ pinned phrases: his own sentences, one tap ============
+           Sentences he says in every meeting, pinned above the live
+           panel and managed in the quick-phrases tab. Stored on this
+           device (same storage as his field profiles), always as an
+           Arabic meaning + the English he says out loud. */
+        var PINNED_KEY = "liveTranslatorPinned.v1";
+        var pinnedPhrases = [];
+        try {
+          var storedPinned = JSON.parse(window.localStorage.getItem(PINNED_KEY) || "[]");
+          if (Array.isArray(storedPinned)) {
+            pinnedPhrases = storedPinned.filter(function (x) {
+              return x && typeof x.ar === "string" && typeof x.en === "string" && x.ar.trim() && x.en.trim();
+            }).slice(0, 40).map(function (x) {
+              return { id: String(x.id || Date.now()), ar: x.ar.trim(), en: x.en.trim() };
+            });
+          }
+        } catch (e) { pinnedPhrases = []; }
+
+        function savePinned() {
+          try { window.localStorage.setItem(PINNED_KEY, JSON.stringify(pinnedPhrases)); }
+          catch (e) { /* storage full/blocked: pins still work this session */ }
+        }
+        function pinKey(ar, en) {
+          return (ar || "").trim().toLowerCase() + "|" + (en || "").trim().toLowerCase();
+        }
+        function findPinned(ar, en) {
+          var key = pinKey(ar, en);
+          return pinnedPhrases.filter(function (x) { return pinKey(x.ar, x.en) === key; })[0] || null;
+        }
+        function pairFromEntry(entry) {
+          if (!entry || !entry.original || !entry.translated) return null;
+          return entry.from === "ar"
+            ? { ar: entry.original, en: entry.translated }
+            : { ar: entry.translated, en: entry.original };
+        }
+        function pairFromLive() {
+          if (!livePair || livePair.pending || !livePair.original || !livePair.translated) return null;
+          return pairFromEntry(livePair);
+        }
+        function updatePinButton() {
+          var pair = pairFromLive();
+          btnPin.disabled = !pair;
+          var pinned = !!(pair && findPinned(pair.ar, pair.en));
+          btnPinLabel.textContent = pinned ? "مثبتة ✓" : "ثبّت الجملة";
+          btnPin.classList.toggle("pinned-active", pinned);
+          btnPin.setAttribute("aria-pressed", pinned ? "true" : "false");
+        }
+        function togglePinPair(ar, en) {
+          ar = (ar || "").trim(); en = (en || "").trim();
+          if (!ar || !en) return;
+          var existing = findPinned(ar, en);
+          if (existing) {
+            pinnedPhrases = pinnedPhrases.filter(function (x) { return x.id !== existing.id; });
+            savePinned(); renderPinned();
+            toast("اتشالت من جملك المثبتة");
+            return;
+          }
+          if (pinnedPhrases.length >= 40) {
+            toast("المثبتة وصلت ٤٠ جملة — شيل واحدة قديمة الأول");
+            return;
+          }
+          pinnedPhrases.push({ id: "pin-" + Date.now() + "-" + pinnedPhrases.length, ar: ar, en: en });
+          savePinned(); renderPinned();
+          toast("اتثبتت فوق — دوس عليها في أي وقت تنطقها على طول");
+        }
+        function speakPinned(pin) {
+          if (isTranscribing) { toast("استنى ثواني، بيحوّل صوتك لنص دلوقتي"); return; }
+          cancelRecording();
+          cancelUtteranceBuffer();
+          if (wantListening) stopRecognition(true);
+          stopSpeakerMicCapture();
+          mode = "speak";
+          updateModeUI();
+          translateSeq++;
+          queueGeneration++;
+          rememberPair(pin.ar, pin.en, "ar", "en");
+          lastFinalOriginal = pin.ar;
+          overlayState.speakAr = pin.ar;
+          overlayState.speakEn = pin.en;
+          var pinEntry = addHistory(pin.ar, pin.en, "ar", "en",
+            assignSpeakerForSegment(null, "manual"));
+          livePair = { original: pin.ar, translated: pin.en, from: "ar", to: "en",
+            sourceEdited: false, translationEdited: false, history: pinEntry, pending: false };
+          closeEditor();
+          renderOriginal(pin.ar, "");
+          renderTranslation(pin.en, "en", false);
+          updateEditUI();
+          setStatus("ready", "قولها بصوتك زي ما سمعتها");
+          speakText(pin.en, "en");
+          if (window.innerWidth < 900) {
+            translationEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+        function renderPinned() {
+          pinnedStrip.hidden = pinnedPhrases.length === 0;
+          pinnedEmpty.hidden = pinnedPhrases.length > 0;
+          pinnedChips.textContent = "";
+          pinnedList.textContent = "";
+          pinnedPhrases.forEach(function (pin) {
+            var chip = document.createElement("span");
+            chip.className = "pinned-chip";
+            var main = document.createElement("button");
+            main.type = "button";
+            main.className = "pinned-chip-main";
+            main.textContent = pin.ar;
+            main.title = pin.en;
+            main.setAttribute("aria-label", "انطق: " + pin.en);
+            main.addEventListener("click", function () { speakPinned(pin); });
+            var x = document.createElement("button");
+            x.type = "button";
+            x.className = "pinned-chip-x";
+            x.textContent = "×";
+            x.setAttribute("aria-label", "شيل من المثبتة: " + pin.ar);
+            x.addEventListener("click", function () { togglePinPair(pin.ar, pin.en); });
+            chip.appendChild(main);
+            chip.appendChild(x);
+            pinnedChips.appendChild(chip);
+
+            var row = document.createElement("div");
+            row.className = "pinned-row";
+            var textBox = document.createElement("div");
+            textBox.className = "pinned-row-text";
+            var arEl = document.createElement("div");
+            arEl.className = "pinned-row-ar";
+            arEl.textContent = pin.ar;
+            var enEl = document.createElement("div");
+            enEl.className = "pinned-row-en";
+            enEl.setAttribute("dir", "ltr");
+            enEl.setAttribute("lang", "en");
+            enEl.textContent = pin.en;
+            textBox.appendChild(arEl);
+            textBox.appendChild(enEl);
+            var actions = document.createElement("div");
+            actions.className = "pinned-row-actions";
+            var speakBtn = document.createElement("button");
+            speakBtn.type = "button"; speakBtn.className = "h-btn"; speakBtn.textContent = "انطقها";
+            speakBtn.addEventListener("click", function () { speakPinned(pin); });
+            var copyBtn = document.createElement("button");
+            copyBtn.type = "button"; copyBtn.className = "h-btn"; copyBtn.textContent = "انسخ الإنجليزي";
+            copyBtn.addEventListener("click", function () { copyText(pin.en); });
+            var removeBtn = document.createElement("button");
+            removeBtn.type = "button"; removeBtn.className = "h-btn"; removeBtn.textContent = "شيل التثبيت";
+            removeBtn.addEventListener("click", function () { togglePinPair(pin.ar, pin.en); });
+            actions.appendChild(speakBtn);
+            actions.appendChild(copyBtn);
+            actions.appendChild(removeBtn);
+            row.appendChild(textBox);
+            row.appendChild(actions);
+            pinnedList.appendChild(row);
+          });
+          historyData.forEach(function (entry) {
+            if (!entry.pinBtn) return;
+            var pair = pairFromEntry(entry);
+            var pinned = !!(pair && findPinned(pair.ar, pair.en));
+            entry.pinBtn.textContent = pinned ? "مثبتة ✓" : "ثبّتها";
+            entry.pinBtn.classList.toggle("pinned-active", pinned);
+          });
+          updatePinButton();
+        }
+        btnPin.addEventListener("click", function () {
+          var pair = pairFromLive();
+          if (!pair) { toast("لسه مفيش جملة تتثبت — ترجم جملة الأول"); return; }
+          togglePinPair(pair.ar, pair.en);
+        });
+        pinForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var ar = pinArInput.value.trim(), en = pinEnInput.value.trim();
+          if (!ar && !en) {
+            toast("اكتب الجملة بالعربي أو بالإنجليزي الأول");
+            pinArInput.focus();
+            return;
+          }
+          if (ar && en) {
+            togglePinPair(ar, en);
+            pinArInput.value = ""; pinEnInput.value = "";
+            return;
+          }
+          btnPinAdd.disabled = true;
+          btnPinAdd.textContent = "بيترجم ويثبّت…";
+          var job = ar
+            ? translate(ar, "ar", "en", { noContext: true }).then(function (out) { return { ar: ar, en: out }; })
+            : translate(en, "en", "ar", { noContext: true }).then(function (out) { return { ar: out, en: en }; });
+          job.then(function (pair) {
+            if (!pair.en || !pair.ar) throw new Error("empty");
+            if (!findPinned(pair.ar, pair.en)) togglePinPair(pair.ar, pair.en);
+            else toast("الجملة دي مثبتة أصلاً");
+            pinArInput.value = ""; pinEnInput.value = "";
+          }).catch(function () {
+            toast("معرفتش أترجمها دلوقتي — اكتب الناحيتين بنفسك وثبّتها");
+          }).then(function () {
+            btnPinAdd.disabled = false;
+            btnPinAdd.textContent = "ثبّت الجملة";
+          });
+        });
+        renderPinned();
 
         /* ============ mic diagnostic + alternatives wiring ============ */
         btnMicDiag.addEventListener("click", function () {
@@ -6482,7 +7839,7 @@
             /^(\w+)( \1){3,}$/.test(t);
         }
 
-        function transcribeMeetingChunk(samples) {
+        function transcribeMeetingChunk(samples, voiceFeatures) {
           meetingPending++;
           var job = meetingQueue.then(function () {
             var choiceAtStart = modelChoice;
@@ -6507,7 +7864,13 @@
               meetingLastTextAt = now;
               mode = "listen";
               updateModeUI();
-              return handleFinalSentence(text, "en", "ar");
+              /* Same pause rule as the mic: a 1-3s pause between
+                 chunks appends to the same utterance; finalizing
+                 waits for the longer silence, a speaker change,
+                 or stopping the meeting capture. */
+              bufferUtteranceSegment(text, "en", "ar", "meeting",
+                voiceFeatures || null);
+              return null;
             }).catch(function () {
               if (!meetingModelErrorShown) {
                 meetingModelErrorShown = true;
@@ -6531,13 +7894,18 @@
             setMeetingState("الكلام أسرع من التحويل دلوقتي، ففي جملة اتخطت عشان منتراكمش. الترجمة مكملة مع اللي جاي.");
             return;
           }
-          transcribeMeetingChunk(converted.samples);
+          transcribeMeetingChunk(converted.samples,
+            extractVoiceFeatures(converted.samples, 16000));
         }
 
         function stopMeetingAudio(announce) {
           if (!meetingActive && !meetingStream) { updateMeetingUI(); return; }
-          // Keep the last spoken sentence instead of throwing it away.
+          // Keep the last spoken sentence instead of throwing it away:
+          // manual stop finalizes the buffered utterance as soon as
+          // its last chunk lands, without the silence wait.
+          utteranceFlushOnNextSegment = true;
           if (meetingHasSpeech && meetingSamples / meetingSampleRate >= 0.8) flushMeetingChunk();
+          else flushUtterance("manual-stop");
           meetingActive = false;
           meetingPaused = false;
           resetMeetingChunk();
@@ -6598,6 +7966,7 @@
           stopSpeaking();
           mode = "listen";
           updateModeUI();
+          utteranceFlushOnNextSegment = false;
           meetingStarting = true;
           meetingModelErrorShown = false;
           updateMeetingUI();
@@ -7049,13 +8418,13 @@
         /*REPLY-START*/
         var TOOL_PROFILE = {
           "Terraform": { known: true,
-            useEn: "I used Terraform to build my graduation project infrastructure on AWS as code: the VPC, subnets, Security Groups, and servers, so everything is documented and can be rebuilt the same way every time",
-            useAr: "استخدمت Terraform لبناء بنية مشروع تخرجي على AWS ككود: الـ VPC والشبكات الفرعية والـ Security Groups والسيرفرات، فكل حاجة موثقة وتتبني بنفس الطريقة كل مرة",
+            useEn: "With Terraform, I created the VPC, private subnets, Security Groups, EC2 servers, IAM roles and CloudTrail as code, so the whole infrastructure is documented and can be rebuilt the same way every time",
+            useAr: "بـ Terraform أنشأت الـ VPC والشبكات الفرعية الخاصة والـ Security Groups وسيرفرات EC2 وصلاحيات IAM وCloudTrail ككود، فالبنية كلها موثقة وتتبني بنفس الطريقة كل مرة",
             whatEn: "Terraform is an infrastructure-as-code tool: you describe the servers and networks you want in code, and it creates and updates them for you",
             whatAr: "Terraform أداة بنية ككود: بتوصف السيرفرات والشبكات اللي عايزها في كود، وهي بتنشئها وتحدثها لك" },
           "Ansible": { known: true,
-            useEn: "I used Ansible to configure the servers in my project after Terraform created them: installing packages, setting up services, and applying the same configuration every time",
-            useAr: "استخدمت Ansible لضبط سيرفرات مشروعي بعد ما Terraform أنشأها: تثبيت الحزم وضبط الخدمات وتطبيق نفس الإعدادات كل مرة",
+            useEn: "With Ansible, I configured the servers in my project: installing packages, setting up services, and applying the same configuration every time",
+            useAr: "بـ Ansible ضبطت سيرفرات مشروعي: تثبيت الحزم وضبط الخدمات وتطبيق نفس الإعدادات كل مرة",
             whatEn: "Ansible is a configuration tool: it connects to servers and sets them up automatically, so every server is configured the same way without manual work",
             whatAr: "Ansible أداة ضبط إعدادات: بتتصل بالسيرفرات وتجهزها تلقائياً، فكل سيرفر بيبقى مضبوط بنفس الطريقة من غير شغل يدوي" },
           "AWS": { known: true,
@@ -7064,17 +8433,17 @@
             whatEn: "AWS is Amazon's cloud platform: instead of buying physical servers, you rent computing, storage, and networking and manage them with code",
             whatAr: "AWS منصة أمازون السحابية: بدل ما تشتري سيرفرات حقيقية، بتأجر حوسبة وتخزين وشبكات وبتديرها بالكود" },
           "Prometheus": { known: true,
-            useEn: "I used Prometheus in my project to collect metrics from the servers, so I can see CPU, memory, and service health and catch problems early",
+            useEn: "With Prometheus, I collect metrics from the servers in my project, so I can see CPU, memory, and service health and catch problems early",
             useAr: "استخدمت Prometheus في مشروعي لجمع قياسات السيرفرات، فأشوف المعالج والذاكرة وصحة الخدمات وألقط المشاكل بدري",
             whatEn: "Prometheus collects metrics from servers and applications over time, so you can see how they behave and alert when something crosses a threshold",
             whatAr: "Prometheus بيجمع قياسات من السيرفرات والتطبيقات مع الوقت، فتشوف سلوكها وتنبه لما حاجة تعدي حد معين" },
           "Grafana": { known: true,
-            useEn: "I used Grafana in my project to build dashboards from the Prometheus metrics, so the health of every server is visible in one place",
-            useAr: "استخدمت Grafana في مشروعي لبناء لوحات من قياسات Prometheus، فصحة كل سيرفر باينة في مكان واحد",
+            useEn: "With Grafana, I built dashboards from the collected server metrics in my project, so the health of every server is visible in one place",
+            useAr: "بـ Grafana بنيت لوحات من قياسات السيرفرات المتجمعة في مشروعي، فصحة كل سيرفر باينة في مكان واحد",
             whatEn: "Grafana turns metrics into visual dashboards, so you can see the health of your systems at a glance instead of reading raw numbers",
             whatAr: "Grafana بيحول القياسات للوحات بصرية، فتشوف صحة أنظمتك بنظرة واحدة بدل قراءة أرقام خام" },
           "Alertmanager": { known: true,
-            useEn: "I used Alertmanager in my project to send alerts to Telegram when a metric crosses a threshold, so I know about a problem immediately",
+            useEn: "With Alertmanager, I send alerts to Telegram in my project when a metric crosses a threshold, so I know about a problem immediately",
             useAr: "استخدمت Alertmanager في مشروعي لبعث تنبيهات على تيليجرام لما قياس يعدي حد معين، فأعرف المشكلة فوراً",
             whatEn: "Alertmanager receives alerts from Prometheus and routes them to people, for example to Telegram or email, when something needs attention",
             whatAr: "Alertmanager بيستقبل التنبيهات من Prometheus ويوصلها للناس، زي تيليجرام أو الإيميل، لما حاجة تحتاج انتباه" },
@@ -7084,35 +8453,60 @@
             whatEn: "Docker packages an application and everything it needs into a container, so it runs the same way on any machine, unlike a virtual machine which carries a full operating system",
             whatAr: "Docker بيحزم التطبيق وكل اللي محتاجه في حاوية، فبيشتغل بنفس الطريقة على أي جهاز، عكس الجهاز الافتراضي اللي شايل نظام تشغيل كامل" },
           "Kubernetes": { known: false,
-            useEn: "I have not used Kubernetes in a real project yet. I understand what it does, managing containers at scale with scheduling, scaling, and automatic restarts, and it is the next thing I am learning after Docker",
+            useEn: "I have not used Kubernetes in a real project yet. I understand what it does, managing containers at scale with scheduling, scaling, and automatic restarts, and it is the next thing I am learning",
             useAr: "لسه مستخدمتش Kubernetes في مشروع حقيقي. أنا فاهم هو بيعمل إيه: إدارة الحاويات على نطاق واسع بالجدولة والتوسيع وإعادة التشغيل التلقائي، وهو الحاجة الجاية اللي بتعلمها بعد Docker",
             whatEn: "Kubernetes manages containers at scale: it schedules them, scales them up or down with demand, and restarts them automatically when something fails",
             whatAr: "Kubernetes بيدير الحاويات على نطاق واسع: بيجدولها ويوسعها أو يقللها حسب الطلب ويعيد تشغيلها تلقائياً لما حاجة تقع" },
           "Linux": { known: true,
-            useEn: "Linux is part of my daily work: my project servers run Linux, and I manage them over SSH, check logs and services, and automate tasks with Bash",
-            useAr: "لينكس جزء من شغلي اليومي: سيرفرات مشروعي شغالة لينكس وبديرها بـ SSH وبراجع اللوجز والخدمات وبؤتمت مهام بـ Bash",
+            useEn: "Linux is part of my daily work: my project servers run Linux, and I manage them over SSH, checking logs, services, and permissions",
+            useAr: "لينكس جزء من شغلي اليومي: سيرفرات مشروعي شغالة لينكس وبديرها بـ SSH وبراجع اللوجز والخدمات والصلاحيات",
             whatEn: "Linux is the operating system most servers run on, and in DevOps it means managing services, logs, permissions, and automation from the command line",
             whatAr: "لينكس نظام التشغيل اللي أغلب السيرفرات شغالة عليه، وفي DevOps معناه إدارة الخدمات واللوجز والصلاحيات والأتمتة من سطر الأوامر" },
           "GitHub Actions": { known: true,
-            useEn: "I used GitHub Actions in my project for CI/CD, so every push runs checks automatically before anything is deployed",
-            useAr: "استخدمت GitHub Actions في مشروعي لـ CI/CD، فكل push بيشغّل فحوصات تلقائياً قبل أي نشر",
+            useEn: "With GitHub Actions, I automated the checks on every push in my project, so problems are caught automatically before anything is deployed",
+            useAr: "بـ GitHub Actions أتمتت الفحوصات مع كل push في مشروعي، فالمشاكل بتتلقط تلقائياً قبل أي نشر",
             whatEn: "GitHub Actions automates the steps after you push code: building, testing, and deploying, so problems are caught before production",
             whatAr: "GitHub Actions بيؤتمت الخطوات بعد دفع الكود: بناء واختبار ونشر، فالمشاكل بتتلقط قبل الإنتاج" },
           "CI/CD": { known: true,
-            useEn: "I used CI/CD with GitHub Actions in my project, so building, testing, and deploying are automated and problems are caught early instead of in production",
-            useAr: "استخدمت CI/CD بـ GitHub Actions في مشروعي، فالبناء والاختبار والنشر مؤتمتين والمشاكل بتتلقط بدري مش في الإنتاج",
+            useEn: "With CI/CD in my project, building, testing, and deploying are automated, so problems are caught early instead of in production",
+            useAr: "بـ CI/CD في مشروعي، البناء والاختبار والنشر مؤتمتين، فالمشاكل بتتلقط بدري مش في الإنتاج",
             whatEn: "CI/CD means automating the steps between writing code and releasing it: building, testing, and deploying, so every change is checked the same way",
             whatAr: "CI/CD يعني أتمتة الخطوات بين كتابة الكود ونشره: بناء واختبار ونشر، فكل تغيير بيتراجع بنفس الطريقة" },
           "Git": { known: true,
-            useEn: "I use Git and GitHub for all my project code, with branches and commits documenting every change to the infrastructure",
-            useAr: "بستخدم Git وGitHub لكل كود مشروعي، بفروع وcommits موثقة كل تغيير في البنية",
+            useEn: "I use Git for all my project code, with branches and commits documenting every change to the infrastructure",
+            useAr: "بستخدم Git لكل كود مشروعي، بفروع وcommits موثقة كل تغيير في البنية",
             whatEn: "Git tracks every change to code, so a team can work on branches, review changes, and roll back safely when something breaks",
             whatAr: "Git بيتتبع كل تغيير في الكود، فالفريق يشتغل على فروع ويراجع التغييرات ويرجع بأمان لما حاجة تبوظ" },
           "Bash": { known: true,
-            useEn: "I use Bash on Linux to automate server tasks and check logs and services when something goes wrong",
-            useAr: "بستخدم Bash على لينكس لأتمتة مهام السيرفرات ومراجعة اللوجز والخدمات لما حاجة تبوظ",
+            useEn: "I use Bash to automate server tasks and check logs and services when something goes wrong",
+            useAr: "بستخدم Bash لأتمتة مهام السيرفرات ومراجعة اللوجز والخدمات لما حاجة تبوظ",
             whatEn: "Bash is the Linux command-line shell: it is how you manage servers and automate repeated tasks with scripts",
             whatAr: "Bash هو سطر أوامر لينكس: بيه بتدير السيرفرات وتؤتمت المهام المتكررة بسكربتات" },
+          "CloudTrail": { known: true,
+            useEn: "I use CloudTrail to record the account activity in my project, so every action on the account is logged and auditable",
+            useAr: "بستخدم CloudTrail لتسجيل نشاط الحساب في مشروعي، فكل إجراء على الحساب متسجل وقابل للمراجعة",
+            whatEn: "CloudTrail records who did what on a cloud account, so activity can be audited after the fact",
+            whatAr: "CloudTrail بيسجل مين عمل إيه على الحساب السحابي، فالنشاط يقدر يتراجع بعد كدا" },
+          "EC2": { known: true,
+            useEn: "In my project, the EC2 servers run the application and the monitoring, and they sit in private subnets instead of facing the internet",
+            useAr: "في مشروعي سيرفرات EC2 شايلة التطبيق والمراقبة، وقاعدة في شبكات فرعية خاصة بدل ما تبقى مكشوفة للإنترنت",
+            whatEn: "EC2 is rented virtual servers in the cloud: you choose the size, the network, and who can reach them",
+            whatAr: "EC2 سيرفرات افتراضية مؤجرة في السحابة: بتختار الحجم والشبكة ومين يقدر يوصلها" },
+          "IAM": { known: true,
+            useEn: "With IAM in my project, I gave each part only the permissions it needs, following least privilege instead of broad access",
+            useAr: "بـ IAM في مشروعي اديت كل جزء الصلاحيات اللي محتاجها بس، بمبدأ أقل صلاحية بدل صلاحيات واسعة",
+            whatEn: "IAM controls who and what can do which actions on a cloud account, with roles and policies",
+            whatAr: "IAM بيتحكم مين وإيه يقدر يعمل أي إجراءات على الحساب السحابي، بأدوار وسياسات" },
+          "VPC": { known: true,
+            useEn: "In my project, I designed the VPC with private subnets for the servers, so they are not exposed directly to the internet",
+            useAr: "في مشروعي صممت الـ VPC بشبكات فرعية خاصة للسيرفرات، فمش مكشوفة مباشرة للإنترنت",
+            whatEn: "A VPC is your own private network in the cloud, with subnets and rules for what can reach what",
+            whatAr: "الـ VPC شبكتك الخاصة في السحابة، بشبكات فرعية وقواعد لمين يقدر يوصل لمين" },
+          "Bastion": { known: true,
+            useEn: "In my project, access to the servers goes only through a Bastion host, and SSH is allowed only from my IP address",
+            useAr: "في مشروعي الدخول للسيرفرات من خلال Bastion بس، وSSH مسموح من الـ IP بتاعي بس",
+            whatEn: "A Bastion host is the single controlled entry point you pass through to reach private servers",
+            whatAr: "الـ Bastion نقطة دخول واحدة متحكم فيها بتعدي منها عشان توصل للسيرفرات الخاصة" },
           "Networking": { known: true,
             useEn: "My background is in networking, including CCNA-level fundamentals, which is why I designed my project network with private subnets and strict Security Groups",
             useAr: "خلفيتي في الشبكات، بأساسيات مستوى CCNA، وعشان كدا صممت شبكة مشروعي بشبكات فرعية خاصة وSecurity Groups صارمة",
@@ -7123,7 +8517,9 @@
           "Prometheus", "Grafana", "Alertmanager", "GitHub Actions", "CI/CD",
           "AWS", "Azure", "GCP", "Linux", "Jenkins", "GitLab", "GitHub",
           "Helm", "Argo CD", "Vault", "Nginx", "MySQL", "PostgreSQL",
-          "Redis", "Kafka", "Python", "Bash", "Git", "Networking", "Jira"];
+          "Redis", "Kafka", "Python", "Bash", "Git", "Networking", "Jira",
+          "CloudTrail", "EC2", "IAM", "VPC", "Bastion", "S3", "CloudWatch",
+          "Node Exporter", "systemd"];
 
         function knownToolNames() {
           var names = KNOWN_TOOL_NAMES.slice();
@@ -7336,6 +8732,13 @@
             return set("toolExperience", "سؤال عن خبرتك في " + tools.join(" و"));
           if (tools.length && a.form !== "statement" && /^(what is|what'?s|explain|describe|how does)\b/i.test(text))
             return set("toolWhat", "سؤال عن " + tools[0] + " نفسها: بتعمل إيه");
+          /* "What did you do with Terraform in your project?" is a
+             question about that one tool's part, not the whole
+             project — however it is phrased. */
+          if (tools.length === 1 && a.form !== "statement" &&
+              (/\b(what|how)\b[^?]*\b(do|did|done|work|worked|build|built|use|used|using)\b/i.test(text) ||
+               /\b(your|the|this)\s+(graduation\s+)?projects?\b/i.test(text)))
+            return set("toolUse", "سؤال عن الجزء اللي عملته بـ " + tools[0] + " في مشروعك");
           if (tools.length && a.form === "yesno")
             return set("toolExperience", "سؤال أيوه/لا عن " + tools.join(" و"));
 
@@ -7451,16 +8854,46 @@
           a.routeSource = projectSpecific ? "project" : "";
           if (projectSpecific &&
               ["project", "experience", "toolsUsed", "security", "monitoring",
-               "toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0) {
+               "toolExperience", "toolUse", "toolWhy", "toolWhat"].indexOf(a.intent) >= 0) {
             a.projectSource = focusProj.name || "";
-            if (a.intent === "toolWhy" && tool)
-              return projectReplies(focusProj,
-                "I chose " + tool + " in this project because the work had to be documented and repeatable, not manual.",
-                "");
-            if ((a.intent === "toolExperience" || a.intent === "toolUse") && tool)
-              return projectReplies(focusProj,
-                "Yes, I used " + tool + " in this project.", "");
+            /* One tool asked: only that tool's specific part in the
+               focused project — never the whole project, never the
+               other tools. */
+            if (tool && a.tools.length === 1 &&
+                ["toolExperience", "toolUse", "toolWhy",
+                 "project", "experience"].indexOf(a.intent) >= 0) {
+              var focusedToolReplies = toolWorkReplies(focusProj, tool,
+                a.intent === "toolWhy" ? "toolWhy" :
+                a.intent === "toolExperience" ? "toolExperience" : "toolUse");
+              if (focusedToolReplies) return focusedToolReplies;
+            }
+            if (tool && a.intent === "toolWhat") {
+              var focusedSpecific = toolSpecificSentence(focusProj, tool);
+              var focusedProfile = TOOL_PROFILE[tool];
+              if (focusedProfile && focusedSpecific) {
+                var whatMain = ensureSentence(focusedProfile.whatEn);
+                return [[whatMain, "", focusedSpecific.source],
+                        [whatMain + " " + focusedSpecific.sentence, "", focusedSpecific.source],
+                        [focusedSpecific.sentence, "", focusedSpecific.source]];
+              }
+            }
             return projectReplies(focusProj);
+          }
+          /* Comparing two tools in the focused project: each tool's
+             own specific part, and no third tool. */
+          if (focusProj && a.intent === "toolCompare" && a.tools.length >= 2) {
+            var cmpA = toolSpecificSentence(focusProj, a.tools[0]);
+            var cmpB = toolSpecificSentence(focusProj, a.tools[1]);
+            if (cmpA && cmpB) {
+              a.projectSource = focusProj.name || "";
+              a.routeSource = "project";
+              var cmpSource = cmpA.source || cmpB.source;
+              return [[cmpA.sentence + " " + cmpB.sentence, "", cmpSource],
+                      [a.tools[0] + " and " + a.tools[1] + " do different jobs in " +
+                       projectNameQuoted(focusProj) + ". " + cmpA.sentence + " " + cmpB.sentence,
+                       "", cmpSource],
+                      [cmpB.sentence + " " + cmpA.sentence, "", cmpSource]];
+            }
           }
           /* Knowledge files (nothing selected, or a general
              question outside the focused project). Scoped files
@@ -7498,6 +8931,15 @@
                     return kbReplies[2][0].toLowerCase()
                       .indexOf(t.toLowerCase()) < 0;
                   })) kbReplies = null;
+              if (kbReplies && tool &&
+                  ["toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0) {
+                var kbMain = kbReplies[2][0] || "";
+                var kbAction = new RegExp("\\b(?:" + TOOL_ACTION_VERBS + ")\\b", "i");
+                if (!wordInText(tool.toLowerCase(), kbMain.toLowerCase()) ||
+                    !kbAction.test(kbMain) || otherToolsIn(kbMain, tool).length) {
+                  kbReplies = null;
+                }
+              }
               if (kbReplies) {
                 a.knowledgeSource = kbHit.file.name;
                 a.routeSource = "file";
@@ -7530,6 +8972,22 @@
                "لو ضفت مشاريعك في الإعدادات، أقدر أقولك نتيجة كل مشروع بالظبط. دلوقتي أدواتي " + toolsTextAr + "."]];
           }
           if (a.intent === "toolsUsed") {
+            if (workProj) {
+              var specificTools = projectToolsList(workProj).slice(0, 5)
+                .map(function (t) { return toolSpecificSentence(workProj, t); })
+                .filter(Boolean);
+              if (specificTools.length >= 2) {
+                var specificSource = { kind: "project",
+                  name: workProj.name || "my project",
+                  focused: !!(focusProj && focusProj.id === workProj.id) };
+                var specificText = specificTools.map(function (x) { return x.sentence; }).join(" ");
+                return [[specificText, "", specificSource],
+                        ["In " + projectNameQuoted(workProj) + ", my tools were " +
+                         projectToolsList(workProj).join(", ") + ". " + specificText,
+                         "", specificSource],
+                        [specificText, "", specificSource]];
+              }
+            }
             var toolReplies = [
               ["I mainly use " + toolsText + ".", "بستخدم أساساً " + toolsTextAr + "."],
               ["In my work as a " + P.title + ", I use " + toolsText + ", and I learn tools by using them in real work.",
@@ -7583,32 +9041,29 @@
                "على سبيل المثال، " + projectReplies(workProj)[0][1] +
                " الخبرة العملية دي، بما فيها الأخطاء، هي اللي بقدمها للفريق."]];
           }
-          if (matchedProj && (a.intent === "security" || a.intent === "monitoring"))
-            return projectReplies(matchedProj);
-          if (matchedProj && tool &&
-              ["toolExperience", "toolUse", "toolWhy", "toolWhat"].indexOf(a.intent) >= 0) {
-            var toolInProj = projectToolsList(matchedProj).some(function (t) {
-              return t.toLowerCase() === tool.toLowerCase();
-            }) || wordInText(tool.toLowerCase(), (matchedProj.did || "").toLowerCase());
-            if (toolInProj) {
-              if (a.intent === "toolWhat") {
-                var what = profile ? profile.whatEn : tool + " is one of the tools in " + P.fieldEn;
-                var whatAr = profile ? profile.whatAr : tool + " من أدوات " + P.fieldAr;
-                return [
-                  [ensureSentence(what), ensureSentence(whatAr)],
-                  [ensureSentence(what) + " " + projectReplies(matchedProj)[0][0],
-                   ensureSentence(whatAr) + " " + projectReplies(matchedProj)[0][1]],
-                  projectReplies(matchedProj)[2]];
+          if (matchedProj && tool && a.tools.length === 1 &&
+              ["toolExperience", "toolUse", "toolWhy", "toolWhat",
+               "security", "monitoring", "project", "experience"].indexOf(a.intent) >= 0) {
+            /* One tool asked about a matched project: only that
+               tool's specific part in it, never the whole project
+               and never the other tools. */
+            var matchedToolReplies = toolWorkReplies(matchedProj, tool,
+              a.intent === "toolWhy" ? "toolWhy" :
+              a.intent === "toolExperience" ? "toolExperience" : "toolUse");
+            if (matchedToolReplies) {
+              if (a.intent === "toolWhat" && profile) {
+                var whatMain2 = ensureSentence(profile.whatEn);
+                var spec2 = toolSpecificSentence(matchedProj, tool);
+                return [[whatMain2, "", spec2 ? spec2.source : null],
+                        [whatMain2 + " " + matchedToolReplies[0][0], "",
+                         matchedToolReplies[0][2]],
+                        matchedToolReplies[0]];
               }
-              return projectReplies(matchedProj,
-                a.intent === "toolWhy"
-                  ? "I chose " + tool + " in that project because the work had to be documented and repeatable, not manual."
-                  : "Yes, I used " + tool + " in real work, in that project.",
-                a.intent === "toolWhy"
-                  ? "اخترت " + tool + " في المشروع ده لأن الشغل كان لازم يبقى موثق وقابل للتكرار، مش يدوي."
-                  : "أيوه، استخدمت " + tool + " في شغل حقيقي، في المشروع ده.");
+              return matchedToolReplies;
             }
           }
+          if (matchedProj && (a.intent === "security" || a.intent === "monitoring"))
+            return projectReplies(matchedProj);
           switch (a.intent) {
             case "repeat":
               return [
@@ -7942,6 +9397,15 @@
             }
             case "toolCompare": {
               var t1 = a.tools[0], t2 = a.tools[1];
+              var spec1 = workProj ? toolSpecificSentence(workProj, t1) : null;
+              var spec2 = workProj ? toolSpecificSentence(workProj, t2) : null;
+              if (spec1 && spec2) {
+                var cmpSrc = spec1.source || spec2.source;
+                return [[spec1.sentence + " " + spec2.sentence, "", cmpSrc],
+                        [t1 + " and " + t2 + " do different jobs. " +
+                         spec1.sentence + " " + spec2.sentence, "", cmpSrc],
+                        [spec2.sentence + " " + spec1.sentence, "", cmpSrc]];
+              }
               var p1 = TOOL_PROFILE[t1], p2 = TOOL_PROFILE[t2];
               var first = (p1 ? p1.whatEn : t1 + " is a tool I am still learning");
               var second = (p2 ? p2.whatEn : t2 + " is a tool I am still learning");
@@ -7956,7 +9420,9 @@
                  " handles the other part. Using both keeps the work clear and repeatable.",
                  "فالفرق في المسؤولية: " + t1 + " بتتولى جزئها، و" + t2 + " بتتولى الجزء التاني. استخدام الاتنين بيخلي الشغل واضح وقابل للتكرار."]];
             }
-            case "toolWhy":
+            case "toolWhy": {
+              var whyReplies = workProj ? toolWorkReplies(workProj, tool, "toolWhy") : null;
+              if (whyReplies) return whyReplies;
               return [
                 ["I chose " + tool + " because it made the work documented, repeatable, and safer than doing it manually.",
                  "اخترت " + tool + " لأنه خلى الشغل موثق وقابل للتكرار وأأمن من الشغل اليدوي."],
@@ -7966,18 +9432,22 @@
                  ". ده السبب العملي لاختياري ليه."],
                 ["In other words, " + tool + " removed manual, error-prone steps from my project, and everything it does is written down where the whole team can see it.",
                  "بمعنى آخر " + tool + " شال خطوات يدوية معرضة للغلط من مشروعي، وكل اللي بيعمله مكتوب في مكان الفريق كله يشوفه."]];
-            case "toolWhat":
+            }
+            case "toolWhat": {
               return [
                 [(profile ? profile.whatEn : tool + " is a tool I am still learning, so I would rather explain what I know than guess") + ".",
                  (profile ? profile.whatAr : tool + " أداة لسه بتعلمها، فأفضل أشرح اللي أعرفه بدل ما أخمن") + "."],
                 [(profile ? profile.whatEn : "I am still learning " + tool) +
-                 (profile && profile.known ? ". In my project, " +
-                   (/^I\s/.test(profile.useEn) ? profile.useEn : profile.useEn.charAt(0).toLowerCase() + profile.useEn.slice(1)) + "." : "."),
+                 (toolSpecificSentence(workProj, tool)
+                   ? ". " + toolSpecificSentence(workProj, tool).sentence : "."),
                  (profile ? profile.whatAr : "لسه بتعلم " + tool) +
                  (profile && profile.known ? ". وفي مشروعي، " + profile.useAr + "." : ".")],
                 ["Would you like me to explain how " + tool + " fits into my project, or how it compares with the other tools I used?",
                  "تحب أشرح " + tool + " بيتناسب إزاي مع مشروعي، ولا بيقارن إزاي بالأدوات التانية اللي استخدمتها؟"]];
-            case "toolUse":
+            }
+            case "toolUse": {
+              var useReplies = workProj ? toolWorkReplies(workProj, tool, "toolUse") : null;
+              if (useReplies) return useReplies;
               return [
                 [(profile ? profile.useEn : "I have not used " + tool + " in a real project yet, but I understand its purpose and I am learning it") + ".",
                  (profile ? profile.useAr : "لسه مستخدمتش " + tool + " في مشروع حقيقي، بس فاهم غرضه وبتعلمه") + "."],
@@ -7987,6 +9457,7 @@
                  ". أقدر أشرح لك بالظبط بيشتغل إزاي في إعدادي لو تحب."],
                 ["The important part is not just using " + tool + ", but knowing why: it keeps that part of the infrastructure documented, repeatable, and monitored.",
                  "الجزء المهم مش بس استخدام " + tool + "، لكن معرفة ليه: بيخلي الجزء ده من البنية موثق وقابل للتكرار ومراقب."]];
+            }
             case "toolExperience": {
               var names = a.tools.join(" and ");
               var namesAr = a.tools.join(" و");
@@ -8010,6 +9481,17 @@
                    unknownTools.join(" و") + "، هتعلمه بنفس الطريقة: بشغل حقيقي بيه."]];
               }
               if (knownTools.length) {
+                var expSpecific = knownTools.map(function (t) {
+                  return toolSpecificSentence(workProj, t);
+                }).filter(Boolean);
+                if (expSpecific.length) {
+                  var expText = expSpecific.map(function (x) { return x.sentence; }).join(" ");
+                  var expSource = expSpecific[0].source;
+                  return [["Yes. " + expText, "", expSource],
+                          [expText, "", expSource],
+                          ["Yes. " + expText + " " +
+                           (TOOL_WHY[tool] || ""), "", expSource]];
+                }
                 return [
                   ["Yes, I have hands-on experience with " + names + " in my work.",
                    "أيوه، عندي خبرة عملية في " + namesAr + " في شغلي."],
@@ -8167,8 +9649,11 @@
             }
             case "statementTool": {
               var known = profileToolKnown(tool) || (P.isDevOps && profile && profile.known);
+              var statementSpecific = known ? toolSpecificSentence(workProj, tool) : null;
               return [
-                ["I see, thank you. " + (known
+                ["I see, thank you. " + (statementSpecific
+                    ? statementSpecific.sentence
+                    : known
                     ? "I have hands-on experience with " + tool + " from my project."
                     : "I have not used " + tool + " in a real project yet, and it is on my learning plan."),
                  "فاهم، شكراً. " + (known
@@ -8176,8 +9661,9 @@
                     : "لسه مستخدمتش " + tool + " في مشروع حقيقي، وهو في خطة تعلمي.")],
                 ["That makes sense. Could you tell me how your team uses " + tool + " day to day?",
                  "ده منطقي. ممكن تحكي لي فريقك بيستخدم " + tool + " إزاي يوم بيوم؟"],
-                ["Thank you for explaining that. " + (profile ? profile.useEn + "." :
-                    "My hands-on experience is with " + toolsText + ", and I learn new tools by doing real work with them."),
+                ["Thank you for explaining that. " + (statementSpecific ? statementSpecific.sentence :
+                    profile ? profile.useEn + "." :
+                    "I learn new tools by doing real work with them."),
                  "شكراً على الشرح. " + (profile ? profile.useAr + "." :
                     "خبرتي العملية في " + toolsTextAr + "، وبتعلم أدوات جديدة بشغل حقيقي بيها.")]];
             }
@@ -8839,11 +10325,12 @@
             var en = englishSide(item).trim();
             var both = en + " " + ar;
             var isQuickPhrase = PHRASES.some(function (p) { return p[0] === item.original; });
-            if (ar && !seen[ar]) { seen[ar] = true; points.push(ar); }
+            var speakerTag = "[" + speakerLabel(getSpeaker(item.speakerId)) + "] ";
+            if (ar && !seen[ar]) { seen[ar] = true; points.push(speakerTag + ar); }
             if (!isQuickPhrase &&
                 (/\b(decided|decision|agreed|agreement|approved|confirmed|we will|we'll|let's go with|final deadline)\b/i.test(en) ||
                 /(اتفقنا|قررنا|القرار|تم الاتفاق|هننشر|هنبدأ|المعاد النهائي)/.test(ar))) {
-              if (decisions.indexOf(ar) < 0) decisions.push(ar);
+              if (decisions.indexOf(speakerTag + ar) < 0) decisions.push(speakerTag + ar);
             }
             var actionForHim = false;
             if (!isQuickPhrase && item.from === "en" &&
@@ -8854,8 +10341,8 @@
                 /(هبعت|هراجع|هجهز|هعمل|هصلح|هتابع|سأرسل|سأراجع|سأجهز)/.test(item.original)) {
               actionForHim = true;
             }
-            if (actionForHim && actions.indexOf(ar) < 0) actions.push(ar);
-            if ((/\?/.test(en) || /؟/.test(ar)) && questions.indexOf(ar) < 0) questions.push(ar);
+            if (actionForHim && actions.indexOf(speakerTag + ar) < 0) actions.push(speakerTag + ar);
+            if ((/\?/.test(en) || /؟/.test(ar)) && questions.indexOf(speakerTag + ar) < 0) questions.push(speakerTag + ar);
             PROTECTED_TERMS.forEach(function (term) {
               if (both.indexOf(term) >= 0) terms[term] = true;
             });
@@ -8867,6 +10354,12 @@
             hour: "numeric", minute: "2-digit"
           }));
           lines.push("عدد الجمل اللي اتترجمت في السجل: " + historyData.length);
+          var speakerNames = speakers.filter(function (sp) {
+            return historyData.some(function (item) { return item.speakerId === sp.id; });
+          }).map(function (sp) { return speakerLabel(sp); });
+          if (speakerNames.length) {
+            lines.push("المتحدثون (فصل تقريبي): " + speakerNames.join("، "));
+          }
           lines.push("");
           lines.push("إيه اللي اتقال:");
           points.slice(0, 14).forEach(function (p) { lines.push("• " + p); });
@@ -9502,6 +10995,7 @@
           // Meeting audio keeps its stream: pause chunking, take one
           // Arabic sentence from the mic, then resume automatically.
           stopSpeaking();
+          flushUtterance("turn");
           pauseMeetingCapture();
           pipResumeMeeting = true;
           if (wantListening) stopRecognition(true);
@@ -9531,7 +11025,7 @@
           syncPip();
           translate(text, "ar", "en").then(function (out) {
             overlayState.speakEn = out;
-            rememberSentence(text, "ar");
+            rememberPair(text, out, "ar", "en");
             addHistory(text, out, "ar", "en");
             if (pipEls.input) pipEls.input.value = "";
             setStatus(meetingActive || wantListening ? "listening" : "ready",
