@@ -1287,75 +1287,6 @@
         .pin-form { grid-template-columns:1fr; }
         .pinned-row-actions .h-btn { flex:1 1 auto; justify-content:center; }
       }
-      /* ---------- speakers ---------- */
-      .speaker-bar {
-        background:var(--panel); border:1px solid var(--line);
-        border-radius:18px; padding:12px 14px; margin-bottom:10px;
-      }
-      .speaker-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-      .speaker-head > span:first-child { font-size:16px; font-weight:800; }
-      .speaker-head-sub { color:var(--muted); font-size:12.5px; line-height:1.6; }
-      .speaker-chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-      .speaker-chip {
-        display:inline-flex; align-items:stretch; overflow:hidden;
-        border:2px solid var(--line); background:var(--panel-2);
-        border-radius:999px;
-      }
-      .speaker-chip.active { border-color:var(--sp-color,#2dd4bf); background:rgba(255,255,255,.06); }
-      .speaker-chip-main {
-        display:inline-flex; align-items:center; gap:8px;
-        border:none; background:transparent; color:var(--text);
-        min-height:44px; padding:9px 6px 9px 14px;
-        font-size:15px; font-weight:800;
-      }
-      .speaker-dot { width:12px; height:12px; border-radius:50%; background:var(--sp-color,#2dd4bf); flex:none; }
-      .speaker-chip-edit {
-        border:none; background:transparent; color:var(--muted);
-        min-width:36px; font-size:15px; padding:0 10px 0 2px;
-      }
-      .speaker-add {
-        min-height:44px; padding:9px 16px; border-radius:999px;
-        border:1px dashed rgba(148,178,255,.45); background:transparent;
-        color:var(--muted); font-size:14.5px; font-weight:800;
-      }
-      .speaker-rename { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
-      .speaker-rename[hidden] { display:none; }
-      .speaker-rename input {
-        flex:1; min-width:160px; min-height:48px; padding:10px 13px;
-        border-radius:13px; background:var(--bg-2); color:var(--text);
-        border:1px solid var(--line); font-family:inherit; font-size:16px; font-weight:700;
-      }
-      .speaker-rename input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
-      .speaker-rename .action-btn { min-height:48px; }
-      .speaker-delete-btn {
-        color:#fecaca !important; border-color:rgba(248,113,113,.6) !important;
-        background:rgba(248,113,113,.10) !important;
-      }
-      .speaker-delete-btn.confirm {
-        background:rgba(248,113,113,.28) !important; color:#fff !important;
-        border-color:var(--danger) !important;
-      }
-      .live-speaker-chip {
-        display:inline-flex; align-items:center; gap:7px;
-        font-size:12.5px; font-weight:800; border-radius:999px;
-        padding:3px 11px; border:1.5px solid var(--sp-color,#2dd4bf);
-        color:var(--text); background:rgba(255,255,255,.05);
-      }
-      .live-speaker-chip[hidden] { display:none; }
-      .live-speaker-chip .speaker-dot { width:9px; height:9px; }
-      .h-speaker {
-        display:inline-flex; align-items:center; gap:6px;
-        font-size:12px; font-weight:800; border-radius:999px;
-        padding:2px 10px; border:1.5px solid var(--sp-color,#2dd4bf);
-      }
-      .h-speaker .speaker-dot { width:8px; height:8px; }
-      .h-speaker-select {
-        background:var(--panel-2); color:var(--muted);
-        border:1px solid var(--line); border-radius:999px;
-        min-height:38px; padding:6px 10px; font-family:inherit;
-        font-size:13px; font-weight:700; max-width:170px;
-      }
-      body.mini-mode .speaker-bar { display:none !important; }
       /* ---------- add project from a GitHub link ----------
          Impossible to miss: first thing in Settings → Projects,
          big teal box, input and button stacked full-width so both
@@ -1413,44 +1344,7 @@
       .gh-preview-actions .action-btn { flex:1 1 44%; justify-content:center; min-height:52px; }
       .project-source { direction:ltr; text-align:left; unicode-bidi:isolate; font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
       .project-source a { color:var(--teal); font-weight:700; }
-      /* ---------- stable speakers: confidence + merge/split ---------- */
-      .speaker-chip-main { flex-wrap:wrap; row-gap:1px; }
-      .speaker-conf { font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; }
-      .speaker-chip-manage {
-        border:none; background:transparent; color:var(--muted);
-        min-width:36px; font-size:15px; padding:0 10px 0 2px;
-      }
-      .speaker-manage {
-        display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;
-        border:1px solid var(--line); border-radius:14px; padding:11px;
-        background:var(--bg-2);
-      }
-      .speaker-manage[hidden] { display:none; }
-      .speaker-manage p { flex-basis:100%; margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
-      .speaker-manage p b { color:var(--text); }
-      .speaker-manage select {
-        flex:1 1 170px; min-width:0; min-height:48px; padding:9px 11px;
-        border-radius:12px; background:var(--panel); color:var(--text);
-        border:1px solid var(--line); font-family:inherit; font-size:15px; font-weight:700;
-      }
-      .speaker-manage .action-btn { min-height:48px; font-size:14.5px; }
-      .speaker-voice-note { color:var(--muted); font-size:12.5px; line-height:1.65; margin-top:9px; }
-      /* automatic diarization: chips are a live readout, not buttons */
-      .speaker-auto-badge {
-        display:inline-flex; align-items:center; gap:6px; flex:none;
-        background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.55);
-        color:var(--teal); border-radius:999px; padding:3px 12px;
-        font-size:12.5px; font-weight:800;
-      }
-      .speaker-auto-state { color:var(--teal); font-size:13.5px; font-weight:700; line-height:1.65; margin-top:9px; }
-      .speaker-auto-state:empty { display:none; }
-      .speaker-auto-state.warn { color:var(--amber); }
-      .speaker-chip-main { cursor:default; }
-      .speaker-now {
-        font-size:11px; font-weight:800; color:#04241f; background:var(--sp-color,#2dd4bf);
-        border-radius:999px; padding:1px 8px; white-space:nowrap;
-      }
-      /* live conversation: Peter said… / Michael said… in order */
+      /* live conversation: every sentence and its translation, in order */
       .conversation-panel { padding:13px 14px; }
       .conversation-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
       .conversation-head h2 { font-size:17px; font-weight:800; margin:0; }
@@ -1462,35 +1356,23 @@
       }
       .conversation-empty { color:var(--faint); font-size:14.5px; line-height:1.7; padding:4px 2px; }
       .turn {
-        display:grid; grid-template-columns:118px 1fr; gap:12px;
         background:var(--bg-2); border:1px solid var(--line);
-        border-inline-start:4px solid var(--sp-color,#2dd4bf);
+        border-inline-start:4px solid rgba(45,212,191,.55);
         border-radius:14px; padding:11px 13px;
       }
       .turn.live { border-style:dashed; border-inline-start-style:solid; }
-      .turn-who { min-width:0; }
-      .turn-name {
-        display:flex; align-items:center; gap:7px;
-        font-size:15px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
-      }
-      .turn-name .speaker-dot { width:10px; height:10px; }
-      .turn-said { color:var(--muted); font-size:12px; font-weight:700; margin-top:2px; }
-      .turn-time { color:var(--faint); font-size:11.5px; margin-top:2px; }
+      .turn-live { color:var(--teal); font-size:12px; font-weight:800; margin-bottom:3px; }
+      .turn-time { color:var(--faint); font-size:11.5px; margin-top:5px; }
       .turn-body { min-width:0; }
       .turn-original { font-size:16px; line-height:1.65; color:var(--muted); overflow-wrap:anywhere; }
       .turn-translation { font-size:19px; font-weight:700; line-height:1.6; margin-top:3px; overflow-wrap:anywhere; }
       .turn-translation.waiting { color:var(--faint); font-size:15px; font-weight:600; }
-      .turn-line-label { color:var(--sp-color,#2dd4bf); font-weight:800; }
       body.mini-mode .conversation-panel { display:none !important; }
       @media (max-width:560px) {
-        .turn { grid-template-columns:1fr; gap:5px; }
-        .turn-who { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-        .turn-said, .turn-time { margin-top:0; }
         .conversation-feed { max-height:300px; }
       }
       /* history tab reads as the same chronological conversation */
       .history { display:flex; flex-direction:column; }
-      .h-speaker { font-size:13.5px; padding:3px 12px; }
       /* ---------- knowledge files: many at once, drag & drop ---------- */
       .kb-dropzone {
         border:2px dashed rgba(45,212,191,.55); border-radius:18px;
@@ -1698,25 +1580,6 @@
         <div class="pinned-chips" id="pinnedChips"></div>
       </section>
 
-      <section class="speaker-bar" id="speakerBar" aria-label="المتحدثون">
-        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-auto-badge">أوتوماتيك — من غير ما تدوس</span><span class="speaker-head-sub">شغّل «صوت الاجتماع» أو «اسمع إنجليزي» وسيبها: أول صوت هيبقى <b>متحدث ١</b>، وأول ما صوت تاني يتكلم هيتعمل له <b>متحدث ٢</b> لوحده، والتالت <b>متحدث ٣</b> وهكذا لحد ٦ — وكل جملة هتتكتب في المحادثة تحت باسم اللي قالها وترجمتها جنبها. انت مش محتاج تدوس على حد ولا تضيف حد بإيدك. لو عايز تسمّي صوت باسمه الحقيقي زي Peter دوس ✎ مرة واحدة بعد الاجتماع، والاسم هيفضل مربوط بنفس الصوت على طول.</span></div>
-        <div class="speaker-chips" id="speakerChips"></div>
-        <form class="speaker-rename" id="speakerRename" hidden aria-label="تعديل اسم المتحدث">
-          <input type="text" id="speakerRenameInput" placeholder="اسم المتحدث — مثال: Ahmed" autocomplete="off" aria-label="اسم المتحدث" />
-          <button type="submit" class="action-btn primary" id="btnSpeakerRenameSave">احفظ الاسم</button>
-          <button type="button" class="action-btn" id="btnSpeakerRenameCancel">إلغاء</button>
-          <button type="button" class="action-btn speaker-delete-btn" id="btnSpeakerDelete">احذف المتحدث</button>
-        </form>
-        <div class="speaker-manage" id="speakerManage" hidden aria-label="دمج أو فصل متحدث">
-          <p id="speakerManageText"></p>
-          <select id="speakerMergeTarget" aria-label="ادمج في متحدث"></select>
-          <button type="button" class="action-btn" id="btnSpeakerMerge">ادمج فيه</button>
-          <button type="button" class="action-btn" id="btnSpeakerSplit">افصل لمتحدث جديد</button>
-          <button type="button" class="action-btn" id="btnSpeakerManageClose" aria-label="اقفل إدارة المتحدث">×</button>
-        </div>
-        <div class="speaker-auto-state" id="speakerAutoState" role="status" aria-live="polite"></div>
-        <div class="speaker-voice-note" id="speakerVoiceNote">النسبة اللي جنب الاسم هي ثقة الصفحة إن الصوت ده هو نفس الشخص. التمييز بيتم من نبرة الصوت وطابعه، فهو تقريبي خصوصاً لو الأصوات شبه بعض أو بتتكلم فوق بعض. لو جملة اتنسبت لحد غلط، صحّحها من قائمة المتحدث جنبها في المحادثة — الصفحة هتتعلم الصوت الصح ومش هتكرر الغلطة، و⚙ للدمج أو الفصل لو حصل لخبطة.</div>
-      </section>
 
       <div class="level-row" id="meetingLevelRow" aria-hidden="true">
           <span>مستوى صوت الاجتماع</span>
@@ -1741,7 +1604,6 @@
             <div class="field-label">
               <span>اللي اتقال</span>
               <span class="lang-chip" id="srcChip">ENGLISH</span>
-              <span class="live-speaker-chip" id="liveSpeakerChip" hidden><span class="speaker-dot"></span><span id="liveSpeakerName"></span></span>
               <span class="edited-badge" id="srcEditedBadge" hidden>معدّل ✎</span>
               <button type="button" class="edit-btn is-waiting" id="btnEditSource" aria-label="عدّل الكلام اللي اتقال" title="صلّح كلمة غلط في الكلام اللي اتقال">✎ عدّل الكلمة الغلط</button>
             </div>
@@ -1825,10 +1687,10 @@
         </div>
       </section>
 
-      <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة بالمتحدثين">
+      <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة">
         <div class="conversation-head">
           <h2>المحادثة</h2>
-          <span class="conversation-head-sub">كل واحد بيظهر باسمه ولونه أول ما يتكلم — متحدث ١ قال، متحدث ٢ قال — والترجمة تحت كلامه على طول، من غير ما تدوس حاجة.</span>
+          <span class="conversation-head-sub">كل الكلام بيظهر هنا بالترتيب وترجمته تحته على طول، من غير ما تدوس حاجة.</span>
         </div>
         <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
       </section>
@@ -1907,7 +1769,7 @@
       </section>
 
       <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
-<div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>المحادثة كاملة بالترتيب، كل جملة باسم اللي قالها وترجمتها. تقدر تنطقها أو تنسخها، وتصحّح متحدث أي جملة من القائمة جنبها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
+<div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>المحادثة كاملة بالترتيب، كل جملة وترجمتها. تقدر تنطقها أو تنسخها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
       <div class="history-head">
         <span></span>
         <button type="button" class="clear-history" id="btnClearHistory" hidden>امسح الكل</button>
@@ -2200,9 +2062,8 @@
           <p>قبل أي مقابلة، افتح <b>«وضع المقابلة»</b> واتدرب على الأسئلة المتوقعة وإجاباتها الجاهزة وجمل الربط بصوت عالي. وبعد أي اجتماع، دوس <b>«لخّص الاجتماع»</b> عشان يطلع لك ملخص بالعربي من سجل المحادثة: اللي اتقال، القرارات، والمطلوب منك، وتقدر تنسخه أو تنزّله ملف نصي.</p>
           <h3>الترجمة بالمعنى مش حرفية</h3>
           <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
-          <h3>الوقفات وفصل المتحدثين</h3>
+          <h3>الوقفات</h3>
           <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
-          <p>تمييز المتحدثين <b>أوتوماتيك بالكامل</b>: انت مش بتدوس على حد ولا بتضيف حد. أول صوت يتكلم بيبقى <b>متحدث ١</b>، وأول ما صوت مختلف يتكلم بيتعمل له <b>متحدث ٢</b> لوحده، والتالت <b>متحدث ٣</b> وهكذا لحد ٦، وكل واحد بلون وبصمة صوت من نبرته وطابعه محفوظة على جهازك. المحادثة بتتكتب قدامك بالترتيب — <b>Peter قال</b> كذا وترجمته، <b>Michael قال</b> كذا وترجمته — في خانة «المحادثة» على الشاشة الرئيسية وفي النافذة العائمة. لو عايز الاسم الحقيقي بدل «متحدث ١» دوس <b>✎</b> مرة واحدة وسمّيه، والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وفي الاجتماعات اللي بعدها ومش هيتبدل مع حد تاني. النسبة اللي جنب الاسم هي <b>ثقة</b> الصفحة إن الصوت ده هو نفس الشخص. ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في المحادثة — الصفحة هتتعلم الصوت الصح — ولو اتنين طلعوا نفس الشخص أو صوتين اتلخبطوا في متحدث واحد، دوس <b>⚙</b> عشان تدمج أو تفصل. التمييز تقريبي بطبيعته، خصوصاً لو الأصوات شبه بعض أو الناس بتتكلم فوق بعض في نفس اللحظة.</p>
           <h3>ضيف مشروعك من لينك</h3>
           <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فأسئلة المشروع وأسئلة المقابلة بيتاخدوا منه على طول. ولو السؤال عن أداة واحدة <b>في مشروعك</b> زي <b dir="ltr">What did you do with Terraform in your project?</b> الرد بيبقى بالجزء اللي عملته بيها في المشروع ده بس، أما السؤال العام عن الأداة زي <b dir="ltr">What is Terraform?</b> فبيرد عام ومش من المشروع.</p>
           <h3>جملك المثبتة</h3>
@@ -6331,16 +6192,6 @@
           time.className = "h-time";
           time.textContent = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
           meta.appendChild(dir);
-          var speakerChip = document.createElement("span");
-          speakerChip.className = "h-speaker";
-          var speakerDot = document.createElement("span");
-          speakerDot.className = "speaker-dot";
-          var speakerChipName = document.createElement("span");
-          speakerChip.appendChild(speakerDot);
-          speakerChip.appendChild(speakerChipName);
-          entry.speakerChip = speakerChip;
-          entry.speakerChipName = speakerChipName;
-          meta.appendChild(speakerChip);
           meta.appendChild(time);
           var editedBadge = document.createElement("span");
           editedBadge.className = "h-edited";
@@ -6382,15 +6233,6 @@
             if (pair) togglePinPair(pair.ar, pair.en);
           });
           entry.pinBtn = pinBtn;
-          var speakerSelect = document.createElement("select");
-          speakerSelect.className = "h-speaker-select";
-          speakerSelect.setAttribute("aria-label", "صحّح متحدث الجملة دي");
-          speakerSelect.title = "صحّح متحدث الجملة دي";
-          entry.speakerSelect = speakerSelect;
-          speakerSelect.addEventListener("change", function () {
-            correctEntrySpeaker(entry, speakerSelect.value);
-          });
-          actions.appendChild(speakerSelect);
           actions.appendChild(playBtn);
           actions.appendChild(copyBtn);
           actions.appendChild(pinBtn);
@@ -6399,8 +6241,7 @@
           item.appendChild(orig);
           item.appendChild(trans);
           item.appendChild(actions);
-          /* Chronological, like a conversation: Peter's turn, then
-             Michael's, then Jimmy's — newest at the bottom. */
+          /* Chronological, like a conversation — newest at the bottom. */
           historyEl.appendChild(item);
           refreshHistorySpeakerControls();
           // Cap the DOM so a long meeting never makes the page heavy.
@@ -6521,26 +6362,16 @@
                    lastConfidence: (typeof x.lastConfidence === "number" &&
                      isFinite(x.lastConfidence)) ? x.lastConfidence : null };
         }
+        /* Speakers were removed at the user's request: wipe any saved
+           names / voice profiles and never load them again. All speech
+           is translated plainly, in order, with no speaker labels. */
         try {
-          var storedV2 = JSON.parse(
-            window.localStorage.getItem(SPEAKERS_V2_KEY) || "null");
-          if (storedV2 && Array.isArray(storedV2.speakers)) {
-            speakers = storedV2.speakers.slice(0, MAX_SPEAKERS).map(cleanStoredSpeaker);
-            if (storedV2.currentSpeakerId) currentSpeakerId = storedV2.currentSpeakerId;
-            if (storedV2.lastSpeakerId) lastSpeakerId = storedV2.lastSpeakerId;
-          } else {
-            var storedSpeakers = JSON.parse(
-              window.localStorage.getItem(SPEAKERS_KEY) || "[]");
-            if (Array.isArray(storedSpeakers))
-              speakers = storedSpeakers.slice(0, MAX_SPEAKERS).map(cleanStoredSpeaker);
-          }
-        } catch (e) { speakers = []; }
-        if (currentSpeakerId &&
-            !speakers.some(function (sp) { return sp.id === currentSpeakerId; }))
-          currentSpeakerId = speakers.length ? speakers[0].id : null;
-        if (lastSpeakerId &&
-            !speakers.some(function (sp) { return sp.id === lastSpeakerId; }))
-          lastSpeakerId = currentSpeakerId;
+          window.localStorage.removeItem(SPEAKERS_V2_KEY);
+          window.localStorage.removeItem(SPEAKERS_KEY);
+        } catch (e) { /* nothing saved */ }
+        speakers = [];
+        currentSpeakerId = null;
+        lastSpeakerId = null;
         function arabicNumeral(n) {
           return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
         }
@@ -6553,18 +6384,9 @@
         }
         function saveSpeakers() {
           try {
-            window.localStorage.setItem(SPEAKERS_V2_KEY, JSON.stringify({
-              speakers: speakers.map(function (sp) {
-                return { id: sp.id, name: sp.name, centroid: sp.centroid,
-                  anchor: sp.anchor, exemplars: sp.exemplars,
-                  count: sp.count, lastConfidence: sp.lastConfidence };
-              }),
-              currentSpeakerId: currentSpeakerId,
-              lastSpeakerId: lastSpeakerId
-            }));
-            window.localStorage.setItem(SPEAKERS_KEY, JSON.stringify(
-              speakers.map(function (sp) { return { id: sp.id, name: sp.name }; })));
-          } catch (e) { /* profiles still work this session */ }
+            window.localStorage.removeItem(SPEAKERS_V2_KEY);
+            window.localStorage.removeItem(SPEAKERS_KEY);
+          } catch (e) { /* nothing saved */ }
         }
         function createSpeaker(name, features) {
           if (speakers.length >= MAX_SPEAKERS) return speakers[speakers.length - 1];
@@ -6648,21 +6470,8 @@
           return speakers[0] || createSpeaker("");
         }
         function updateLiveSpeakerChip(id, confidence) {
-          var sp = getSpeaker(id);
-          if (!sp) { liveSpeakerChip.hidden = true; return; }
-          liveSpeakerChip.hidden = false;
-          liveSpeakerChip.style.setProperty("--sp-color", sp.color);
-          var conf = (typeof confidence === "number") ? confidence
-            : (lastSpeakerAssignment && lastSpeakerAssignment.speakerId === id
-                ? lastSpeakerAssignment.confidence : sp.lastConfidence);
-          liveSpeakerName.textContent = speakerLabel(sp) +
-            (typeof conf === "number"
-              ? " · " + arabicNumeral(conf) + "٪" : "");
-          liveSpeakerChip.title = typeof conf === "number"
-            ? "ثقة إن الصوت ده هو " + speakerLabel(sp) + ": " + conf + "%"
-            : speakerLabel(sp);
-          overlayState.speaker = speakerLabel(sp);
-          if (typeof syncPip === "function") syncPip();
+          /* No speaker labels anywhere any more. */
+          overlayState.speaker = "";
         }
         function setCurrentSpeaker(id, manual) {
           var sp = getSpeaker(id);
@@ -6752,82 +6561,23 @@
           return true;
         }
         function renderSpeakers() {
-          if (!speakerChips) return;
-          if (!speakers.length) ensureSpeaker();
-          speakerChips.textContent = "";
-          var hearingNow =
-            (typeof wantListening !== "undefined" && wantListening) ||
-            (typeof meetingActive !== "undefined" && meetingActive) ||
-            (typeof isRecording !== "undefined" && isRecording);
-          speakers.forEach(function (sp) {
-            var chip = document.createElement("span");
-            chip.className = "speaker-chip" +
-              (currentSpeakerId === sp.id ? " active" : "");
-            chip.style.setProperty("--sp-color", sp.color);
-            /* A readout, not a button: who speaks next is decided
-               by the voice itself, never by a mouse click. */
-            var main = document.createElement("span");
-            main.className = "speaker-chip-main";
-            var dot = document.createElement("span");
-            dot.className = "speaker-dot";
-            main.appendChild(dot);
-            main.appendChild(document.createTextNode(speakerLabel(sp)));
-            if (currentSpeakerId === sp.id && sp.count > 0) {
-              var now = document.createElement("span");
-              now.className = "speaker-now";
-              now.textContent = hearingNow ? "بيتكلم دلوقتي" : "آخر صوت";
-              main.appendChild(now);
-            }
-            if (typeof sp.lastConfidence === "number" && sp.count > 0) {
-              var conf = document.createElement("span");
-              conf.className = "speaker-conf";
-              conf.textContent = arabicNumeral(sp.lastConfidence) + "٪";
-              conf.title = "آخر ثقة إن الصوت ده هو " + speakerLabel(sp);
-              main.appendChild(conf);
-            }
-            var edit = document.createElement("button");
-            edit.type = "button";
-            edit.className = "speaker-chip-edit";
-            edit.textContent = "✎";
-            edit.setAttribute("aria-label", "سمّي " + speakerLabel(sp));
-            edit.addEventListener("click", function (e) {
-              e.preventDefault();
-              e.stopPropagation();
-              openSpeakerRename(sp.id);
-            });
-            var manage = document.createElement("button");
-            manage.type = "button";
-            manage.className = "speaker-chip-manage";
-            manage.textContent = "⚙";
-            manage.setAttribute("aria-label",
-              "ادمج أو افصل " + speakerLabel(sp));
-            manage.addEventListener("click", function () {
-              openSpeakerManage(sp.id);
-            });
-            chip.appendChild(main);
-            chip.appendChild(edit);
-            chip.appendChild(manage);
-            speakerChips.appendChild(chip);
-          });
-          refreshHistorySpeakerControls();
+          /* The speakers list is gone; this only refreshes the plain
+             conversation feed for the callers that used to redraw it. */
           renderConversationFeed();
         }
 
-        /* The live conversation, in speaking order. Every turn is
-           labelled twice, exactly as asked:
-             متحدث ١: [the English he said]
-             ترجمة متحدث ١: [the Arabic]
-             متحدث ٢: …
-           Finished turns come from the history, the turn still
-           translating and the turn being spoken right now are
-           appended live, so the dialogue never waits for a click. */
+        /* The live conversation, in speaking order: every sentence
+           with its translation under it. No speaker names — all
+           speech is translated plainly, whoever said it. Finished
+           sentences come from the history; the one still translating
+           and the one being spoken right now are appended live. */
         function renderConversationFeed() {
           if (!conversationFeed) return;
           var turns = [];
           if (typeof historyData !== "undefined") {
             historyData.slice(-30).forEach(function (entry) {
-              turns.push({ speakerId: entry.speakerId,
-                original: entry.original, translated: entry.translated,
+              turns.push({ original: entry.original,
+                translated: entry.translated,
                 from: entry.from, to: entry.to, time: entry.time,
                 live: false });
             });
@@ -6841,8 +6591,7 @@
                (liveText.indexOf(liveTurnTranslation.forText) === 0 ||
                 liveTurnTranslation.forText.indexOf(liveText) === 0))
                 ? liveTurnTranslation.text : "";
-            turns.push({ speakerId: utteranceBuffer.speakerId,
-              original: liveText, translated: liveTranslation,
+            turns.push({ original: liveText, translated: liveTranslation,
               from: utteranceBuffer.from, to: utteranceBuffer.to,
               time: null, live: true });
           }
@@ -6850,117 +6599,48 @@
           if (!turns.length) {
             var empty = document.createElement("div");
             empty.className = "conversation-empty";
-            empty.textContent = "لسه مفيش كلام. شغّل «صوت الاجتماع» أو «اسمع إنجليزي» وكل متحدث هيظهر هنا باسمه وكلامه وترجمته أول ما يتكلم.";
+            empty.textContent = "لسه مفيش كلام. شغّل «صوت الاجتماع» أو «اسمع إنجليزي» وكل الكلام هيظهر هنا وترجمته تحته أول ما يتقال.";
             conversationFeed.appendChild(empty);
             return;
           }
           turns.forEach(function (turn) {
-            var sp = getSpeaker(turn.speakerId);
-            var label = speakerLabel(sp);
             var item = document.createElement("div");
             item.className = "turn" + (turn.live ? " live" : "");
-            item.style.setProperty("--sp-color", sp ? sp.color : "#6b7f9f");
-            item.dataset.speakerLabel = label;
-            var who = document.createElement("div");
-            who.className = "turn-who";
-            var name = document.createElement("div");
-            name.className = "turn-name";
-            var dot = document.createElement("span");
-            dot.className = "speaker-dot";
-            name.appendChild(dot);
-            name.appendChild(document.createTextNode(label));
-            who.appendChild(name);
-            var said = document.createElement("div");
-            said.className = "turn-said";
-            said.textContent = turn.live ? "بيتكلم دلوقتي…" : "قال:";
-            who.appendChild(said);
-            if (turn.time) {
-              var time = document.createElement("div");
-              time.className = "turn-time";
-              time.textContent = turn.time.toLocaleTimeString("ar-EG",
-                { hour: "numeric", minute: "2-digit" });
-              who.appendChild(time);
+            if (turn.live) {
+              var live = document.createElement("div");
+              live.className = "turn-live";
+              live.textContent = "بيتقال دلوقتي…";
+              item.appendChild(live);
             }
-            var body = document.createElement("div");
-            body.className = "turn-body";
             var orig = document.createElement("div");
             orig.className = "turn-original";
             orig.setAttribute("dir", turn.from === "ar" ? "rtl" : "ltr");
             orig.setAttribute("lang", turn.from || "en");
-            var origLabel = document.createElement("span");
-            origLabel.className = "turn-line-label";
-            origLabel.setAttribute("dir", "rtl");
-            origLabel.textContent = label + ": ";
-            orig.appendChild(origLabel);
-            orig.appendChild(document.createTextNode(turn.original));
-            body.appendChild(orig);
+            orig.textContent = turn.original;
+            item.appendChild(orig);
             var trans = document.createElement("div");
             trans.className = "turn-translation" +
               (turn.translated ? "" : " waiting");
             trans.setAttribute("dir", turn.to === "en" ? "ltr" : "rtl");
             trans.setAttribute("lang", turn.to || "ar");
-            var transLabel = document.createElement("span");
-            transLabel.className = "turn-line-label";
-            transLabel.setAttribute("dir", "rtl");
-            transLabel.textContent = "ترجمة " + label + ": ";
-            trans.appendChild(transLabel);
-            trans.appendChild(document.createTextNode(
-              turn.translated || "بيترجم…"));
-            body.appendChild(trans);
-            item.appendChild(who);
-            item.appendChild(body);
+            trans.textContent = turn.translated || "بيترجم…";
+            item.appendChild(trans);
+            if (turn.time) {
+              var time = document.createElement("div");
+              time.className = "turn-time";
+              time.textContent = turn.time.toLocaleTimeString("ar-EG",
+                { hour: "numeric", minute: "2-digit" });
+              item.appendChild(time);
+            }
             conversationFeed.appendChild(item);
           });
           if (conversationFeedPinned)
             conversationFeed.scrollTop = conversationFeed.scrollHeight;
         }
         function refreshHistorySpeakerControls() {
-          if (typeof historyData === "undefined") return;
-          historyData.forEach(function (entry) {
-            if (entry.speakerChip) {
-              var sp = getSpeaker(entry.speakerId);
-              if (sp) {
-                entry.speakerChip.style.setProperty("--sp-color", sp.color);
-                entry.speakerChipName.textContent = speakerLabel(sp) +
-                  (typeof entry.speakerConfidence === "number"
-                    ? " · " + arabicNumeral(entry.speakerConfidence) + "٪" : "");
-                entry.speakerChip.title =
-                  typeof entry.speakerConfidence === "number"
-                    ? "ثقة نسبة الجملة لـ" + speakerLabel(sp) + ": " +
-                      entry.speakerConfidence + "%"
-                    : speakerLabel(sp);
-              } else {
-                /* Deleted / unassigned: never keep showing the old
-                   deleted name on the utterance. */
-                entry.speakerChip.style.setProperty("--sp-color", "#6b7f9f");
-                entry.speakerChipName.textContent = "متحدث";
-                entry.speakerChip.title = "الجملة دي من غير متحدث — اختر متحدث من القائمة لو عايز تنسبها لحد";
-              }
-            }
-            if (entry.speakerSelect) {
-              var value = getSpeaker(entry.speakerId) ? entry.speakerId : "";
-              entry.speakerSelect.textContent = "";
-              var noneOpt = document.createElement("option");
-              noneOpt.value = "";
-              noneOpt.textContent = "من غير متحدث";
-              entry.speakerSelect.appendChild(noneOpt);
-              speakers.forEach(function (sp2) {
-                var opt = document.createElement("option");
-                opt.value = sp2.id;
-                opt.textContent = speakerLabel(sp2);
-                entry.speakerSelect.appendChild(opt);
-              });
-              if (speakers.length < MAX_SPEAKERS) {
-                var newOpt = document.createElement("option");
-                newOpt.value = "__new__";
-                newOpt.textContent = "+ متحدث جديد";
-                entry.speakerSelect.appendChild(newOpt);
-              }
-              entry.speakerSelect.value = value;
-            }
-          });
+          /* No speaker controls on history items any more. */
         }
-        speakerRename.addEventListener("submit", function (e) {
+        if (speakerRename) speakerRename.addEventListener("submit", function (e) {
           e.preventDefault();
           e.stopPropagation();
           var sp = getSpeaker(renamingSpeakerId);
@@ -6972,7 +6652,7 @@
           updateLiveSpeakerChip(currentSpeakerId);
           toast(sp.name ? ("بقى اسمه " + sp.name) : "رجع لاسم " + speakerLabel(sp));
         });
-        $("btnSpeakerRenameCancel").addEventListener("click", function (e) {
+        if ($("btnSpeakerRenameCancel")) $("btnSpeakerRenameCancel").addEventListener("click", function (e) {
           /* Cancel means cancel: close once, keep the old name,
              and do not let the click bubble anywhere that could
              reopen the editor. */
@@ -6980,7 +6660,7 @@
           e.stopPropagation();
           closeSpeakerRename();
         });
-        $("btnSpeakerDelete").addEventListener("click", function (e) {
+        if ($("btnSpeakerDelete")) $("btnSpeakerDelete").addEventListener("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
           var sp = getSpeaker(renamingSpeakerId);
@@ -6994,7 +6674,7 @@
           }
           deleteSpeaker(sp.id);
         });
-        speakerRename.addEventListener("keydown", function (e) {
+        if (speakerRename) speakerRename.addEventListener("keydown", function (e) {
           if (e.key === "Escape") {
             e.preventDefault();
             e.stopPropagation();
@@ -7200,14 +6880,14 @@
             " — وصوته هيتعرّف عليه كدا بعد كدا");
           return target;
         }
-        $("btnSpeakerMerge").addEventListener("click", function () {
+        if ($("btnSpeakerMerge")) $("btnSpeakerMerge").addEventListener("click", function () {
           if (managingSpeakerId)
             mergeSpeakers(managingSpeakerId, $("speakerMergeTarget").value);
         });
-        $("btnSpeakerSplit").addEventListener("click", function () {
+        if ($("btnSpeakerSplit")) $("btnSpeakerSplit").addEventListener("click", function () {
           if (managingSpeakerId) splitSpeaker(managingSpeakerId);
         });
-        $("btnSpeakerManageClose").addEventListener("click", closeSpeakerManage);
+        if ($("btnSpeakerManageClose")) $("btnSpeakerManageClose").addEventListener("click", closeSpeakerManage);
 
         /* Voice features: mean pitch, pitch spread, spectral shape
            (mel-band energies), brightness and zero-crossing rate,
@@ -7372,70 +7052,11 @@
             isNew: false, ambiguous: true };
         }
         function assignSpeakerForSegment(features, source) {
-          var chosen = null, confidence = null;
-          var previousSpeakerId = currentSpeakerId;
-          var isNewSpeaker = false;
-          var heardVoice = !!(features && validVoiceVector(features));
-          if (manualNextSpeakerId && getSpeaker(manualNextSpeakerId)) {
-            /* The user named who speaks next: that confirmation
-               anchors this voice to that name for good. */
-            chosen = getSpeaker(manualNextSpeakerId);
-            manualNextSpeakerId = null;
-            confidence = 100;
-            if (features) learnSpeakerVoice(chosen, features, true);
-            chosen.lastConfidence = 100;
-          } else if (features && validVoiceVector(features)) {
-            var result = assignSpeakerByVoice(features);
-            chosen = result.speaker;
-            confidence = result.confidence;
-            isNewSpeaker = !!result.isNew;
-          }
-          if (!chosen) {
-            /* No voice to match (typed text, or recognition with
-               no audio tap): keep the current speaker. Never guess
-               a turn change from a pause — that is exactly how
-               names used to swap between people. */
-            ensureSpeaker();
-            chosen = getSpeaker(currentSpeakerId) ||
-              getSpeaker(lastSpeakerId) || speakers[0];
-            confidence = null;
-          }
-          currentSpeakerId = chosen.id;
-          lastSpeakerId = chosen.id;
-          lastSpeakerAssignment = { speakerId: chosen.id,
-            confidence: confidence,
-            features: features && validVoiceVector(features)
-              ? features.slice() : null,
-            source: source || "", at: Date.now() };
-          saveSpeakers();
-          updateLiveSpeakerChip(chosen.id, confidence);
-          /* Say what the automation just did, so he can see the
-             turn was detected from the voice, not from a click. */
-          if (speakerAutoState &&
-              (source === "mic" || source === "meeting" ||
-               source === "record")) {
-            if (!heardVoice) {
-              speakerAutoState.className = "speaker-auto-state warn";
-              speakerAutoState.textContent =
-                "مش واصلني صوت أميّز بيه المتحدث في اللحظة دي، فالجملة دي اتنسبت لـ" +
-                speakerLabel(chosen) +
-                ". «صوت الاجتماع» من التبويب هو الأدق لتمييز الأصوات.";
-            } else if (isNewSpeaker) {
-              speakerAutoState.className = "speaker-auto-state";
-              speakerAutoState.textContent =
-                "اتعرف على صوت جديد لوحده: " + speakerLabel(chosen) +
-                " — اتكتب في المحادثة باسمه من غير ما تدوس حاجة.";
-            } else if (previousSpeakerId &&
-                       previousSpeakerId !== chosen.id) {
-              speakerAutoState.className = "speaker-auto-state";
-              speakerAutoState.textContent =
-                "الصوت اتغير: اللي بيتكلم دلوقتي " +
-                speakerLabel(chosen) +
-                " — المحادثة كملت باسمه لوحدها.";
-            }
-          }
-          renderSpeakers();
-          return chosen.id;
+          /* Speakers removed: speech is never split or labelled by
+             voice. Every segment just joins the current utterance
+             and is translated plainly. */
+          lastSpeakerAssignment = null;
+          return null;
         }
 
         /* Parallel mic tap for voice features while Chrome's
@@ -7446,6 +7067,7 @@
         var speakerAnalyser = null, speakerMicTimer = null;
         var speakerMicFrames = [], speakerMicRate = 48000;
         function startSpeakerMicCapture() {
+          return; /* speakers removed: no parallel voice tap needed */
           if (speakerMicStream || !navigator.mediaDevices ||
               !navigator.mediaDevices.getUserMedia) return;
           navigator.mediaDevices.getUserMedia({
@@ -12039,7 +11661,7 @@
             var en = englishSide(item).trim();
             var both = en + " " + ar;
             var isQuickPhrase = PHRASES.some(function (p) { return p[0] === item.original; });
-            var speakerTag = "[" + speakerLabel(getSpeaker(item.speakerId)) + "] ";
+            var speakerTag = "";
             if (ar && !seen[ar]) { seen[ar] = true; points.push(speakerTag + ar); }
             if (!isQuickPhrase &&
                 (/\b(decided|decision|agreed|agreement|approved|confirmed|we will|we'll|let's go with|final deadline)\b/i.test(en) ||
@@ -12068,12 +11690,6 @@
             hour: "numeric", minute: "2-digit"
           }));
           lines.push("عدد الجمل اللي اتترجمت في السجل: " + historyData.length);
-          var speakerNames = speakers.filter(function (sp) {
-            return historyData.some(function (item) { return item.speakerId === sp.id; });
-          }).map(function (sp) { return speakerLabel(sp); });
-          if (speakerNames.length) {
-            lines.push("المتحدثون (فصل تقريبي): " + speakerNames.join("، "));
-          }
           lines.push("");
           lines.push("إيه اللي اتقال:");
           points.slice(0, 14).forEach(function (p) { lines.push("• " + p); });
