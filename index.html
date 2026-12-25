@@ -1939,7 +1939,7 @@
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
           <div class="official-docs-box" id="officialDocsBox">
             <h4>شرح الأدوات من مواقعها الرسمية</h4>
-            <p>لو أداة من أدوات مشروعك أو مجالك <b>ملهاش ملف شرح عندك</b> — زي Ansible وGrafana — الصفحة <b>بتحمّل شرحها من موقعها الرسمي لوحدها</b> وبتحفظه على جهازك، والسؤال العام عنها زي <b dir="ltr">What is Ansible?</b> بيرد <b>من التوثيق الرسمي</b> ومكتوب مصدره ولينكه تحت الرد. ملفك انت لو موجود بييجي الأول. ولو موقع رسمي مانع التحميل المباشر من المتصفح، الرد العام بيبقى من المعرفة العامة المدمجة ومكتوب كدا بصراحة في المصدر، مع لينك الموقع الرسمي هنا تفتحه بنفسك.</p>
+            <p>لو أداة من أدوات مشروعك أو مجالك <b>ملهاش ملف شرح عندك</b> — زي Ansible وGrafana — الصفحة <b>بتحمّل شرحها من موقعها الرسمي لوحدها</b> وبتحفظه على جهازك، والسؤال العام عنها زي <b dir="ltr">What is Ansible?</b> بيرد <b>من التوثيق الرسمي</b> ومكتوب مصدره ولينكه تحت الرد. ملفك انت لو موجود بييجي الأول. والأدوات الأساسية دي بتتجهز دايماً حتى لو مش في مشروعك المركّز عليه: <b>Jenkins وLinux وBash scripting وPython وDocker وKubernetes وAnsible وTerraform وAWS وPrometheus وGrafana وGitHub Actions وArgo CD وAlertmanager وGit وHelm وNginx</b> — حالة كل واحدة فيهم باينة في القائمة اللي تحت. ومش التعريف بس: أي سؤال عام عن <b>جزء أو تفصيلة</b> في أداة — زي playbook أو idempotency في Ansible، أو Pod وService في Kubernetes، أو dashboard وalerting في Grafana، أو الفرق بين image وcontainer في Docker — بيتدوّر عليه في التوثيق الرسمي المحمّل، ولو مش موجود فيه بتتحمّل صفحة التوثيق الرسمية الخاصة بالتفصيلة دي ويترد منها بمصدرها. ولو موقع رسمي مانع التحميل المباشر من المتصفح، الرد العام بيبقى من المعرفة العامة المدمجة ومكتوب كدا بصراحة في المصدر، مع لينك الموقع الرسمي هنا تفتحه بنفسك.</p>
             <button type="button" class="action-btn" id="btnOfficialDocs">حمّل / حدّث شرح الأدوات من مواقعها الرسمية</button>
             <p class="kb-state" id="officialDocsState" role="status" aria-live="polite"></p>
             <div class="official-docs-list" id="officialDocsList" aria-label="حالة شرح كل أداة من موقعها الرسمي"></div>
@@ -2573,6 +2573,12 @@
           "أنسابل": "Ansible", "انسابل": "Ansible",
           "بروميثيوس": "Prometheus", "جرافانا": "Grafana",
           "كوبرنيتس": "Kubernetes", "دوكر": "Docker",
+          "أرجو سي دي": "Argo CD", "ارجو سي دي": "Argo CD",
+          "جيت هب أكشنز": "GitHub Actions",
+          "جيت هب اكشنز": "GitHub Actions",
+          "جينكنز": "Jenkins", "هيلم": "Helm",
+          "إنجن إكس": "Nginx", "انجن اكس": "Nginx",
+          "بايثون": "Python", "باش": "Bash",
           "لينكس": "Linux", "جيت هب": "GitHub"
         };
         function projectUsesTool(project, tool) {
@@ -2874,8 +2880,9 @@
             url: "https://kubernetes.io/docs/concepts/overview/",
             fetchUrls: ["https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/_index.md"] },
           "Docker": { site: "docs.docker.com",
-            url: "https://docs.docker.com/get-started/docker-overview/",
-            fetchUrls: ["https://docs.docker.com/get-started/docker-overview/"] },
+            url: "https://docs.docker.com/engine/",
+            fetchUrls: ["https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/_index.md",
+                        "https://docs.docker.com/engine/"] },
           "GitHub Actions": { site: "docs.github.com",
             url: "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
             fetchUrls: ["https://raw.githubusercontent.com/github/docs/main/content/actions/get-started/understand-github-actions.md"] },
@@ -2902,7 +2909,8 @@
             fetchUrls: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"] },
           "Helm": { site: "helm.sh/docs",
             url: "https://helm.sh/docs/intro/quickstart/",
-            fetchUrls: ["https://raw.githubusercontent.com/helm/helm/main/README.md"] },
+            fetchUrls: ["https://raw.githubusercontent.com/helm/helm-www/main/docs/intro/introduction.md",
+                        "https://raw.githubusercontent.com/helm/helm/main/README.md"] },
           "Argo CD": { site: "argo-cd.readthedocs.io",
             url: "https://argo-cd.readthedocs.io/en/stable/",
             fetchUrls: ["https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/index.md"] },
@@ -2917,13 +2925,24 @@
             fetchUrls: ["https://raw.githubusercontent.com/torvalds/linux/master/README"] },
           "Jenkins": { site: "jenkins.io/doc",
             url: "https://www.jenkins.io/doc/",
-            fetchUrls: ["https://www.jenkins.io/doc/"] },
+            fetchUrls: ["https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/index.adoc",
+                        "https://www.jenkins.io/doc/"] },
           "GitLab": { site: "docs.gitlab.com",
             url: "https://docs.gitlab.com/",
             fetchUrls: ["https://docs.gitlab.com/"] },
           "Nginx": { site: "nginx.org/en/docs",
             url: "https://nginx.org/en/docs/",
-            fetchUrls: ["https://nginx.org/en/docs/"] }
+            fetchUrls: ["https://raw.githubusercontent.com/nginx/nginx/master/README.md",
+                        "https://nginx.org/en/docs/"] },
+          "Python": { site: "docs.python.org",
+            url: "https://docs.python.org/3/tutorial/",
+            fetchUrls: ["https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/appetite.rst"] },
+          /* The GNU Bash manual blocks direct browser downloads,
+             so this one honestly falls back to the built-in
+             general knowledge with the official link shown. */
+          "Bash": { site: "gnu.org/software/bash/manual",
+            url: "https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html",
+            fetchUrls: ["https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html"] }
         };
         var OFFICIAL_DOCS_KEY = "liveTranslatorOfficialDocs.v1";
         var officialDocsCache = {};
@@ -2934,6 +2953,18 @@
             window.localStorage.getItem(OFFICIAL_DOCS_KEY) || "{}");
           if (storedOfficial && typeof storedOfficial === "object")
             officialDocsCache = storedOfficial;
+          /* Older copies could cache a Docker page that no longer
+             loads directly and a GitHub Actions page missing its
+             official definition sentence; drop just those two so
+             they re-download from the official source. */
+          if (officialDocsCache["Docker"] &&
+              /get-started\/docker-overview/.test(
+                officialDocsCache["Docker"].url || ""))
+            delete officialDocsCache["Docker"];
+          if (officialDocsCache["GitHub Actions"] &&
+              !/continuous integration and continuous delivery/.test(
+                officialDocsCache["GitHub Actions"].text || ""))
+            delete officialDocsCache["GitHub Actions"];
         } catch (e) { officialDocsCache = {}; }
         function officialDocInfo(tool) {
           if (!tool) return null;
@@ -2999,6 +3030,13 @@
             }
           }
           text = text
+            /* The official GitHub Actions definition lives in a
+               reusable snippet the raw page only references; put
+               that exact official sentence back in its place. */
+            .replace(/\{%\s*data reusables\.actions\.about-actions\s*%\}/g,
+              "GitHub Actions is a continuous integration and " +
+              "continuous delivery (CI/CD) platform that allows you " +
+              "to automate your build, test, and deployment pipeline.")
             .replace(/\{%\s*data variables\.product\.prodname_actions\s*%\}/g,
               "GitHub Actions")
             .replace(/\{%\s*data variables\.product\.prodname_dotcom\s*%\}/g,
@@ -3010,6 +3048,9 @@
           if (fm) {
             var desc = fm[1].match(/^(?:description|intro):\s*>?\s*\n?((?:[ \t]+.+\n?)+|.+)/m);
             if (desc) lead = desc[1].replace(/\s+/g, " ").trim();
+            /* A lead without a full stop would merge into the
+               first body sentence and poison both. */
+            if (lead && !/[.!?]$/.test(lead)) lead += ".";
             text = text.slice(fm[0].length);
           }
           text = text
@@ -3019,6 +3060,9 @@
             .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
             .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
             .replace(/\{%[\s\S]*?%\}/g, " ")
+            /* Kubernetes glossary shortcodes carry the noun the
+               sentence is about; keep that word, drop the rest. */
+            .replace(/\{\{<\s*glossary_tooltip\s+text="([^"]+)"[^>]*>\}\}/g, "$1")
             .replace(/\{\{[\s\S]*?\}\}/g, " ")
             .replace(/<[^>]+>/g, " ")
             .replace(/^\s*\.\.\s+[a-z_-]+::.*$/gim, " ")
@@ -3027,7 +3071,18 @@
             .replace(/`([^`]+)`/g, "$1")
             .replace(/\*\*([^*]+)\*\*/g, "$1")
             .replace(/\*([^*\n]+)\*/g, "$1")
-            .replace(/^#{1,6}\s+.*$/gm, " ")
+            /* Underscore emphasis (_Pods_), escaped punctuation
+               (\(Amazon EC2\)), AsciiDoc and reStructuredText
+               markup from the official docs sources. */
+            .replace(/(^|\s)_([^_\n]+)_(\s|[.,;:!?]|$)/g, "$1$2$3")
+            .replace(/\\([().])/g, "$1")
+            .replace(/^=+[ \t]+.*$/gm, " ")
+            .replace(/\blink:[^\[]*\[([^\]]*)\]/g, "$1")
+            .replace(/^(ifdef|ifndef|endif)::.*$/gm, " ")
+            .replace(/^\[\[[^\]]*\]\]\s*$/gm, " ")
+            .replace(/^image::.*$/gm, " ")
+            .replace(/:[a-z_-]+:`([^`<]+)(?:<[^>]*>)?`/gi, "$1")
+            .replace(/^#{1,6}[ \t]+.*$/gm, " ")
             .replace(/^\s*\.\.\s+_[^:\n]+:\s*$/gm, " ")
             .replace(/^[=*\-~^#"]{3,}\s*$/gm, " ")
             .replace(/^\s*[-*+]\s+[^.\n]{0,80}:\s*$/gm, " ")
@@ -3053,7 +3108,8 @@
             if (s.length < 35 || s.length > 320) return;
             if (/[\u0600-\u06FF]/.test(s)) return;
             if (/https?:|www\.|[{}<>|\\*]|^\W|^[a-z]/.test(s)) return;
-            if (/\b(click|see the|learn more|read more|documentation|install|download|sign up|get started|following (steps|example)|for example,? (run|use|create)|AUTOTITLE)\b/i.test(s)) return;
+            if (/\b(click|see the|learn more|read more|documentation|install|download|sign up|get started|following (steps|example)|for example,? (run|use|create)|AUTOTITLE|mailing list|roadmap|support mode)\b/i.test(s)) return;
+            if (/--|why you use it|\blicen[cs]e[ds]?\b|installed software/i.test(s)) return;
             if (/:\s/.test(s)) return;
             if (/\bAPI\b|\bversion \d|example of usage/i.test(s)) return;
             if (/--\w|\$\s|^(learn|see|note|important)\b/i.test(s)) return;
@@ -3069,6 +3125,16 @@
               toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
               ")\\s+\\1\\b", "i");
             s = s.replace(dupRe, "$1");
+            /* A heading merged into the definition ("Linux
+               kernel The Linux kernel is...") is cut back to
+               the repeated tool name where the sentence starts. */
+            var headingDup = new RegExp("^" +
+              toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "(\\s+\\w+){1,3}?\\s+(" +
+              toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "\\b.*)$", "i");
+            var headingMatch = s.match(headingDup);
+            if (headingMatch) s = headingMatch[2];
             var lower = s.toLowerCase();
             var mentions = lower.indexOf(toolLower) >= 0 ||
               (tool === "Linux" && /linux kernel/.test(lower)) ||
@@ -3118,6 +3184,340 @@
           picked.sort(function (a, b) { return a.idx - b.idx; });
           return picked.map(function (x) { return x.sentence; });
         }
+        /* Official documentation pages for the DETAILS of
+           each core tool, not only its definition. A general
+           question naming a detail (playbook, Pod, dashboard,
+           image vs container, state, chart, branch...) is
+           answered from that tool's official page for the
+           detail: searched in the cached official text first,
+           then that page is downloaded and cached. Pages
+           whose site blocks direct browser downloads (AWS,
+           Bash, Nginx detail pages) fall back honestly to
+           the built-in general knowledge with the official
+           link named in the source line. */
+        var OFFICIAL_TOOL_TOPICS = {
+          "Ansible": [
+            ["playbook", "playbook,playbooks,desired state", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst"],
+            ["idempotency", "idempotency,idempotent,final state,desired state", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html#idempotency", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/getting_started/introduction.rst"]],
+            ["inventory", "inventory,hosts file,host file", "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/inventory_guide/intro_inventory.rst"],
+            ["role", "role,roles", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_reuse_roles.rst"],
+            ["variable", "variable,variables", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_variables.rst"],
+            ["handler", "handler,handlers,notify", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_handlers.rst"],
+            ["module", "module,modules", "https://docs.ansible.com/ansible/latest/module_plugin_guide/modules_intro.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/module_plugin_guide/modules_intro.rst"],
+            ["vault", "vault,encrypt,encryption,secrets", "https://docs.ansible.com/ansible/latest/vault_guide/index.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/vault_guide/vault.rst", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/vault_guide/index.rst"]],
+            ["facts", "facts,gather_facts,gather facts", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_vars_facts.rst"],
+            ["loop", "loop,loops,looping", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_loops.rst"],
+            ["conditional", "conditional,conditionals,when condition", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_conditionals.rst"],
+            ["template", "template,templates,jinja,jinja2", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_templating.rst"],
+            ["ad hoc", "ad hoc,adhoc,ad-hoc", "https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/command_guide/intro_adhoc.rst"],
+            ["collection", "collection,collections,galaxy", "https://docs.ansible.com/ansible/latest/collections_guide/index.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/collections_guide/index.rst"]
+          ],
+          "Prometheus": [
+            ["promql", "promql,query language,query,querying,rate", "https://prometheus.io/docs/prometheus/latest/querying/basics/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/querying/basics.md"],
+            ["metric types", "counter,gauge,histogram,summary,metric type,metric types", "https://prometheus.io/docs/concepts/metric_types/", "https://raw.githubusercontent.com/prometheus/docs/main/docs/concepts/metric_types.md"],
+            ["alerting rules", "alerting rule,alerting rules,alert rule,alert rules", "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/configuration/alerting_rules.md"],
+            ["recording rules", "recording rule,recording rules", "https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/configuration/recording_rules.md"],
+            ["exporter", "exporter,exporters,node exporter,scrape,scraping", "https://prometheus.io/docs/instrumenting/exporters/", ["https://raw.githubusercontent.com/prometheus/docs/main/docs/instrumenting/exporters.md", "https://raw.githubusercontent.com/prometheus/docs/main/docs/guides/node-exporter.md"]],
+            ["configuration", "scrape_config,configuration file,prometheus.yml,config file", "https://prometheus.io/docs/prometheus/latest/configuration/configuration/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/configuration/configuration.md"],
+            ["storage", "storage,tsdb,retention,time series database", "https://prometheus.io/docs/prometheus/latest/storage/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/storage.md"],
+            ["data model", "label,labels,time series,data model,metric name", "https://prometheus.io/docs/concepts/data_model/", "https://raw.githubusercontent.com/prometheus/docs/main/docs/concepts/data_model.md"],
+            ["pushgateway", "pushgateway,pushing metrics,push metrics", "https://prometheus.io/docs/instrumenting/pushing/", "https://raw.githubusercontent.com/prometheus/docs/main/docs/instrumenting/pushing.md"],
+            ["histogram", "histogram,bucket,buckets,quantile", "https://prometheus.io/docs/practices/histograms/", "https://raw.githubusercontent.com/prometheus/docs/main/docs/practices/histograms.md"]
+          ],
+          "Grafana": [
+            ["dashboard", "dashboard,dashboards,panel,panels,visualization,visualizations", "https://grafana.com/docs/grafana/latest/dashboards/", ["https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/fundamentals/dashboards-overview/index.md", "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/visualizations/dashboards/_index.md"]],
+            ["alerting", "alerting,alert,alerts,alert rule,alert rules,contact point,notification,notifications", "https://grafana.com/docs/grafana/latest/alerting/", ["https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/alerting/fundamentals/_index.md", "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/alerting/fundamentals/alert-rules/_index.md"]],
+            ["data source", "data source,data sources,datasource,datasources", "https://grafana.com/docs/grafana/latest/datasources/", "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/datasources/_index.md"],
+            ["variable", "variable,variables,template variable,templating", "https://grafana.com/docs/grafana/latest/dashboards/variables/", "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/visualizations/dashboards/variables/_index.md"],
+            ["provisioning", "provisioning,provision,provisioned", "https://grafana.com/docs/grafana/latest/administration/provisioning/", "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/as-code/git-sync/provisioned-dashboards.md"],
+            ["explore", "explore,exploring", "https://grafana.com/docs/grafana/latest/explore/", "https://grafana.com/docs/grafana/latest/explore/"]
+          ],
+          "Kubernetes": [
+            ["pod", "pod,pods", "https://kubernetes.io/docs/concepts/workloads/pods/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md"],
+            ["service", "service,services,clusterip,nodeport,loadbalancer service", "https://kubernetes.io/docs/concepts/services-networking/service/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/services-networking/service.md"],
+            ["deployment", "deployment,deployments,rolling update,rollout", "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/deployment.md"],
+            ["configmap", "configmap,configmaps,config map", "https://kubernetes.io/docs/concepts/configuration/configmap/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/configmap.md"],
+            ["secret", "secret,secrets", "https://kubernetes.io/docs/concepts/configuration/secret/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/secret.md"],
+            ["persistent volume", "persistent volume,persistentvolume,persistent volume claim,pvc,storage class,storageclass,volume", "https://kubernetes.io/docs/concepts/storage/persistent-volumes/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/storage/persistent-volumes.md"],
+            ["ingress", "ingress,ingress controller", "https://kubernetes.io/docs/concepts/services-networking/ingress/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/services-networking/ingress.md"],
+            ["namespace", "namespace,namespaces", "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/namespaces.md"],
+            ["node", "node,nodes,worker node,control plane", "https://kubernetes.io/docs/concepts/architecture/nodes/", ["https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/architecture/nodes.md", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/components.md"]],
+            ["replicaset", "replicaset,replica set,replicas", "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/replicaset.md"],
+            ["statefulset", "statefulset,stateful set", "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/statefulset.md"],
+            ["daemonset", "daemonset,daemon set", "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/daemonset.md"],
+            ["job", "job,jobs,cronjob,cron job", "https://kubernetes.io/docs/concepts/workloads/controllers/job/", ["https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/job.md", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/cron-jobs.md"]],
+            ["resources", "resource requests,resource limits,cpu limit,memory limit,requests and limits", "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/manage-resources-containers.md"],
+            ["label", "label,labels,selector,selectors", "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/working-with-objects/labels.md"],
+            ["dns", "dns,service discovery", "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/services-networking/dns-pod-service.md"],
+            ["scheduling", "scheduler,scheduling,schedule pods", "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/scheduling-eviction/assign-pod-node.md"]
+          ],
+          "Docker": [
+            ["image and container", "image,images,container,containers,dockerfile,layer,layers", "https://docs.docker.com/build/concepts/dockerfile/", ["https://raw.githubusercontent.com/docker/docs/main/content/manuals/build/concepts/dockerfile.md", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/desktop/use-desktop/images.md"]],
+            ["compose", "compose,docker compose", "https://docs.docker.com/compose/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/compose/_index.md"],
+            ["volume", "volume,volumes,bind mount,bind mounts", "https://docs.docker.com/engine/storage/volumes/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/storage/volumes.md"],
+            ["network", "network,networks,bridge network,host network,overlay network", "https://docs.docker.com/engine/network/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/network/_index.md"],
+            ["build", "multi-stage,multi stage,build cache,buildkit,buildx,build context", "https://docs.docker.com/build/building/multi-stage/", ["https://raw.githubusercontent.com/docker/docs/main/content/manuals/build/building/multi-stage.md", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/build/concepts/overview.md"]],
+            ["swarm", "swarm,docker swarm", "https://docs.docker.com/engine/swarm/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/swarm/_index.md"],
+            ["registry", "registry,docker hub,pull an image,push an image,image library", "https://docs.docker.com/docker-hub/image-library/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/docker-hub/image-library/_index.md"],
+            ["security", "security,rootless,daemon security", "https://docs.docker.com/engine/security/", "https://raw.githubusercontent.com/docker/docs/main/content/manuals/engine/security/_index.md"]
+          ],
+          "GitHub Actions": [
+            ["workflow", "workflow,workflows,trigger,triggers,event,events", "https://docs.github.com/en/actions/get-started/understand-github-actions", ["https://raw.githubusercontent.com/github/docs/main/content/actions/concepts/workflows-and-actions/workflows.md", "https://raw.githubusercontent.com/github/docs/main/content/actions/get-started/understand-github-actions.md"]],
+            ["job and runner", "job,jobs,step,steps,runner,runners,github-hosted runner,self-hosted runner", "https://docs.github.com/en/actions/get-started/understand-github-actions", ["https://raw.githubusercontent.com/github/docs/main/content/actions/reference/runners/github-hosted-runners.md", "https://raw.githubusercontent.com/github/docs/main/content/actions/get-started/understand-github-actions.md"]],
+            ["secret", "secret,secrets,environment secret", "https://docs.github.com/en/actions/concepts/security/secrets", "https://raw.githubusercontent.com/github/docs/main/content/actions/concepts/security/secrets.md"],
+            ["matrix", "matrix,matrix strategy", "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations", "https://raw.githubusercontent.com/github/docs/main/content/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations.md"],
+            ["reusable workflow", "reusable workflow,reusable workflows", "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows", "https://raw.githubusercontent.com/github/docs/main/content/actions/how-tos/reuse-automations/reuse-workflows.md"],
+            ["syntax", "yaml syntax,workflow syntax,syntax", "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax", "https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/workflow-syntax.md"],
+            ["artifact", "artifact,artifacts,upload artifact,cache,actions cache", "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax", "https://raw.githubusercontent.com/github/docs/main/content/actions/reference/workflows-and-actions/workflow-syntax.md"]
+          ],
+          "Argo CD": [
+            ["sync", "sync,syncing,auto-sync,automated sync,self heal,self-heal,prune,out of sync", "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/", ["https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/user-guide/auto_sync.md", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/user-guide/sync-options.md"]],
+            ["application", "application,applications,app of apps,application specification", "https://argo-cd.readthedocs.io/en/stable/core_concepts/", ["https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/core_concepts.md", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/operator-manual/declarative-setup.md"]],
+            ["project", "project,projects,rbac,permissions", "https://argo-cd.readthedocs.io/en/stable/user-guide/projects/", ["https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/user-guide/projects.md", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/operator-manual/rbac.md"]],
+            ["sync waves", "sync wave,sync waves,hook,hooks", "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/user-guide/sync-waves.md"],
+            ["health", "health,degraded,health status,sync status", "https://argo-cd.readthedocs.io/en/stable/faq/", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/faq.md"],
+            ["gitops", "gitops,source of truth,desired state", "https://argo-cd.readthedocs.io/en/stable/", "https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/index.md"]
+          ],
+          "Terraform": [
+            ["state", "state file,terraform state,remote state,state locking,state lock,backend,state", "https://developer.hashicorp.com/terraform/language/state", ["https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/state/index.mdx", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/backend/index.mdx"]],
+            ["module", "module,modules", "https://developer.hashicorp.com/terraform/language/modules", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/modules/index.mdx"],
+            ["variable", "variable,variables,input variable,tfvars", "https://developer.hashicorp.com/terraform/language/values/variables", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/values/variables.mdx"],
+            ["output", "output,outputs,output value", "https://developer.hashicorp.com/terraform/language/values/outputs", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/values/outputs.mdx"],
+            ["provider", "provider,providers", "https://developer.hashicorp.com/terraform/language/providers", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/providers/index.mdx"],
+            ["resource", "resource,resources,data source,data sources", "https://developer.hashicorp.com/terraform/language/resources", ["https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/resources/index.mdx", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/data-sources/index.mdx"]],
+            ["plan and apply", "terraform plan,terraform apply,plan,apply,destroy,terraform destroy", "https://developer.hashicorp.com/terraform/intro", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/intro/index.mdx"],
+            ["workspace", "workspace,workspaces", "https://developer.hashicorp.com/terraform/language/state/workspaces", "https://raw.githubusercontent.com/hashicorp/web-unified-docs/main/content/terraform/v1.14.x/docs/language/state/workspaces.mdx"]
+          ],
+          "AWS": [
+            ["ec2", "ec2,instance,instances,virtual server", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html", "https://raw.githubusercontent.com/awsdocs/amazon-ec2-user-guide/master/doc_source/concepts.md"],
+            ["vpc", "vpc,subnet,subnets,private subnet,public subnet,security group", "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html", "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"],
+            ["iam", "iam,role,roles,policy,policies,least privilege,permission,permissions", "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html", "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"],
+            ["s3", "s3,bucket,buckets,object storage", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"],
+            ["lambda", "lambda,serverless,function,functions", "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html", "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"],
+            ["rds", "rds,database,relational database", "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html", "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"],
+            ["region", "region,regions,availability zone,availability zones,az", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html", "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"],
+            ["shared responsibility", "shared responsibility,responsibility model", "https://aws.amazon.com/compliance/shared-responsibility-model/", "https://aws.amazon.com/compliance/shared-responsibility-model/"],
+            ["load balancer", "load balancer,load balancing,alb,elb,application load balancer", "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html", "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"],
+            ["auto scaling", "auto scaling,autoscaling,scaling group", "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html", "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"],
+            ["cloudwatch", "cloudwatch,monitoring,metrics,logs,alarm,alarms", "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html", "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"],
+            ["cloudtrail", "cloudtrail,audit,activity log", "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html", "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"]
+          ],
+          "Alertmanager": [
+            ["routing", "route,routing,receiver,receivers,grouping,group alerts", "https://prometheus.io/docs/alerting/latest/configuration/", "https://raw.githubusercontent.com/prometheus/alertmanager/main/docs/configuration.md"],
+            ["silence", "silence,silences,silencing,inhibition,inhibit", "https://prometheus.io/docs/alerting/latest/configuration/", "https://raw.githubusercontent.com/prometheus/alertmanager/main/docs/configuration.md"],
+            ["configuration", "configuration,config file,alertmanager.yml", "https://prometheus.io/docs/alerting/latest/configuration/", "https://raw.githubusercontent.com/prometheus/alertmanager/main/docs/configuration.md"]
+          ],
+          "Jenkins": [
+            ["pipeline", "pipeline,pipelines,declarative pipeline,scripted pipeline,stage,stages", "https://www.jenkins.io/doc/book/pipeline/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/pipeline/index.adoc"],
+            ["jenkinsfile", "jenkinsfile", "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/pipeline/jenkinsfile.adoc"],
+            ["agent", "agent,agents,node,nodes,controller,master,executor", "https://www.jenkins.io/doc/book/using/using-agents/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/using/using-agents.adoc"],
+            ["plugin", "plugin,plugins", "https://www.jenkins.io/doc/book/managing/plugins/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/managing/plugins.adoc"],
+            ["credentials", "credential,credentials,secret,secrets", "https://www.jenkins.io/doc/book/using/using-credentials/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/using/using-credentials.adoc"],
+            ["job", "job,jobs,freestyle,build,builds", "https://www.jenkins.io/doc/book/using/", "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/doc/book/using/index.adoc"]
+          ],
+          "Linux": [
+            ["kernel", "kernel,linux kernel", "https://www.kernel.org/doc/html/latest/", "https://raw.githubusercontent.com/torvalds/linux/master/README"],
+            ["process", "process,processes,scheduler,scheduling,cfs", "https://www.kernel.org/doc/html/latest/scheduler/sched-design-CFS.html", "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/scheduler/sched-design-CFS.rst"],
+            ["filesystem", "filesystem,file system,vfs,inode", "https://www.kernel.org/doc/html/latest/filesystems/vfs.html", "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/vfs.rst"],
+            ["systemd", "systemd,service,services,unit,units,systemctl", "https://systemd.io/", "https://raw.githubusercontent.com/systemd/systemd/main/README"],
+            ["permissions", "permission,permissions,chmod,chown,file permissions", "https://man7.org/linux/man-pages/man1/chmod.1.html", "https://man7.org/linux/man-pages/man1/chmod.1.html"]
+          ],
+          "Bash": [
+            ["variable", "variable,variables,environment variable", "https://www.gnu.org/software/bash/manual/html_node/Shell-Variables.html", "https://www.gnu.org/software/bash/manual/html_node/Shell-Variables.html"],
+            ["loop", "loop,loops,for loop,while loop,until loop", "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html", "https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html"],
+            ["function", "function,functions", "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html", "https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html"],
+            ["exit status", "exit status,exit code,return code", "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html", "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"],
+            ["conditional", "conditional,conditionals,if statement,case statement,test command", "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html", "https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html"],
+            ["redirection", "redirection,redirect,pipe,pipes,pipeline,stdout,stderr", "https://www.gnu.org/software/bash/manual/html_node/Redirections.html", "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"]
+          ],
+          "Python": [
+            ["function", "function,functions,def,argument,arguments,return value", "https://docs.python.org/3/tutorial/controlflow.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/controlflow.rst"],
+            ["data structures", "list,lists,dictionary,dictionaries,tuple,tuples,set,sets,data structure", "https://docs.python.org/3/tutorial/datastructures.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/datastructures.rst"],
+            ["module", "module,modules,import,package,packages", "https://docs.python.org/3/tutorial/modules.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/modules.rst"],
+            ["class", "class,classes,object,objects,oop,inheritance", "https://docs.python.org/3/tutorial/classes.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/classes.rst"],
+            ["exception", "exception,exceptions,try,except,error handling", "https://docs.python.org/3/tutorial/errors.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/tutorial/errors.rst"],
+            ["virtual environment", "virtual environment,venv,pip,virtualenv", "https://docs.python.org/3/library/venv.html", "https://raw.githubusercontent.com/python/cpython/main/Doc/library/venv.rst"]
+          ],
+          "Git": [
+            ["branch", "branch,branches,branching,checkout,switch branch", "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell", "https://raw.githubusercontent.com/progit/progit2/main/book/03-git-branching/sections/nutshell.asc"],
+            ["merge", "merge,merging,merge conflict,conflict", "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging", "https://raw.githubusercontent.com/progit/progit2/main/book/03-git-branching/sections/basic-branching-and-merging.asc"],
+            ["rebase", "rebase,rebasing", "https://git-scm.com/book/en/v2/Git-Branching-Rebasing", "https://raw.githubusercontent.com/progit/progit2/main/book/03-git-branching/sections/rebasing.asc"],
+            ["stash", "stash,stashing", "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning", "https://raw.githubusercontent.com/progit/progit2/main/book/07-git-tools/sections/stashing-cleaning.asc"],
+            ["commit", "commit,commits,staging,staging area,add,repository,repo", "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository", "https://raw.githubusercontent.com/progit/progit2/main/book/02-git-basics/sections/recording-changes.asc"],
+            ["remote", "remote,remotes,push,pull,fetch,clone,origin", "https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches", "https://raw.githubusercontent.com/progit/progit2/main/book/03-git-branching/sections/remote-branches.asc"],
+            ["history", "log,history,commit history", "https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History", "https://raw.githubusercontent.com/progit/progit2/main/book/02-git-basics/sections/viewing-history.asc"],
+            ["tag", "tag,tags,tagging,release tag", "https://git-scm.com/book/en/v2/Git-Basics-Tagging", "https://raw.githubusercontent.com/progit/progit2/main/book/02-git-basics/sections/tagging.asc"]
+          ],
+          "Helm": [
+            ["chart", "chart,charts,chart.yaml", "https://helm.sh/docs/topics/charts/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/topics/charts.mdx"],
+            ["values", "values,values.yaml,values file", "https://helm.sh/docs/chart_best_practices/values/", ["https://raw.githubusercontent.com/helm/helm-www/main/docs/chart_best_practices/values.md", "https://raw.githubusercontent.com/helm/helm-www/main/docs/chart_template_guide/variables.md"]],
+            ["template", "template,templates,templating,go template", "https://helm.sh/docs/chart_template_guide/getting_started/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/chart_template_guide/getting_started.md"],
+            ["release", "release,releases,install,upgrade,rollback,uninstall", "https://helm.sh/docs/intro/using_helm/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/intro/using_helm.mdx"],
+            ["repository", "repository,repositories,registry,chart repository,artifact hub", "https://helm.sh/docs/topics/chart_repository/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/topics/chart_repository.md"],
+            ["dependency", "dependency,dependencies,subchart,subcharts", "https://helm.sh/docs/chart_template_guide/subcharts_and_globals/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/chart_template_guide/subcharts_and_globals.md"],
+            ["hook", "hook,hooks", "https://helm.sh/docs/topics/charts_hooks/", "https://raw.githubusercontent.com/helm/helm-www/main/docs/topics/charts_hooks.md"]
+          ],
+          "Nginx": [
+            ["reverse proxy", "reverse proxy,proxy,proxy_pass,upstream", "https://nginx.org/en/docs/http/ngx_http_proxy_module.html", "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"],
+            ["load balancing", "load balancing,load balancer,upstream,round robin", "https://nginx.org/en/docs/http/load_balancing.html", "https://nginx.org/en/docs/http/load_balancing.html"],
+            ["server block", "server block,location block,location,server_name,configuration file,config file", "https://nginx.org/en/docs/beginners_guide.html", "https://nginx.org/en/docs/beginners_guide.html"],
+            ["https", "https,ssl,tls,certificate,certificates", "https://nginx.org/en/docs/http/configuring_https_servers.html", "https://nginx.org/en/docs/http/configuring_https_servers.html"],
+            ["rewrite", "rewrite,rewrites,redirect,redirects", "https://nginx.org/en/docs/http/ngx_http_rewrite_module.html", "https://nginx.org/en/docs/http/ngx_http_rewrite_module.html"]
+          ]
+        };
+        function officialTopicList(tool) {
+          var rows = OFFICIAL_TOOL_TOPICS[tool] || [];
+          var base = officialDocInfo(tool) || {};
+          return rows.map(function (row) {
+            return { label: row[0],
+              keys: String(row[1] || "").split(",")
+                .map(function (k) { return k.trim().toLowerCase(); })
+                .filter(Boolean),
+              url: row[2], site: base.site || "",
+              fetchUrls: Array.isArray(row[3]) ? row[3].slice()
+                : [row[3]] };
+          });
+        }
+        function officialKeyInText(key, lowerText) {
+          var pattern = new RegExp("\\b" +
+            key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+            "(e?s)?\\b", "i");
+          return pattern.test(lowerText);
+        }
+        /* The official detail page a general question is about:
+           the longest detail name it mentions, so "alerting
+           rules" wins over "alert" and "state file" over
+           "state". */
+        function officialTopicFor(tool, question) {
+          var q = " " + String(question || "").toLowerCase() + " ";
+          var best = null, bestLen = 0;
+          officialTopicList(tool).forEach(function (topic) {
+            topic.keys.forEach(function (key) {
+              if (key.length > bestLen &&
+                  officialKeyInText(key, q)) {
+                best = topic; bestLen = key.length;
+              }
+            });
+          });
+          return best;
+        }
+        function officialTopicKey(tool, topic) {
+          return tool + "::" + topic.label;
+        }
+        function officialTopicRecord(tool, topic) {
+          var record = officialDocsCache[
+            officialTopicKey(tool, topic)];
+          return record && record.text ? record : null;
+        }
+        /* Sentences about one detail, picked from official text:
+           they must name the detail itself, definitional
+           sentences first ("A Pod is...", "Modules that behave
+           this way are idempotent"), then sentences matching
+           the rest of the question. */
+        function officialDetailSentences(tool, text, question,
+                                         keys, maxSentences) {
+          var qWords = contentWords(question || "").filter(
+            function (w) {
+              return ["what", "how", "does", "work", "works",
+                "explain", "describe", "difference", "between",
+                "used", "use", "using", "mean", "means", "tell",
+                "about", "the", "and", "for", "with", "you",
+                "your"].indexOf(w) < 0 &&
+                tool.toLowerCase().split(/\s+/).indexOf(w) < 0;
+            });
+          var scored = [];
+          kbSentences(text || "").forEach(function (sentence, idx) {
+            var s = sentence.trim();
+            if (s.length < 35 || s.length > 340) return;
+            if (/[\u0600-\u06FF]/.test(s)) return;
+            if (/https?:|www\.|[{}<>|\\*]|^\W|^[a-z]/.test(s))
+              return;
+            if (/\b(click|see the|learn more|read more|documentation|sign up|get started|AUTOTITLE|following (steps|example|image)|for more information|for a complete list|this (document|chapter|section|page|guide)|in this (section|chapter|guide)|you'?ll learn|find your role|sample|illustrates?)\b/i.test(s))
+              return;
+            if (/^(note|warning|important|example|tip|see|explains?|learn|get a|how to)\b/i.test(s))
+              return;
+            if (/--|\$\s|link:|image::|:ref:|\bview displays\b|\bsort\b[^.]*\bby:|\bfor and\b|\b(a|an) (to|that) \w|field is set|toggling|spec\.|flag to true/i.test(s))
+              return;
+            /* A heading merged into the sentence ("Ansible
+               playbooks Ansible Playbooks provide...") is cut
+               back to where the sentence itself starts. */
+            [tool.toLowerCase()].concat(keys).forEach(
+              function (name) {
+                var esc = name.replace(
+                  /[.*+?^${}()|[\]\\]/g, "\\$&");
+                var m = s.match(new RegExp("^" + esc +
+                  "(\\s+\\w+){1,3}?\\s+(" + esc +
+                  "\\b.*)$", "i"));
+                if (m) s = m[2];
+              });
+            var headingCut = s.match(
+              /^([A-Z][^.]{5,60}?)\s+((?:Most|The|A|An|Your)\s+.*)$/);
+            if (headingCut &&
+                !/\b(is|are|was|were|has|have|can|does|lets|allows|provides)\b/i
+                  .test(headingCut[1]) &&
+                keys.some(function (key) {
+                  return officialKeyInText(key,
+                    headingCut[1].toLowerCase());
+                }))
+              s = headingCut[2];
+            if (/^[a-z]/.test(s))
+              s = s.charAt(0).toUpperCase() + s.slice(1);
+            var lower = s.toLowerCase();
+            var keyHits = keys.filter(function (key) {
+              return officialKeyInText(key, lower);
+            });
+            if (!keyHits.length) return;
+            var score = Math.min(keyHits.length, 2) * 18;
+            var defBonus = false, startBonus = false;
+            keyHits.forEach(function (key) {
+              var escKey = key.replace(
+                /[.*+?^${}()|[\]\\]/g, "\\$&");
+              var defRe = new RegExp("\\b" + escKey +
+                "(e?s)?\\b[^.]{0,70}\\b(is|are|allows|lets|enables|provides|contains|consists|manages|controls|routes|sends|collects|stores|runs|creates|defines|specifies|represents|describes|automates|handles|keeps|watches|checks|does|introduces|supports|executes|performs|automate|define|describe|detects)\\b");
+              var verbFirstRe = new RegExp(
+                "\\b(introduces|defines|describes|builds|creates|provides|allows|lets|enables)\\s+(a|an|the)?\\s*" +
+                escKey + "(e?s)?\\b");
+              if (defRe.test(lower) || verbFirstRe.test(lower))
+                defBonus = true;
+              if (new RegExp("^(a|an|the)?\\s*" + escKey +
+                  "(e?s)?\\b").test(lower)) startBonus = true;
+            });
+            if (defBonus) score += 30;
+            if (startBonus) score += 10;
+            qWords.forEach(function (w) {
+              if (keys.indexOf(w) < 0 && wordInText(w, lower))
+                score += 4;
+            });
+            if (s.length >= 60 && s.length <= 260) score += 4;
+            /* The definition of a detail sits at the top of its
+               official page; later sentences are examples and
+               edge cases, so early sentences win. */
+            if (idx < 30) score += 18 - idx * 0.5;
+            if (/^(when|if|while|by default|for example|in contrast|as such)\b/i.test(s))
+              score -= 10;
+            if (/\bkey aim\b|\baim of\b/i.test(s)) score -= 20;
+            scored.push({ sentence: ensureSentence(s),
+              score: score, idx: idx });
+          });
+          scored.sort(function (a, b) { return b.score - a.score; });
+          var picked = [], seenHeads = {};
+          scored.forEach(function (x) {
+            if (picked.length >= (maxSentences || 3)) return;
+            if (x.score < 18) return;
+            var head = x.sentence.toLowerCase().slice(0, 60);
+            if (seenHeads[head]) return;
+            seenHeads[head] = 1;
+            picked.push(x);
+          });
+          picked.sort(function (a, b) { return a.idx - b.idx; });
+          return picked.map(function (x) { return x.sentence; });
+        }
+        function officialTopicSource(tool, topic) {
+          if (!officialTopicRecord(tool, topic)) return null;
+          return { kind: "official",
+            name: tool + " — " + topic.label,
+            url: topic.url, site: topic.site };
+        }
         function officialDocSource(tool) {
           var info = officialDocInfo(tool);
           var record = officialDocRecord(tool);
@@ -3130,17 +3530,18 @@
            record, or null when every official source failed
            (offline / CORS) — the caller then labels the fallback
            honestly instead of inventing an official answer. */
-        function fetchOfficialDoc(tool, force) {
-          var info = officialDocInfo(tool);
+        function fetchOfficialDoc(tool, force, topic) {
+          var info = topic || officialDocInfo(tool);
           if (!info) return Promise.resolve(null);
-          if (!force && officialDocRecord(tool))
-            return Promise.resolve(officialDocRecord(tool));
-          if (officialDocsInflight[tool])
-            return officialDocsInflight[tool];
+          var cacheKey = topic ? officialTopicKey(tool, topic)
+            : tool;
+          var existing = topic ? officialTopicRecord(tool, topic)
+            : officialDocRecord(tool);
+          if (!force && existing) return Promise.resolve(existing);
+          if (officialDocsInflight[cacheKey])
+            return officialDocsInflight[cacheKey];
           var urls = info.fetchUrls.slice();
-          function attempt() {
-            if (!urls.length) return Promise.resolve(null);
-            var url = urls.shift();
+          function fetchOne(url) {
             var controller = window.AbortController
               ? new AbortController() : null;
             var timer = controller ? setTimeout(function () {
@@ -3154,44 +3555,84 @@
                 return res.text();
               })
               .then(function (raw) {
-                var cleaned = officialCleanText(raw).slice(0, 60000);
-                var probe = { text: cleaned };
-                var prev = officialDocsCache[tool];
-                officialDocsCache[tool] = probe;
-                var usable = cleaned.length >= 300 &&
-                  officialDocSentences(tool, "What is " + tool + "?", 1).length;
-                if (!usable) {
-                  if (prev) officialDocsCache[tool] = prev;
-                  else delete officialDocsCache[tool];
-                  return attempt();
-                }
-                var record = { text: cleaned, url: info.url,
-                  site: info.site, fetchedAt: Date.now() };
-                officialDocsCache[tool] = record;
-                delete officialDocsFailed[tool];
-                officialDocsSave();
-                return record;
+                return officialCleanText(raw).slice(0, 60000);
               })
               .catch(function () {
                 if (timer) clearTimeout(timer);
-                return attempt();
+                return "";
               });
           }
-          officialDocsInflight[tool] = attempt().then(function (record) {
-            delete officialDocsInflight[tool];
-            if (!record) officialDocsFailed[tool] = true;
-            if (typeof renderOfficialDocs === "function")
-              renderOfficialDocs();
-            if (typeof renderFocusToolMarking === "function")
-              renderFocusToolMarking();
-            return record;
-          });
-          return officialDocsInflight[tool];
+          function usable(cleaned) {
+            if (cleaned.length < 300) return false;
+            if (topic)
+              return officialDetailSentences(tool, cleaned,
+                topic.label, topic.keys, 1).length > 0;
+            var probe = { text: cleaned };
+            var prev = officialDocsCache[tool];
+            officialDocsCache[tool] = probe;
+            var ok = officialDocSentences(tool,
+              "What is " + tool + "?", 1).length > 0;
+            if (prev) officialDocsCache[tool] = prev;
+            else delete officialDocsCache[tool];
+            return ok;
+          }
+          function attempt() {
+            if (!urls.length) return Promise.resolve(null);
+            var url = urls.shift();
+            return fetchOne(url).then(function (cleaned) {
+              if (!usable(cleaned)) return attempt();
+              /* A detail topic may span two official pages
+                 (image + container, dashboard overview + panels):
+                 keep the rest too, so the answer can use both. */
+              var rest = topic ? urls.slice() : [];
+              function gather(text) {
+                if (!rest.length) return Promise.resolve(text);
+                return fetchOne(rest.shift()).then(
+                  function (more) {
+                    return gather(more
+                      ? text + "\n" + more : text);
+                  });
+              }
+              return gather(cleaned).then(function (fullText) {
+                var record = { text: fullText.slice(0, 90000),
+                  url: info.url, site: info.site,
+                  label: topic ? topic.label : "",
+                  fetchedAt: Date.now() };
+                officialDocsCache[cacheKey] = record;
+                delete officialDocsFailed[cacheKey];
+                officialDocsSave();
+                return record;
+              });
+            });
+          }
+          officialDocsInflight[cacheKey] = attempt()
+            .then(function (record) {
+              delete officialDocsInflight[cacheKey];
+              if (!record) officialDocsFailed[cacheKey] = true;
+              if (typeof renderOfficialDocs === "function")
+                renderOfficialDocs();
+              if (typeof renderFocusToolMarking === "function")
+                renderFocusToolMarking();
+              return record;
+            });
+          return officialDocsInflight[cacheKey];
+        }
+        /* The core DevOps tools whose official explanation is
+           always prepared and shown, even when a tool is not in
+           the focused project or the profile tools list yet. */
+        var CORE_OFFICIAL_TOOLS = ["Jenkins", "Linux", "Bash",
+          "Python", "Docker", "Kubernetes", "Ansible", "Terraform",
+          "AWS", "Prometheus", "Grafana", "GitHub Actions",
+          "Argo CD", "Alertmanager", "Git", "Helm", "Nginx"];
+        function coreOfficialTools() {
+          return (typeof userProfile !== "undefined" && userProfile &&
+            userProfile.field === "devops") ? CORE_OFFICIAL_TOOLS : [];
         }
         /* Tools that should have an official explanation ready:
            the focused project's tools first, then the active
-           field's tools — only ones with no file of his own and
-           a known official source. */
+           field's tools, then the core DevOps tools above — only
+           ones with no file of his own and a known official
+           source. */
         function officialDocToolsWanted() {
           var wanted = [], seen = {};
           var focus = typeof focusedProject === "function"
@@ -3200,6 +3641,7 @@
           if (focus) lists.push(projectToolsList(focus));
           if (typeof profileToolsList === "function")
             lists.push(profileToolsList());
+          lists.push(coreOfficialTools());
           lists.forEach(function (list) {
             list.forEach(function (tool) {
               var key = normalizeToolName(tool);
@@ -5331,6 +5773,10 @@
           [/إس إس إتش|اس اس اتش/g, "SSH"],
           [/دوكر كومبوز/g, "Docker Compose"],
           [/دوكر/g, "Docker"],
+          [/أرجو سي دي|ارجو سي دي|أرجوسيدي/g, "Argo CD"],
+          [/جيت هب أكشنز|جيت هب اكشنز|جيت هاب أكشنز/g, "GitHub Actions"],
+          [/بايثون/g, "Python"],
+          [/باش سكربتنج|باش سكريبتينج/g, "Bash scripting"],
           [/جينكنز|جينكينز/g, "Jenkins"],
           [/إنجن إكس|انجن اكس/g, "Nginx"],
           [/ماي سيكويل/g, "MySQL"],
@@ -9996,6 +10442,11 @@
             useAr: "بـ GitHub Actions أتمتت الفحوصات مع كل push في مشروعي، فالمشاكل بتتلقط تلقائياً قبل أي نشر",
             whatEn: "GitHub Actions automates the steps after you push code: building, testing, and deploying, so problems are caught before production",
             whatAr: "GitHub Actions بيؤتمت الخطوات بعد دفع الكود: بناء واختبار ونشر، فالمشاكل بتتلقط قبل الإنتاج" },
+          "Argo CD": { known: false,
+            useEn: "Argo CD follows the GitOps idea: the desired state lives in Git, and Argo CD keeps Kubernetes matching it automatically",
+            useAr: "Argo CD ماشية بفكرة GitOps: الحالة المطلوبة مكتوبة في Git، وArgo CD بيخلي Kubernetes مطابق ليها تلقائياً",
+            whatEn: "Argo CD is a GitOps continuous delivery tool for Kubernetes: it watches a Git repository and keeps the cluster matching the state declared there",
+            whatAr: "Argo CD أداة توصيل مستمر بأسلوب GitOps لـ Kubernetes: بتراقب مستودع Git وبتخلي الكلاستر مطابق للحالة المكتوبة فيه" },
           "CI/CD": { known: true,
             useEn: "With CI/CD in my project, building, testing, and deploying are automated, so problems are caught early instead of in production",
             useAr: "بـ CI/CD في مشروعي، البناء والاختبار والنشر مؤتمتين، فالمشاكل بتتلقط بدري مش في الإنتاج",
@@ -10036,6 +10487,26 @@
             useAr: "في مشروعي الدخول للسيرفرات من خلال Bastion بس، وSSH مسموح من الـ IP بتاعي بس",
             whatEn: "A Bastion host is the single controlled entry point you pass through to reach private servers",
             whatAr: "الـ Bastion نقطة دخول واحدة متحكم فيها بتعدي منها عشان توصل للسيرفرات الخاصة" },
+          "Jenkins": { known: false,
+            useEn: "Jenkins automates building, testing, and deploying software through pipelines, so every change is checked the same way",
+            useAr: "Jenkins بيؤتمت بناء واختبار ونشر البرمجيات من خلال pipelines، فكل تغيير بيتراجع بنفس الطريقة",
+            whatEn: "Jenkins is an open source automation server that automates building, testing, and delivering software through pipelines",
+            whatAr: "Jenkins سيرفر أتمتة مفتوح المصدر بيؤتمت بناء واختبار وتوصيل البرمجيات من خلال pipelines" },
+          "Helm": { known: false,
+            useEn: "Helm packages Kubernetes applications as charts, so they can be installed, upgraded, and rolled back with values instead of raw YAML every time",
+            useAr: "Helm بيحزم تطبيقات Kubernetes في charts، فتتثبت وتتحدث وترجع لورا بقيم بدل YAML خام كل مرة",
+            whatEn: "Helm is a package manager for Kubernetes: it manages charts, which are packages of pre-configured Kubernetes resources",
+            whatAr: "Helm مدير حزم لـ Kubernetes: بيدير الـ charts، وهي حزم من موارد Kubernetes مجهزة مسبقاً" },
+          "Nginx": { known: false,
+            useEn: "Nginx serves web traffic and works as a reverse proxy and load balancer in front of applications",
+            useAr: "Nginx بيقدم حركة الويب وبيشتغل reverse proxy وload balancer قدام التطبيقات",
+            whatEn: "Nginx is a web server, reverse proxy, and load balancer known for high performance under heavy traffic",
+            whatAr: "Nginx سيرفر ويب وreverse proxy وload balancer معروف بأدائه العالي تحت حركة تقيلة" },
+          "Python": { known: false,
+            useEn: "Python is used for automation scripts and tooling around infrastructure, because it is readable and has libraries for almost everything",
+            useAr: "Python بيستخدم لسكربتات الأتمتة والأدوات حوالين البنية، لأنه مقروء وليه مكتبات لكل حاجة تقريباً",
+            whatEn: "Python is a readable, interpreted programming language used for automation, scripting, and building applications",
+            whatAr: "Python لغة برمجة مقروءة ومفسرة بتستخدم للأتمتة والسكربتات وبناء التطبيقات" },
           "Networking": { known: true,
             useEn: "My background is in networking, including CCNA-level fundamentals, which is why I designed my project network with private subnets and strict Security Groups",
             useAr: "خلفيتي في الشبكات، بأساسيات مستوى CCNA، وعشان كدا صممت شبكة مشروعي بشبكات فرعية خاصة وSecurity Groups صارمة",
@@ -10067,6 +10538,15 @@
             var pattern = new RegExp("\\b" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
             var m = pattern.exec(text || "");
             if (m) found.push({ name: name, at: m.index });
+          });
+          /* One-word spellings the name list cannot match. */
+          [[/\bargocd\b/i, "Argo CD"], [/\bk8s\b/i, "Kubernetes"],
+           [/\bbash scripting\b/i, "Bash"]].forEach(function (pair) {
+            var m = pair[0].exec(text || "");
+            if (m && !found.some(function (f) {
+                  return f.name === pair[1];
+                }))
+              found.push({ name: pair[1], at: m.index });
           });
           found.sort(function (a, b) { return a.at - b.at; });
           /* "GitHub Actions" already covers the Git/GitHub inside it */
@@ -10273,6 +10753,15 @@
                /\bhow does\b[^?]*\bwork\b/i.test(text)) &&
               !/\b(your|my)\s+(graduation\s+)?projects?\b|graduation project|\byour (experience|work)\b|\b(did|do) you (use|build|choose|work)\b/i.test(text))
             return set("toolWhat", "سؤال عام عن " + tools[0] + " نفسها: بتعمل إيه");
+          /* A general question about a DETAIL of a tool, in any
+             phrasing: "How do Grafana alerts work?", "What is a
+             Pod in Kubernetes?", "When should a Deployment be
+             used?" — general, never his project, as long as it
+             carries no personal / project wording. */
+          if (tools.length && a.form !== "statement" &&
+              /^(how|what|why|when|where|which|explain|describe|tell me about|talk about)\b/i.test(text) &&
+              !/\b(your|my)\b[^?]*\bprojects?\b|graduation project|\byour (experience|work)\b|\b(did|do|have) you\b|\byou (used|built|chose|worked)\b/i.test(text))
+            return set("toolWhat", "سؤال عام عن تفصيلة في " + tools[0]);
           if (tools.length && a.form !== "statement" && /experience|know|used|familiar|work(ed)? with|your work|hands[- ]?on|skills?/i.test(text))
             return set("toolExperience", "سؤال عن خبرتك في " + tools.join(" و"));
           /* "What did you do with Terraform in your project?" is a
@@ -10600,26 +11089,80 @@
           /* General tool question with no general file of his:
              answer from the tool's OFFICIAL documentation,
              downloaded from its official site and cached on this
-             device. Not downloaded yet -> mark it pending so the
-             card fetches it and re-renders from the official
-             text; download failed -> built-in general knowledge,
+             device. A question about a DETAIL of the tool
+             (playbook, Pod, dashboard, image vs container...)
+             is searched in the cached official text first; if
+             the detail is not there, the official page for that
+             detail is downloaded, cached, and answered from.
+             Not downloaded yet -> mark it pending so the card
+             fetches it and re-renders from the official text;
+             download failed -> built-in general knowledge,
              labelled honestly in the source line. Never his
              project on this route. */
           if (generalRoute && a.tools.length &&
               ["toolWhat", "toolCompare"].indexOf(a.intent) >= 0) {
             var officialParts = [], officialSources = [],
-              officialMissing = [];
+              officialPending = [], officialFailed = [];
             a.tools.forEach(function (t) {
+              var topic = a.intent === "toolCompare" ? null
+                : officialTopicFor(t, a.text);
+              if (topic && !kbToolFiles(t).length) {
+                var topicRecord = officialTopicRecord(t, topic);
+                var detail = topicRecord
+                  ? officialDetailSentences(t, topicRecord.text,
+                      a.text, topic.keys, 3) : [];
+                if (detail.length) {
+                  officialParts.push(detail.join(" "));
+                  officialSources.push(
+                    officialTopicSource(t, topic));
+                  return;
+                }
+                /* Search the already-cached official text for
+                   the detail before downloading another page. */
+                var introRecord = officialDocRecord(t);
+                var introDetail = introRecord
+                  ? officialDetailSentences(t, introRecord.text,
+                      a.text, topic.keys, 3) : [];
+                if (introDetail.length >= 2) {
+                  officialParts.push(introDetail.join(" "));
+                  officialSources.push(officialDocSource(t));
+                  return;
+                }
+                var topicKey = officialTopicKey(t, topic);
+                if (officialDocsFailed[topicKey]) {
+                  officialFailed.push(topicKey);
+                  a.officialDetailFailed = t + " — " +
+                    topic.label;
+                } else {
+                  officialPending.push(topicKey);
+                }
+                if (introDetail.length === 1) {
+                  /* One official sentence now; the card
+                     re-renders with the full detail page once
+                     it downloads. */
+                  officialParts.push(introDetail.join(" "));
+                  officialSources.push(officialDocSource(t));
+                }
+                return;
+              }
               var sentences = officialDocSentences(t, a.text,
                 a.intent === "toolCompare" ? 1 : 2);
               if (sentences.length) {
                 officialParts.push(sentences.join(" "));
                 officialSources.push(officialDocSource(t));
-              } else if (officialDocInfo(t) && !kbToolFiles(t).length) {
-                officialMissing.push(t);
+              } else if (officialDocInfo(t) &&
+                  !kbToolFiles(t).length) {
+                if (officialDocsFailed[t])
+                  officialFailed.push(t);
+                else officialPending.push(t);
               }
             });
-            if (officialParts.length === a.tools.length) {
+            if (officialPending.length)
+              a.officialPending = officialPending;
+            if (officialFailed.length)
+              a.officialFailedTools = officialFailed;
+            if (officialParts.length === a.tools.length &&
+                officialParts.length) {
               var officialText = officialParts.join(" ");
               var officialSource = officialSources.length === 1
                 ? officialSources[0] : officialSources;
@@ -10627,14 +11170,6 @@
               return [[officialText, "", officialSource],
                       [officialText, "", officialSource],
                       [officialText, "", officialSource]];
-            }
-            if (officialMissing.length) {
-              a.officialPending = officialMissing.filter(function (t) {
-                return !officialDocsFailed[t];
-              });
-              a.officialFailedTools = officialMissing.filter(function (t) {
-                return !!officialDocsFailed[t];
-              });
             }
           }
           /* General topic questions with no usable general file:
@@ -11204,13 +11739,18 @@
                 : tool + " أداة لسه بتعلمها، فأفضل أشرح اللي أعرفه بدل ما أخمن");
               var whatSource = officialDocInfo(tool)
                 ? { kind: "general",
-                    name: officialDocsFailed[tool]
+                    name: a.officialDetailFailed
+                      ? "built-in general knowledge — official " +
+                        a.officialDetailFailed +
+                        " documentation could not be loaded"
+                      : officialDocsFailed[tool]
                       ? "built-in general knowledge — official " + tool +
                         " documentation could not be loaded"
                       : "built-in general knowledge — official " + tool +
                         " documentation is loading" }
                 : { kind: "general", name: "built-in general knowledge" };
-              if (officialDocInfo(tool) && !officialDocRecord(tool) &&
+              if (!a.officialPending && officialDocInfo(tool) &&
+                  !officialDocRecord(tool) &&
                   !kbToolFiles(tool).length && !officialDocsFailed[tool])
                 a.officialPending = [tool];
               return [
@@ -12113,7 +12653,19 @@
             var seqAtFetch = replyRenderSeq;
             var pendingTools = analysis.officialPending.slice();
             Promise.all(pendingTools.map(function (t) {
-              return fetchOfficialDoc(t, false);
+              /* "Tool::detail" downloads that detail's official
+                 page; a plain tool name its introduction. */
+              var splitAt = String(t).indexOf("::");
+              if (splitAt < 0) return fetchOfficialDoc(t, false);
+              var pendingTool = String(t).slice(0, splitAt);
+              var pendingLabel = String(t).slice(splitAt + 2);
+              var pendingTopic = officialTopicList(pendingTool)
+                .filter(function (topic) {
+                  return topic.label === pendingLabel;
+                })[0];
+              return pendingTopic
+                ? fetchOfficialDoc(pendingTool, false, pendingTopic)
+                : fetchOfficialDoc(pendingTool, false);
             })).then(function () {
               if (replyRenderSeq !== seqAtFetch) return;
               if (!replyPanel.classList.contains("show")) return;
@@ -14285,7 +14837,8 @@
           var focus = focusedProject();
           var focusTools = focus ? projectToolsList(focus) : [];
           var shown = {};
-          focusTools.concat(wanted).forEach(function (tool) {
+          focusTools.concat(wanted, coreOfficialTools())
+            .forEach(function (tool) {
             var key = normalizeToolName(tool);
             if (shown[key]) return;
             shown[key] = 1;
@@ -15259,6 +15812,7 @@
             return { replies: r.replies, intent: r.analysis.intent,
               route: r.analysis.route || "",
               labelAr: r.analysis.labelAr,
+              officialPending: r.analysis.officialPending || [],
               sourceKinds: r.analysis.replySourceKinds || [] };
           },
           show: function (q) { return showReplySuggestion(q, ""); },
@@ -15334,6 +15888,27 @@
               return rec ? { tool: tool, site: rec.site, url: rec.url,
                 chars: (rec.text || "").length } : null;
             });
+          },
+          officialTopics: function (tool) {
+            return officialTopicList(tool).map(function (topic) {
+              return topic.label;
+            });
+          },
+          coreOfficialTools: function () {
+            return coreOfficialTools().slice();
+          },
+          fetchOfficialTopic: function (tool, label) {
+            var topic = officialTopicList(tool).filter(
+              function (t) { return t.label === label; })[0];
+            if (!topic) return Promise.resolve(null);
+            return fetchOfficialDoc(tool, false, topic)
+              .then(function (rec) {
+                return rec ? { tool: tool, label: label,
+                  site: rec.site, url: rec.url,
+                  chars: (rec.text || "").length,
+                  sentences: officialDetailSentences(tool,
+                    rec.text, label, topic.keys, 3) } : null;
+              });
           },
           downloadOfficialDocs: downloadOfficialDocs,
           setFocus: function (projectId) {
