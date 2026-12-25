@@ -1069,15 +1069,46 @@
       body.mini-mode .active-profile-wrap { max-width:56%; }
 
       /* ---------- edit the shown sentence in place ---------- */
+      .field-label { flex-wrap:wrap; }
       .edit-btn {
         margin-inline-start:auto; flex:none;
-        display:inline-flex; align-items:center; gap:5px;
-        min-height:38px; padding:6px 14px; border-radius:999px;
-        border:1px solid rgba(45,212,191,.5); background:rgba(45,212,191,.10);
-        color:var(--teal); font-size:13.5px; font-weight:800;
+        display:inline-flex; align-items:center; gap:6px;
+        min-height:46px; padding:9px 18px; border-radius:999px;
+        border:2px solid #fcd34d; background:var(--amber);
+        color:#1a1205; font-size:16px; font-weight:800; line-height:1.3;
       }
-      .edit-btn:hover { background:rgba(45,212,191,.2); }
-      .edit-btn[hidden] { display:none; }
+      .edit-btn:hover { background:#fcd34d; }
+      .edit-btn:active { transform:scale(.98); }
+      /* Always on screen, even before any words arrive: outlined while
+         there is nothing to edit yet, solid amber once there is. */
+      .edit-btn.is-waiting, .edit-btn.is-editing {
+        background:rgba(251,191,36,.16); color:var(--amber);
+        border-color:rgba(251,191,36,.75);
+      }
+      /* Arabic meaning in the reply / interview cards reads right-to-left
+         as its own isolated block; English tool and file names inside it
+         are grouped into one left-to-right run (see renderClickable) so
+         neither the Arabic nor the English comes out reversed. */
+      .reply-ar, .answer-ar, .reply-q, .reply-source, .answer-source {
+        direction:rtl; text-align:right; unicode-bidi:isolate;
+      }
+      .reply-ar { color:#c9d8f2; font-size:16px; line-height:1.85; }
+      .answer-ar { color:#c9d8f2; }
+      .reply-en { direction:ltr; text-align:left; unicode-bidi:isolate; }
+      .bidi-run { unicode-bidi:isolate; }
+      .meaning-btn {
+        margin-top:10px; width:100%; min-height:48px; padding:9px 14px;
+        border-radius:14px; border:2px solid rgba(251,191,36,.65);
+        background:rgba(251,191,36,.12); color:var(--amber);
+        font-size:14.5px; font-weight:800; line-height:1.55;
+      }
+      .meaning-btn:hover { background:rgba(251,191,36,.22); }
+      .meaning-btn[hidden] { display:none; }
+      .original, .translation, .h-original, .h-translation { unicode-bidi:isolate; }
+      .original[dir="ltr"], .translation[dir="ltr"],
+      .h-original[dir="ltr"], .h-translation[dir="ltr"] { text-align:left; }
+      .original[dir="rtl"], .translation[dir="rtl"],
+      .h-original[dir="rtl"], .h-translation[dir="rtl"] { text-align:right; }
       .edited-badge {
         flex:none; font-size:11.5px; font-weight:800;
         border-radius:999px; padding:2px 10px;
@@ -1206,7 +1237,7 @@
               <span>اللي اتقال</span>
               <span class="lang-chip" id="srcChip">ENGLISH</span>
               <span class="edited-badge" id="srcEditedBadge" hidden>معدّل ✎</span>
-              <button type="button" class="edit-btn" id="btnEditSource" hidden aria-label="عدّل الكلام اللي اتقال">✎ عدّل</button>
+              <button type="button" class="edit-btn is-waiting" id="btnEditSource" aria-label="عدّل الكلام اللي اتقال" title="صلّح كلمة غلط في الكلام اللي اتقال">✎ عدّل الكلمة الغلط</button>
             </div>
             <div class="original" id="original" dir="auto">
               <span class="placeholder" id="originalPlaceholder">اللي يتقال هيظهر هنا…</span>
@@ -1230,7 +1261,7 @@
               <span>الترجمة</span>
               <span class="lang-chip" id="dstChip">عربي</span>
               <span class="edited-badge" id="dstEditedBadge" hidden>معدّلة ✎</span>
-              <button type="button" class="edit-btn" id="btnEditTranslation" hidden aria-label="عدّل الترجمة">✎ عدّل</button>
+              <button type="button" class="edit-btn is-waiting" id="btnEditTranslation" aria-label="عدّل الترجمة" title="صلّح كلمة غلط في الترجمة">✎ عدّل الكلمة الغلط</button>
             </div>
             <div class="translation" id="translation" dir="auto" aria-live="polite">
               <span class="placeholder">الترجمة هنا…</span>
@@ -1246,7 +1277,7 @@
           </div>
         </div>
 
-        <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس «✎ عدّل» جنب الجملة وصلّح الكلمة بس، أو دوس مرتين على الكلمة نفسها.</div>
+        <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس «✎ عدّل الكلمة الغلط» جنب الجملة وصلّح الكلمة بس، أو دوس مرتين على الكلمة نفسها.</div>
 
         <div class="panel-actions">
           <button type="button" class="action-btn primary" id="btnPlay" disabled>
@@ -1288,7 +1319,7 @@
         <div class="reply-head">
           <div>
             <h2 class="section-title" id="replyTitle" style="margin-top:0">رد مقترح</h2>
-            <p class="reply-q" id="replyQuestion"></p>
+            <p class="reply-q" id="replyQuestion" dir="rtl" lang="ar"></p>
           </div>
           <button type="button" class="panel-close" id="btnReplyClose" aria-label="اقفل الرد المقترح">×</button>
         </div>
@@ -1324,7 +1355,8 @@
             <button type="button" class="panel-close" data-close-answer aria-label="امسح الإجابة">×</button>
             <div class="answer-q" id="answerQuestion">اختر سؤال من القائمة…</div>
             <div class="answer-en" id="answerEnglish" dir="ltr" lang="en">Your ready answer will appear here, big and clear.</div>
-            <div class="answer-ar" id="answerArabic"></div>
+            <div class="answer-ar" id="answerArabic" dir="rtl" lang="ar"></div>
+            <button type="button" class="meaning-btn" id="btnAnswerMeaning" hidden>معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)</button>
             <div class="answer-source" id="answerSource"></div>
             <div class="answer-actions">
               <button type="button" class="action-btn primary" id="btnAnswerSpeak" disabled>
@@ -2446,8 +2478,23 @@
           }
           return text;
         }
+        function kbIsMostlyArabic(text) {
+          var ar = (String(text || "").match(/[\u0600-\u06FF]/g) || []).length;
+          var lat = (String(text || "").match(/[A-Za-z]/g) || []).length;
+          return ar > 0 && ar >= lat;
+        }
+        /* The Arabic line under a file-sourced reply must stay Arabic.
+           Dumping the raw English passage after an Arabic prefix put a
+           long left-to-right run inside a right-to-left paragraph and it
+           rendered scrambled and reversed. An Arabic passage can be shown
+           as-is; an English one gets a clean Arabic note here. Its Arabic
+           meaning is only translated if he taps the opt-in button on the
+           card, because his files were promised to stay on this device
+           and are never sent to a translation service on their own. */
         function kbPassageAr(file, passage) {
-          return "الرد ده من ملفك «" + file.name + "»: " + passage;
+          if (kbIsMostlyArabic(passage))
+            return "الرد ده من ملفك «" + file.name + "»: " + passage;
+          return "الرد اللي فوق مأخوذ من ملفك «" + file.name + "» — دوس على أي كلمة إنجليزية فيه عشان معناها ونطقها.";
         }
         /* Three sayable variants composed only from the found passage
            (plus a second relevant passage in the detailed one). The
@@ -2467,9 +2514,11 @@
           }
           var detailEn = passage + (second && second !== passage ? " " + second : "") +
             " I can walk you through the details step by step.";
-          var detailAr = kbPassageAr(file, passage) +
-            (second && second !== passage ? " " + second : "") +
-            " أقدر أشرح التفاصيل خطوة بخطوة.";
+          var detailAr = kbIsMostlyArabic(passage)
+            ? kbPassageAr(file, passage) +
+              (second && second !== passage && kbIsMostlyArabic(second) ? " " + second : "") +
+              " أقدر أشرح التفاصيل خطوة بخطوة."
+            : kbPassageAr(file, passage);
           return [
             [shortPassage, kbPassageAr(file, shortPassage), file.name],
             [lead + (/^(I|The|A|An|My|We|Our|In|At|For)\s/.test(passage)
@@ -3782,23 +3831,77 @@
         function renderClickable(el, text, lang, interim) {
           var doc = el.ownerDocument || document;
           el.textContent = "";
-          var re = /[\p{L}\p{N}]+(?:['\u2019\-\/][\p{L}\p{N}]+)*/gu;
-          var last = 0, m;
+          text = String(text || "");
+          /* Base direction follows the language of the line, not its first
+             word: an Arabic meaning that starts with "Terraform" is still
+             an Arabic right-to-left line. Only a line that is almost
+             entirely the other script flips (e.g. an Arabic passage shown
+             in the English slot). */
+          var baseDir = lang === "ar" ? "rtl" : "ltr";
+          var arCount = (text.match(/[\u0600-\u06FF]/g) || []).length;
+          var latCount = (text.match(/[A-Za-z]/g) || []).length;
+          if (arCount + latCount > 0) {
+            if (arCount / (arCount + latCount) > 0.85) baseDir = "rtl";
+            else if (latCount / (arCount + latCount) > 0.85) baseDir = "ltr";
+          }
+          el.setAttribute("dir", baseDir);
+          el.setAttribute("lang", baseDir === "rtl" ? "ar" : "en");
+          var re = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['\u2019\-\/][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu;
+          var items = [], last = 0, m;
           while ((m = re.exec(text)) !== null) {
-            if (m.index > last) el.appendChild(doc.createTextNode(text.slice(last, m.index)));
-            var span = doc.createElement("span");
-            span.className = "word" + (interim ? " interim" : "");
-            span.textContent = m[0];
-            span.setAttribute("tabindex", "0");
-            span.setAttribute("role", "button");
-            span.setAttribute("aria-label", "معنى ونطق كلمة " + m[0]);
-            span.dataset.word = m[0];
-            span.dataset.lang = lang;
-            span.dataset.context = text.slice(0, 240);
-            el.appendChild(span);
+            items.push({ sep: text.slice(last, m.index), word: m[0] });
             last = m.index + m[0].length;
           }
-          if (last < text.length) el.appendChild(doc.createTextNode(text.slice(last)));
+          var tail = text.slice(last);
+          function wordDir(word) {
+            return /[\u0600-\u06FF]/.test(word) ? "rtl" : "ltr";
+          }
+          function makeWord(word) {
+            var span = doc.createElement("span");
+            span.className = "word" + (interim ? " interim" : "");
+            span.textContent = word;
+            span.setAttribute("tabindex", "0");
+            span.setAttribute("role", "button");
+            span.setAttribute("lang", wordDir(word) === "rtl" ? "ar" : "en");
+            span.setAttribute("aria-label", "معنى ونطق كلمة " + word);
+            span.dataset.word = word;
+            span.dataset.lang = wordDir(word) === "rtl" ? "ar" : "en";
+            span.dataset.context = text.slice(0, 240);
+            return span;
+          }
+          /* Words in the opposite script (English tool / file names inside
+             Arabic, Arabic names inside English) are grouped with the
+             spaces and punctuation between them into ONE isolated run.
+             Isolating each word on its own, or leaving a long run loose
+             in the opposite-direction paragraph, is what made mixed text
+             come out scrambled and reversed. */
+          var joiner = /^[\s.,:;()\[\]{}'"\u00AB\u00BB\-\u2013\u2014\/\\&+@#%*=_~|]+$/;
+          var i = 0;
+          while (i < items.length) {
+            var item = items[i];
+            var dir = wordDir(item.word);
+            if (dir === baseDir) {
+              if (item.sep) el.appendChild(doc.createTextNode(item.sep));
+              el.appendChild(makeWord(item.word));
+              i++;
+              continue;
+            }
+            if (item.sep) el.appendChild(doc.createTextNode(item.sep));
+            var run = doc.createElement("bdi");
+            run.className = "bidi-run";
+            run.setAttribute("dir", dir);
+            run.setAttribute("lang", dir === "rtl" ? "ar" : "en");
+            run.appendChild(makeWord(item.word));
+            i++;
+            while (i < items.length && wordDir(items[i].word) === dir &&
+                   joiner.test(items[i].sep)) {
+              run.appendChild(doc.createTextNode(items[i].sep));
+              run.appendChild(makeWord(items[i].word));
+              i++;
+            }
+            el.appendChild(run);
+          }
+          if (tail) el.appendChild(doc.createTextNode(tail));
         }
         function renderOriginal(finalText, interimText) {
           // While he is fixing a word, live interim text must not
@@ -3811,6 +3914,8 @@
           var shown = (finalText + (interimText ? " " + interimText : "")).trim();
           if (lang === "en") overlayState.heardEn = shown;
           else overlayState.speakAr = shown;
+          originalEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+          originalEl.setAttribute("lang", lang);
           if (!finalText && !interimText) {
             originalEl.innerHTML = '<span class="placeholder">الكلام اللي هيتسمع هيظهر هنا… دوس على أي كلمة بعد ما تظهر عشان تعرف معناها وتسمع نطقها</span>';
           } else {
@@ -3858,8 +3963,20 @@
 
         function updateEditUI() {
           var canEdit = !!(livePair && !livePair.pending && livePair.original);
-          btnEditSource.hidden = !canEdit || editingField === "source";
-          btnEditTranslation.hidden = !canEdit || !livePair.translated || editingField === "translation";
+          var canEditTranslation = canEdit && !!livePair.translated;
+          /* The edit buttons never disappear: outlined while there is
+             nothing to edit yet, solid amber as soon as a sentence is on
+             screen, so they are always findable next to each line. */
+          btnEditSource.hidden = false;
+          btnEditTranslation.hidden = false;
+          btnEditSource.classList.toggle("is-waiting", !canEdit);
+          btnEditTranslation.classList.toggle("is-waiting", !canEditTranslation);
+          btnEditSource.classList.toggle("is-editing", editingField === "source");
+          btnEditTranslation.classList.toggle("is-editing", editingField === "translation");
+          btnEditSource.setAttribute("aria-disabled",
+            canEdit && editingField !== "source" ? "false" : "true");
+          btnEditTranslation.setAttribute("aria-disabled",
+            canEditTranslation && editingField !== "translation" ? "false" : "true");
           srcEditedBadge.hidden = !(livePair && livePair.sourceEdited);
           dstEditedBadge.hidden = !(livePair && livePair.translationEdited);
           editHint.hidden = !canEdit;
@@ -3894,8 +4011,16 @@
           return found;
         }
         function openEditor(field, selectOffset, selectLength) {
-          if (!livePair || livePair.pending || !livePair.original) return;
-          if (field === "translation" && !livePair.translated) return;
+          if (!livePair || livePair.pending || !livePair.original) {
+            toast(field === "translation"
+              ? "لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس «✎ عدّل الكلمة الغلط»"
+              : "لسه مفيش كلام يتعدل — اسمع أو اكتب جملة الأول وبعدين دوس «✎ عدّل الكلمة الغلط»");
+            return;
+          }
+          if (field === "translation" && !livePair.translated) {
+            toast("لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس «✎ عدّل الكلمة الغلط»");
+            return;
+          }
           closeWordPop();
           editingField = field;
           var isSrc = field === "source";
@@ -3988,9 +4113,10 @@
             translationEl.classList.remove("preview");
             updateEditUI();
             if (!isListening && !meetingActive) setStatus("ready", "جاهز — دوس على زرار وابدأ");
-            showAlert("<b>تصحيحك اتحفظ فوق، بس إعادة الترجمة وقفت.</b> اتأكد إن النت شغال ودوس «✎ عدّل» واحفظ تاني عشان تترجم.");
+            showAlert("<b>تصحيحك اتحفظ فوق، بس إعادة الترجمة وقفت.</b> اتأكد إن النت شغال ودوس «✎ عدّل الكلمة الغلط» واحفظ تاني عشان تترجم.");
           });
         }
+        updateEditUI();
         btnEditSource.addEventListener("click", function () { openEditor("source"); });
         btnEditTranslation.addEventListener("click", function () { openEditor("translation"); });
         btnSrcEditSave.addEventListener("click", saveSourceEdit);
@@ -6102,9 +6228,32 @@
           if (arabic) renderClickable(answerArabic, arabic, "ar", false);
           else answerArabic.textContent = "";
           var sourceEl = $("answerSource");
-          if (sourceEl) sourceEl.textContent = source ? "المصدر: ملفك «" + source + "»" : "";
+          if (sourceEl) {
+            if (source) setSourceLine(sourceEl, source);
+            else sourceEl.textContent = "";
+          }
           btnAnswerSpeak.disabled = !english;
           btnAnswerCopy.disabled = !english;
+          var meaningBtn = $("btnAnswerMeaning");
+          if (meaningBtn) {
+            var showMeaningBtn = !!(source && english && !kbIsMostlyArabic(english));
+            meaningBtn.hidden = !showMeaningBtn;
+            meaningBtn.disabled = false;
+            meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
+            meaningBtn.onclick = showMeaningBtn ? function () {
+              meaningBtn.disabled = true;
+              meaningBtn.textContent = "بيجيب المعنى بالعربي…";
+              translateReplyMeaning(english, source, function (arabicText, ok) {
+                if (currentAnswer !== english) return;
+                renderClickable(answerArabic, arabicText, "ar", false);
+                if (ok) meaningBtn.hidden = true;
+                else {
+                  meaningBtn.disabled = false;
+                  meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
+                }
+              });
+            } : null;
+          }
         }
 
         /* Interview answers search the active profile's knowledge
@@ -7622,7 +7771,36 @@
         }
         /*REPLY-END*/
 
+        /* Source line with the file name isolated left-to-right, so
+           "terraform.pdf" keeps its dot and order inside the Arabic. */
+        function setSourceLine(el, fileName) {
+          el.textContent = "";
+          el.setAttribute("dir", "rtl");
+          el.setAttribute("lang", "ar");
+          el.appendChild(document.createTextNode("المصدر: ملفك «"));
+          var name = document.createElement("bdi");
+          name.className = "bidi-run";
+          name.setAttribute("dir", "ltr");
+          name.setAttribute("lang", "en");
+          name.textContent = fileName;
+          el.appendChild(name);
+          el.appendChild(document.createTextNode("»"));
+        }
+        /* Opt-in only: called from the "معناه بالعربي" button on a
+           file-sourced card, whose label says the reply text is sent to
+           an external translation service. Never called automatically,
+           so file contents stay on this device unless he asks. */
+        function translateReplyMeaning(english, fileName, apply) {
+          translate(english, "en", "ar", { noContext: true }).then(function (out) {
+            if (out && kbIsMostlyArabic(out)) apply("معناه بالعربي: " + out, true);
+            else throw new Error("no arabic meaning");
+          }).catch(function () {
+            apply("معرفتش أجيب المعنى بالعربي دلوقتي — اتأكد إن النت شغال ودوس الزرار تاني، أو دوس على أي كلمة إنجليزية في الرد اللي فوق عشان معناها.", false);
+          });
+        }
+        var replyRenderSeq = 0;
         function hideReplySuggestion() {
+          replyRenderSeq++;
           replyPanel.classList.remove("show");
           overlayState.replyQ = "";
           overlayState.replyEn = "";
@@ -7663,14 +7841,18 @@
           replyQuestion.appendChild(qSpan);
           if (arabicMeaning) {
             replyQuestion.appendChild(document.createElement("br"));
-            replyQuestion.appendChild(document.createTextNode("معناه: " + arabicMeaning));
+            var meaningSpan = document.createElement("span");
+            renderClickable(meaningSpan, "معناه: " + arabicMeaning, "ar", false);
+            replyQuestion.appendChild(meaningSpan);
           }
           replyQuestion.appendChild(document.createElement("br"));
           var understood = document.createElement("b");
-          understood.textContent = "فهمتها: " + analysis.labelAr +
-            (focusedProject() ? " · المشروع المركّز: " + (focusedProject().name || "") : "");
+          renderClickable(understood, "فهمتها: " + analysis.labelAr +
+            (focusedProject() ? " · المشروع المركّز: " + (focusedProject().name || "") : ""), "ar", false);
           replyQuestion.appendChild(understood);
           replyGrid.innerHTML = "";
+          var seq = ++replyRenderSeq;
+          var arEls = [];
           replies.forEach(function (reply, idx) {
             var card = document.createElement("div");
             card.className = "reply-card" + (idx === 1 ? " main" : "");
@@ -7684,12 +7866,39 @@
             renderClickable(en, reply[0], "en", false);
             var ar = document.createElement("div");
             ar.className = "reply-ar";
+            ar.setAttribute("dir", "rtl");
+            ar.setAttribute("lang", "ar");
             renderClickable(ar, reply[1], "ar", false);
+            arEls.push(ar);
+            var meaningBtn = null;
+            if (reply[2] && reply[0] && !kbIsMostlyArabic(reply[0])) {
+              meaningBtn = document.createElement("button");
+              meaningBtn.type = "button";
+              meaningBtn.className = "meaning-btn";
+              meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
+              meaningBtn.addEventListener("click", function () {
+                meaningBtn.disabled = true;
+                meaningBtn.textContent = "بيجيب المعنى بالعربي…";
+                translateReplyMeaning(reply[0], reply[2], function (arabicText, ok) {
+                  if (seq !== replyRenderSeq || !replyGrid.contains(ar)) return;
+                  renderClickable(ar, arabicText, "ar", false);
+                  if (ok) meaningBtn.hidden = true;
+                  else {
+                    meaningBtn.disabled = false;
+                    meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
+                  }
+                  if (idx === (replies[1] ? 1 : 0)) {
+                    overlayState.replyAr = arabicText;
+                    syncPip();
+                  }
+                });
+              });
+            }
             var sourceLine = null;
             if (reply[2]) {
               sourceLine = document.createElement("div");
               sourceLine.className = "reply-source";
-              sourceLine.textContent = "المصدر: ملفك «" + reply[2] + "»";
+              setSourceLine(sourceLine, reply[2]);
             }
             var actions = document.createElement("div");
             actions.className = "reply-actions";
@@ -7708,6 +7917,7 @@
             card.appendChild(label);
             card.appendChild(en);
             card.appendChild(ar);
+            if (meaningBtn) card.appendChild(meaningBtn);
             if (sourceLine) card.appendChild(sourceLine);
             card.appendChild(actions);
             replyGrid.appendChild(card);
@@ -8225,8 +8435,8 @@
             ".pip-replybox{margin-top:12px;padding:13px 14px;border:2px solid rgba(251,191,36,.55);border-radius:16px;background:#16233c}",
             ".pip-replybox[hidden]{display:none}",
             ".pip-reply-q{color:#9db0cc;font-size:14px;line-height:1.6;overflow-wrap:anywhere}",
-            ".pip-reply-en{font-size:23px;font-weight:800;line-height:1.55;overflow-wrap:anywhere;margin-top:6px}",
-            ".pip-reply-ar{color:#9db0cc;font-size:15px;line-height:1.7;overflow-wrap:anywhere;margin-top:6px}",
+            ".pip-reply-en{font-size:23px;font-weight:800;line-height:1.55;overflow-wrap:anywhere;margin-top:6px;direction:ltr;text-align:left;unicode-bidi:isolate}",
+            ".pip-reply-ar{color:#c9d8f2;font-size:16px;line-height:1.85;overflow-wrap:anywhere;margin-top:6px;direction:rtl;text-align:right;unicode-bidi:isolate}",
             ".pip-hint{color:#9db0cc;font-size:13px;line-height:1.7;margin-top:14px}"
           ].join("");
           doc.head.appendChild(style);
