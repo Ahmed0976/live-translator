@@ -1347,6 +1347,65 @@
         font-size:13px; font-weight:700; max-width:170px;
       }
       body.mini-mode .speaker-bar { display:none !important; }
+      /* ---------- add project from a GitHub link ---------- */
+      .gh-import {
+        border:1px solid rgba(45,212,191,.45); border-radius:16px;
+        padding:13px; background:rgba(45,212,191,.06);
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .gh-import h4 { margin:0; font-size:15.5px; font-weight:800; color:var(--teal); }
+      .gh-import p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
+      .gh-import p b { color:var(--text); }
+      .gh-import-row { display:flex; gap:8px; flex-wrap:wrap; }
+      .gh-import-row input {
+        flex:1 1 220px; min-width:0; min-height:52px; padding:11px 13px;
+        border-radius:13px; background:var(--panel); color:var(--text);
+        border:1px solid var(--line); font-family:inherit; font-size:15.5px;
+        font-weight:600; direction:ltr; text-align:left;
+      }
+      .gh-import-row input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+      .gh-import-row .action-btn { min-height:52px; justify-content:center; }
+      .gh-state { font-size:14px; font-weight:700; line-height:1.7; margin:0; color:var(--teal); }
+      .gh-state:empty { display:none; }
+      .gh-state.error { color:#fecaca; }
+      .gh-preview {
+        border:1px solid rgba(251,191,36,.55); border-radius:16px;
+        padding:13px; background:rgba(251,191,36,.06);
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .gh-preview[hidden] { display:none; }
+      .gh-preview-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+      .gh-preview-head h4 { margin:0; font-size:15.5px; font-weight:800; color:var(--amber); line-height:1.55; }
+      .gh-preview-note { margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
+      .gh-preview-note b { color:var(--text); }
+      .gh-source { direction:ltr; text-align:left; unicode-bidi:isolate; font-size:13px; overflow-wrap:anywhere; }
+      .gh-source a { color:var(--teal); font-weight:700; }
+      .gh-preview-actions { display:flex; flex-wrap:wrap; gap:8px; }
+      .gh-preview-actions .action-btn { flex:1 1 44%; justify-content:center; min-height:52px; }
+      .project-source { direction:ltr; text-align:left; unicode-bidi:isolate; font-size:12.5px; color:var(--muted); overflow-wrap:anywhere; }
+      .project-source a { color:var(--teal); font-weight:700; }
+      /* ---------- stable speakers: confidence + merge/split ---------- */
+      .speaker-chip-main { flex-wrap:wrap; row-gap:1px; }
+      .speaker-conf { font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; }
+      .speaker-chip-manage {
+        border:none; background:transparent; color:var(--muted);
+        min-width:36px; font-size:15px; padding:0 10px 0 2px;
+      }
+      .speaker-manage {
+        display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;
+        border:1px solid var(--line); border-radius:14px; padding:11px;
+        background:var(--bg-2);
+      }
+      .speaker-manage[hidden] { display:none; }
+      .speaker-manage p { flex-basis:100%; margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
+      .speaker-manage p b { color:var(--text); }
+      .speaker-manage select {
+        flex:1 1 170px; min-width:0; min-height:48px; padding:9px 11px;
+        border-radius:12px; background:var(--panel); color:var(--text);
+        border:1px solid var(--line); font-family:inherit; font-size:15px; font-weight:700;
+      }
+      .speaker-manage .action-btn { min-height:48px; font-size:14.5px; }
+      .speaker-voice-note { color:var(--muted); font-size:12.5px; line-height:1.65; margin-top:9px; }
     </style>
   </head>
   <body>
@@ -1429,13 +1488,21 @@
       </section>
 
       <section class="speaker-bar" id="speakerBar" aria-label="المتحدثون">
-        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">فصل تقريبي بالصوت والوقفات — دوس على متحدث عشان الجملة الجاية تتنسب له، و✎ عشان تسميه (Ahmed، Mohamed…)</span></div>
+        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">كل صوت ليه متحدث ثابت (١–٤) وبصمة صوت محفوظة على جهازك — سمّيه بـ✎ والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وبعده. دوس على متحدث عشان الجملة الجاية تتنسب له، و⚙ للدمج أو الفصل لو حصل لخبطة.</span></div>
         <div class="speaker-chips" id="speakerChips"></div>
         <form class="speaker-rename" id="speakerRename" hidden>
           <input type="text" id="speakerRenameInput" placeholder="اسم المتحدث — مثال: Ahmed" autocomplete="off" aria-label="اسم المتحدث" />
           <button type="submit" class="action-btn primary" id="btnSpeakerRenameSave">احفظ الاسم</button>
           <button type="button" class="action-btn" id="btnSpeakerRenameCancel">إلغاء</button>
         </form>
+        <div class="speaker-manage" id="speakerManage" hidden aria-label="دمج أو فصل متحدث">
+          <p id="speakerManageText"></p>
+          <select id="speakerMergeTarget" aria-label="ادمج في متحدث"></select>
+          <button type="button" class="action-btn" id="btnSpeakerMerge">ادمج فيه</button>
+          <button type="button" class="action-btn" id="btnSpeakerSplit">افصل لمتحدث جديد</button>
+          <button type="button" class="action-btn" id="btnSpeakerManageClose" aria-label="اقفل إدارة المتحدث">×</button>
+        </div>
+        <div class="speaker-voice-note" id="speakerVoiceNote">النسبة اللي جنب الاسم هي ثقة الصفحة إن الصوت ده هو نفس الشخص. لو النسبة قليلة أو الاسم غلط، صحّح الجملة من السجل تحت — الصفحة هتتعلم الصوت الصح ومش هتكرر الغلطة.</div>
       </section>
 
       <div class="level-row" id="meetingLevelRow" aria-hidden="true">
@@ -1725,7 +1792,29 @@
 <section class="settings-section" data-settings-section="projects" aria-label="مشاريعي في المجال المفعّل" hidden>
 <div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><div><h3>مشاريعي في المجال المفعّل</h3><p>الرد المقترح بيتاخد من مشاريعك دي. ركّز على مشروع واحد لو المقابلة عنه بس.</p></div></div>
 <div class="profile-form">
-          <p class="projects-note">اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها وانت بتكتب، وكل مجال ليه مشاريعه.</p>
+          <div class="gh-import" aria-label="ضيف مشروع من لينك GitHub">
+            <h4>ضيف مشروع من لينك — من غير ما تكتب كل حاجة</h4>
+            <p>الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b> نفسه، والصفحة هتقرأ الـ README وتملأ <b>اسم المشروع وعملت إيه والأدوات والنتيجة</b> لوحدها. هتراجع وتعدّل قبل ما يتحفظ. المشروع لازم يكون <b>عام (public)</b> عشان يتقرأ من غير حساب.</p>
+            <div class="gh-import-row">
+              <input type="url" id="ghImportUrl" placeholder="https://github.com/username/project" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="لينك المشروع على GitHub أو لينك README" />
+              <button type="button" class="action-btn primary" id="btnGhImport">هات المشروع من اللينك</button>
+            </div>
+            <p class="gh-state" id="ghImportState" role="status" aria-live="polite"></p>
+          </div>
+          <div class="gh-preview" id="ghPreview" hidden aria-label="معاينة المشروع قبل الحفظ">
+            <div class="gh-preview-head">
+              <h4>راجع المشروع قبل ما يتحفظ</h4>
+              <button type="button" class="project-delete" id="btnGhPreviewClose" aria-label="اقفل المعاينة من غير حفظ">×</button>
+            </div>
+            <p class="gh-preview-note">دي البيانات اللي اتاخدت من الـ README. <b>عدّل أي حاجة</b> — خصوصاً دورك انت لو المشروع جماعي — وبعدين دوس حفظ. لسه <b>متحفظش</b> لحد ما تدوس.</p>
+            <p class="gh-source" id="ghPreviewSource"></p>
+            <div id="ghPreviewFields" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="gh-preview-actions">
+              <button type="button" class="action-btn primary" id="btnGhPreviewSave">احفظ المشروع ده</button>
+              <button type="button" class="action-btn" id="btnGhPreviewCancel">إلغاء — متحفظش</button>
+            </div>
+          </div>
+          <p class="projects-note">أو اكتب مشروعك يدوي تحت: اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها وانت بتكتب، وكل مجال ليه مشاريعه.</p>
           <label class="profile-field">
             <span>المشروع المركّز عليه (الردود والمقابلة على قده)</span>
             <select id="focusProjectSettings" aria-label="المشروع المركّز عليه في الإعدادات"></select>
@@ -1883,7 +1972,9 @@
           <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
           <h3>الوقفات وفصل المتحدثين</h3>
           <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
-          <p>وكل جملة بتتنسب لمتحدث — <b>متحدث ١، متحدث ٢، متحدث ٣</b> — كل واحد بلون، بفصل <b>تقريبي</b> من نبرة الصوت وطابعه لما الصفحة تقدر تسمع الصوت نفسه، وبالوقفات وتبادل الأدوار لما متقدرش. دوس على أي متحدث فوق عشان الجملة الجاية تتنسب له، ودوس <b>✎</b> عشان تسميه باسمه الحقيقي زي Ahmed أو Mohamed، ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في سجل المحادثة. الأسماء بتفضل محفوظة في السجل وفي ملخص الاجتماع.</p>
+          <p>وكل جملة بتتنسب لمتحدث ثابت — <b>متحدث ١ لحد ٤</b> — كل واحد بلون وبصمة صوت من نبرته وطابعه، محفوظة مع اسمه على جهازك. دوس <b>✎</b> وسمّيه باسمه الحقيقي زي Ahmed أو Mohamed، والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وفي الاجتماعات اللي بعدها، ومش هيتبدل مع حد تاني. النسبة اللي جنب الاسم هي <b>ثقة</b> الصفحة إن الصوت ده هو نفس الشخص. دوس على أي متحدث عشان الجملة الجاية تتنسب له وتثبّت صوته على اسمه، ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في السجل — الصفحة هتتعلم الصوت الصح. ولو اتنين طلعوا نفس الشخص أو صوتين اتلخبطوا في متحدث واحد، دوس <b>⚙</b> جنبه عشان تدمج أو تفصل. الفصل تقريبي بطبيعته، خصوصاً لو الأصوات شبه بعض أو جاية من سماعة واحدة.</p>
+          <h3>ضيف مشروعك من لينك</h3>
+          <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فالرد المقترح وأسئلة المقابلة بيتاخدوا منه على طول — وسؤال أداة واحدة زي Terraform بيرد بالجزء اللي عملته بيها في المشروع ده بس.</p>
           <h3>جملك المثبتة</h3>
           <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها في تبويب <b>«جمل سريعة»</b> تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة بتظهر فوق على الشاشة الرئيسية، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
           <h3>النافذة العائمة والضغط على الكلمات</h3>
@@ -2194,8 +2285,8 @@
         function cleanProject(raw) {
           if (!raw || typeof raw !== "object") return null;
           var p = { id: typeof raw.id === "string" && raw.id ? raw.id : newProfileId(),
-            name: "", did: "", didAr: "", tools: "", result: "", resultAr: "" };
-          ["name", "did", "didAr", "tools", "result", "resultAr"].forEach(function (k) {
+            name: "", did: "", didAr: "", tools: "", result: "", resultAr: "", url: "" };
+          ["name", "did", "didAr", "tools", "result", "resultAr", "url"].forEach(function (k) {
             if (typeof raw[k] === "string") p[k] = raw[k].slice(0, 900);
           });
           /* The seeded project gained the specific per-tool work
@@ -2473,7 +2564,7 @@
             ? toolList.slice(0, -1).join(", ") + " and " + toolList[toolList.length - 1]
             : (toolList[0] || "");
           var didClause = did
-            ? did.replace(/^(The|My|Access|It|This)\b/, function (m) {
+            ? did.replace(/^(The|My|Access|It|This|We)\b/, function (m) {
                 return m.toLowerCase();
               }).replace(/\.$/, "")
             : "";
@@ -5633,12 +5724,22 @@
 
         var historyData = [];
 
-        function addHistory(original, translated, from, to, speakerId) {
+        function addHistory(original, translated, from, to, speakerId,
+                            speakerConfidence, speakerFeatures) {
           historyEmpty.hidden = true;
           btnClearHistory.hidden = false;
           var entry = {
             original: original, translated: translated, from: from, to: to,
             speakerId: speakerId || assignSpeakerForSegment(null, "manual"),
+            speakerConfidence: (typeof speakerConfidence === "number")
+              ? speakerConfidence
+              : (lastSpeakerAssignment &&
+                 lastSpeakerAssignment.speakerId === speakerId
+                   ? lastSpeakerAssignment.confidence : null),
+            speakerFeatures: speakerFeatures ||
+              (lastSpeakerAssignment &&
+               lastSpeakerAssignment.speakerId === speakerId
+                 ? lastSpeakerAssignment.features : null),
             time: new Date(), sourceEdited: false, translationEdited: false,
             origEl: null, transEl: null, editedBadge: null,
             speakerChip: null, speakerChipName: null, speakerSelect: null
@@ -5715,15 +5816,7 @@
           speakerSelect.title = "صحّح متحدث الجملة دي";
           entry.speakerSelect = speakerSelect;
           speakerSelect.addEventListener("change", function () {
-            if (speakerSelect.value === "__new__") {
-              var created = createSpeaker("");
-              entry.speakerId = created.id;
-            } else {
-              entry.speakerId = speakerSelect.value;
-            }
-            lastSpeakerId = entry.speakerId;
-            renderSpeakers();
-            toast("الجملة دي بقت من " + speakerLabel(getSpeaker(entry.speakerId)));
+            correctEntrySpeaker(entry, speakerSelect.value);
           });
           actions.appendChild(speakerSelect);
           actions.appendChild(playBtn);
@@ -5794,23 +5887,60 @@
 
         var SPEAKER_COLORS = ["#2dd4bf", "#a78bfa", "#fbbf24", "#f472b6"];
         var SPEAKERS_KEY = "liveTranslatorSpeakers.v1";
+        var SPEAKERS_V2_KEY = "liveTranslatorSpeakers.v2";
         var speakers = [];
         var currentSpeakerId = null;
         var manualNextSpeakerId = null;
         var lastSpeakerId = null;
         var lastUtteranceEndedAt = 0;
         var renamingSpeakerId = null;
+        var managingSpeakerId = null;
+        var lastSpeakerAssignment = null;
+        /* A speaker is a stable identity: the name the user gives
+           stays attached to that speaker's saved voice profile
+           (anchor + exemplars + centroid) on this device, across
+           utterances and across meetings, so the same voice keeps
+           the same name and names never swap between voices. */
+        function validVoiceVector(v) {
+          return Array.isArray(v) && v.length >= 8 && v.length <= 32 &&
+            v.every(function (x) { return typeof x === "number" && isFinite(x); });
+        }
+        function cleanStoredSpeaker(x, i) {
+          var exemplars = (Array.isArray(x.exemplars) ? x.exemplars : [])
+            .filter(validVoiceVector).slice(0, 8)
+            .map(function (v) { return v.slice(); });
+          var centroid = validVoiceVector(x.centroid) ? x.centroid.slice()
+            : (exemplars.length ? exemplars[0].slice() : null);
+          var anchor = validVoiceVector(x.anchor) ? x.anchor.slice()
+            : (exemplars.length ? exemplars[0].slice() : centroid);
+          return { id: String(x.id || ("sp" + (i + 1))),
+                   name: typeof x.name === "string" ? x.name.slice(0, 40) : "",
+                   color: SPEAKER_COLORS[i % SPEAKER_COLORS.length],
+                   centroid: centroid, anchor: anchor, exemplars: exemplars,
+                   count: Math.max(0, Number(x.count) || exemplars.length),
+                   lastConfidence: (typeof x.lastConfidence === "number" &&
+                     isFinite(x.lastConfidence)) ? x.lastConfidence : null };
+        }
         try {
-          var storedSpeakers = JSON.parse(window.localStorage.getItem(SPEAKERS_KEY) || "[]");
-          if (Array.isArray(storedSpeakers)) {
-            speakers = storedSpeakers.slice(0, 4).map(function (x, i) {
-              return { id: String(x.id || ("sp" + (i + 1))),
-                       name: typeof x.name === "string" ? x.name.slice(0, 40) : "",
-                       color: SPEAKER_COLORS[i % SPEAKER_COLORS.length],
-                       centroid: null, count: 0 };
-            });
+          var storedV2 = JSON.parse(
+            window.localStorage.getItem(SPEAKERS_V2_KEY) || "null");
+          if (storedV2 && Array.isArray(storedV2.speakers)) {
+            speakers = storedV2.speakers.slice(0, 4).map(cleanStoredSpeaker);
+            if (storedV2.currentSpeakerId) currentSpeakerId = storedV2.currentSpeakerId;
+            if (storedV2.lastSpeakerId) lastSpeakerId = storedV2.lastSpeakerId;
+          } else {
+            var storedSpeakers = JSON.parse(
+              window.localStorage.getItem(SPEAKERS_KEY) || "[]");
+            if (Array.isArray(storedSpeakers))
+              speakers = storedSpeakers.slice(0, 4).map(cleanStoredSpeaker);
           }
         } catch (e) { speakers = []; }
+        if (currentSpeakerId &&
+            !speakers.some(function (sp) { return sp.id === currentSpeakerId; }))
+          currentSpeakerId = speakers.length ? speakers[0].id : null;
+        if (lastSpeakerId &&
+            !speakers.some(function (sp) { return sp.id === lastSpeakerId; }))
+          lastSpeakerId = currentSpeakerId;
         function arabicNumeral(n) {
           return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; });
         }
@@ -5823,30 +5953,114 @@
         }
         function saveSpeakers() {
           try {
+            window.localStorage.setItem(SPEAKERS_V2_KEY, JSON.stringify({
+              speakers: speakers.map(function (sp) {
+                return { id: sp.id, name: sp.name, centroid: sp.centroid,
+                  anchor: sp.anchor, exemplars: sp.exemplars,
+                  count: sp.count, lastConfidence: sp.lastConfidence };
+              }),
+              currentSpeakerId: currentSpeakerId,
+              lastSpeakerId: lastSpeakerId
+            }));
             window.localStorage.setItem(SPEAKERS_KEY, JSON.stringify(
               speakers.map(function (sp) { return { id: sp.id, name: sp.name }; })));
-          } catch (e) { /* names still work this session */ }
+          } catch (e) { /* profiles still work this session */ }
         }
-        function createSpeaker(name) {
+        function createSpeaker(name, features) {
           if (speakers.length >= 4) return speakers[speakers.length - 1];
-          var sp = { id: "sp" + Date.now() + "-" + speakers.length,
+          var sp = { id: "sp" + Date.now().toString(36) + "-" +
+                       Math.random().toString(36).slice(2, 7),
                      name: name || "",
                      color: SPEAKER_COLORS[speakers.length % SPEAKER_COLORS.length],
-                     centroid: null, count: 0 };
+                     centroid: null, anchor: null, exemplars: [],
+                     count: 0, lastConfidence: null };
           speakers.push(sp);
+          if (features && validVoiceVector(features))
+            learnSpeakerVoice(sp, features, true);
           saveSpeakers();
           renderSpeakers();
           return sp;
         }
+        function recomputeSpeakerProfile(sp) {
+          if (!sp.exemplars.length) {
+            sp.centroid = null; sp.anchor = null; return;
+          }
+          sp.anchor = sp.exemplars[0].slice();
+          sp.centroid = sp.exemplars[0].map(function (_, i) {
+            return sp.exemplars.reduce(function (sum, v) {
+              return sum + (v[i] || 0);
+            }, 0) / sp.exemplars.length;
+          });
+        }
+        /* Learn slowly and only from confident or user-confirmed
+           utterances, so one wrong assignment can never drag a
+           named profile onto another person's voice. The anchor
+           (first confirmed voice) never moves. */
+        function learnSpeakerVoice(sp, features, confirmed) {
+          if (!sp || !validVoiceVector(features)) return;
+          if (!sp.centroid) {
+            sp.centroid = features.slice();
+            sp.anchor = features.slice();
+            sp.exemplars = [features.slice()];
+            sp.count = 1;
+            saveSpeakers();
+            return;
+          }
+          var nearest = Math.min.apply(null, sp.exemplars.map(function (v) {
+            return voiceDistance(features, v);
+          }));
+          if (nearest > 0.08) {
+            sp.exemplars.push(features.slice());
+            while (sp.exemplars.length > 8) sp.exemplars.splice(1, 1);
+          }
+          var alpha = confirmed
+            ? (sp.count < 3 ? 0.18 : 0.07)
+            : Math.min(0.08, 1 / (sp.count + 2));
+          sp.centroid = sp.centroid.map(function (x, i) {
+            return x + (features[i] - x) * alpha;
+          });
+          sp.count++;
+          saveSpeakers();
+        }
+        function speakerVoiceDistance(sp, features) {
+          if (!sp.centroid) return Infinity;
+          var centroidDist = voiceDistance(features, sp.centroid);
+          var anchorDist = sp.anchor ? voiceDistance(features, sp.anchor) : centroidDist;
+          var nearest = sp.exemplars.length
+            ? Math.min.apply(null, sp.exemplars.map(function (v) {
+                return voiceDistance(features, v);
+              }))
+            : centroidDist;
+          return 0.5 * centroidDist + 0.25 * anchorDist + 0.25 * nearest;
+        }
+        function speakerConfidence(distance, secondDistance, isNew) {
+          if (isNew) {
+            if (!isFinite(distance)) return 70;
+            return Math.round(Math.max(55, Math.min(90,
+              58 + (distance - 0.75) * 45)));
+          }
+          var margin = isFinite(secondDistance)
+            ? Math.max(0, secondDistance - distance) : 0.5;
+          return Math.round(Math.max(35, Math.min(98,
+            96 - distance * 55 + margin * 18)));
+        }
         function ensureSpeaker() {
           return speakers[0] || createSpeaker("");
         }
-        function updateLiveSpeakerChip(id) {
+        function updateLiveSpeakerChip(id, confidence) {
           var sp = getSpeaker(id);
           if (!sp) { liveSpeakerChip.hidden = true; return; }
           liveSpeakerChip.hidden = false;
           liveSpeakerChip.style.setProperty("--sp-color", sp.color);
-          liveSpeakerName.textContent = speakerLabel(sp);
+          var conf = (typeof confidence === "number") ? confidence
+            : (lastSpeakerAssignment && lastSpeakerAssignment.speakerId === id
+                ? lastSpeakerAssignment.confidence : sp.lastConfidence);
+          liveSpeakerName.textContent = speakerLabel(sp) +
+            (typeof conf === "number"
+              ? " · " + arabicNumeral(conf) + "٪" : "");
+          liveSpeakerChip.title = typeof conf === "number"
+            ? "ثقة إن الصوت ده هو " + speakerLabel(sp) + ": " + conf + "%"
+            : speakerLabel(sp);
         }
         function setCurrentSpeaker(id, manual) {
           var sp = getSpeaker(id);
@@ -5873,6 +6087,13 @@
             dot.className = "speaker-dot";
             main.appendChild(dot);
             main.appendChild(document.createTextNode(speakerLabel(sp)));
+            if (typeof sp.lastConfidence === "number" && sp.count > 0) {
+              var conf = document.createElement("span");
+              conf.className = "speaker-conf";
+              conf.textContent = arabicNumeral(sp.lastConfidence) + "٪";
+              conf.title = "آخر ثقة إن الصوت ده هو " + speakerLabel(sp);
+              main.appendChild(conf);
+            }
             main.addEventListener("click", function () {
               setCurrentSpeaker(sp.id, true);
               toast("الجملة الجاية هتتنسب لـ " + speakerLabel(sp));
@@ -5888,8 +6109,18 @@
               speakerRenameInput.value = sp.name || "";
               speakerRenameInput.focus();
             });
+            var manage = document.createElement("button");
+            manage.type = "button";
+            manage.className = "speaker-chip-manage";
+            manage.textContent = "⚙";
+            manage.setAttribute("aria-label",
+              "ادمج أو افصل " + speakerLabel(sp));
+            manage.addEventListener("click", function () {
+              openSpeakerManage(sp.id);
+            });
             chip.appendChild(main);
             chip.appendChild(edit);
+            chip.appendChild(manage);
             speakerChips.appendChild(chip);
           });
           if (speakers.length < 4) {
@@ -5913,7 +6144,14 @@
               var sp = getSpeaker(entry.speakerId);
               if (sp) {
                 entry.speakerChip.style.setProperty("--sp-color", sp.color);
-                entry.speakerChipName.textContent = speakerLabel(sp);
+                entry.speakerChipName.textContent = speakerLabel(sp) +
+                  (typeof entry.speakerConfidence === "number"
+                    ? " · " + arabicNumeral(entry.speakerConfidence) + "٪" : "");
+                entry.speakerChip.title =
+                  typeof entry.speakerConfidence === "number"
+                    ? "ثقة نسبة الجملة لـ" + speakerLabel(sp) + ": " +
+                      entry.speakerConfidence + "%"
+                    : speakerLabel(sp);
               }
             }
             if (entry.speakerSelect) {
@@ -5951,6 +6189,206 @@
           speakerRename.hidden = true;
           renamingSpeakerId = null;
         });
+        /* Merge two speakers that turned out to be one person, or
+           split one speaker that mixed two voices. History,
+           voice profiles and the current speaker all follow, and
+           a name is never lost: it stays with the merged voice. */
+        function openSpeakerManage(id) {
+          var sp = getSpeaker(id);
+          var panel = $("speakerManage");
+          if (!sp || !panel) return;
+          managingSpeakerId = id;
+          var others = speakers.filter(function (x) { return x.id !== id; });
+          $("speakerManageText").innerHTML = "";
+          var bold = document.createElement("b");
+          bold.textContent = speakerLabel(sp);
+          $("speakerManageText").appendChild(bold);
+          $("speakerManageText").appendChild(document.createTextNode(
+            (sp.count ? " — بصمة صوته محفوظة من " +
+              arabicNumeral(sp.count) + " جملة" +
+              (typeof sp.lastConfidence === "number"
+                ? "، وآخر ثقة " + arabicNumeral(sp.lastConfidence) + "٪" : "") +
+              ". " : " — لسه معندوش بصمة صوت. ") +
+            "لو هو وناس تانية نفس الشخص ادمجهم، ولو صوتين اتلخبطوا فيه افصله لمتحدث جديد."));
+          var target = $("speakerMergeTarget");
+          target.innerHTML = "";
+          others.forEach(function (x) {
+            var opt = document.createElement("option");
+            opt.value = x.id;
+            opt.textContent = "ادمج في " + speakerLabel(x);
+            target.appendChild(opt);
+          });
+          $("btnSpeakerMerge").disabled = !others.length;
+          target.disabled = !others.length;
+          panel.hidden = false;
+        }
+        function closeSpeakerManage() {
+          managingSpeakerId = null;
+          var panel = $("speakerManage");
+          if (panel) panel.hidden = true;
+        }
+        function mergeSpeakers(sourceId, targetId) {
+          var source = getSpeaker(sourceId), target = getSpeaker(targetId);
+          if (!source || !target || source.id === target.id) return null;
+          if (typeof historyData !== "undefined")
+            historyData.forEach(function (entry) {
+              if (entry.speakerId === source.id) {
+                entry.speakerId = target.id;
+                entry.speakerConfidence = 100;
+              }
+            });
+          target.exemplars = target.exemplars.concat(source.exemplars)
+            .slice(0, 8);
+          if (!target.exemplars.length && source.centroid)
+            target.exemplars = [source.centroid.slice()];
+          recomputeSpeakerProfile(target);
+          target.count = (target.count || 0) + (source.count || 0);
+          if (!target.name && source.name) target.name = source.name;
+          target.lastConfidence = Math.max(target.lastConfidence || 0,
+            source.lastConfidence || 0) || null;
+          speakers = speakers.filter(function (x) { return x.id !== source.id; });
+          speakers.forEach(function (x, i) {
+            x.color = SPEAKER_COLORS[i % SPEAKER_COLORS.length];
+          });
+          if (currentSpeakerId === source.id) currentSpeakerId = target.id;
+          if (manualNextSpeakerId === source.id) manualNextSpeakerId = target.id;
+          if (lastSpeakerId === source.id) lastSpeakerId = target.id;
+          if (renamingSpeakerId === source.id) renamingSpeakerId = target.id;
+          closeSpeakerManage();
+          saveSpeakers();
+          renderSpeakers();
+          updateLiveSpeakerChip(currentSpeakerId);
+          toast("اتدمجوا في " + speakerLabel(target) +
+            " — الاسم وبصمة الصوت ثابتين له");
+          return target;
+        }
+        function splitSpeaker(id) {
+          var sp = getSpeaker(id);
+          if (!sp) return null;
+          if (speakers.length >= 4) {
+            toast("عندك ٤ متحدثين خلاص — ادمج اتنين الأول عشان تقدر تفصل");
+            return null;
+          }
+          var entries = (typeof historyData !== "undefined" ? historyData : [])
+            .filter(function (e) { return e.speakerId === sp.id; });
+          var created = null;
+          if (sp.exemplars.length >= 4) {
+            /* Two-voice split: seed with the two farthest voice
+               samples and group the rest by nearest seed. The
+               group holding the anchor keeps the name. */
+            var seedA = sp.exemplars[0], seedB = sp.exemplars[1], far = -1;
+            sp.exemplars.forEach(function (a) {
+              sp.exemplars.forEach(function (b) {
+                var d = voiceDistance(a, b);
+                if (d > far) { far = d; seedA = a; seedB = b; }
+              });
+            });
+            if (far >= 0.45) {
+              var groupA = [], groupB = [];
+              sp.exemplars.forEach(function (v) {
+                (voiceDistance(v, seedA) <= voiceDistance(v, seedB)
+                  ? groupA : groupB).push(v);
+              });
+              var anchorInA = groupA.indexOf(sp.exemplars[0]) >= 0;
+              var keepGroup = anchorInA ? groupA : groupB;
+              var newGroup = anchorInA ? groupB : groupA;
+              if (keepGroup.length && newGroup.length) {
+                created = createSpeaker("");
+                created.exemplars = newGroup.map(function (v) { return v.slice(); });
+                created.count = newGroup.length;
+                recomputeSpeakerProfile(created);
+                sp.exemplars = keepGroup.map(function (v) { return v.slice(); });
+                sp.count = Math.max(keepGroup.length,
+                  (sp.count || 0) - newGroup.length);
+                recomputeSpeakerProfile(sp);
+                entries.forEach(function (entry) {
+                  if (!entry.speakerFeatures) return;
+                  if (speakerVoiceDistance(created, entry.speakerFeatures) <
+                      speakerVoiceDistance(sp, entry.speakerFeatures)) {
+                    entry.speakerId = created.id;
+                    entry.speakerConfidence = 100;
+                  }
+                });
+              }
+            }
+          }
+          if (!created && entries.length) {
+            /* Not enough voice samples to cluster: move the most
+               recent utterance to a new speaker and learn its
+               voice there, so the same voice follows it. */
+            created = createSpeaker("");
+            var last = entries[entries.length - 1];
+            last.speakerId = created.id;
+            last.speakerConfidence = 100;
+            if (last.speakerFeatures) {
+              learnSpeakerVoice(created, last.speakerFeatures, true);
+              if (sp.exemplars.length > 1) {
+                var nearestIdx = -1, nearestDist = Infinity;
+                sp.exemplars.forEach(function (v, i) {
+                  var d = voiceDistance(last.speakerFeatures, v);
+                  if (d < nearestDist) { nearestDist = d; nearestIdx = i; }
+                });
+                if (nearestIdx > 0 && nearestDist < 0.3) {
+                  sp.exemplars.splice(nearestIdx, 1);
+                  recomputeSpeakerProfile(sp);
+                }
+              }
+            }
+          }
+          if (!created) {
+            created = createSpeaker("");
+            manualNextSpeakerId = created.id;
+            currentSpeakerId = created.id;
+          }
+          closeSpeakerManage();
+          saveSpeakers();
+          renderSpeakers();
+          updateLiveSpeakerChip(currentSpeakerId);
+          toast("اتفصل " + speakerLabel(created) +
+            " — سمّيه بـ✎ وصوته هيفضل ثابت له");
+          return created;
+        }
+        /* Correcting one utterance teaches the profiles: its voice
+           leaves the wrong speaker and anchors the right one, so
+           future utterances from that voice keep the right name. */
+        function correctEntrySpeaker(entry, value) {
+          var old = getSpeaker(entry.speakerId);
+          var target = value === "__new__" ? createSpeaker("") : getSpeaker(value);
+          if (!target) return null;
+          entry.speakerId = target.id;
+          entry.speakerConfidence = 100;
+          if (entry.speakerFeatures) {
+            if (old && old.id !== target.id && old.exemplars.length > 1) {
+              var nearestIdx = -1, nearestDist = Infinity;
+              old.exemplars.forEach(function (v, i) {
+                var d = voiceDistance(entry.speakerFeatures, v);
+                if (d < nearestDist) { nearestDist = d; nearestIdx = i; }
+              });
+              if (nearestIdx > 0 && nearestDist < 0.3) {
+                old.exemplars.splice(nearestIdx, 1);
+                recomputeSpeakerProfile(old);
+              }
+            }
+            learnSpeakerVoice(target, entry.speakerFeatures, true);
+            target.lastConfidence = 100;
+          }
+          currentSpeakerId = target.id;
+          lastSpeakerId = target.id;
+          saveSpeakers();
+          renderSpeakers();
+          updateLiveSpeakerChip(target.id, 100);
+          toast("الجملة دي بقت من " + speakerLabel(target) +
+            " — وصوته هيتعرّف عليه كدا بعد كدا");
+          return target;
+        }
+        $("btnSpeakerMerge").addEventListener("click", function () {
+          if (managingSpeakerId)
+            mergeSpeakers(managingSpeakerId, $("speakerMergeTarget").value);
+        });
+        $("btnSpeakerSplit").addEventListener("click", function () {
+          if (managingSpeakerId) splitSpeaker(managingSpeakerId);
+        });
+        $("btnSpeakerManageClose").addEventListener("click", closeSpeakerManage);
 
         /* Voice features: mean pitch, pitch spread, spectral shape
            (mel-band energies), brightness and zero-crossing rate,
@@ -6028,64 +6466,106 @@
           return Math.sqrt(sum);
         }
         var SPEAKER_DISTANCE_THRESHOLD = 0.75;
+        /* Stable assignment: match against the saved voice
+           profiles, give the current speaker a small hysteresis
+           bonus so borderline frames never flip-flop between two
+           names, refuse to learn from ambiguous or far matches,
+           and only create a new speaker (up to ٤) when the voice
+           is clearly different from every known profile. */
         function assignSpeakerByVoice(features) {
-          var best = null, bestDist = Infinity;
-          speakers.forEach(function (sp) {
-            if (!sp.centroid) return;
-            var d = voiceDistance(features, sp.centroid);
-            if (d < bestDist) { bestDist = d; best = sp; }
-          });
-          var chosen = null;
-          if (best && bestDist <= SPEAKER_DISTANCE_THRESHOLD) {
-            chosen = best;
-          } else {
-            chosen = speakers.filter(function (sp) { return !sp.centroid; })[0] ||
-                     (speakers.length < 4 ? createSpeaker("") : best);
-          }
-          if (chosen) {
-            if (!chosen.centroid) {
-              chosen.centroid = features.slice();
-              chosen.count = 1;
-            } else {
-              var alpha = Math.min(0.25, 1 / (chosen.count + 1));
-              chosen.centroid = chosen.centroid.map(function (x, i) {
-                return x + (features[i] - x) * alpha;
-              });
-              chosen.count++;
+          var ranked = speakers.filter(function (sp) { return sp.centroid; })
+            .map(function (sp) {
+              var raw = speakerVoiceDistance(sp, features);
+              return { speaker: sp, raw: raw,
+                adjusted: sp.id === currentSpeakerId
+                  ? Math.max(0, raw - 0.07) : raw };
+            }).sort(function (a, b) { return a.adjusted - b.adjusted; });
+          var best = ranked[0] || null;
+          var second = ranked[1] || null;
+          if (best && best.adjusted <= SPEAKER_DISTANCE_THRESHOLD) {
+            var ambiguous = second &&
+              (second.adjusted - best.adjusted) < 0.08 && best.raw > 0.38;
+            var chosen = best.speaker;
+            if (ambiguous) {
+              var current = getSpeaker(currentSpeakerId);
+              if (current && (current.id === best.speaker.id ||
+                  current.id === second.speaker.id))
+                chosen = current;
             }
+            var confidence = speakerConfidence(best.raw,
+              second ? second.raw : Infinity, false);
+            if (ambiguous) confidence = Math.min(confidence, 58);
+            chosen.lastConfidence = confidence;
+            if (!ambiguous && best.raw <= 0.55)
+              learnSpeakerVoice(chosen, features, false);
+            saveSpeakers();
+            return { speaker: chosen, confidence: confidence,
+              distance: best.raw, isNew: false, ambiguous: !!ambiguous };
           }
-          return chosen;
+          var emptyUnnamed = speakers.filter(function (sp) {
+            return !sp.centroid && !sp.name;
+          })[0];
+          var emptyNamed = speakers.filter(function (sp) {
+            return !sp.centroid && sp.name;
+          })[0];
+          var created = emptyUnnamed ||
+            (speakers.length < 4 ? createSpeaker("") : null) || emptyNamed;
+          if (created) {
+            learnSpeakerVoice(created, features, true);
+            var newConfidence = speakerConfidence(
+              best ? best.raw : Infinity, Infinity, true);
+            created.lastConfidence = newConfidence;
+            saveSpeakers();
+            return { speaker: created, confidence: newConfidence,
+              distance: best ? best.raw : Infinity,
+              isNew: true, ambiguous: false };
+          }
+          /* All four profiles exist and this voice matches none:
+             keep the closest name, show low confidence, and do
+             not learn — merging/splitting is the user's call. */
+          var fallback = best ? best.speaker : ensureSpeaker();
+          var lowConfidence = Math.min(45, speakerConfidence(
+            best ? best.raw : 1, Infinity, false));
+          fallback.lastConfidence = lowConfidence;
+          saveSpeakers();
+          return { speaker: fallback, confidence: lowConfidence,
+            distance: best ? best.raw : Infinity,
+            isNew: false, ambiguous: true };
         }
         function assignSpeakerForSegment(features, source) {
-          var chosen = null;
+          var chosen = null, confidence = null;
           if (manualNextSpeakerId && getSpeaker(manualNextSpeakerId)) {
+            /* The user named who speaks next: that confirmation
+               anchors this voice to that name for good. */
             chosen = getSpeaker(manualNextSpeakerId);
             manualNextSpeakerId = null;
-            if (features && !chosen.centroid) {
-              chosen.centroid = features.slice();
-              chosen.count = 1;
-            }
-          } else if (features) {
-            chosen = assignSpeakerByVoice(features);
+            confidence = 100;
+            if (features) learnSpeakerVoice(chosen, features, true);
+            chosen.lastConfidence = 100;
+          } else if (features && validVoiceVector(features)) {
+            var result = assignSpeakerByVoice(features);
+            chosen = result.speaker;
+            confidence = result.confidence;
           }
           if (!chosen) {
-            /* No audio to cluster (typed, or recognition without a
-               mic tap): turn-taking fallback — a long silence after
-               the last utterance in a multi-speaker conversation
-               most likely means the other person started. */
+            /* No voice to match (typed text, or recognition with
+               no audio tap): keep the current speaker. Never guess
+               a turn change from a pause — that is exactly how
+               names used to swap between people. */
             ensureSpeaker();
-            var gap = lastUtteranceEndedAt ? Date.now() - lastUtteranceEndedAt : 0;
-            if (speakers.length >= 2 && gap >= 7000 && lastSpeakerId &&
-                source !== "manual") {
-              chosen = speakers.filter(function (sp) { return sp.id !== lastSpeakerId; })[0] ||
-                       getSpeaker(currentSpeakerId) || speakers[0];
-            } else {
-              chosen = getSpeaker(currentSpeakerId) || speakers[0];
-            }
+            chosen = getSpeaker(currentSpeakerId) ||
+              getSpeaker(lastSpeakerId) || speakers[0];
+            confidence = null;
           }
           currentSpeakerId = chosen.id;
           lastSpeakerId = chosen.id;
-          updateLiveSpeakerChip(chosen.id);
+          lastSpeakerAssignment = { speakerId: chosen.id,
+            confidence: confidence,
+            features: features && validVoiceVector(features)
+              ? features.slice() : null,
+            source: source || "", at: Date.now() };
+          saveSpeakers();
+          updateLiveSpeakerChip(chosen.id, confidence);
           renderSpeakers();
           return chosen.id;
         }
@@ -6159,7 +6639,9 @@
 
         /* The utterance being built across pauses. */
         var utteranceBuffer = { text: "", from: "", to: "", source: "",
-                                speakerId: null, timer: null, lastSegment: "",
+                                speakerId: null, speakerConfidence: null,
+                                speakerFeatures: null,
+                                timer: null, lastSegment: "",
                                 lastSegmentAt: 0 };
         var utteranceFlushOnNextSegment = false;
         function armUtteranceTimer() {
@@ -6180,6 +6662,8 @@
           utteranceBuffer.from = "";
           utteranceBuffer.source = "";
           utteranceBuffer.speakerId = null;
+          utteranceBuffer.speakerConfidence = null;
+          utteranceBuffer.speakerFeatures = null;
           utteranceBuffer.lastSegment = "";
         }
         function flushUtterance(reason) {
@@ -6188,9 +6672,13 @@
           var text = utteranceBuffer.text;
           var from = utteranceBuffer.from, to = utteranceBuffer.to;
           var speakerId = utteranceBuffer.speakerId;
+          var speakerConfidence = utteranceBuffer.speakerConfidence;
+          var speakerFeatures = utteranceBuffer.speakerFeatures;
           cancelUtteranceBuffer();
           lastUtteranceEndedAt = Date.now();
-          var job = handleFinalSentence(text, from, to, { speakerId: speakerId });
+          var job = handleFinalSentence(text, from, to,
+            { speakerId: speakerId, speakerConfidence: speakerConfidence,
+              speakerFeatures: speakerFeatures });
           if (pipResumeMeeting && from === "ar" && reason !== "cancel") {
             pipResumeMeeting = false;
             clearTimeout(pipSpeakTimer);
@@ -6216,10 +6704,34 @@
               now - utteranceBuffer.lastSegmentAt < 2500 &&
               utteranceBuffer.text) return;
           var speakerId = assignSpeakerForSegment(features || null, source);
+          var assignment = lastSpeakerAssignment;
+          /* A low-confidence flip mid-utterance is noise, not a
+             new person: keep building the same speaker's sentence
+             instead of splitting it under another name. */
+          if (utteranceBuffer.text && utteranceBuffer.speakerId &&
+              utteranceBuffer.speakerId !== speakerId &&
+              assignment && typeof assignment.confidence === "number" &&
+              assignment.confidence < 65 &&
+              utteranceBuffer.from === from &&
+              utteranceBuffer.source === source) {
+            speakerId = utteranceBuffer.speakerId;
+            currentSpeakerId = speakerId;
+            lastSpeakerId = speakerId;
+            updateLiveSpeakerChip(speakerId,
+              utteranceBuffer.speakerConfidence);
+          }
           if (utteranceBuffer.text &&
               (utteranceBuffer.from !== from || utteranceBuffer.source !== source ||
                utteranceBuffer.speakerId !== speakerId)) {
             flushUtterance("turn");
+          }
+          if (!utteranceBuffer.text) {
+            utteranceBuffer.speakerConfidence = assignment &&
+              assignment.speakerId === speakerId
+              ? assignment.confidence : null;
+            utteranceBuffer.speakerFeatures = assignment &&
+              assignment.speakerId === speakerId
+              ? assignment.features : null;
           }
           utteranceBuffer.text = joinUtterance(utteranceBuffer.text, segment);
           utteranceBuffer.from = from;
@@ -6278,8 +6790,17 @@
           lastFinalOriginal = text;
           var pair = { original: text, translated: "", from: from, to: to,
             speakerId: opts.speakerId || assignSpeakerForSegment(null, "manual"),
+            speakerConfidence: (typeof opts.speakerConfidence === "number")
+              ? opts.speakerConfidence
+              : (lastSpeakerAssignment &&
+                 lastSpeakerAssignment.speakerId === opts.speakerId
+                   ? lastSpeakerAssignment.confidence : null),
+            speakerFeatures: opts.speakerFeatures ||
+              (lastSpeakerAssignment &&
+               lastSpeakerAssignment.speakerId === opts.speakerId
+                 ? lastSpeakerAssignment.features : null),
             sourceEdited: false, translationEdited: false, history: null, pending: true };
-          updateLiveSpeakerChip(pair.speakerId);
+          updateLiveSpeakerChip(pair.speakerId, pair.speakerConfidence);
           livePair = pair;
           closeEditor();
           renderOriginal(text, "");
@@ -6295,7 +6816,8 @@
               if (from === "en") { overlayState.heardEn = text; overlayState.heardAr = out; }
               else { overlayState.speakAr = text; overlayState.speakEn = out; }
               renderTranslation(out, to, false);
-              var entry = addHistory(text, out, from, to, pair.speakerId);
+              var entry = addHistory(text, out, from, to, pair.speakerId,
+                pair.speakerConfidence, pair.speakerFeatures);
               if (utteranceBuffer.text) {
                 scheduleInterimTranslation(utteranceBuffer.text,
                   utteranceBuffer.from, utteranceBuffer.to);
@@ -11190,6 +11712,18 @@
               "Terraform, Ansible, AWS", false));
             card.appendChild(projectField("النتيجة / أرقام (جملة إنجليزي قصيرة)", "result", p.result,
               "The result was… / It reduced… by …%", true));
+            if ((p.url || "").trim()) {
+              var src = document.createElement("div");
+              src.className = "project-source";
+              src.appendChild(document.createTextNode("Source: "));
+              var srcLink = document.createElement("a");
+              srcLink.href = p.url.trim();
+              srcLink.target = "_blank";
+              srcLink.rel = "noopener noreferrer";
+              srcLink.textContent = p.url.trim().replace(/^https?:\/\//, "");
+              src.appendChild(srcLink);
+              card.appendChild(src);
+            }
             list.appendChild(card);
           });
           $("btnProjectAdd").disabled = projs.length >= 12;
@@ -11206,7 +11740,7 @@
             var old = byId[card.getAttribute("data-project-id")] || {};
             var p = { id: card.getAttribute("data-project-id") || newProfileId(),
               name: "", did: "", didAr: old.didAr || "", tools: "",
-              result: "", resultAr: old.resultAr || "" };
+              result: "", resultAr: old.resultAr || "", url: old.url || "" };
             card.querySelectorAll("[data-project-field]").forEach(function (input) {
               p[input.getAttribute("data-project-field")] = input.value.trim().slice(0, 900);
             });
@@ -11265,6 +11799,729 @@
             if (nameInput) nameInput.focus({ preventScroll: true });
           }
         });
+        /* ---- add a project from a GitHub / README link ----
+           Paste a public repo (or README) link and the page reads
+           the README through GitHub's free public API / raw files
+           (no account, no key), fills name / what I did / tools /
+           result, and shows a preview to review and edit BEFORE
+           anything is saved. Private or wrong links get a clear
+           Arabic error and the manual form below stays the
+           fallback. The saved project keeps its source link, so
+           re-importing the same repo updates it instead of
+           duplicating it, and replies/interview use it at once. */
+        function parseGithubProjectUrl(input) {
+          var raw = String(input || "").trim().replace(/\s+/g, "");
+          if (!raw) return null;
+          var ssh = raw.match(/^git@github\.com:([^/]+)\/(.+)$/i) ||
+                    raw.match(/^ssh:\/\/git@github\.com\/([^/]+)\/(.+)$/i);
+          if (ssh) raw = "https://github.com/" + ssh[1] + "/" +
+            ssh[2].replace(/\.git$/i, "");
+          if (/^(www\.)?github\.com\//i.test(raw) ||
+              /^raw\.githubusercontent\.com\//i.test(raw))
+            raw = "https://" + raw;
+          var url;
+          try { url = new URL(raw); } catch (e) { return null; }
+          var host = url.hostname.toLowerCase();
+          var parts = url.pathname.split("/").filter(Boolean).map(function (p) {
+            try { return decodeURIComponent(p); } catch (e) { return p; }
+          });
+          function validOwnerRepo(owner, repo) {
+            return /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(owner || "") &&
+                   /^[A-Za-z0-9._-]{1,100}$/.test(repo || "") &&
+                   repo !== "." && repo !== "..";
+          }
+          if (host === "raw.githubusercontent.com") {
+            if (parts.length < 4) return null;
+            var rOwner = parts[0], rRepo = parts[1].replace(/\.git$/i, "");
+            if (!validOwnerRepo(rOwner, rRepo)) return null;
+            return { owner: rOwner, repo: rRepo, branch: parts[2],
+              path: parts.slice(3).join("/"),
+              rawUrl: url.href,
+              repoUrl: "https://github.com/" + rOwner + "/" + rRepo };
+          }
+          if (host !== "github.com" && host !== "www.github.com") return null;
+          if (parts.length < 2) return null;
+          var owner = parts[0], repo = parts[1].replace(/\.git$/i, "");
+          if (!validOwnerRepo(owner, repo)) return null;
+          var out = { owner: owner, repo: repo, branch: "", path: "",
+            rawUrl: "",
+            repoUrl: "https://github.com/" + owner + "/" + repo };
+          if ((parts[2] === "blob" || parts[2] === "raw") && parts.length >= 5) {
+            out.branch = parts[3];
+            out.path = parts.slice(4).join("/");
+            out.rawUrl = "https://raw.githubusercontent.com/" + owner + "/" +
+              repo + "/" + parts.slice(3).map(encodeURIComponent).join("/");
+          } else if (parts[2] === "tree" && parts.length >= 4) {
+            out.branch = parts[3];
+            out.path = parts.slice(4).join("/");
+          }
+          return out;
+        }
+        function ghFetch(url, accept) {
+          var controller = ("AbortController" in window) ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () {
+            try { controller.abort(); } catch (e) { /* ignore */ }
+          }, 15000) : null;
+          var opts = { headers: {} };
+          if (accept) opts.headers.Accept = accept;
+          if (controller) opts.signal = controller.signal;
+          return fetch(url, opts).then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r;
+          }, function (e) {
+            if (timer) clearTimeout(timer);
+            throw e;
+          });
+        }
+        function ghError(code) {
+          var err = new Error(code);
+          err.ghCode = code;
+          return err;
+        }
+        function ghFetchRawReadme(owner, repo, branch) {
+          var names = ["README.md", "readme.md", "Readme.md", "README", "README.rst"];
+          var chain = Promise.reject(ghError("notfound"));
+          names.forEach(function (name) {
+            chain = chain.catch(function () {
+              var url = "https://raw.githubusercontent.com/" + owner + "/" +
+                repo + "/" + encodeURIComponent(branch) + "/" + name;
+              return ghFetch(url).then(function (r) {
+                if (!r.ok) throw ghError("notfound");
+                return r.text();
+              });
+            });
+          });
+          return chain;
+        }
+        function fetchGithubProject(parsed) {
+          if (parsed.rawUrl) {
+            return ghFetch(parsed.rawUrl).then(function (r) {
+              if (r.status === 404) throw ghError("notfound");
+              if (!r.ok) throw ghError("http" + r.status);
+              return r.text();
+            }).then(function (md) {
+              return { meta: { name: parsed.repo, description: "",
+                topics: [], language: "", html_url: parsed.repoUrl },
+                readme: md, readmeMissing: false };
+            }, function (e) {
+              if (e && e.ghCode) throw e;
+              throw ghError("network");
+            });
+          }
+          var api = "https://api.github.com/repos/" +
+            encodeURIComponent(parsed.owner) + "/" + encodeURIComponent(parsed.repo);
+          var repoP = ghFetch(api, "application/vnd.github+json").then(function (r) {
+            if (r.status === 404) throw ghError("notfound");
+            if (r.status === 403 || r.status === 429) throw ghError("ratelimit");
+            if (!r.ok) throw ghError("http" + r.status);
+            return r.json();
+          });
+          var readmeP = ghFetch(api + "/readme",
+              "application/vnd.github.raw+json").then(function (r) {
+            if (r.status === 404) return null;
+            if (r.status === 403 || r.status === 429) throw ghError("ratelimit");
+            if (!r.ok) return null;
+            return r.text();
+          });
+          return Promise.all([
+            repoP.then(function (v) { return { ok: true, value: v }; },
+                       function (e) { return { ok: false, error: e }; }),
+            readmeP.then(function (v) { return { ok: true, value: v }; },
+                         function (e) { return { ok: false, error: e }; })
+          ]).then(function (res) {
+            var repoRes = res[0], readmeRes = res[1];
+            if (repoRes.ok) {
+              var meta = repoRes.value || {};
+              if (readmeRes.ok && readmeRes.value)
+                return { meta: meta, readme: readmeRes.value, readmeMissing: false };
+              /* Repo exists but has no README: description, topics
+                 and language still fill a useful preview. */
+              return { meta: meta, readme: "", readmeMissing: true };
+            }
+            var code = repoRes.error && repoRes.error.ghCode;
+            if (code === "notfound") throw ghError("notfound");
+            /* API rate limit / network hiccup: the raw README on
+               the usual branches is free and needs no quota. */
+            var branches = parsed.branch ? [parsed.branch] : ["main", "master"];
+            var chain = Promise.reject(ghError("notfound"));
+            branches.forEach(function (branch) {
+              chain = chain.catch(function () {
+                return ghFetchRawReadme(parsed.owner, parsed.repo, branch);
+              });
+            });
+            return chain.then(function (md) {
+              return { meta: { name: parsed.repo, description: "",
+                topics: [], language: "", html_url: parsed.repoUrl },
+                readme: md, readmeMissing: false };
+            }, function () {
+              throw ghError(code === "ratelimit" ? "ratelimit" : "network");
+            });
+          });
+        }
+        function ghStripInline(s) {
+          return String(s || "")
+            .replace(/<!--[\s\S]*?-->/g, " ")
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+            .replace(/!\[[^\]]*\]\[[^\]]*\]/g, " ")
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+            .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/https?:\/\/\S+/g, " ")
+            .replace(/`([^`]*)`/g, "$1")
+            .replace(/(\*\*|__|~~|\*|_)/g, "")
+            .replace(/&amp;/g, "&").replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+            .replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ")
+            .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, " ")
+            .replace(/\s+/g, " ").trim();
+        }
+        var GH_EXTRA_TOOLS = ["React", "Next.js", "Vue", "Angular", "Svelte",
+          "TypeScript", "JavaScript", "Node.js", "Express", "NestJS", "Django",
+          "Flask", "FastAPI", "Spring Boot", "Laravel", "PHP", "Java", "Kotlin",
+          "Swift", "Flutter", "React Native", "Go", "Rust", "C++", "C#", ".NET",
+          "MongoDB", "Firebase", "Supabase", "Tailwind CSS", "Bootstrap",
+          "HTML", "CSS", "Sass", "GraphQL", "REST API", "TensorFlow",
+          "PyTorch", "scikit-learn", "Pandas", "NumPy", "OpenCV", "Pulumi",
+          "CloudFormation", "Vagrant", "Packer", "Consul", "Nomad", "Istio",
+          "Envoy", "Traefik", "HAProxy", "Apache", "RabbitMQ", "Elasticsearch",
+          "Kibana", "Logstash", "Fluentd", "OpenTelemetry", "Sentry",
+          "SonarQube", "ArgoCD", "Flux", "Crossplane", "OpenStack",
+          "DigitalOcean", "Heroku", "Vercel", "Netlify", "Cloudflare",
+          "SQLite", "MariaDB", "Cassandra", "DynamoDB", "Firestore",
+          "WordPress", "Shopify", "Figma", "Photoshop", "Illustrator"];
+        function ghSectionKind(heading) {
+          var h = String(heading || "").toLowerCase();
+          if (!h) return "intro";
+          if (/install|setup|getting started|quick ?start|usage|how to (run|use)|run(ning)? (it|locally)|prerequisit|requirement|deploy(ment)? (guide|steps)|configuration|environment variable|license|contribut|acknowledg|contact|author|screenshot|demo|table of contents|contents|faq|troubleshoot|roadmap|changelog|support|donat|star|fork/.test(h))
+            return "skip";
+          if (/my role|role|responsibilit|what i did|my contribution|contribution/.test(h))
+            return "role";
+          if (/^(results?|outcomes?|impact|achievements?|benefits?|metrics?)\b/.test(h) ||
+              /\b(results|outcomes|achievements)\b/.test(h))
+            return "result";
+          if (/tech(nolog| stack)?|stack|built with|tools|skills|languages|framework|dependencies/.test(h))
+            return "tools";
+          if (/architecture|design|infrastructure|security|how it works|system design|overview|about|description|introduction|summary|problem|solution|goal|objective|feature|what it does|capabilit|functionality/.test(h))
+            return "overview";
+          if (/feature|what it does|capabilit|functionality|overview|about|description|introduction|summary|project|problem|solution|goal|objective/.test(h))
+            return "overview";
+          return "other";
+        }
+        function ghParseReadme(md) {
+          var lines = String(md || "").replace(/\r\n?/g, "\n").split("\n");
+          var title = "", section = "", blocks = [], codeText = [];
+          var inCode = false, para = [];
+          function flushPara() {
+            if (para.length) {
+              blocks.push({ section: section, kind: ghSectionKind(section),
+                text: para.join(" "), bullet: false, order: blocks.length });
+              para = [];
+            }
+          }
+          lines.forEach(function (line) {
+            if (/^\s*(```|~~~)/.test(line)) { flushPara(); inCode = !inCode; return; }
+            if (inCode) { codeText.push(line); return; }
+            var heading = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+            if (heading) {
+              flushPara();
+              var hText = ghStripInline(heading[2]);
+              if (heading[1].length === 1 && !title) title = hText;
+              section = hText;
+              return;
+            }
+            var setext = line.match(/^(=+|-{3,})\s*$/);
+            if (setext && para.length === 1) {
+              var sText = ghStripInline(para[0]);
+              para = [];
+              if (setext[1].charAt(0) === "=" && !title) title = sText;
+              section = sText;
+              return;
+            }
+            if (!line.trim()) { flushPara(); return; }
+            if (/^\s*\|?[\s:|-]+\|?\s*$/.test(line) && line.indexOf("-") >= 0) return;
+            var bullet = line.match(/^\s*(?:[-*+•]|\d+[.)])\s+(.+)$/);
+            if (bullet) {
+              flushPara();
+              blocks.push({ section: section, kind: ghSectionKind(section),
+                text: bullet[1], bullet: true, order: blocks.length });
+              return;
+            }
+            if (/^\s*>/.test(line)) line = line.replace(/^\s*>\s?/, "");
+            para.push(line.trim());
+          });
+          flushPara();
+          return { title: title, blocks: blocks, codeText: codeText.join("\n") };
+        }
+        var GH_JUNK = /\b(install|installation|clone|npm (install|run|start)|pip install|yarn (add|install)|getting started|prerequisites?|license|contributing|screenshot|live demo|click here|star this|fork this|table of contents|localhost|environment variables?|\.env|api key|sign up|log in|follow me|contact me|made with love|all rights reserved)\b/i;
+        function ghCleanSentence(s) {
+          return String(s || "")
+            .replace(/\(([^()]{35,}|[^()]*[\/_=:][^()]*)\)/g, " ")
+            .replace(/\S*[\/_=]\S*/g, function (token) {
+              return token === "CI/CD" ? token : " ";
+            })
+            .replace(/\b\d{1,3}(\.\d{1,3}){3}(\/\d{1,2})?\b/g, " ")
+            .replace(/\s+([.,;:!?])/g, "$1")
+            .replace(/\s{2,}/g, " ").trim();
+        }
+        function ghCandidates(parsed) {
+          var out = [];
+          parsed.blocks.forEach(function (block) {
+            if (block.kind === "skip") return;
+            var clean = ghStripInline(block.text);
+            if (!clean || clean.length < 18) return;
+            kbSentences(clean.replace(/([A-Za-z0-9_-])\.([A-Za-z0-9_-])/g,
+              "$1\u0001$2")).forEach(function (sentence) {
+              var s = ghCleanSentence(ghStripInline(
+                sentence.replace(/\u0001/g, ".")))
+                .replace(/^(note|example|tip|warning)\s*:\s*/i, "").trim();
+              if (s.length < 24 || s.length > 340) return;
+              if (GH_JUNK.test(s)) return;
+              if ((s.match(/\//g) || []).length >= 3) return;
+              out.push({ text: s, kind: block.kind, bullet: block.bullet,
+                order: block.order });
+            });
+          });
+          return out;
+        }
+        var GH_VERB_PAST = { automates: "automated", builds: "built",
+          creates: "created", deploys: "deployed", manages: "managed",
+          monitors: "monitored", provides: "provided", allows: "allowed",
+          enables: "enabled", helps: "helped", uses: "used",
+          configures: "configured", collects: "collected", sends: "sent",
+          records: "recorded", handles: "handled", protects: "protected",
+          secures: "secured", stores: "stored", tracks: "tracked",
+          shows: "showed", runs: "ran", makes: "made", gives: "gave",
+          keeps: "kept", connects: "connected", detects: "detected",
+          prevents: "prevented", checks: "checked", tests: "tested",
+          supports: "supported", includes: "included", contains: "contained",
+          reduces: "reduced", improves: "improved", increases: "increased",
+          delivers: "delivered", processes: "processed", generates: "generated",
+          analyzes: "analyzed", analyses: "analyzed", simplifies: "simplified",
+          isolates: "isolated", applies: "applied", enforces: "enforced",
+          gates: "gated", implements: "implemented", answers: "answered" };
+        function ghToFirstPerson(sentence, repoName) {
+          var s = ghStripInline(sentence).replace(/\s+/g, " ").trim();
+          if (!s) return "";
+          s = s.replace(/^(this|the)\s+(project|repo|repository|application|app|system|tool|platform|website)\s+(is|was)\s+/i,
+            "I built ");
+          s = s.replace(/^(this|the)\s+(project|repo|repository|application|app|system|tool|platform|website)\s+(uses|used)\s+/i,
+            "I used ");
+          s = s.replace(/^(this|the)\s+(project|repo|repository|application|app|system|tool|platform|website|setup)\s+(reduced|improved|increased|achieved|saved|cut|lowered|raised|boosted|created|built|automated|deployed|configured|monitored|secured)\s+/i,
+            "I $3 ");
+          s = s.replace(/^(this|the)\s+(project|repo|repository|application|app|system|tool|platform|website)\s+/i,
+            "");
+          s = s.replace(/^it\s+(is|was)\s+/i, "I built ");
+          var itVerb = s.match(/^it\s+([A-Za-z]+)\s+(.+)$/i);
+          if (itVerb && GH_VERB_PAST[itVerb[1].toLowerCase()])
+            s = "I " + GH_VERB_PAST[itVerb[1].toLowerCase()] + " " + itVerb[2];
+          s = s.replace(/^i\s+(built|developed|created|designed|implemented|worked|was|am|have|used|managed|configured|deployed|automated|led|wrote|set)\b/i,
+            function (m, v) { return "I " + v.toLowerCase(); });
+          var verbStart = s.match(/^([A-Za-z]+)\s+(.+)$/);
+          if (verbStart && GH_VERB_PAST[verbStart[1].toLowerCase()])
+            s = "I " + GH_VERB_PAST[verbStart[1].toLowerCase()] + " " + verbStart[2];
+          else if (/^(built|developed|created|designed|implemented|managed|configured|deployed|automated|led|used|maintained|improved|reduced|delivered|handled|monitored|secured|wrote|tested|increased|achieved|set up)\b/i.test(s))
+            s = "I " + s.charAt(0).toLowerCase() + s.slice(1);
+          else if (/^responsible for\b/i.test(s))
+            s = "I was " + s.charAt(0).toLowerCase() + s.slice(1);
+          else if (/^(a|an|the)\s+/i.test(s) &&
+                   !/\b(is|are|was|were)\b/i.test(s.split(/\s+/).slice(0, 6).join(" ")))
+            s = "I built " + s.charAt(0).toLowerCase() + s.slice(1);
+          else if (!/^(I|we)\b/i.test(s) &&
+                   !/\b(is|are|was|were|has|have|built|developed|created|creates|uses|used|provides|automates|automated|manages|managed|monitors|monitored|deploys|deployed|runs|ran|allows|enables|helps|collects|collected|shows|showed|sends|sent|records|recorded|handles|handled|protects|protected|stores|stored|tracks|tracked|configures|configured|reduced|improved|increased|achieved|secured|designed|implemented|maintained|delivered|tested|wrote|connects|detects|prevents|checks|supports|includes|contains|makes|gives|keeps)\b/i.test(s) &&
+                   /\b(using|with|on|for|based on|powered by)\b/i.test(s) &&
+                   s.split(/\s+/).length >= 5)
+            s = "I built " + (/^[A-Z][a-z]/.test(s)
+              ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+          if (s.length > 250) {
+            var clauseCut = s.slice(90).search(/,\s+(and\s+)?(applies|enforces|provides|allows|enables|includes|contains|supports|handles|manages|monitors|collects|sends|records|protects|stores|tracks|connects|detects|prevents|checks|tests|using|with)\b/i);
+            if (clauseCut >= 0) s = s.slice(0, 90 + clauseCut);
+          }
+          if (repoName && s.toLowerCase().indexOf(repoName.toLowerCase() + " is ") === 0)
+            s = "I built " + s.slice(repoName.length + 4);
+          s = ensureSentence(s.replace(/\s+([.,!?;:])/g, "$1"));
+          return cleanProjectEnglish(s) || s;
+        }
+        function ghDetectTools(fullText, parsed, meta) {
+          var found = [], seen = {};
+          function add(name) {
+            name = String(name || "").trim();
+            if (!name || name.length > 34) return;
+            var key = name.toLowerCase();
+            if (seen[key]) return;
+            seen[key] = 1;
+            found.push(name);
+          }
+          /* The README's own tech-stack list first: it names the
+             tools even when they are not in the known list. */
+          parsed.blocks.forEach(function (block) {
+            if (block.kind !== "tools") return;
+            var clean = ghStripInline(block.text);
+            if (!block.bullet && clean.length > 140) return;
+            clean.split(/[,;|•·]/).forEach(function (item) {
+              item = item.replace(/\s+[-–—:]\s+.*$/, "").trim()
+                .replace(/^and\s+/i, "").replace(/\.$/, "");
+              if (item.length < 2 || item.length > 30) return;
+              if (item.split(/\s+/).length > 3) return;
+              if (!/^[A-Z0-9]/.test(item) && !/^(iOS|macOS|npm|pip|dnf|tfsec)$/.test(item))
+                return;
+              if (/[()\/=<>]/.test(item) && item !== "CI/CD") return;
+              if (/\b(is|are|was|were|uses|used|provides|allows|the|with|for|and|on|in|no|yes)\b/i.test(item))
+                return;
+              add(item);
+            });
+          });
+          var detected = [];
+          try { detected = detectTools(fullText) || []; } catch (e) { detected = []; }
+          detected.forEach(add);
+          GH_EXTRA_TOOLS.forEach(function (name) {
+            var pattern = new RegExp("(^|[^A-Za-z0-9])" +
+              name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "($|[^A-Za-z0-9])", "i");
+            if (pattern.test(fullText)) add(name);
+          });
+          (meta.topics || []).forEach(function (topic) {
+            var name = String(topic || "").replace(/-/g, " ").trim();
+            if (/^(project|portfolio|opensource|open source|hacktoberfest|beginner|learning|monitoring|devops|cloud|security|automation|infrastructure|web|api|backend|frontend|fullstack|full stack)$/i.test(name))
+              return;
+            add(name.replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+              .replace(/\bAws\b/g, "AWS").replace(/\bApi\b/g, "API")
+              .replace(/\bCi Cd\b/g, "CI/CD").replace(/\bDevops\b/g, "DevOps"));
+          });
+          if (meta.language) add(meta.language);
+          return found.filter(function (name) {
+            if (name === "Git" && found.indexOf("GitHub") >= 0) return false;
+            if (name === "GitHub" && found.indexOf("GitHub Actions") >= 0) return false;
+            return true;
+          }).slice(0, 12);
+        }
+        function extractProjectFromReadme(md, meta, parsedUrl) {
+          meta = meta || {};
+          var parsed = ghParseReadme(md || "");
+          var repoName = meta.name || (parsedUrl && parsedUrl.repo) || "";
+          var title = ghStripInline(parsed.title || "")
+            .replace(/\s*[|–—-]\s+.*$/, "").trim();
+          var name = (title && title.length <= 70 &&
+              title.split(/\s+/).length <= 8 &&
+              !/^(readme|overview|introduction|about|documentation|docs)$/i.test(title))
+            ? title : repoName;
+          var fullText = ghStripInline(String(md || "")) + "\n" + parsed.codeText +
+            "\n" + (meta.description || "") + "\n" + (meta.topics || []).join(" ");
+          var tools = ghDetectTools(fullText, parsed, meta);
+          var candidates = ghCandidates(parsed);
+          var description = ghStripInline(meta.description || "");
+          if (description && description.length >= 20 && !GH_JUNK.test(description))
+            candidates.unshift({ text: description, kind: "overview",
+              bullet: false, order: -1, fromDescription: true });
+          function scoreDid(c) {
+            var s = c.text, score = 0;
+            if (c.kind === "role") score += 60;
+            else if (c.kind === "overview" || c.kind === "intro") score += 34;
+            else if (c.kind === "tools") score += 18;
+            else if (c.kind === "result") score -= 25;
+            if (/\b(I|we)\s+(built|developed|created|designed|implemented|worked|was responsible|used|managed|configured|deployed|automated|led)\b/i.test(s))
+              score += 30;
+            if (/\b(built|developed|created|designed|implemented|automated|configured|deployed|provisioned|secured|monitored)\b/i.test(s))
+              score += 16;
+            tools.forEach(function (tool) {
+              if (s.toLowerCase().indexOf(tool.toLowerCase()) >= 0) score += 7;
+            });
+            var words = s.split(/\s+/).length;
+            if (words >= 9 && words <= 34) score += 10;
+            if (words > 45) score -= 14;
+            score -= Math.min(18, Math.max(0, c.order));
+            if (c.fromDescription) score -= 14;
+            if (/[\u0600-\u06FF]/.test(s)) score -= 80;
+            return score;
+          }
+          function ghWordSet(text) {
+            var set = {};
+            String(text || "").toLowerCase().match(/[a-z][a-z0-9+#.-]*/g)
+              .forEach(function (w) {
+                if (w.length >= 3) set[w.replace(/\.$/, "")] = 1;
+              });
+            return set;
+          }
+          function ghSimilarity(a, b) {
+            var sa = ghWordSet(a), sb = ghWordSet(b);
+            var keysA = Object.keys(sa), keysB = Object.keys(sb);
+            if (!keysA.length || !keysB.length) return 0;
+            var shared = keysA.filter(function (w) { return sb[w]; }).length;
+            return shared / Math.min(keysA.length, keysB.length);
+          }
+          var didCandidates = candidates
+            .filter(function (c) {
+              return scoreDid(c) >= 18 && !/[\u0600-\u06FF]/.test(c.text);
+            })
+            .map(function (c) {
+              return { candidate: c, score: scoreDid(c),
+                sentence: ghToFirstPerson(c.text, repoName) };
+            })
+            .filter(function (x) {
+              return x.sentence && cleanProjectEnglish(x.sentence);
+            })
+            .sort(function (a, b) { return b.score - a.score; });
+          var didSelected = [];
+          function didSpecificTools(sentence) {
+            return tools.filter(function (tool) {
+              var pattern = new RegExp("^" +
+                tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+                "\\s+(created|built|configured|installed|deployed|provisioned|managed|manages|collects|collected|sends|sending|records|recorded|handles|handled|monitors|monitored|automates|automated|used|uses|using|set up|sets up|runs|running|stores|stored|protects|protected|designed|shows|tracks|connects|detects)\\b", "i");
+              return pattern.test(sentence);
+            });
+          }
+          function didToolsCovered() {
+            var covered = {};
+            didSelected.forEach(function (x) {
+              didSpecificTools(x.sentence).forEach(function (tool) {
+                covered[tool] = 1;
+              });
+            });
+            return covered;
+          }
+          function trySelectDid(x) {
+            if (didSelected.indexOf(x) >= 0) return false;
+            if (didSelected.some(function (y) {
+              return ghSimilarity(x.sentence, y.sentence) > 0.55;
+            })) return false;
+            if (didSelected.map(function (y) { return y.sentence; })
+                  .join(" ").length + x.sentence.length > 820) return false;
+            didSelected.push(x);
+            return true;
+          }
+          if (didCandidates.length) trySelectDid(didCandidates[0]);
+          while (didSelected.length < 5) {
+            var covered = didToolsCovered();
+            var bestNext = null, bestNextScore = -Infinity;
+            didCandidates.forEach(function (x) {
+              if (didSelected.indexOf(x) >= 0) return;
+              var newTools = didSpecificTools(x.sentence).filter(function (tool) {
+                return !covered[tool];
+              }).length;
+              var value = x.score + newTools * 22;
+              if (value > bestNextScore) {
+                bestNextScore = value;
+                bestNext = { item: x, newTools: newTools };
+              }
+            });
+            if (!bestNext) break;
+            if (didSelected.length >= 2 && !bestNext.newTools &&
+                bestNext.item.score < (didSelected.length < 3 ? 45 : 72)) break;
+            if (!trySelectDid(bestNext.item)) {
+              didCandidates = didCandidates.filter(function (x) {
+                return x !== bestNext.item;
+              });
+              if (!didCandidates.length) break;
+            }
+          }
+          didSelected.sort(function (a, b) {
+            var aRole = a.candidate.kind === "role" ? 0 : 1;
+            var bRole = b.candidate.kind === "role" ? 0 : 1;
+            if (aRole !== bRole) return aRole - bRole;
+            return a.candidate.order - b.candidate.order;
+          });
+          var didParts = didSelected.map(function (x) { return x.sentence; });
+          var did = didParts.join(" ");
+          if (!did && name) {
+            did = "I built " + name +
+              (tools.length ? " using " + tools.slice(0, 5).join(", ") : "") + ".";
+          }
+          var resultParts = [];
+          candidates.forEach(function (c) {
+            if (resultParts.length >= 2) return;
+            if (/[\u0600-\u06FF]/.test(c.text)) return;
+            var isResult = c.kind === "result" ||
+              /(\d+\s?%|\b(reduced|improved|increased|achieved|saved|cut|lowered|raised|boosted)\b[^.]*\b(by|to|from)\b|\b(deployed|running|live)\b[^.]*\b(production|users|customers)\b|\b\d+\s*(users|customers|requests|servers|services)\b|\b(uptime|accuracy|response time|deployment time)\b)/i
+                .test(c.text);
+            if (!isResult) return;
+            var sentence = ghToFirstPerson(c.text, repoName);
+            if (!sentence || !cleanProjectEnglish(sentence)) return;
+            if (did.toLowerCase().indexOf(sentence.toLowerCase().slice(0, 60)) >= 0) return;
+            if (resultParts.join(" ").length + sentence.length > 420) return;
+            resultParts.push(sentence);
+          });
+          var arabicBlocks = parsed.blocks.filter(function (b) {
+            return b.kind !== "skip" && /[\u0600-\u06FF]/.test(b.text);
+          }).map(function (b) { return ghStripInline(b.text); })
+            .filter(function (t) { return t.length >= 24; });
+          return { name: name || repoName, did: did, tools: tools.join(", "),
+            result: resultParts.join(" "),
+            url: meta.html_url || (parsedUrl && parsedUrl.repoUrl) || "",
+            arabicText: arabicBlocks.slice(0, 2).join(" ").slice(0, 600) };
+        }
+        var ghPreviewProject = null;
+        var ghPreviewExistingId = "";
+        function ghSetState(message, isError) {
+          var el = $("ghImportState");
+          if (!el) return;
+          el.textContent = message || "";
+          el.classList.toggle("error", !!isError);
+        }
+        function ghHidePreview() {
+          ghPreviewProject = null;
+          ghPreviewExistingId = "";
+          $("ghPreview").hidden = true;
+        }
+        function ghShowPreview(project, note) {
+          readProjectsFromForm();
+          var existing = (userProfile.projects || []).filter(function (p) {
+            return project.url && (p.url || "").toLowerCase() ===
+              project.url.toLowerCase();
+          })[0];
+          ghPreviewProject = project;
+          ghPreviewExistingId = existing ? existing.id : "";
+          var fields = $("ghPreviewFields");
+          fields.innerHTML = "";
+          fields.appendChild(projectField("اسم المشروع", "name", project.name,
+            "اسم المشروع", false));
+          fields.appendChild(projectField("عملت إيه فيه / دورك (جملة إنجليزي قصيرة)",
+            "did", project.did, "I built… / I was responsible for…", true));
+          fields.appendChild(projectField("الأدوات اللي استخدمتها (افصل بفاصلة)",
+            "tools", project.tools, "Terraform, Ansible, AWS", false));
+          fields.appendChild(projectField("النتيجة / أرقام (جملة إنجليزي قصيرة)",
+            "result", project.result, "The result was… / It reduced… by …%", true));
+          var source = $("ghPreviewSource");
+          source.innerHTML = "";
+          if (project.url) {
+            source.appendChild(document.createTextNode("Source: "));
+            var link = document.createElement("a");
+            link.href = project.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = project.url.replace(/^https?:\/\//, "");
+            source.appendChild(link);
+          }
+          $("btnGhPreviewSave").textContent = existing
+            ? "حدّث المشروع الموجود بنفس اللينك"
+            : "احفظ المشروع ده وركّز عليه";
+          $("ghPreview").hidden = false;
+          ghSetState((note ? note + " " : "") +
+            (existing
+              ? "المشروع ده مضاف قبل كده بنفس اللينك — الحفظ هيحدّثه مش هيكرره. راجع وعدّل وبعدين احفظ."
+              : "لقينا المشروع وملينا بياناته — راجع وعدّل تحت، ولسه متحفظش لحد ما تدوس حفظ."), false);
+          $("ghPreview").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        function importProjectFromLink(input) {
+          var parsed = parseGithubProjectUrl(input);
+          if (!parsed) {
+            ghHidePreview();
+            ghSetState("اللينك ده مش لينك مشروع GitHub مظبوط. الصق لينك المشروع نفسه زي https://github.com/username/project أو لينك الـ README، أو ضيف المشروع يدوي من زرار «+ ضيف مشروع» تحت.", true);
+            return Promise.resolve(null);
+          }
+          var btn = $("btnGhImport");
+          btn.disabled = true;
+          btn.textContent = "بيقرأ الـ README…";
+          ghSetState("بيقرأ المشروع من GitHub…", false);
+          return fetchGithubProject(parsed).then(function (data) {
+            var project = extractProjectFromReadme(data.readme, data.meta, parsed);
+            var note = data.readmeMissing
+              ? "المشروع معندوش README، فملينا البيانات من وصف المشروع وأدواته على GitHub."
+              : "";
+            var finish = function () {
+              ghShowPreview(project, note);
+              return project;
+            };
+            /* An Arabic README still fills name/tools; translate its
+               description so "what I did" is a sayable English
+               sentence, and say so in the preview note. */
+            var didIsFallback = /^I built [^.]*\.$/.test(project.did || "") &&
+              project.arabicText;
+            if (project.arabicText && (didIsFallback || !project.did) &&
+                typeof translate === "function") {
+              return translate(project.arabicText, "ar", "en",
+                { noContext: true }).then(function (en) {
+                var sentence = ghToFirstPerson(en, project.name);
+                if (sentence && cleanProjectEnglish(sentence)) {
+                  project.did = sentence;
+                  note = (note ? note + " " : "") +
+                    "الـ README بالعربي، فترجمنا وصفه للإنجليزي — راجع الترجمة وعدّلها قبل الحفظ.";
+                }
+                return finish();
+              }, finish);
+            }
+            return finish();
+          }).catch(function (err) {
+            ghHidePreview();
+            var code = err && err.ghCode;
+            if (code === "notfound")
+              ghSetState("معرفتش أوصل للمشروع ده — يا إما اللينك غلط، يا إما المشروع خاص (private) ومش بيبان من غير حسابك. اتأكد من اللينك وخلي المشروع عام (public) على GitHub، أو ضيفه يدوي من زرار «+ ضيف مشروع» تحت.", true);
+            else if (code === "ratelimit")
+              ghSetState("GitHub وقّف الطلبات مؤقتاً من الجهاز ده. استنى شوية وجرّب تاني، أو ضيف المشروع يدوي من زرار «+ ضيف مشروع» تحت.", true);
+            else
+              ghSetState("معرفتش أقرأ المشروع دلوقتي — اتأكد إن النت شغال وجرّب تاني، أو ضيف المشروع يدوي من زرار «+ ضيف مشروع» تحت.", true);
+            return null;
+          }).then(function (project) {
+            btn.disabled = false;
+            btn.textContent = "هات المشروع من اللينك";
+            return project;
+          });
+        }
+        $("btnGhImport").addEventListener("click", function () {
+          importProjectFromLink($("ghImportUrl").value);
+        });
+        $("ghImportUrl").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            importProjectFromLink($("ghImportUrl").value);
+          }
+        });
+        $("btnGhPreviewClose").addEventListener("click", function () {
+          ghHidePreview();
+          ghSetState("قفلنا المعاينة من غير ما نحفظ حاجة.", false);
+        });
+        $("btnGhPreviewCancel").addEventListener("click", function () {
+          ghHidePreview();
+          ghSetState("لغينا — المشروع متحفظش.", false);
+        });
+        $("btnGhPreviewSave").addEventListener("click", function () {
+          if (!ghPreviewProject) return;
+          var values = { name: "", did: "", tools: "", result: "" };
+          $("ghPreviewFields").querySelectorAll("[data-project-field]")
+            .forEach(function (input) {
+              values[input.getAttribute("data-project-field")] =
+                input.value.trim().slice(0, 900);
+            });
+          if (!values.name && !values.did) {
+            ghSetState("اكتب اسم المشروع أو عملت إيه فيه الأول، وبعدين احفظ.", true);
+            return;
+          }
+          readProjectsFromForm();
+          var savedId = ghPreviewExistingId;
+          if (savedId) {
+            userProfile.projects = (userProfile.projects || []).map(function (p) {
+              if (p.id !== savedId) return p;
+              return { id: p.id, name: values.name, did: values.did,
+                didAr: values.did === (p.did || "") ? (p.didAr || "") : "",
+                tools: values.tools, result: values.result,
+                resultAr: values.result === (p.result || "") ? (p.resultAr || "") : "",
+                url: ghPreviewProject.url || p.url || "" };
+            });
+          } else {
+            if ((userProfile.projects || []).length >= 12) {
+              ghSetState("وصلت لآخر عدد مشاريع في المجال ده (١٢) — احذف مشروع قديم الأول وبعدين احفظ ده.", true);
+              return;
+            }
+            savedId = newProfileId();
+            userProfile.projects = (userProfile.projects || []).concat([
+              { id: savedId, name: values.name, did: values.did, didAr: "",
+                tools: values.tools, result: values.result, resultAr: "",
+                url: ghPreviewProject.url || "" }]);
+          }
+          /* Focus the imported project so replies and interview
+             answers use it right away. */
+          userProfile.focusProjectId = savedId;
+          saveProfile();
+          ghHidePreview();
+          renderProjects();
+          renderProfileSwitcher();
+          refreshProfileDependents();
+          ghSetState("اتحفظ المشروع «" + (values.name || "من غير اسم") +
+            "» وبقى هو المشروع المركّز عليه — الردود والمقابلة هيتاخدوا منه.", false);
+          toast("اتحفظ المشروع وبقى المركّز عليه");
+          var card = $("projectList").querySelector(
+            '[data-project-id="' + savedId + '"]');
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
         /* ---- focused project switch: main-screen pill + settings ---- */
         function renderFocusSwitcher() {
           var projs = allProfileProjects();
@@ -12031,7 +13288,48 @@
             userProfile.focusProjectId = projectId || "";
             renderProjects();
           },
-          projects: function () { return allProfileProjects(); }
+          projects: function () { return allProfileProjects(); },
+          parseGithubUrl: parseGithubProjectUrl,
+          extractProject: extractProjectFromReadme,
+          importProject: importProjectFromLink,
+          voiceFeatures: extractVoiceFeatures,
+          assignVoice: function (features) {
+            var id = assignSpeakerForSegment(features, "test");
+            return { speakerId: id,
+              label: speakerLabel(getSpeaker(id)),
+              confidence: lastSpeakerAssignment
+                ? lastSpeakerAssignment.confidence : null };
+          },
+          speakers: function () {
+            return speakers.map(function (sp) {
+              return { id: sp.id, name: sp.name,
+                label: speakerLabel(sp), count: sp.count,
+                hasProfile: !!sp.centroid,
+                lastConfidence: sp.lastConfidence };
+            });
+          },
+          renameSpeaker: function (id, name) {
+            var sp = getSpeaker(id);
+            if (!sp) return null;
+            sp.name = String(name || "").slice(0, 40);
+            saveSpeakers();
+            renderSpeakers();
+            return speakerLabel(sp);
+          },
+          mergeSpeakers: mergeSpeakers,
+          splitSpeaker: splitSpeaker,
+          resetSpeakers: function () {
+            speakers = [];
+            currentSpeakerId = null;
+            manualNextSpeakerId = null;
+            lastSpeakerId = null;
+            lastSpeakerAssignment = null;
+            ensureSpeaker();
+            currentSpeakerId = speakers[0].id;
+            saveSpeakers();
+            renderSpeakers();
+            return speakers[0].id;
+          }
         };
 
         /* ============ init ============ */
