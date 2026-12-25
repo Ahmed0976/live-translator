@@ -1136,6 +1136,97 @@
       }
       .h-edited[hidden] { display:none; }
       #wordPopEdit[hidden] { display:none; }
+
+      /* ---------- organization: clear sections everywhere ---------- */
+      .ctx-label { font-size:12.5px; font-weight:800; color:var(--muted); flex:none; }
+      .topbar { flex-wrap:wrap; }
+      .focus-bar { margin-top:8px; }
+      .focus-add {
+        flex:none; min-height:38px; padding:6px 14px; border-radius:999px;
+        border:1px solid rgba(251,191,36,.55); background:rgba(251,191,36,.12);
+        color:var(--amber); font-size:13.5px; font-weight:800;
+      }
+      .focus-add[hidden] { display:none; }
+      .panel-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+      .panel-head .ph-text { flex:1; min-width:0; }
+      .panel-head h2 { font-size:18px; font-weight:800; margin:0; line-height:1.4; }
+      .panel-head p { color:var(--muted); font-size:13.5px; line-height:1.65; margin:2px 0 0; }
+      .panel-close.static { position:static; }
+      .tab-panel.has-close { padding-top:14px; }
+      #tabHistory.has-close { padding-top:6px; }
+      .search-box {
+        display:flex; align-items:center; gap:8px; margin-bottom:12px;
+        background:var(--bg-2); border:1px solid var(--line); border-radius:999px;
+        padding:4px 8px 4px 16px;
+      }
+      .search-box svg { width:19px; height:19px; flex:none; color:var(--faint); }
+      .search-box input {
+        flex:1; min-width:0; min-height:42px; background:transparent; border:none;
+        color:var(--text); font-family:inherit; font-size:15.5px; font-weight:600;
+      }
+      .search-box input:focus { outline:none; }
+      .search-box:focus-within { border-color:rgba(45,212,191,.6); }
+      .search-box input::placeholder { color:var(--faint); }
+      .search-box input::-webkit-search-cancel-button { display:none; }
+      .search-clear {
+        flex:none; width:38px; height:38px; border-radius:50%;
+        border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+        font-size:19px; font-weight:800; line-height:1; padding:0;
+      }
+      .search-clear[hidden] { display:none; }
+      .search-empty { color:var(--faint); font-size:14.5px; line-height:1.7; margin:4px 2px; }
+      .search-empty[hidden] { display:none; }
+      .empty-state {
+        border:1px dashed rgba(148,178,255,.35); border-radius:16px;
+        padding:18px 16px; text-align:center;
+        display:flex; flex-direction:column; align-items:center; gap:12px;
+      }
+      .empty-state p { color:var(--muted); font-size:15px; line-height:1.75; margin:0; max-width:420px; }
+      .empty-state .action-btn { min-height:50px; }
+      .history-empty { padding:0; }
+      .history-empty[hidden] { display:none; }
+      .summary-empty { color:var(--muted); font-size:14.5px; line-height:1.75; margin:12px 2px 0; }
+      #summaryPanel:has(.summary-box.show) .summary-empty { display:none; }
+      /* settings: one clear tab per topic, sticky while scrolling */
+      .settings-head { position:sticky; top:0; z-index:6; background:var(--bg-2); padding:6px 0 10px; margin-bottom:0; }
+      .settings-nav {
+        position:sticky; top:62px; z-index:6;
+        display:grid; grid-template-columns:repeat(5,1fr); gap:6px;
+        background:var(--bg-2); padding:8px 0 12px; margin-bottom:6px;
+        border-bottom:1px solid var(--line);
+      }
+      .settings-nav-btn {
+        position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+        min-height:58px; padding:7px 2px; border-radius:15px;
+        border:1px solid var(--line); background:var(--panel); color:var(--muted);
+        font-size:12px; font-weight:800; line-height:1.3; text-align:center;
+      }
+      .settings-nav-btn svg { width:21px; height:21px; flex:none; }
+      .settings-nav-btn.active { border-color:var(--teal); background:rgba(45,212,191,.14); color:var(--text); }
+      .settings-nav-btn.active svg { color:var(--teal); }
+      .nav-count {
+        position:absolute; top:5px; inset-inline-end:5px; min-width:20px; height:20px;
+        padding:0 5px; border-radius:999px; display:grid; place-items:center;
+        background:var(--amber); color:#1c1403; font-size:11.5px; font-weight:800;
+      }
+      .nav-count[hidden] { display:none; }
+      .settings-section[hidden] { display:none !important; }
+      .settings-section-head { display:flex; align-items:flex-start; gap:11px; margin:8px 0 14px; }
+      .settings-section-head .ss-icon {
+        flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+        background:rgba(45,212,191,.13); color:var(--teal);
+      }
+      .settings-section-head .ss-icon svg { width:22px; height:22px; }
+      .settings-section-head h3 { font-size:18px; font-weight:800; margin:0; line-height:1.4; }
+      .settings-section-head p { color:var(--muted); font-size:13.5px; line-height:1.7; margin:2px 0 0; }
+      .settings-section .profile-form { margin-bottom:4px; }
+      .settings-section .project-add, .settings-section .kb-upload { margin-top:12px; }
+      .settings-section .alt-panel, .settings-section .diag-panel { margin-top:14px; }
+      @media (max-width:720px) {
+        .settings-nav-btn { font-size:11px; min-height:56px; }
+        .active-profile-wrap { max-width:100%; }
+        .status { flex:1 1 100%; }
+      }
     </style>
   </head>
   <body>
@@ -1151,15 +1242,16 @@
         </span>
         <label class="active-profile-wrap" title="المجال المفعّل — الردود والمقابلة والمصطلحات على حسبه">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          <span class="sr-only">المجال المفعّل</span>
+          <span class="ctx-label">المجال</span>
           <select id="activeProfileSelect" aria-label="المجال المفعّل"></select>
         </label>
       </div>
 
-      <div class="focus-bar" id="focusBar" hidden>
+      <div class="focus-bar" id="focusBar">
         <span class="focus-dot" aria-hidden="true"></span>
-        <label for="focusProjectSelect">المشروع المركّز عليه:</label>
+        <label for="focusProjectSelect">المشروع المركّز:</label>
         <select id="focusProjectSelect" aria-label="المشروع المركّز عليه — الردود والمقابلة على قده"></select>
+        <button type="button" class="focus-add" id="btnFocusAdd" hidden>+ ضيف مشروع</button>
       </div>
 
       <div class="webview-note has-close" id="webviewNote" role="note">
@@ -1340,15 +1432,17 @@
       </div>
 
       <section class="panel tab-panel has-close" id="tabPhrases" data-tabpanel="phrases" aria-label="جمل سريعة للاجتماع" hidden>
-        <button type="button" class="panel-close" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button>
+<div class="panel-head"><div class="ph-text"><h2>جمل سريعة</h2><p>دوس على الجملة تسمع نطقها وتظهر ترجمتها فوق.</p></div><button type="button" class="panel-close static" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="phraseSearch" placeholder="دوّر في الجمل السريعة…" aria-label="دوّر في الجمل السريعة…" data-search-for="phrases" data-search-items=".phrase" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="phraseSearch" aria-label="امسح البحث" hidden>×</button></div>
         <div class="phrases" id="phrases"></div>
+        <p class="search-empty" id="phraseSearchEmpty" hidden>مفيش جملة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
       </section>
 
       <section class="panel tab-panel has-close" id="interviewPanel" data-tabpanel="interview" aria-label="وضع المقابلة" hidden>
-        <button type="button" class="panel-close" data-close-tab="interview" aria-label="اقفل المقابلة">×</button>
+<div class="panel-head"><div class="ph-text"><h2>وضع المقابلة</h2><p>أسئلة متوقعة على حسب مجالك ومشروعك المركّز، وإجابة جاهزة تقولها.</p></div><button type="button" class="panel-close static" data-close-tab="interview" aria-label="اقفل المقابلة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="questionSearch" placeholder="دوّر في أسئلة المقابلة…" aria-label="دوّر في أسئلة المقابلة…" data-search-for="questionList" data-search-items=".q-btn" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="questionSearch" aria-label="امسح البحث" hidden>×</button></div>
         <div class="filter-row" id="interviewFilters" role="group" aria-label="تصنيف أسئلة المقابلة"></div>
         <div class="interview-grid">
           <div class="q-list" id="questionList"></div>
+          <p class="search-empty" id="questionSearchEmpty" hidden>مفيش سؤال مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
           <div class="answer-box has-close" id="answerBox" aria-live="polite">
             <button type="button" class="panel-close" data-close-answer aria-label="امسح الإجابة">×</button>
             <div class="answer-q" id="answerQuestion">اختر سؤال من القائمة…</div>
@@ -1373,23 +1467,28 @@
       </section>
 
       <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
-      <button type="button" class="panel-close" data-close-tab="history" aria-label="اقفل المحادثة">×</button>
+<div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>كل جملة اترجمت في الجلسة دي، تقدر تنطقها أو تنسخها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
       <div class="history-head">
-        <h2 class="section-title">المحادثة</h2>
+        <span></span>
         <button type="button" class="clear-history" id="btnClearHistory" hidden>امسح الكل</button>
       </div>
-      <p class="history-empty" id="historyEmpty">لسه مفيش جمل مترجمة.</p>
+      <div class="empty-state history-empty" id="historyEmpty">
+        <p>لسه مفيش جمل مترجمة في الجلسة دي.</p>
+        <button type="button" class="action-btn primary" id="btnHistoryPhrases">جرّب جملة سريعة</button>
+      </div>
+      <p class="search-empty" id="historySearchEmpty" hidden>مفيش جملة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
       <div class="history" id="history"></div>
       </div>
 
       <section class="panel tab-panel has-close" id="summaryPanel" data-tabpanel="summary" aria-label="تلخيص الاجتماع" hidden>
-        <button type="button" class="panel-close" data-close-tab="summary" aria-label="اقفل الملخص">×</button>
+<div class="panel-head"><div class="ph-text"><h2>ملخص الاجتماع</h2><p>ملخص بالعربي من المحادثة: اللي اتقال والقرارات والمطلوب منك.</p></div><button type="button" class="panel-close static" data-close-tab="summary" aria-label="اقفل الملخص">×</button></div>
         <div class="feature-head">
           <button type="button" class="action-btn primary" id="btnSummary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             لخّص الاجتماع
           </button>
         </div>
+        <p class="summary-empty">لسه مفيش ملخص — بعد الاجتماع دوس «لخّص الاجتماع» وهيظهر هنا.</p>
         <div class="summary-box has-close" id="summaryBox">
           <button type="button" class="panel-close" data-close="summaryBox" aria-label="اقفل الملخص المكتوب">×</button>
           <div class="summary-output" id="summaryOutput" dir="rtl"></div>
@@ -1407,8 +1506,16 @@
           <h2>الإعدادات</h2>
           <button type="button" class="settings-close" id="btnSettingsClose" aria-label="اقفل الإعدادات">×</button>
         </div>
-        <h3 class="settings-h" style="margin-top:2px">مجالاتي</h3>
-        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته ومشاريعه وملفاته اللي تحت. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
+        <nav class="settings-nav" role="tablist" aria-label="أقسام الإعدادات">
+<button type="button" class="settings-nav-btn active" data-settings-tab="fields" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>المجالات</span></button>
+<button type="button" class="settings-nav-btn" data-settings-tab="projects" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>المشاريع</span><span class="nav-count" id="navCountProjects" hidden></span></button>
+<button type="button" class="settings-nav-btn" data-settings-tab="files" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>الملفات</span><span class="nav-count" id="navCountFiles" hidden></span></button>
+<button type="button" class="settings-nav-btn" data-settings-tab="audio" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>الصوت</span></button>
+<button type="button" class="settings-nav-btn" data-settings-tab="help" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>المساعدة</span></button>
+</nav>
+<section class="settings-section" data-settings-section="fields" aria-label="مجالاتي">
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><div><h3>مجالاتي</h3><p>المجال المفعّل هو اللي الردود والمقابلة والمصطلحات بتشتغل على حسبه. دوس على مجال عشان تفعّله وتعدّله.</p></div></div>
+        <p class="profile-note">اعمل أكتر من مجال — رئيسي وفرعي — وفعّل اللي عندك مقابلته. كل مجال ليه أدواته ومشاريعه وملفاته، وبيتحفظ على الجهاز ده بس.</p>
         <div class="profile-chips" id="profileList" role="group" aria-label="مجالاتي المحفوظة"></div>
         <div class="profile-manage-row">
           <button type="button" class="action-btn" id="btnProfileNew">+ مجال جديد</button>
@@ -1457,26 +1564,41 @@
             <span>أدواتك ومهاراتك (افصل بينها بفاصلة)</span>
             <input type="text" id="profileTools" placeholder="Terraform, Ansible, AWS" autocomplete="off" />
           </label>
-          <div class="projects-head">مشاريعي في المجال ده</div>
-          <p class="projects-note">دي أهم خانة: لما تتسأل في الاجتماع عن خبرتك أو مشروع أو أداة أو تحدي أو نتيجة، <b>الرد المقترح هيتاخد من مشاريعك دي</b> — اسم المشروع واللي عملته فيه فعلاً — مش رد من بره. اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها على الجهاز ده، وكل مجال ليه مشاريعه. ولو اخترت <b>مشروع مركّز عليه</b>، الردود وأسئلة المقابلة هتبقى على قد المشروع ده بس (دوره وأدواته ونتيجته وملفاته)، وتقدر تبدّل بين المشاريع من فوق الشاشة على طول أو تختار «كل المشاريع».</p>
-          <label class="profile-field">
-            <span>المشروع المركّز عليه (الردود والمقابلة على قده)</span>
-            <select id="focusProjectSettings" aria-label="المشروع المركّز عليه في الإعدادات"></select>
-          </label>
-          <div class="project-list" id="projectList"></div>
-          <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
-          <div class="projects-head">ملفاتي في المجال ده</div>
-          <p class="projects-note">ارفع ملفاتك هنا — <b>CV، قائمة أدواتك ولغات البرمجة، أو ملفات الشركة</b> — لو مش مختار مشروع مركّز عليه، الرد المقترح هيتاخد من ملفاتك دي ويبان اسم الملف اللي جه منه. ولو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه بأداة زي Terraform، الرد هييجي من المشروع نفسه. الرد المقترح <b>إنجليزي بس</b> بجمل كاملة، والعناوين أو الكلام العربي المقلوب أو الملخبط اللي طالع من الملف مش هيتستخدم في الرد. الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b> وكل مجال ليه ملفاته لوحده.</p>
-          <button type="button" class="action-btn kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات (CV / أدوات / شركة)</button>
-          <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل" />
-          <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
-          <div class="kb-list" id="knowledgeList"></div>
           <div class="profile-save-row">
             <button type="button" class="action-btn primary" id="btnProfileSave">احفظ المجال ده</button>
             <span class="profile-state" id="profileState" role="status" aria-live="polite"></span>
           </div>
-        </div>
-        <div class="settings-actions">
+</div>
+</section>
+<section class="settings-section" data-settings-section="projects" aria-label="مشاريعي في المجال المفعّل" hidden>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><div><h3>مشاريعي في المجال المفعّل</h3><p>الرد المقترح بيتاخد من مشاريعك دي. ركّز على مشروع واحد لو المقابلة عنه بس.</p></div></div>
+<div class="profile-form">
+          <p class="projects-note">اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها وانت بتكتب، وكل مجال ليه مشاريعه.</p>
+          <label class="profile-field">
+            <span>المشروع المركّز عليه (الردود والمقابلة على قده)</span>
+            <select id="focusProjectSettings" aria-label="المشروع المركّز عليه في الإعدادات"></select>
+          </label>
+          <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="projectSearch" placeholder="دوّر في مشاريعك…" aria-label="دوّر في مشاريعك…" data-search-for="projectList" data-search-items=".project-card" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="projectSearch" aria-label="امسح البحث" hidden>×</button></div>
+          <p class="search-empty" id="projectSearchEmpty" hidden>مفيش مشروع مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+          <div class="project-list" id="projectList"></div>
+          <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
+          </div>
+</section>
+<section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — الردود بتتاخد منها لو مش مركّز على مشروع. محفوظة على جهازك بس.</p></div></div>
+<div class="profile-form">
+          <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
+          <button type="button" class="action-btn kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات (CV / أدوات / شركة)</button>
+          <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل" />
+          <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
+          <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="knowledgeSearch" placeholder="دوّر في ملفاتك…" aria-label="دوّر في ملفاتك…" data-search-for="knowledgeList" data-search-items=".kb-card" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="knowledgeSearch" aria-label="امسح البحث" hidden>×</button></div>
+          <p class="search-empty" id="knowledgeSearchEmpty" hidden>مفيش ملف مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+          <div class="kb-list" id="knowledgeList"></div>
+          </div>
+</section>
+<section class="settings-section" data-settings-section="audio" aria-label="الصوت والمايك" hidden>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span><div><h3>الصوت والمايك</h3><p>طريقة المايك ودقة السماع وبدائل لو المايك مقفول هنا.</p></div></div>
+<div class="settings-actions">
         <button type="button" class="mic-mode-btn" id="btnMicMode" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           <span id="micModeLabel">طريقة المايك: تسجيل جملة</span>
@@ -1543,7 +1665,10 @@
           <button type="button" class="alt-btn" id="btnCopyDiag">انسخ التفاصيل</button>
         </div>
       </section>
-        <h3 class="settings-h">صوت الاجتماع</h3>
+        </section>
+<section class="settings-section" data-settings-section="help" aria-label="المساعدة" hidden>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><div><h3>المساعدة</h3><p>صوت الاجتماع والنافذة العائمة واختصارات الكيبورد وطريقة الاستخدام.</p></div></div>
+<h3 class="settings-h">صوت الاجتماع</h3>
         <ol class="meeting-steps">
           <li>افتح الاجتماع (Zoom أو Meet) في <b>تبويب تاني في نفس Chrome</b>، وخلي صفحة المترجم دي في تبويب لوحدها.</li>
           <li>دوس <b>«اسمع صوت الاجتماع»</b>، هيظهر مربع مشاركة من Chrome. اختر <b>تبويب الاجتماع</b> نفسه من قائمة التبويبات.</li>
@@ -1609,6 +1734,8 @@
           </ol>
         </div>
       </details>
+</section>
+
       </div>
     </div>
 
@@ -3299,7 +3426,7 @@
           var sb = $("btnSettings");
           if (sb) sb.classList.add("attn");
           if (scroll) {
-            openSettings();
+            openSettings("audio");
             altPanel.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }
@@ -3310,7 +3437,7 @@
           var sb = $("btnSettings");
           if (sb) sb.classList.add("attn");
           if (scroll) {
-            openSettings();
+            openSettings("audio");
             diagPanel.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }
@@ -6105,7 +6232,7 @@
 
         /* ============ mic diagnostic + alternatives wiring ============ */
         btnMicDiag.addEventListener("click", function () {
-          openSettings();
+          openSettings("audio");
           diagPanel.classList.add("show");
           renderDiagnostic({});
           diagPanel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -6183,7 +6310,7 @@
         }
 
         btnPhoneHelp.addEventListener("click", function () {
-          openSettings();
+          openSettings("help");
           helpBox.open = true;
           helpBox.scrollIntoView({ behavior: "smooth", block: "start" });
         });
@@ -9454,9 +9581,11 @@
           if (ts) { ts.classList.toggle("active", openName === "summary"); ts.setAttribute("aria-pressed", openName === "summary" ? "true" : "false"); }
           return openName;
         }
-        function openSettings() {
+        function openSettings(tab) {
           var panel = $("settingsPanel");
-          if (!panel || !panel.hidden) return;
+          if (!panel) return;
+          if (tab) showSettingsTab(tab, false);
+          if (!panel.hidden) return;
           panel.hidden = false;
           var sb = $("btnSettings");
           if (sb) sb.classList.remove("attn");
@@ -9518,9 +9647,17 @@
           list.innerHTML = "";
           var projs = userProfile.projects || [];
           if (!projs.length) {
-            var empty = document.createElement("p");
-            empty.className = "projects-empty";
-            empty.textContent = "لسه مفيش مشاريع في المجال ده — ضيف مشروعك الأول، والردود هتتاخد منه.";
+            var empty = document.createElement("div");
+            empty.className = "empty-state";
+            var emptyText = document.createElement("p");
+            emptyText.textContent = "لسه مفيش مشاريع في المجال ده — ضيف مشروعك الأول، والردود هتتاخد منه.";
+            var emptyBtn = document.createElement("button");
+            emptyBtn.type = "button";
+            emptyBtn.className = "action-btn primary";
+            emptyBtn.textContent = "+ ضيف مشروعك الأول";
+            emptyBtn.addEventListener("click", function () { $("btnProjectAdd").click(); });
+            empty.appendChild(emptyText);
+            empty.appendChild(emptyBtn);
             list.appendChild(empty);
           }
           projs.forEach(function (p, idx) {
@@ -9562,6 +9699,7 @@
             list.appendChild(card);
           });
           $("btnProjectAdd").disabled = projs.length >= 12;
+          updateSettingsNavCounts();
         }
         function readProjectsFromForm() {
           /* Not rendered yet (settings opened another way): keep the
@@ -9654,7 +9792,10 @@
             sel.disabled = !projs.length;
           });
           var bar = $("focusBar");
-          if (bar) bar.hidden = !projs.length;
+          if (bar) bar.hidden = false;
+          var addBtn = $("btnFocusAdd");
+          if (addBtn) addBtn.hidden = projs.length > 0;
+          updateSettingsNavCounts();
         }
         function setFocusedProject(id, announce) {
           userProfile.focusProjectId = id || "";
@@ -9700,12 +9841,23 @@
           list.innerHTML = "";
           var files = activeKnowledgeFiles();
           if (!files.length) {
-            var empty = document.createElement("p");
-            empty.className = "projects-empty";
-            empty.textContent = kbLoaded[activeProfileId]
+            var empty = document.createElement("div");
+            empty.className = "empty-state";
+            var emptyText = document.createElement("p");
+            emptyText.textContent = kbLoaded[activeProfileId]
               ? "لسه مفيش ملفات في المجال ده — ارفع CV أو قائمة أدواتك ولغاتك أو ملفات الشركة، والردود هتتاخد منها."
               : "بيحمّل ملفاتك من على الجهاز…";
+            empty.appendChild(emptyText);
+            if (kbLoaded[activeProfileId]) {
+              var emptyBtn = document.createElement("button");
+              emptyBtn.type = "button";
+              emptyBtn.className = "action-btn primary";
+              emptyBtn.textContent = "+ ضيف ملفات";
+              emptyBtn.addEventListener("click", function () { $("btnKnowledgeUpload").click(); });
+              empty.appendChild(emptyBtn);
+            }
             list.appendChild(empty);
+            updateSettingsNavCounts();
             return;
           }
           files.forEach(function (file) {
@@ -10210,7 +10362,7 @@
         });
         $("btnProfilePrompt").addEventListener("click", function () {
           fillProfileForm();
-          openSettings();
+          openSettings("fields");
           $("profileField").focus({ preventScroll: true });
         });
         $("btnProfileDismiss").addEventListener("click", function () {
@@ -10225,6 +10377,87 @@
         renderProfileSwitcher();
         renderKnowledge();
         loadKnowledgeForProfile(activeProfileId);
+
+
+        /* ---- organization: settings sections, list search, counts ---- */
+        function showSettingsTab(name, scrollTop) {
+          document.querySelectorAll("[data-settings-section]").forEach(function (sec) {
+            sec.hidden = sec.getAttribute("data-settings-section") !== name;
+          });
+          document.querySelectorAll("[data-settings-tab]").forEach(function (btn) {
+            var on = btn.getAttribute("data-settings-tab") === name;
+            btn.classList.toggle("active", on);
+            btn.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          if (scrollTop) {
+            var sheet = document.querySelector(".settings-sheet");
+            if (sheet) sheet.scrollTop = 0;
+          }
+        }
+        function updateSettingsNavCounts() {
+          try {
+            var pc = $("navCountProjects"), fc = $("navCountFiles");
+            var projCount = (userProfile.projects || []).length;
+            var fileCount = activeKnowledgeFiles().length;
+            if (pc) { pc.textContent = projCount; pc.hidden = !projCount; }
+            if (fc) { fc.textContent = fileCount; fc.hidden = !fileCount; }
+          } catch (err) { /* counts are decoration only */ }
+        }
+        document.querySelectorAll("[data-settings-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            showSettingsTab(btn.getAttribute("data-settings-tab"), true);
+          });
+        });
+        function applyListSearch(input) {
+          var list = $(input.getAttribute("data-search-for"));
+          if (!list) return;
+          var query = (input.value || "").trim().toLowerCase();
+          var items = list.querySelectorAll(input.getAttribute("data-search-items"));
+          var visible = 0;
+          items.forEach(function (item) {
+            var hay = (item.textContent || "").toLowerCase();
+            item.querySelectorAll("input, textarea, select").forEach(function (field) {
+              hay += " " + (field.value || "").toLowerCase();
+            });
+            var show = !query || hay.indexOf(query) >= 0;
+            item.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+          var emptyMsg = $(input.id + "Empty");
+          if (emptyMsg) emptyMsg.hidden = !(query && items.length && !visible);
+          var clearBtn = document.querySelector('[data-clear-search="' + input.id + '"]');
+          if (clearBtn) clearBtn.hidden = !query;
+        }
+        document.querySelectorAll("[data-search-for]").forEach(function (input) {
+          input.addEventListener("input", function () { applyListSearch(input); });
+          var list = $(input.getAttribute("data-search-for"));
+          if (list && window.MutationObserver) {
+            var queued = false;
+            new MutationObserver(function () {
+              if (queued) return;
+              queued = true;
+              requestAnimationFrame(function () { queued = false; applyListSearch(input); });
+            }).observe(list, { childList: true });
+          }
+        });
+        document.querySelectorAll("[data-clear-search]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var input = $(btn.getAttribute("data-clear-search"));
+            if (!input) return;
+            input.value = "";
+            applyListSearch(input);
+            input.focus({ preventScroll: true });
+          });
+        });
+        $("btnFocusAdd").addEventListener("click", function () {
+          fillProfileForm();
+          openSettings("projects");
+        });
+        $("btnHistoryPhrases").addEventListener("click", function () {
+          showTab("phrases", false);
+          $("tabPhrases").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        updateSettingsNavCounts();
 
         /* ---- one clear X closes whatever opened, back to the clean
            main screen with nothing left over ---- */
