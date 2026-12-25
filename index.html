@@ -1968,12 +1968,12 @@
           </div>
 </section>
 <section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — <b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من الملف أو المعرفة العامة ومش من المشروع، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد من المشروع بس. محفوظة على جهازك بس.</p></div></div>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>ملفات أدوات عامة وملفات شركة — <b>الـ CV اتشال خالص ومش بيستخدم في الردود</b>، و<b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من <b>ملف الأداة العامة</b> بس (أو المعرفة العامة لو مفيش ملف)، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b>. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
           <div class="kb-dropzone" id="kbDropZone" aria-label="ضيف ملفات كتير مرة واحدة — اختار أو اسحب وافلت">
             <button type="button" class="action-btn primary kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات كتير مرة واحدة</button>
-            <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان CV وملفات الشركة. بعد الرفع هنقولك <b>الأداة اللي اتعرفت</b> و<b>المشروع المقترح لو الأداة مستخدمة فيه فعلاً</b>، وانت <b>تأكد الربط أو تغيّره أو تسيب الملف عام</b> — الـ CV والملفات العامة بتفضل <b>من غير مشروع</b>. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
+            <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان ملفات الشركة. <b>الـ CV مش بيضاف ومش بيستخدم في الردود خالص.</b> بعد الرفع هنقولك <b>الأداة اللي اتعرفت</b> و<b>المشروع المقترح لو الأداة مستخدمة فيه فعلاً</b>، وانت <b>تأكد الربط أو تغيّره أو تسيب الملف عام</b> — والملفات العامة بتفضل <b>من غير مشروع</b>. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
           </div>
           <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل — تقدر تختار كذا ملف مرة واحدة" />
           <div class="kb-progress" id="kbProgressList" aria-live="polite" aria-label="حالة إضافة كل ملف"></div>
@@ -2128,7 +2128,7 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو ملف أداة أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الـ CV والملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف عام أو المعرفة العامة، ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة أو المعرفة العامة، ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة في مشروعك</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك بالظبط، من غير ما يعدد باقي الأدوات ومن غير تعريف عام. أما لو السؤال <b>عام عن الأداة نفسها</b> زي <b dir="ltr">What is Terraform?</b> فالرد بيبقى تعريف عام بس، ومش بيجيب سيرة المشروع. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
@@ -2831,6 +2831,14 @@
         function kbEffectiveProjectId(file) {
           return kbFileLinkInfo(file).effectiveProjectId;
         }
+        /* The CV is removed completely: it is never a reply source
+           on any route (general, project, interview), never listed,
+           and a stored CV is purged on load / rejected on upload.
+           A general question answers from the general tool file
+           only; a project question answers from the project only. */
+        function kbIsCvFile(file) {
+          return !!file && kbFileClassification(file).kind === "cv";
+        }
         /* Tool-file marking: which explanatory files exist for a
            tool, and for every tool of a project whether such a
            file exists. A tool file counts whatever its link
@@ -3361,13 +3369,21 @@
         function loadKnowledgeForProfile(profileId) {
           if (kbLoaded[profileId]) return Promise.resolve(kbCache[profileId] || []);
           return kbReadProfile(profileId).then(function (records) {
-            kbCache[profileId] = records.map(kbWithChunks)
+            var cvRecords = records.filter(function (f) { return kbIsCvFile(f); });
+            kbCache[profileId] = records
+              .filter(function (f) { return !kbIsCvFile(f); })
+              .map(kbWithChunks)
               .sort(function (a, b) { return (a.addedAt || 0) - (b.addedAt || 0); });
             kbLoaded[profileId] = true;
+            cvRecords.forEach(function (f) {
+              kbRemoveRecord(profileId, f.id).catch(function () {});
+            });
             if (profileId === activeProfileId) {
               if (typeof renderKnowledge === "function") renderKnowledge();
               if (typeof renderProfileSwitcher === "function") renderProfileSwitcher();
               if (typeof refreshProfileDependents === "function") refreshProfileDependents();
+              if (cvRecords.length && typeof kbSetState === "function")
+                kbSetState("شلنا ملف الـ CV من هنا خالص — مش بيستخدم في الردود. السؤال العام بيرد من ملف الأداة العامة، وسؤال المشروع بيرد من المشروع بس.", false);
             }
             return kbCache[profileId];
           }).catch(function () {
@@ -3389,7 +3405,9 @@
           }
         }
         function activeKnowledgeFiles() {
-          return kbCache[activeProfileId] || [];
+          return (kbCache[activeProfileId] || []).filter(function (f) {
+            return !kbIsCvFile(f);
+          });
         }
         /* Focus scope, respecting confirmed links only: general
            files (CV, company, tools list — and old unverified
@@ -3402,6 +3420,20 @@
           options = options || {};
           var focus = focusedProject();
           return activeKnowledgeFiles().filter(function (f) {
+            if (kbIsCvFile(f)) return false;
+            if (options.toolOnly) {
+              /* General route: the general tool file only — for
+                 the asked tool when one is named. A skills/tools
+                 list or company file never answers it. */
+              var info = kbFileLinkInfo(f);
+              if (info.kind !== "tool") return false;
+              if (options.tools && options.tools.length &&
+                  !options.tools.some(function (t) {
+                    return info.detectedTools.some(function (d) {
+                      return normalizeToolName(d) === normalizeToolName(t);
+                    });
+                  })) return false;
+            }
             var effective = kbEffectiveProjectId(f);
             if (options.projectId) return effective === options.projectId;
             if (options.generalOnly) return !effective;
@@ -3623,7 +3655,7 @@
            never pulls a random passage into the reply. */
         function searchKnowledge(query, options) {
           options = options || {};
-          var files = scopedKnowledgeFiles(options);
+          var files = scopedKnowledgeFiles(options); /* CV excluded inside */
           if (!files.length) return null;
           var qWords = kbWords(query);
           (options.extraTerms || []).forEach(function (term) {
@@ -10062,7 +10094,8 @@
                    ["project", "results", "challenge", "learned"]
                      .indexOf(a.intent) >= 0)
             kbScopeProj = matchedProj;
-          var kbScope = generalRoute ? { generalOnly: true }
+          var kbScope = generalRoute
+            ? { generalOnly: true, toolOnly: true, tools: a.tools }
             : kbScopeProj ? { projectId: kbScopeProj.id } : {};
           if (!projectSpecific && KB_INTENTS.indexOf(a.intent) >= 0 &&
               scopedKnowledgeFiles(kbScope).length) {
@@ -10084,7 +10117,8 @@
               kbExtra = ["university", "degree", "graduated", "studied"];
             var kbHit = searchKnowledge(a.text, { tools: a.tools, extraTerms: kbExtra,
               projectId: kbScope.projectId || "",
-              generalOnly: !!kbScope.generalOnly });
+              generalOnly: !!kbScope.generalOnly,
+              toolOnly: !!kbScope.toolOnly });
             if (kbHit) {
               var kbReplies = knowledgeReplies(kbHit, a.intent);
               if (kbReplies && a.intent === "toolCompare" &&
@@ -10112,11 +10146,27 @@
                 }).filter(function (n) { return n.length >= 4; });
                 var routeSentences = kbSentences(kbMain).filter(function (sentence) {
                   if (generalRoute) {
-                    return !/\b(my|our)\s+(graduation\s+)?projects?\b|graduation project/i.test(sentence) &&
-                      !/\bI\s+(built|created|configured|used|deployed|designed|set up)\b/i.test(sentence) &&
-                      !projectNames.some(function (n) {
-                        return sentence.toLowerCase().indexOf(n) >= 0;
-                      });
+                    /* General definition only: no project work, no
+                       personal experience/skills (CV-style lines),
+                       no list of other tools, and a tool question
+                       keeps only sentences about that tool. */
+                    if (/\b(my|our)\s+(graduation\s+)?projects?\b|graduation project/i.test(sentence))
+                      return false;
+                    if (/\bI\s+(have|am|'m|was|worked|work|used|use|built|created|configured|deployed|designed|set up|know|learned)\b/i.test(sentence))
+                      return false;
+                    if (/\bmy\s+(experience|skills?|tools?|background|work)\b/i.test(sentence))
+                      return false;
+                    if (/\b(experience|skills?)\s+(with|in|include|includes)\b/i.test(sentence))
+                      return false;
+                    if (tool && otherToolsIn(sentence, tool).length >= 2)
+                      return false;
+                    if (a.tools.length && ["toolWhat", "toolCompare"].indexOf(a.intent) >= 0 &&
+                        !a.tools.some(function (t) {
+                          return wordInText(t.toLowerCase(), sentence.toLowerCase());
+                        })) return false;
+                    return !projectNames.some(function (n) {
+                      return sentence.toLowerCase().indexOf(n) >= 0;
+                    });
                   }
                   return kbAction.test(sentence) &&
                     !/^[A-Z][A-Za-z0-9 /-]{0,40}\s+is\s+(a|an|the)\b/.test(sentence.trim());
@@ -13673,7 +13723,7 @@
             empty.className = "empty-state";
             var emptyText = document.createElement("p");
             emptyText.textContent = kbLoaded[activeProfileId]
-              ? "لسه مفيش ملفات في المجال ده — ارفع CV أو قائمة أدواتك ولغاتك أو ملفات الشركة، والردود هتتاخد منها."
+              ? "لسه مفيش ملفات في المجال ده — ارفع ملف أداة عام (ملف لكل أداة) أو ملفات الشركة، والردود هتتاخد منها. الـ CV مش بيستخدم خالص."
               : "بيحمّل ملفاتك من على الجهاز…";
             empty.appendChild(emptyText);
             if (kbLoaded[activeProfileId]) {
@@ -14008,6 +14058,8 @@
                  through the suggestion box. CV / general files
                  are decided general up front. */
               var cls = kbClassifyFile(file.name, text);
+              if (cls.kind === "cv")
+                throw new Error("معرفتش أضيفه لأنه CV — الـ CV اتشال خالص ومش بيستخدم في الردود. ضيف ملف أداة عام (ملف لكل أداة) أو ملف يخص المشروع بدلاً منه.");
               var keepConfirmed = !!(existing && existing.projectId &&
                 (existing.linkDecision === "explicit" ||
                  existing.linkDecision === "confirmed") &&
