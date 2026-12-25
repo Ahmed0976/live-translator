@@ -917,12 +917,14 @@
       .profile-form { display:flex; flex-direction:column; gap:11px; margin-bottom:16px; }
       .profile-field { display:flex; flex-direction:column; gap:6px; font-size:13.5px; font-weight:800; color:var(--muted); }
       .profile-field[hidden] { display:none; }
-      .profile-field select, .profile-field input {
+      .profile-field select, .profile-field input, .profile-field textarea {
         width:100%; min-height:50px; padding:11px 13px; border-radius:13px;
         background:var(--panel); color:var(--text); border:1px solid var(--line);
         font-family:inherit; font-size:16px; font-weight:600;
       }
-      .profile-field select:focus-visible, .profile-field input:focus-visible {
+      .profile-field textarea { min-height:64px; resize:vertical; line-height:1.6; }
+      .profile-field select:focus-visible, .profile-field input:focus-visible,
+      .profile-field textarea:focus-visible {
         outline:2px solid var(--teal); outline-offset:2px;
       }
       .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
@@ -963,6 +965,26 @@
       .profile-delete-btn { color:var(--danger); }
       .profile-delete-btn.confirm { background:rgba(248,113,113,.16); border-color:rgba(248,113,113,.6); color:#fecaca; }
       .profile-delete-btn:disabled { opacity:.4; cursor:not-allowed; }
+      /* projects inside each field profile: replies come from these */
+      .projects-head { font-size:15.5px; font-weight:800; margin:6px 0 2px; }
+      .projects-note { color:var(--muted); font-size:13.5px; line-height:1.7; margin:0; }
+      .projects-note b { color:var(--text); }
+      .project-list { display:flex; flex-direction:column; gap:12px; }
+      .project-card {
+        border:1px solid rgba(251,191,36,.4); border-radius:16px;
+        padding:12px; background:rgba(251,191,36,.05);
+        display:flex; flex-direction:column; gap:10px;
+      }
+      .project-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+      .project-card-title { font-size:14.5px; font-weight:800; color:var(--amber); }
+      .project-delete {
+        flex:none; width:40px; height:40px; border-radius:50%;
+        border:1px solid var(--line); background:var(--panel); color:var(--text);
+        font-size:20px; font-weight:800; line-height:1; padding:0;
+      }
+      .project-delete:hover { border-color:rgba(248,113,113,.65); color:#fecaca; }
+      .project-add { align-self:flex-start; min-height:46px; }
+      .projects-empty { color:var(--faint); font-size:14px; line-height:1.7; margin:0; }
       /* ---------- one clear X on everything that opens ---------- */
       .has-close { position:relative; }
       .panel-close {
@@ -1228,7 +1250,7 @@
           <button type="button" class="settings-close" id="btnSettingsClose" aria-label="اقفل الإعدادات">×</button>
         </div>
         <h3 class="settings-h" style="margin-top:2px">مجالاتي</h3>
-        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
+        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته ومشاريعه اللي تحت. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
         <div class="profile-chips" id="profileList" role="group" aria-label="مجالاتي المحفوظة"></div>
         <div class="profile-manage-row">
           <button type="button" class="action-btn" id="btnProfileNew">+ مجال جديد</button>
@@ -1277,6 +1299,10 @@
             <span>أدواتك ومهاراتك (افصل بينها بفاصلة)</span>
             <input type="text" id="profileTools" placeholder="Terraform, Ansible, AWS" autocomplete="off" />
           </label>
+          <div class="projects-head">مشاريعي في المجال ده</div>
+          <p class="projects-note">دي أهم خانة: لما تتسأل في الاجتماع عن خبرتك أو مشروع أو أداة أو تحدي أو نتيجة، <b>الرد المقترح هيتاخد من مشاريعك دي</b> — اسم المشروع واللي عملته فيه فعلاً — مش رد من بره. اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها على الجهاز ده، وكل مجال ليه مشاريعه.</p>
+          <div class="project-list" id="projectList"></div>
+          <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
           <div class="profile-save-row">
             <button type="button" class="action-btn primary" id="btnProfileSave">احفظ المجال ده</button>
             <span class="profile-state" id="profileState" role="status" aria-live="polite"></span>
@@ -1661,10 +1687,37 @@
         function newProfileId() {
           return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
         }
+        /* Ahmed's real graduation project, preloaded into his DevOps
+           main profile as an editable example. It is only seeded
+           where no projects were ever saved; deleting it (an empty
+           list) never brings it back. */
+        function seedDevOpsProject() {
+          return { id: "seed-secure-cloud-infra", name: "secure-cloud-infra",
+            did: "I built a secure cloud infrastructure on AWS for my graduation project: " +
+              "Terraform created the VPC, private subnets, Security Groups and servers as code, " +
+              "Ansible configured the servers, and I set up Prometheus and Grafana monitoring with " +
+              "Alertmanager sending Telegram alerts. Access goes through a Bastion host, and " +
+              "CloudTrail records the account activity",
+            didAr: "بنيت بنية سحابية آمنة على AWS لمشروع تخرجي: Terraform أنشأ الـ VPC والشبكات الفرعية الخاصة والـ Security Groups والسيرفرات ككود، وAnsible ضبط السيرفرات، وجهزت مراقبة Prometheus وGrafana مع Alertmanager بيبعت تنبيهات على تيليجرام. الدخول من خلال Bastion، وCloudTrail بيسجل نشاط الحساب",
+            tools: "AWS, Terraform, Ansible, Prometheus, Grafana, Alertmanager, CloudTrail, Linux",
+            result: "The application and monitoring servers stay in private subnets, not exposed to " +
+              "the internet, and I get a Telegram alert immediately when a metric crosses a threshold",
+            resultAr: "سيرفرات التطبيق والمراقبة في شبكات فرعية خاصة مش مكشوفة للإنترنت، وبيجيلي تنبيه على تيليجرام فوراً لما قياس يعدي حد معين" };
+        }
         function makeProfile(label) {
           return { id: newProfileId(), label: label || "مجالي الرئيسي",
             field: "devops", customField: "", name: "Ahmed", nameAr: "أحمد",
-            title: "", tools: "", location: "Egypt", locationAr: "مصر", setupDone: false };
+            title: "", tools: "", location: "Egypt", locationAr: "مصر", setupDone: false,
+            projects: [seedDevOpsProject()] };
+        }
+        function cleanProject(raw) {
+          if (!raw || typeof raw !== "object") return null;
+          var p = { id: typeof raw.id === "string" && raw.id ? raw.id : newProfileId(),
+            name: "", did: "", didAr: "", tools: "", result: "", resultAr: "" };
+          ["name", "did", "didAr", "tools", "result", "resultAr"].forEach(function (k) {
+            if (typeof raw[k] === "string") p[k] = raw[k].slice(0, 900);
+          });
+          return p;
         }
         function cleanProfile(raw, fallbackLabel) {
           if (!raw || !FIELD_PROFILES[raw.field]) return null;
@@ -1673,6 +1726,12 @@
            "tools", "location", "locationAr"].forEach(function (k) {
             if (typeof raw[k] === "string" && raw[k]) p[k] = raw[k];
           });
+          p.field = raw.field;
+          if (Array.isArray(raw.projects)) {
+            p.projects = raw.projects.map(cleanProject).filter(Boolean).slice(0, 12);
+          } else if (raw.field !== "devops") {
+            p.projects = [];
+          }
           p.setupDone = !!raw.setupDone;
           return p;
         }
@@ -1750,6 +1809,177 @@
             return t.toLowerCase() === String(tool).toLowerCase();
           });
         }
+        /*PROJECTS-START*/
+        /* ============ projects inside the active profile ============
+           Suggested replies and interview answers about experience,
+           projects, tools, challenges and results are composed from
+           the ACTIVE profile's own projects: the matching project is
+           named and what he actually did in it is quoted. A question
+           about something no project covers never invents a project:
+           it falls back to the general profile or says so honestly. */
+        function profileProjects() {
+          return (userProfile.projects || []).filter(function (p) {
+            return p && ((p.name || "").trim() || (p.did || "").trim());
+          });
+        }
+        function projectToolsList(p) {
+          return (p.tools || "").split(/[,،\n]/).map(function (t) { return t.trim(); }).filter(Boolean);
+        }
+        function profileProjectTools() {
+          var out = [];
+          profileProjects().forEach(function (p) {
+            projectToolsList(p).forEach(function (t) { if (out.indexOf(t) < 0) out.push(t); });
+          });
+          return out;
+        }
+        var PROJECT_STOP = { the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, from: 1,
+          into: 1, your: 1, you: 1, have: 1, has: 1, had: 1, did: 1, does: 1, what: 1,
+          when: 1, where: 1, which: 1, about: 1, tell: 1, describe: 1, explain: 1,
+          project: 1, projects: 1, work: 1, worked: 1, working: 1, experience: 1,
+          built: 1, build: 1, building: 1, made: 1, make: 1, used: 1, using: 1, use: 1,
+          role: 1, result: 1, results: 1, challenge: 1, hardest: 1, difficult: 1,
+          biggest: 1, faced: 1, learned: 1, learn: 1, please: 1, can: 1, could: 1,
+          would: 1, will: 1, are: 1, was: 1, were: 1, been: 1, being: 1, then: 1,
+          than: 1, them: 1, they: 1, their: 1, there: 1, here: 1, also: 1, just: 1,
+          really: 1, much: 1, many: 1, more: 1, most: 1, some: 1, any: 1, all: 1,
+          one: 1, two: 1, first: 1, last: 1, every: 1, each: 1, other: 1, same: 1,
+          time: 1, way: 1, thing: 1, things: 1, like: 1, well: 1, good: 1, give: 1,
+          me: 1, my: 1, i: 1, a: 1, an: 1, of: 1, to: 1, in: 1, on: 1, is: 1, it: 1,
+          as: 1, at: 1, by: 1, or: 1, so: 1, if: 1, do: 1, how: 1, why: 1, who: 1 };
+        function contentWords(text) {
+          var seen = {}, out = [];
+          String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+            .forEach(function (w) {
+              if (w.length >= 3 && !PROJECT_STOP[w] && !seen[w]) { seen[w] = 1; out.push(w); }
+            });
+          return out;
+        }
+        function wordInText(word, lowerText) {
+          return new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(lowerText);
+        }
+        /* Score every saved project against the question: its name,
+           the tools it used, and the words of what he did / the
+           result. Returns the best one only when something in the
+           question actually points at it. */
+        function matchProject(questionText) {
+          var lower = " " + String(questionText || "").toLowerCase() + " ";
+          var qWords = contentWords(questionText);
+          var best = null, bestScore = 0;
+          profileProjects().forEach(function (p) {
+            var score = 0;
+            var name = (p.name || "").trim().toLowerCase();
+            if (name && lower.indexOf(name) >= 0) score += 12;
+            contentWords(p.name).forEach(function (w) { if (wordInText(w, lower)) score += 4; });
+            projectToolsList(p).forEach(function (tool) {
+              if (wordInText(tool.toLowerCase(), lower)) score += 5;
+            });
+            var didWords = {};
+            contentWords((p.did || "") + " " + (p.result || "")).forEach(function (w) { didWords[w] = 1; });
+            var hits = 0;
+            qWords.forEach(function (w) { if (didWords[w]) hits++; });
+            score += Math.min(hits, 6);
+            if (score > bestScore) { bestScore = score; best = p; }
+          });
+          return { project: bestScore > 0 ? best : null, score: bestScore };
+        }
+        /* Content words in the question that no saved project and no
+           generic project/experience wording covers ("e-commerce",
+           "mobile app"): the question is about something he has not
+           claimed, so the reply must not pretend otherwise. */
+        function unmatchedTopicWords(questionText) {
+          var covered = {};
+          profileProjects().forEach(function (p) {
+            contentWords([p.name, p.did, p.tools, p.result].join(" "))
+              .forEach(function (w) { covered[w] = 1; });
+          });
+          profileToolsList().concat(profileProjectTools()).forEach(function (t) {
+            contentWords(t).forEach(function (w) { covered[w] = 1; });
+          });
+          ["graduation", "portfolio", "background", "skills", "skill", "hands",
+           "example", "examples", "achievement", "achievements", "impact",
+           "outcome", "outcomes", "accomplish", "accomplished", "achieved", "achieve",
+           "accomplishment", "accomplishments", "delivered", "deliver", "impacted",
+           "responsible", "responsibilities", "task", "tasks", "job", "jobs",
+           "company", "team", "field", "area", "kind", "type", "sort", "recent",
+           "latest", "previous", "past", "career", "professional", "personal",
+           "real", "actual", "main", "major", "important", "proud", "success",
+           "successful", "detail", "details", "step", "steps", "walk", "through",
+           "overview", "summary", "talk", "speaking", "know", "knowledge",
+           "familiar", "comfortable", "strong", "strength", "weakness",
+           "years", "year", "long", "level", "tools", "tool", "technologies",
+           "technology", "stack", "platform", "system", "systems", "application",
+           "applications", "service", "services", "infrastructure", "cloud",
+           "server", "servers", "security", "secure", "monitoring", "monitor",
+           "alert", "alerts", "dashboard", "dashboards", "metrics", "deploy",
+           "deployment", "production", "problem", "problems", "issue", "issues",
+           "solution", "solved", "solve", "handle", "handled", "situation",
+           "lesson", "lessons", "growth", "improve", "improved", "better",
+           "myself", "yourself", "introduce", "introduction", "background"]
+            .forEach(function (w) { covered[w] = 1; });
+          var P0 = profileSummary();
+          contentWords(P0.fieldEn + " " + P0.title + " " + P0.workEn)
+            .forEach(function (w) { covered[w] = 1; });
+          return contentWords(questionText).filter(function (w) { return !covered[w]; });
+        }
+        function ensureSentence(s) {
+          s = String(s || "").trim();
+          if (!s) return "";
+          return /[.!?؟]$/.test(s) ? s : s + ".";
+        }
+        function projectDidSentence(p) {
+          var did = (p.did || "").trim();
+          if (!did) return "";
+          if (/^I(\s|'|$)/.test(did)) return ensureSentence(did);
+          return ensureSentence("my role was " + did.charAt(0).toLowerCase() + did.slice(1));
+        }
+        function projectDidAr(p) {
+          return ensureSentence((p.didAr || p.did || "").trim());
+        }
+        function projectResultSentence(p) { return ensureSentence((p.result || "").trim()); }
+        function projectResultAr(p) { return ensureSentence((p.resultAr || p.result || "").trim()); }
+        function projectNameQuoted(p) { return '"' + ((p.name || "").trim() || "my project") + '"'; }
+        /* Three reply variants composed only from this project.
+           leadEn/leadAr open the polite variant (e.g. a tool lead). */
+        function projectReplies(p, leadEn, leadAr) {
+          var name = projectNameQuoted(p);
+          var did = projectDidSentence(p);
+          var didAr = projectDidAr(p);
+          var tools = projectToolsList(p).join(", ");
+          var toolsAr = projectToolsList(p).join(" و");
+          var result = projectResultSentence(p);
+          var resultAr = projectResultAr(p);
+          var shortEn = ensureSentence("In my project " + name + (did ? ", " + did.replace(/\.$/, "") : ""));
+          var shortAr = "في مشروعي «" + ((p.name || "").trim() || "مشروعي") + "»" +
+            (didAr ? "، " + didAr : ".");
+          var politeEn = (leadEn ? leadEn + " " : "") + shortEn + (result ? " " + result : "");
+          var politeAr = (leadAr ? leadAr + " " : "") + shortAr + (resultAr ? " " + resultAr : "");
+          var detailEn = shortEn +
+            (tools ? " The tools I used were " + tools + "." : "") +
+            (result ? " " + result : "") +
+            " I can walk you through it step by step: what I did, why, and what the result was.";
+          var detailAr = shortAr +
+            (toolsAr ? " الأدوات اللي استخدمتها: " + toolsAr + "." : "") +
+            (resultAr ? " " + resultAr : "") +
+            " أقدر أشرحه لك خطوة بخطوة: عملت إيه وليه وإيه النتيجة.";
+          return [[shortEn, shortAr], [politeEn, politeAr], [detailEn, detailAr]];
+        }
+        /* Honest redirect: asked about something no saved project
+           covers. Name his real project instead of inventing one. */
+        function noSuchProjectReplies(topicWords) {
+          var topic = topicWords.slice(0, 3).join(" ");
+          var first = profileProjects()[0];
+          if (!first) return null;
+          var base = projectReplies(first);
+          return [
+            ["To be honest, I have not done a " + topic + " project. The project I can talk about in detail is " +
+             projectNameQuoted(first) + ".",
+             "بصراحة معملتش مشروع " + topic + ". المشروع اللي أقدر أتكلم عنه بالتفصيل هو «" +
+             ((first.name || "").trim()) + "»."],
+            ["I would not claim " + topic + " experience I do not have. " + base[0][0],
+             "مش هادعي خبرة " + topic + " معنديش. " + base[0][1]],
+            [base[2][0], base[2][1]]];
+        }
+        /*PROJECTS-END*/
         function fieldMisheard(from) {
           var def = fieldDef();
           var pairs = from === "ar" ? def.misheardAr : def.misheardEn;
@@ -2847,7 +3077,7 @@
         function protectTerms(text) {
           var saved = [];
           var out = text;
-          var allTerms = PROTECTED_TERMS.concat(fieldDef().terms || [], profileToolsList());
+          var allTerms = PROTECTED_TERMS.concat(fieldDef().terms || [], profileToolsList(), profileProjectTools());
           allTerms.forEach(function (term) {
             var pattern = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "g");
             out = out.replace(pattern, function () {
@@ -5162,10 +5392,25 @@
 
         function interviewItems() {
           var P = profileSummary();
-          if (P.isDevOps) return INTERVIEW;
+          var projs = profileProjects();
+          /* One ready answer per saved project, composed from what he
+             wrote he did in it — switching profile changes these. */
+          var projectItems = projs.map(function (p) {
+            var r = projectReplies(p);
+            return { cat: "project",
+              q: "Tell me about your project " + projectNameQuoted(p) + ".",
+              qa: "احكي عن مشروعك «" + (p.name || "") + "»",
+              a: r[2][0], aa: r[2][1] };
+          });
+          if (P.isDevOps) {
+            var devopsItems = INTERVIEW.slice();
+            if (projectItems.length) devopsItems.splice(2, 0, projectItems[0]);
+            projectItems.slice(1).forEach(function (item) { devopsItems.push(item); });
+            return devopsItems;
+          }
           var toolsText = P.tools.slice(0, 4).join(", ");
           var toolsTextAr = P.tools.slice(0, 4).join(" و");
-          return [
+          var genericItems = [
             { cat: "about", q: "Tell me about yourself.", qa: "عرّف بنفسك",
               a: "I'm " + P.name + ", a " + P.title + " from " + P.location + ". My work is " + P.workEn +
                  ", using " + toolsText + ". I'm looking for a remote role where I can grow with a real team.",
@@ -5212,6 +5457,23 @@
               aa: "أيوه شكراً. ممكن تحكي لي عن الفريق اللي هشتغل معاه وأول تلات شهور هيبقوا عاملين إزاي " +
                  "في الدور ده؟ وكمان الفريق بيستخدم أدوات إيه يوم بيوم؟" }
           ];
+          if (projs.length) {
+            var first = projectReplies(projs[0]);
+            genericItems.forEach(function (item) {
+              if (item.q === "Tell me about your work and projects.") { item.a = first[2][0]; item.aa = first[2][1]; }
+              if (/hardest challenge/.test(item.q)) {
+                item.a = "The biggest challenge was in my project " + projectNameQuoted(projs[0]) + ": " +
+                  decapitalize(projectDidSentence(projs[0]) || "getting the work right in practice.") +
+                  (projectResultSentence(projs[0]) ? " " + projectResultSentence(projs[0]) : "");
+                item.aa = "أكبر تحدي كان في مشروعي «" + (projs[0].name || "") + "»: " + projectDidAr(projs[0]) +
+                  (projectResultAr(projs[0]) ? " " + projectResultAr(projs[0]) : "");
+              }
+              if (/What tools/.test(item.q)) { item.a = item.a + " " + first[0][0]; item.aa = item.aa + " " + first[0][1]; }
+            });
+            genericItems.splice(2, 0, projectItems[0]);
+            projectItems.slice(1).forEach(function (item) { genericItems.push(item); });
+          }
+          return genericItems;
         }
         function renderInterview() {
           interviewFilters.innerHTML = "";
@@ -5409,7 +5671,7 @@
             (FIELD_PROFILES[key].tools || []).concat(FIELD_PROFILES[key].terms || [])
               .forEach(function (name) { if (names.indexOf(name) < 0) names.push(name); });
           });
-          profileToolsList().forEach(function (name) {
+          profileToolsList().concat(profileProjectTools()).forEach(function (name) {
             if (names.indexOf(name) < 0) names.push(name);
           });
           return names;
@@ -5597,6 +5859,10 @@
             return set("challenge", "سؤال عن أصعب حاجة واجهتك");
           if (/what did you learn|lessons? learned/i.test(text))
             return set("learned", "سؤال عن اللي اتعلمته");
+          if (/what (results?|impact|outcome)|results? (did|have) you|achiev|accomplish|proudest|biggest success/i.test(text))
+            return set("results", "سؤال عن نتائج شغلك ومشاريعك");
+          if (/what (tools|technologies|tech stack|stack)|tools do you use|technologies do you/i.test(text))
+            return set("toolsUsed", "سؤال عن الأدوات اللي بتستخدمها في شغلك");
 
           /* Tool questions beat generic project/experience wording:
              "experience with Terraform" is about Terraform. */
@@ -5613,8 +5879,11 @@
           if (tools.length && a.form === "yesno")
             return set("toolExperience", "سؤال أيوه/لا عن " + tools.join(" و"));
 
-          if (/graduation project|your project|project you (built|did|made)|what (did|have) you build/i.test(text))
-            return set("project", "سؤال عن مشروع تخرجك");
+          var namedProject = matchProject(text);
+          if (namedProject.project && namedProject.score >= 8 && a.form !== "statement")
+            return set("project", "سؤال عن مشروعك «" + (namedProject.project.name || "") + "»");
+          if (/graduation project|your\b[^?]*\bprojects?\b|about (a|the|your)\b[^?]*\bprojects?\b|project you (built|did|made|worked on)|projects you|what (did|have) you build|portfolio|work samples?/i.test(text))
+            return set("project", "سؤال عن مشاريعك");
           if (/secur(e|ity|ed)|protect|private subnet|bastion|least privilege/i.test(text))
             return set("security", "سؤال عن تأمين البنية");
           if (/monitor|alert|dashboard|metrics/i.test(text))
@@ -5667,6 +5936,126 @@
               useAr: "بستخدم " + tool + " في شغلي كـ" + P.titleAr + "، ضمن " + P.workAr,
               whatEn: profile ? profile.whatEn : tool + " is one of the main tools in " + P.fieldEn,
               whatAr: profile ? profile.whatAr : tool + " من الأدوات الأساسية في " + P.fieldAr };
+          }
+          /* The built-in tool stories are Ahmed's DevOps project; in
+             another field they must not leak into replies. */
+          if (tool && profile && !P.isDevOps && !profileToolKnown(tool)) {
+            profile = { known: false,
+              useEn: "I have not used " + tool + " in real work yet, and it is on my learning plan",
+              useAr: "لسه مستخدمتش " + tool + " في شغل حقيقي، وهو في خطة تعلمي",
+              whatEn: profile.whatEn, whatAr: profile.whatAr };
+          }
+          /* Replies about his own work come from the active profile's
+             projects, never from outside: name the matching project
+             and quote what he actually did in it. No match and a
+             specific topic he never claimed -> say so and offer his
+             real project instead of inventing one. */
+          var matchedProj = matchProject(a.text).project;
+          var firstProj = profileProjects()[0] || null;
+          var workProj = matchedProj || firstProj;
+          if (["project", "experience", "results"].indexOf(a.intent) >= 0 && !matchedProj && firstProj) {
+            var stray = unmatchedTopicWords(a.text);
+            if (stray.length) return noSuchProjectReplies(stray);
+          }
+          if (workProj && ["project", "experience"].indexOf(a.intent) >= 0)
+            return projectReplies(workProj);
+          if (a.intent === "results") {
+            if (workProj) {
+              var rr = projectReplies(workProj);
+              if (projectResultSentence(workProj)) {
+                rr[0] = ["In my project " + projectNameQuoted(workProj) + ", " +
+                         decapitalize(projectResultSentence(workProj)),
+                         "في مشروعي «" + (workProj.name || "") + "»، " + projectResultAr(workProj)];
+              }
+              return rr;
+            }
+            return [
+              ["The result I aim for in " + P.fieldEn + " is clear, documented work that I check instead of assuming it worked.",
+               "النتيجة اللي بستهدفها في " + P.fieldAr + " شغل واضح وموثق براجعه بدل ما أفترض إنه اشتغل."],
+              ["In my work, I focus on " + P.workEn + " and I follow up on the outcome with the team, so the result is visible, not guessed.",
+               "في شغلي بركز على " + P.workAr + " وبتابع الناتج مع الفريق، فالنتيجة باينة مش متخمنة."],
+              ["If you add your projects in Settings, I can give you the exact result of each one. For now, my tools are " + toolsText + ".",
+               "لو ضفت مشاريعك في الإعدادات، أقدر أقولك نتيجة كل مشروع بالظبط. دلوقتي أدواتي " + toolsTextAr + "."]];
+          }
+          if (a.intent === "toolsUsed") {
+            var toolReplies = [
+              ["I mainly use " + toolsText + ".", "بستخدم أساساً " + toolsTextAr + "."],
+              ["In my work as a " + P.title + ", I use " + toolsText + ", and I learn tools by using them in real work.",
+               "في شغلي كـ" + P.titleAr + " بستخدم " + toolsTextAr + "، وبتعلم الأدوات باستخدامها في شغل حقيقي."],
+              ["My tools are " + toolsText + ". I can explain what each one does in my work and why I chose it.",
+               "أدواتي " + toolsTextAr + ". أقدر أشرح كل واحدة بتعمل إيه في شغلي وليه اخترتها."]];
+            if (workProj) toolReplies[2] = projectReplies(workProj)[2];
+            return toolReplies;
+          }
+          if (workProj && a.intent === "challenge") {
+            var cr = projectReplies(workProj);
+            cr[0] = ["The biggest challenge was in my project " + projectNameQuoted(workProj) + ": " +
+                     decapitalize(projectDidSentence(workProj) || "getting the work right in practice."),
+                     "أكبر تحدي كان في مشروعي «" + (workProj.name || "") + "»: " + projectDidAr(workProj)];
+            return cr;
+          }
+          if (workProj && a.intent === "learned") {
+            var lr = projectReplies(workProj);
+            lr[0] = ["Working on my project " + projectNameQuoted(workProj) +
+                     " taught me how " + P.fieldEn + " works in practice, not just in theory.",
+                     "الشغل على مشروعي «" + (workProj.name || "") + "» علمني " + P.fieldAr +
+                     " بيشتغل إزاي عملياً، مش نظرياً بس."];
+            return lr;
+          }
+          if (workProj && a.intent === "yearsExperience") {
+            var yr = projectReplies(workProj,
+              "My experience is hands-on project work rather than years in one company.",
+              "خبرتي شغل مشاريع عملي مش سنين في شركة واحدة.");
+            yr[0] = ["My experience is hands-on project work: " + projectReplies(workProj)[0][0],
+                     "خبرتي شغل مشاريع عملي: " + projectReplies(workProj)[0][1]];
+            return yr;
+          }
+          if (workProj && a.intent === "introduce") {
+            return [
+              ["About myself: I'm " + P.name + ", a " + P.title + " from " + P.location + ".",
+               "عن نفسي: أنا " + P.nameAr + "، " + P.titleAr + " من " + P.locationAr + "."],
+              ["Thank you for asking about myself. I'm " + P.name + ", a " + P.title + " from " + P.location +
+               ". My work is " + P.workEn + ", and I'm looking for a remote role where I can grow with a real team.",
+               "شكراً على سؤالك عن نفسي. أنا " + P.nameAr + "، " + P.titleAr + " من " + P.locationAr +
+               ". شغلي " + P.workAr + "، وبدور على شغل عن بُعد أكبر فيه مع فريق حقيقي."],
+              projectReplies(workProj)[2]];
+          }
+          if (workProj && a.intent === "strengthWeakness") {
+            return [
+              ["My strength is learning by building real things. My spoken English is still improving, and I practice it every day.",
+               "قوتي التعلم ببناء حاجات حقيقية. والإنجليزي المنطوق لسه بيتحسن وبتدرب عليه كل يوم."],
+              ["My strength is that I learn by doing real work, not only by watching courses. My weakness is that my spoken English is still improving, but I practice daily and I can already work and communicate in English.",
+               "قوتي إني بتعلم بالشغل الحقيقي مش بس مشاهدة كورسات. وضعفي إن الإنجليزي المنطوق لسه بيتحسن، بس بتدرب يومياً وأقدر أشتغل وأتواصل بالإنجليزي."],
+              ["For example, " + decapitalize(projectReplies(workProj)[0][0]) +
+               " That practical experience, including the mistakes, is what I bring to a team.",
+               "على سبيل المثال، " + projectReplies(workProj)[0][1] +
+               " الخبرة العملية دي، بما فيها الأخطاء، هي اللي بقدمها للفريق."]];
+          }
+          if (matchedProj && (a.intent === "security" || a.intent === "monitoring"))
+            return projectReplies(matchedProj);
+          if (matchedProj && tool &&
+              ["toolExperience", "toolUse", "toolWhy", "toolWhat"].indexOf(a.intent) >= 0) {
+            var toolInProj = projectToolsList(matchedProj).some(function (t) {
+              return t.toLowerCase() === tool.toLowerCase();
+            }) || wordInText(tool.toLowerCase(), (matchedProj.did || "").toLowerCase());
+            if (toolInProj) {
+              if (a.intent === "toolWhat") {
+                var what = profile ? profile.whatEn : tool + " is one of the tools in " + P.fieldEn;
+                var whatAr = profile ? profile.whatAr : tool + " من أدوات " + P.fieldAr;
+                return [
+                  [ensureSentence(what), ensureSentence(whatAr)],
+                  [ensureSentence(what) + " " + projectReplies(matchedProj)[0][0],
+                   ensureSentence(whatAr) + " " + projectReplies(matchedProj)[0][1]],
+                  projectReplies(matchedProj)[2]];
+              }
+              return projectReplies(matchedProj,
+                a.intent === "toolWhy"
+                  ? "I chose " + tool + " in that project because the work had to be documented and repeatable, not manual."
+                  : "Yes, I used " + tool + " in real work, in that project.",
+                a.intent === "toolWhy"
+                  ? "اخترت " + tool + " في المشروع ده لأن الشغل كان لازم يبقى موثق وقابل للتكرار، مش يدوي."
+                  : "أيوه، استخدمت " + tool + " في شغل حقيقي، في المشروع ده.");
+            }
           }
           switch (a.intent) {
             case "repeat":
@@ -7363,6 +7752,126 @@
           var selected = questionList.querySelectorAll(".q-btn.selected");
           selected.forEach(function (b) { b.classList.remove("selected"); });
         }
+        /* Projects of the ACTIVE profile, edited in Settings and
+           saved on this device with that profile only. Every card
+           has its own X; edits save as you type, so a reply asked
+           right after adding a project already uses it. */
+        function projectField(labelText, key, value, placeholder, multiline) {
+          var label = document.createElement("label");
+          label.className = "profile-field";
+          var span = document.createElement("span");
+          span.textContent = labelText;
+          var input = document.createElement(multiline ? "textarea" : "input");
+          if (!multiline) input.type = "text";
+          input.setAttribute("data-project-field", key);
+          input.setAttribute("autocomplete", "off");
+          input.placeholder = placeholder;
+          input.value = value || "";
+          label.appendChild(span);
+          label.appendChild(input);
+          return label;
+        }
+        function renderProjects() {
+          var list = $("projectList");
+          list.innerHTML = "";
+          var projs = userProfile.projects || [];
+          if (!projs.length) {
+            var empty = document.createElement("p");
+            empty.className = "projects-empty";
+            empty.textContent = "لسه مفيش مشاريع في المجال ده — ضيف مشروعك الأول، والردود هتتاخد منه.";
+            list.appendChild(empty);
+          }
+          projs.forEach(function (p, idx) {
+            var card = document.createElement("div");
+            card.className = "project-card";
+            card.setAttribute("data-project-id", p.id);
+            var head = document.createElement("div");
+            head.className = "project-card-head";
+            var title = document.createElement("span");
+            title.className = "project-card-title";
+            title.textContent = "مشروع " + (idx + 1) + ((p.name || "").trim() ? " — " + p.name.trim() : "");
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "project-delete";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "احذف المشروع ده");
+            del.setAttribute("data-project-delete", p.id);
+            head.appendChild(title);
+            head.appendChild(del);
+            card.appendChild(head);
+            card.appendChild(projectField("اسم المشروع", "name", p.name,
+              "مثال: secure-cloud-infra", false));
+            card.appendChild(projectField("عملت إيه فيه / دورك (جملة إنجليزي قصيرة)", "did", p.did,
+              "I built… / I was responsible for…", true));
+            card.appendChild(projectField("الأدوات اللي استخدمتها (افصل بفاصلة)", "tools", p.tools,
+              "Terraform, Ansible, AWS", false));
+            card.appendChild(projectField("النتيجة / أرقام (جملة إنجليزي قصيرة)", "result", p.result,
+              "The result was… / It reduced… by …%", true));
+            list.appendChild(card);
+          });
+          $("btnProjectAdd").disabled = projs.length >= 12;
+        }
+        function readProjectsFromForm() {
+          /* Not rendered yet (settings opened another way): keep the
+             saved projects instead of reading an empty form. */
+          if (!$("projectList").children.length) return userProfile.projects || [];
+          var byId = {};
+          (userProfile.projects || []).forEach(function (p) { byId[p.id] = p; });
+          var out = [];
+          $("projectList").querySelectorAll(".project-card").forEach(function (card) {
+            var old = byId[card.getAttribute("data-project-id")] || {};
+            var p = { id: card.getAttribute("data-project-id") || newProfileId(),
+              name: "", did: "", didAr: old.didAr || "", tools: "",
+              result: "", resultAr: old.resultAr || "" };
+            card.querySelectorAll("[data-project-field]").forEach(function (input) {
+              p[input.getAttribute("data-project-field")] = input.value.trim().slice(0, 900);
+            });
+            /* Arabic meaning belongs to the seeded wording only;
+               once he edits the English, drop the stale meaning. */
+            if (p.did !== (old.did || "")) p.didAr = "";
+            if (p.result !== (old.result || "")) p.resultAr = "";
+            out.push(p);
+          });
+          userProfile.projects = out;
+          return out;
+        }
+        function saveProjectsFromForm(refresh) {
+          readProjectsFromForm();
+          saveProfile();
+          renderProfileSwitcher();
+          if (refresh) refreshProfileDependents();
+        }
+        $("projectList").addEventListener("input", function () { saveProjectsFromForm(false); });
+        $("projectList").addEventListener("change", function () { saveProjectsFromForm(true); });
+        $("projectList").addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("[data-project-delete]") : null;
+          if (!btn) return;
+          readProjectsFromForm();
+          userProfile.projects = (userProfile.projects || []).filter(function (p) {
+            return p.id !== btn.getAttribute("data-project-delete");
+          });
+          saveProfile();
+          renderProjects();
+          renderProfileSwitcher();
+          refreshProfileDependents();
+          toast("اتحذف المشروع من المجال ده");
+        });
+        $("btnProjectAdd").addEventListener("click", function () {
+          readProjectsFromForm();
+          if ((userProfile.projects || []).length >= 12) return;
+          userProfile.projects = (userProfile.projects || []).concat([
+            { id: newProfileId(), name: "", did: "", didAr: "", tools: "", result: "", resultAr: "" }]);
+          saveProfile();
+          renderProjects();
+          renderProfileSwitcher();
+          var cards = $("projectList").querySelectorAll(".project-card");
+          var last = cards[cards.length - 1];
+          if (last) {
+            last.scrollIntoView({ behavior: "smooth", block: "center" });
+            var nameInput = last.querySelector('[data-project-field="name"]');
+            if (nameInput) nameInput.focus({ preventScroll: true });
+          }
+        });
         function renderProfileSwitcher() {
           var select = $("activeProfileSelect");
           select.innerHTML = "";
@@ -7385,7 +7894,11 @@
             var name = document.createElement("span");
             name.textContent = profileLabel(prof) + (prof.id === activeProfileId ? " ✓ مفعّل" : "");
             var sub = document.createElement("small");
+            var projCount = (prof.projects || []).filter(function (p) {
+              return p && ((p.name || "").trim() || (p.did || "").trim());
+            }).length;
             sub.textContent = profileFieldLabel(prof) +
+              (projCount ? " · " + projCount + " مشروع" : "") +
               ((prof.tools || "").trim() ? " · " + prof.tools.trim() : "");
             chip.appendChild(name);
             chip.appendChild(sub);
@@ -7411,6 +7924,7 @@
           $("profileTools").value = profileToolsList().join(", ");
           $("profileState").textContent = profileWasStored
             ? "المفعّل دلوقتي: " + profileLabel(userProfile) + " (" + profileFieldLabel(userProfile) + ")" : "";
+          renderProjects();
           renderProfileSwitcher();
         }
         function refreshProfileDependents() {
@@ -7460,6 +7974,9 @@
             prof.tools = (FIELD_PROFILES[fresh].tools || []).join(", ");
           }
           prof.setupDone = true;
+          /* A new field starts with no projects of its own: replies
+             there must never borrow the main field's projects. */
+          prof.projects = [];
           profiles.push(prof);
           applyProfileSwitch(prof.id, false);
           $("profileState").textContent = "مجال جديد اتعمل واتفعّل — اختر مجاله وأدواته ودوس «احفظ المجال ده»";
@@ -7512,6 +8029,7 @@
           userProfile.location = $("profileLocation").value.trim() || userProfile.location;
           if (userProfile.location !== "Egypt") userProfile.locationAr = userProfile.location;
           userProfile.tools = $("profileTools").value.trim();
+          readProjectsFromForm();
           userProfile.setupDone = true;
           saveProfile();
           $("profilePrompt").hidden = true;
@@ -7534,6 +8052,7 @@
         if (!profileWasStored && !userProfile.setupDone) {
           $("profilePrompt").hidden = false;
         }
+        renderProjects();
         renderProfileSwitcher();
 
         /* ---- one clear X closes whatever opened, back to the clean
