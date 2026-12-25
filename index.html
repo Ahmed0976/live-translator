@@ -1347,24 +1347,44 @@
         font-size:13px; font-weight:700; max-width:170px;
       }
       body.mini-mode .speaker-bar { display:none !important; }
-      /* ---------- add project from a GitHub link ---------- */
+      /* ---------- add project from a GitHub link ----------
+         Impossible to miss: first thing in Settings → Projects,
+         big teal box, input and button stacked full-width so both
+         show without scrolling even in a narrow side panel. */
       .gh-import {
-        border:1px solid rgba(45,212,191,.45); border-radius:16px;
-        padding:13px; background:rgba(45,212,191,.06);
-        display:flex; flex-direction:column; gap:10px;
+        border:2px solid var(--teal); border-radius:18px;
+        padding:16px; margin:8px 0 16px;
+        background:linear-gradient(180deg, rgba(45,212,191,.18), rgba(45,212,191,.07));
+        display:flex; flex-direction:column; gap:11px;
+        box-shadow:0 0 0 4px rgba(45,212,191,.12);
       }
-      .gh-import h4 { margin:0; font-size:15.5px; font-weight:800; color:var(--teal); }
-      .gh-import p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
-      .gh-import p b { color:var(--text); }
-      .gh-import-row { display:flex; gap:8px; flex-wrap:wrap; }
+      .gh-import h4 { margin:0; font-size:20px; font-weight:800; color:#fff; line-height:1.45; }
+      .gh-import h4 .gh-badge {
+        display:inline-block; vertical-align:middle; margin-inline-end:8px;
+        background:var(--teal); color:#04241f; border-radius:999px;
+        padding:2px 12px; font-size:13px; font-weight:800;
+      }
+      .gh-import p { margin:0; color:#c9e8e2; font-size:14.5px; line-height:1.75; }
+      .gh-import p b { color:#fff; }
+      .gh-import-row { display:flex; flex-direction:column; gap:9px; }
       .gh-import-row input {
-        flex:1 1 220px; min-width:0; min-height:52px; padding:11px 13px;
-        border-radius:13px; background:var(--panel); color:var(--text);
-        border:1px solid var(--line); font-family:inherit; font-size:15.5px;
+        width:100%; min-width:0; min-height:56px; padding:12px 14px;
+        border-radius:14px; background:#0a101d; color:var(--text);
+        border:2px solid rgba(45,212,191,.65); font-family:inherit; font-size:16px;
         font-weight:600; direction:ltr; text-align:left;
       }
-      .gh-import-row input:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
-      .gh-import-row .action-btn { min-height:52px; justify-content:center; }
+      .gh-import-row input::placeholder { color:var(--faint); }
+      .gh-import-row input:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+      .gh-import-row .action-btn {
+        width:100%; min-height:56px; justify-content:center;
+        font-size:17px; font-weight:800; border-radius:14px;
+      }
+      /* main-screen shortcut: always visible in the focus bar */
+      .focus-add {
+        background:var(--teal-deep); border:2px solid var(--teal);
+        color:#fff; min-height:44px; padding:8px 16px; font-size:14.5px;
+      }
+      .focus-add:hover { background:#0f766e; }
       .gh-state { font-size:14px; font-weight:700; line-height:1.7; margin:0; color:var(--teal); }
       .gh-state:empty { display:none; }
       .gh-state.error { color:#fecaca; }
@@ -1406,6 +1426,58 @@
       }
       .speaker-manage .action-btn { min-height:48px; font-size:14.5px; }
       .speaker-voice-note { color:var(--muted); font-size:12.5px; line-height:1.65; margin-top:9px; }
+      /* ---------- knowledge files: many at once, drag & drop ---------- */
+      .kb-dropzone {
+        border:2px dashed rgba(45,212,191,.55); border-radius:18px;
+        padding:16px; background:rgba(45,212,191,.06);
+        display:flex; flex-direction:column; gap:10px; align-items:stretch;
+        transition:border-color .15s ease, background .15s ease;
+      }
+      .kb-dropzone.drag-over {
+        border-color:var(--teal); border-style:solid;
+        background:rgba(45,212,191,.16);
+      }
+      .kb-dropzone .kb-upload { align-self:stretch; justify-content:center; min-height:56px; font-size:16.5px; }
+      .kb-drop-hint { margin:0; color:var(--muted); font-size:13.5px; line-height:1.75; text-align:center; }
+      .kb-drop-hint b { color:var(--text); }
+      .kb-progress { display:flex; flex-direction:column; gap:8px; }
+      .kb-progress:empty { display:none; }
+      .kb-progress-row {
+        display:flex; align-items:flex-start; gap:10px;
+        background:var(--panel); border:1px solid var(--line);
+        border-radius:13px; padding:10px 13px; font-size:14px; line-height:1.65;
+      }
+      .kb-progress-row .kb-p-icon { flex:none; font-weight:800; }
+      .kb-progress-row.waiting .kb-p-icon { color:var(--faint); }
+      .kb-progress-row.working { border-color:rgba(251,191,36,.55); }
+      .kb-progress-row.working .kb-p-icon { color:var(--amber); }
+      .kb-progress-row.done { border-color:rgba(45,212,191,.5); }
+      .kb-progress-row.done .kb-p-icon { color:var(--teal); }
+      .kb-progress-row.error { border-color:rgba(248,113,113,.55); }
+      .kb-progress-row.error .kb-p-icon { color:var(--danger); }
+      .kb-progress-row .kb-p-text { flex:1; min-width:0; overflow-wrap:anywhere; }
+      .kb-progress-row .kb-p-name { font-weight:800; }
+      .kb-progress-row .kb-p-status { color:var(--muted); display:block; }
+      .kb-progress-row.error .kb-p-status { color:#fecaca; }
+      /* ---------- extracted tools in the GitHub review ---------- */
+      .gh-tools-box {
+        border:1px solid rgba(45,212,191,.45); border-radius:14px;
+        padding:12px 13px; background:rgba(45,212,191,.06);
+      }
+      .gh-tools-box h5 { margin:0 0 9px; font-size:15px; font-weight:800; color:var(--teal); }
+      .gh-tools-chips { display:flex; flex-wrap:wrap; gap:8px; }
+      .gh-tool-chip {
+        display:inline-flex; align-items:center; gap:7px;
+        border:1px solid rgba(45,212,191,.6); background:rgba(45,212,191,.13);
+        color:var(--text); border-radius:999px; padding:7px 8px 7px 14px;
+        font-size:14.5px; font-weight:800; min-height:40px;
+      }
+      .gh-tool-chip button {
+        border:none; background:rgba(255,255,255,.12); color:var(--text);
+        width:26px; height:26px; border-radius:50%; font-size:15px;
+        font-weight:800; line-height:1; padding:0; flex:none;
+      }
+      .gh-tools-empty { margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
     </style>
   </head>
   <body>
@@ -1430,7 +1502,7 @@
         <span class="focus-dot" aria-hidden="true"></span>
         <label for="focusProjectSelect">المشروع المركّز:</label>
         <select id="focusProjectSelect" aria-label="المشروع المركّز عليه — الردود والمقابلة على قده"></select>
-        <button type="button" class="focus-add" id="btnFocusAdd" hidden>+ ضيف مشروع</button>
+        <button type="button" class="focus-add" id="btnFocusAdd" aria-label="ضيف مشروع من لينك GitHub">+ ضيف مشروع من لينك GitHub</button>
       </div>
 
       <div class="webview-note has-close" id="webviewNote" role="note">
@@ -1790,17 +1862,17 @@
 </div>
 </section>
 <section class="settings-section" data-settings-section="projects" aria-label="مشاريعي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><div><h3>مشاريعي في المجال المفعّل</h3><p>الرد المقترح بيتاخد من مشاريعك دي. ركّز على مشروع واحد لو المقابلة عنه بس.</p></div></div>
-<div class="profile-form">
-          <div class="gh-import" aria-label="ضيف مشروع من لينك GitHub">
-            <h4>ضيف مشروع من لينك — من غير ما تكتب كل حاجة</h4>
-            <p>الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b> نفسه، والصفحة هتقرأ الـ README وتملأ <b>اسم المشروع وعملت إيه والأدوات والنتيجة</b> لوحدها. هتراجع وتعدّل قبل ما يتحفظ. المشروع لازم يكون <b>عام (public)</b> عشان يتقرأ من غير حساب.</p>
+          <div class="gh-import" id="ghImportBox" aria-label="ضيف مشروع من لينك GitHub">
+            <h4><span class="gh-badge">ابدأ من هنا</span>ضيف مشروع من لينك GitHub</h4>
+            <p><b>١- الصق لينك مشروعك</b> على GitHub (أو لينك الـ README نفسه) في الخانة اللي تحت، <b>٢- ودوس «هات المشروع من اللينك»</b> — والصفحة هتقرأ الـ README وتملأ <b>اسم المشروع وعملت إيه والأدوات والنتيجة</b> لوحدها، من غير ما تكتب كل حاجة. هتراجع وتعدّل قبل ما يتحفظ. المشروع لازم يكون <b>عام (public)</b> عشان يتقرأ من غير حساب.</p>
             <div class="gh-import-row">
               <input type="url" id="ghImportUrl" placeholder="https://github.com/username/project" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="لينك المشروع على GitHub أو لينك README" />
               <button type="button" class="action-btn primary" id="btnGhImport">هات المشروع من اللينك</button>
             </div>
             <p class="gh-state" id="ghImportState" role="status" aria-live="polite"></p>
           </div>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><div><h3>مشاريعي في المجال المفعّل</h3><p>الرد المقترح بيتاخد من مشاريعك دي. ركّز على مشروع واحد لو المقابلة عنه بس.</p></div></div>
+<div class="profile-form">
           <div class="gh-preview" id="ghPreview" hidden aria-label="معاينة المشروع قبل الحفظ">
             <div class="gh-preview-head">
               <h4>راجع المشروع قبل ما يتحفظ</h4>
@@ -1808,6 +1880,11 @@
             </div>
             <p class="gh-preview-note">دي البيانات اللي اتاخدت من الـ README. <b>عدّل أي حاجة</b> — خصوصاً دورك انت لو المشروع جماعي — وبعدين دوس حفظ. لسه <b>متحفظش</b> لحد ما تدوس.</p>
             <p class="gh-source" id="ghPreviewSource"></p>
+            <div class="gh-tools-box" aria-label="الأدوات اللي لقيناها في المشروع">
+              <h5>الأدوات اللي لقيناها في المشروع من الـ README:</h5>
+              <div class="gh-tools-chips" id="ghToolsChips"></div>
+              <p class="gh-tools-empty" id="ghToolsEmpty" hidden>ملقيناش أدوات واضحة في الـ README — اكتب أدواتك بنفسك في خانة «الأدوات» اللي تحت.</p>
+            </div>
             <div id="ghPreviewFields" style="display:flex;flex-direction:column;gap:10px"></div>
             <div class="gh-preview-actions">
               <button type="button" class="action-btn primary" id="btnGhPreviewSave">احفظ المشروع ده</button>
@@ -1829,8 +1906,12 @@
 <div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — الردود بتتاخد منها لو مش مركّز على مشروع. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
-          <button type="button" class="action-btn kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات (CV / أدوات / شركة)</button>
-          <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل" />
+          <div class="kb-dropzone" id="kbDropZone" aria-label="ضيف ملفات كتير مرة واحدة — اختار أو اسحب وافلت">
+            <button type="button" class="action-btn primary kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات كتير مرة واحدة</button>
+            <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان CV وملفات الشركة. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
+          </div>
+          <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل — تقدر تختار كذا ملف مرة واحدة" />
+          <div class="kb-progress" id="kbProgressList" aria-live="polite" aria-label="حالة إضافة كل ملف"></div>
           <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
           <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="knowledgeSearch" placeholder="دوّر في ملفاتك…" aria-label="دوّر في ملفاتك…" data-search-for="knowledgeList" data-search-items=".kb-card" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="knowledgeSearch" aria-label="امسح البحث" hidden>×</button></div>
           <p class="search-empty" id="knowledgeSearchEmpty" hidden>مفيش ملف مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
@@ -12361,6 +12442,38 @@
           ghPreviewExistingId = "";
           $("ghPreview").hidden = true;
         }
+        /* Extracted tools as a visible list in the review, kept in
+           sync with the editable tools field: removing a chip edits
+           the field, typing in the field re-draws the chips. */
+        function ghRenderToolChips() {
+          var chips = $("ghToolsChips"), empty = $("ghToolsEmpty");
+          if (!chips) return;
+          var toolsInput = $("ghPreviewFields")
+            .querySelector('[data-project-field="tools"]');
+          var tools = (toolsInput ? toolsInput.value : "")
+            .split(",").map(function (t) { return t.trim(); })
+            .filter(function (t) { return t; });
+          chips.innerHTML = "";
+          tools.forEach(function (tool) {
+            var chip = document.createElement("span");
+            chip.className = "gh-tool-chip";
+            chip.appendChild(document.createTextNode(tool));
+            var remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "×";
+            remove.setAttribute("aria-label", "شيل " + tool + " من أدوات المشروع");
+            remove.addEventListener("click", function () {
+              if (!toolsInput) return;
+              toolsInput.value = tools.filter(function (t) {
+                return t !== tool;
+              }).join(", ");
+              ghRenderToolChips();
+            });
+            chip.appendChild(remove);
+            chips.appendChild(chip);
+          });
+          if (empty) empty.hidden = tools.length > 0;
+        }
         function ghShowPreview(project, note) {
           readProjectsFromForm();
           var existing = (userProfile.projects || []).filter(function (p) {
@@ -12379,6 +12492,9 @@
             "tools", project.tools, "Terraform, Ansible, AWS", false));
           fields.appendChild(projectField("النتيجة / أرقام (جملة إنجليزي قصيرة)",
             "result", project.result, "The result was… / It reduced… by …%", true));
+          var toolsField = fields.querySelector('[data-project-field="tools"]');
+          if (toolsField) toolsField.addEventListener("input", ghRenderToolChips);
+          ghRenderToolChips();
           var source = $("ghPreviewSource");
           source.innerHTML = "";
           if (project.url) {
@@ -12545,7 +12661,9 @@
           var bar = $("focusBar");
           if (bar) bar.hidden = false;
           var addBtn = $("btnFocusAdd");
-          if (addBtn) addBtn.hidden = projs.length > 0;
+          /* Always visible: adding a project from a GitHub link
+             must be findable even when projects already exist. */
+          if (addBtn) addBtn.hidden = false;
           updateSettingsNavCounts();
         }
         function setFocusedProject(id, announce) {
@@ -12900,30 +13018,91 @@
             });
           });
         }
+        /* Many files at once (multi-select or drag & drop), each one
+           on its own row with its own progress and its own error:
+           one bad file never loses the others, files already saved
+           stay untouched, and a repeated name updates in place
+           (processKnowledgeFile matches by name) instead of
+           duplicating. Sequential on purpose so same-name updates
+           and the file-count limit stay exact. */
         function handleKnowledgeUpload(files) {
+          files = Array.prototype.slice.call(files || []);
+          if (!files.length) return Promise.resolve({ succeeded: 0, failed: 0 });
           var profileId = activeProfileId;
-          kbSetState("بيقرأ الملفات على جهازك…", false);
-          var messages = [], succeeded = 0;
+          var btn = $("btnKnowledgeUpload");
+          var list = $("kbProgressList");
+          if (list) list.innerHTML = "";
+          var rows = files.map(function (file) {
+            var row = document.createElement("div");
+            row.className = "kb-progress-row waiting";
+            var icon = document.createElement("span");
+            icon.className = "kb-p-icon";
+            icon.textContent = "…";
+            var text = document.createElement("span");
+            text.className = "kb-p-text";
+            var name = document.createElement("span");
+            name.className = "kb-p-name";
+            name.textContent = file.name;
+            var status = document.createElement("span");
+            status.className = "kb-p-status";
+            status.textContent = "في الانتظار…";
+            text.appendChild(name);
+            text.appendChild(status);
+            row.appendChild(icon);
+            row.appendChild(text);
+            if (list) list.appendChild(row);
+            return { row: row, icon: icon, status: status };
+          });
+          function setRow(i, state, iconText, statusText) {
+            var r = rows[i];
+            if (!r) return;
+            r.row.className = "kb-progress-row " + state;
+            r.icon.textContent = iconText;
+            r.status.textContent = statusText;
+          }
+          kbSetState("بيضيف " + files.length +
+            (files.length === 1 ? " ملف" : " ملفات") +
+            " على جهازك — كل ملف لوحده، واللي عندك هيفضل زي ما هو…", false);
+          if (btn) { btn.disabled = true; btn.textContent = "بيضيف الملفات…"; }
+          var succeeded = 0, failed = 0;
           var chain = Promise.resolve();
-          files.forEach(function (file) {
+          files.forEach(function (file, i) {
             chain = chain.then(function () {
+              setRow(i, "working", "◌", "بيقرأ الملف ويحفظه على جهازك…");
               return processKnowledgeFile(file, profileId).then(function (message) {
                 succeeded++;
-                messages.push(message);
+                setRow(i, "done", "✓", message);
+                if (profileId === activeProfileId) renderKnowledge();
               }).catch(function (err) {
-                messages.push("«" + file.name + "»: " +
-                  (err && err.message ? err.message : "حصلت مشكلة في قراءة الملف."));
+                failed++;
+                setRow(i, "error", "✕",
+                  (err && err.message ? err.message : "حصلت مشكلة في قراءة الملف.") +
+                  " باقي الملفات مكملة عادي.");
               });
             });
           });
-          chain.then(function () {
-            kbSetState(messages.join("\n"), succeeded === 0);
+          return chain.then(function () {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = "+ ضيف ملفات كتير مرة واحدة";
+            }
+            kbSetState(
+              (succeeded
+                ? "خلصنا: اتضاف/اتحدث " + succeeded +
+                  (succeeded === 1 ? " ملف" : " ملفات") + " ✓"
+                : "مفيش ملف اتضاف.") +
+              (failed
+                ? " وفيه " + failed + (failed === 1 ? " ملف" : " ملفات") +
+                  " معرفناش نضيفه — السبب مكتوب جنبه فوق، وملفاتك اللي كانت موجودة زي ما هي."
+                : " ملفاتك اللي كانت موجودة فضلت زي ما هي."),
+              succeeded === 0);
             if (profileId === activeProfileId) {
               renderKnowledge();
               renderProfileSwitcher();
               refreshProfileDependents();
             }
             if (succeeded) toast("اتضافت ملفاتك — الردود هتتاخد منها");
+            return { succeeded: succeeded, failed: failed };
           });
         }
         $("btnKnowledgeUpload").addEventListener("click", function () {
@@ -12934,6 +13113,40 @@
           this.value = "";
           if (files.length) handleKnowledgeUpload(files);
         });
+        /* Drag & drop onto the files box (and anywhere on the
+           settings sheet while the files section is open). */
+        (function () {
+          var zone = $("kbDropZone");
+          if (!zone) return;
+          var dragDepth = 0;
+          function hasFiles(e) {
+            var types = (e.dataTransfer && e.dataTransfer.types) || [];
+            return Array.prototype.indexOf.call(types, "Files") >= 0;
+          }
+          zone.addEventListener("dragenter", function (e) {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            dragDepth++;
+            zone.classList.add("drag-over");
+          });
+          zone.addEventListener("dragover", function (e) {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+          });
+          zone.addEventListener("dragleave", function () {
+            dragDepth = Math.max(0, dragDepth - 1);
+            if (!dragDepth) zone.classList.remove("drag-over");
+          });
+          zone.addEventListener("drop", function (e) {
+            e.preventDefault();
+            dragDepth = 0;
+            zone.classList.remove("drag-over");
+            var files = Array.prototype.slice.call(
+              (e.dataTransfer && e.dataTransfer.files) || []);
+            if (files.length) handleKnowledgeUpload(files);
+          });
+        })();
         function renderProfileSwitcher() {
           var select = $("activeProfileSelect");
           select.innerHTML = "";
@@ -13203,6 +13416,15 @@
         $("btnFocusAdd").addEventListener("click", function () {
           fillProfileForm();
           openSettings("projects");
+          showSettingsTab("projects", true);
+          /* Land right on the link box: top of the sheet, cursor
+             in the input, ready to paste — no scrolling, no hunting. */
+          var sheet = document.querySelector(".settings-sheet");
+          if (sheet) sheet.scrollTop = 0;
+          var input = $("ghImportUrl");
+          if (input) {
+            try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+          }
         });
         $("btnHistoryPhrases").addEventListener("click", function () {
           showTab("phrases", false);
@@ -13292,6 +13514,11 @@
           parseGithubUrl: parseGithubProjectUrl,
           extractProject: extractProjectFromReadme,
           importProject: importProjectFromLink,
+          showGhPreview: ghShowPreview,
+          uploadFiles: handleKnowledgeUpload,
+          knowledgeNames: function () {
+            return activeKnowledgeFiles().map(function (f) { return f.name; });
+          },
           voiceFeatures: extractVoiceFeatures,
           assignVoice: function (features) {
             var id = assignSpeakerForSegment(features, "test");
