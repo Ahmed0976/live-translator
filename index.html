@@ -1067,6 +1067,46 @@
       details.help .help-close { top:56px; }
       .profile-prompt-x { width:42px; height:42px; font-size:21px; }
       body.mini-mode .active-profile-wrap { max-width:56%; }
+
+      /* ---------- edit the shown sentence in place ---------- */
+      .edit-btn {
+        margin-inline-start:auto; flex:none;
+        display:inline-flex; align-items:center; gap:5px;
+        min-height:38px; padding:6px 14px; border-radius:999px;
+        border:1px solid rgba(45,212,191,.5); background:rgba(45,212,191,.10);
+        color:var(--teal); font-size:13.5px; font-weight:800;
+      }
+      .edit-btn:hover { background:rgba(45,212,191,.2); }
+      .edit-btn[hidden] { display:none; }
+      .edited-badge {
+        flex:none; font-size:11.5px; font-weight:800;
+        border-radius:999px; padding:2px 10px;
+        background:rgba(251,191,36,.16); color:var(--amber);
+        border:1px solid rgba(251,191,36,.45);
+      }
+      .edited-badge[hidden] { display:none; }
+      .edit-hint { color:var(--muted); font-size:13px; font-weight:600; line-height:1.65; margin-top:10px; }
+      .edit-hint[hidden] { display:none; }
+      .original[hidden], .translation[hidden] { display:none; }
+      .inline-editor[hidden] { display:none; }
+      .inline-editor textarea {
+        width:100%; background:var(--bg-2); color:var(--text);
+        border:2px solid rgba(45,212,191,.55); border-radius:16px;
+        padding:12px 14px; font-family:inherit; font-size:19px; line-height:1.6;
+        resize:vertical; min-height:56px;
+      }
+      .inline-editor textarea.big { font-size:26px; font-weight:700; line-height:1.5; }
+      .inline-editor textarea:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+      .inline-editor-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+      .inline-editor-actions .action-btn { flex:1 1 42%; justify-content:center; min-height:50px; }
+      .inline-editor-hint { color:var(--faint); font-size:12.5px; font-weight:600; margin-top:7px; }
+      .h-edited {
+        font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 10px;
+        background:rgba(251,191,36,.16); color:var(--amber);
+        border:1px solid rgba(251,191,36,.45);
+      }
+      .h-edited[hidden] { display:none; }
+      #wordPopEdit[hidden] { display:none; }
     </style>
   </head>
   <body>
@@ -1165,9 +1205,19 @@
             <div class="field-label">
               <span>اللي اتقال</span>
               <span class="lang-chip" id="srcChip">ENGLISH</span>
+              <span class="edited-badge" id="srcEditedBadge" hidden>معدّل ✎</span>
+              <button type="button" class="edit-btn" id="btnEditSource" hidden aria-label="عدّل الكلام اللي اتقال">✎ عدّل</button>
             </div>
             <div class="original" id="original" dir="auto">
               <span class="placeholder" id="originalPlaceholder">اللي يتقال هيظهر هنا…</span>
+            </div>
+            <div class="inline-editor" id="srcEditor" hidden>
+              <textarea id="srcEditInput" rows="2" dir="auto" aria-label="عدّل الكلام اللي اتقال"></textarea>
+              <div class="inline-editor-actions">
+                <button type="button" class="action-btn primary" id="btnSrcEditSave">حفظ وإعادة الترجمة</button>
+                <button type="button" class="action-btn" id="btnSrcEditCancel">إلغاء</button>
+              </div>
+              <div class="inline-editor-hint">صلّح الكلمة الغلط بس — Enter للحفظ · Esc للإلغاء</div>
             </div>
           </div>
 
@@ -1179,12 +1229,24 @@
             <div class="field-label">
               <span>الترجمة</span>
               <span class="lang-chip" id="dstChip">عربي</span>
+              <span class="edited-badge" id="dstEditedBadge" hidden>معدّلة ✎</span>
+              <button type="button" class="edit-btn" id="btnEditTranslation" hidden aria-label="عدّل الترجمة">✎ عدّل</button>
             </div>
             <div class="translation" id="translation" dir="auto" aria-live="polite">
               <span class="placeholder">الترجمة هنا…</span>
             </div>
+            <div class="inline-editor" id="dstEditor" hidden>
+              <textarea id="dstEditInput" class="big" rows="2" dir="auto" aria-label="عدّل الترجمة"></textarea>
+              <div class="inline-editor-actions">
+                <button type="button" class="action-btn primary" id="btnDstEditSave">حفظ الترجمة</button>
+                <button type="button" class="action-btn" id="btnDstEditCancel">إلغاء</button>
+              </div>
+              <div class="inline-editor-hint">تعديلك هيتحفظ زي ما هو — Enter للحفظ · Esc للإلغاء</div>
+            </div>
           </div>
         </div>
+
+        <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس «✎ عدّل» جنب الجملة وصلّح الكلمة بس، أو دوس مرتين على الكلمة نفسها.</div>
 
         <div class="panel-actions">
           <button type="button" class="action-btn primary" id="btnPlay" disabled>
@@ -1535,6 +1597,7 @@
           اسمع نطق الكلمة
         </button>
         <button type="button" class="action-btn" id="wordPopCopy">انسخ الكلمة</button>
+        <button type="button" class="action-btn" id="wordPopEdit" hidden>✎ عدّل الكلمة دي</button>
       </div>
     </div>
 
@@ -1592,6 +1655,14 @@
         var wordPopMeaning = $("wordPopMeaning"), wordPopMeaningLabel = $("wordPopMeaningLabel");
         var wordPopContext = $("wordPopContext");
         var wordPopSpeak = $("wordPopSpeak"), wordPopCopy = $("wordPopCopy"), wordPopClose = $("wordPopClose");
+        var wordPopEdit = $("wordPopEdit");
+        var btnEditSource = $("btnEditSource"), btnEditTranslation = $("btnEditTranslation");
+        var srcEditedBadge = $("srcEditedBadge"), dstEditedBadge = $("dstEditedBadge");
+        var srcEditor = $("srcEditor"), dstEditor = $("dstEditor");
+        var srcEditInput = $("srcEditInput"), dstEditInput = $("dstEditInput");
+        var btnSrcEditSave = $("btnSrcEditSave"), btnSrcEditCancel = $("btnSrcEditCancel");
+        var btnDstEditSave = $("btnDstEditSave"), btnDstEditCancel = $("btnDstEditCancel");
+        var editHint = $("editHint");
         var summaryOutput = $("summaryOutput");
         var btnCopySummary = $("btnCopySummary"), btnDownloadSummary = $("btnDownloadSummary");
 
@@ -1620,7 +1691,7 @@
         var pipEls = {};
         var pipResumeMeeting = false;
         var pipSpeakTimer = null;
-        var currentWord = { word: "", lang: "en", meaning: "" };
+        var currentWord = { word: "", lang: "en", meaning: "", editField: null, sourceEl: null };
         var wordSeq = 0;
         var wordCache = new Map();
 
@@ -3730,6 +3801,9 @@
           if (last < text.length) el.appendChild(doc.createTextNode(text.slice(last)));
         }
         function renderOriginal(finalText, interimText) {
+          // While he is fixing a word, live interim text must not
+          // repaint (or hide) the sentence under the editor.
+          if (editingField === "source") return;
           var key = finalText + "\u0001" + interimText + "\u0001" + mode;
           if (key === lastRenderedOriginal) return;
           lastRenderedOriginal = key;
@@ -3757,6 +3831,7 @@
         }
 
         function renderTranslation(text, lang, isPreview) {
+          if (isPreview && editingField === "translation") return;
           currentTranslation = text;
           currentTranslationLang = lang;
           if (text) renderClickable(translationEl, text, lang, false);
@@ -3769,7 +3844,177 @@
           btnCopy.disabled = !text;
         }
 
+        /* ============ edit the shown sentence in place ============
+           A misheard word no longer means deleting the whole sentence:
+           the heard/spoken text and its translation each have an
+           "✎ عدّل" button (double-clicking a word, or "عدّل الكلمة دي"
+           in the word card, opens the same editor with that word
+           selected). Saving the source re-translates it and
+           regenerates the suggested reply from the corrected words;
+           saving the translation keeps his wording, marked "معدّلة",
+           and interim previews never overwrite it. */
+        var livePair = null;
+        var editingField = null;
+
+        function updateEditUI() {
+          var canEdit = !!(livePair && !livePair.pending && livePair.original);
+          btnEditSource.hidden = !canEdit || editingField === "source";
+          btnEditTranslation.hidden = !canEdit || !livePair.translated || editingField === "translation";
+          srcEditedBadge.hidden = !(livePair && livePair.sourceEdited);
+          dstEditedBadge.hidden = !(livePair && livePair.translationEdited);
+          editHint.hidden = !canEdit;
+        }
+        function closeEditor() {
+          editingField = null;
+          srcEditor.hidden = true;
+          dstEditor.hidden = true;
+          originalEl.hidden = false;
+          translationEl.hidden = false;
+          updateEditUI();
+        }
+        function syncHistoryEntry() {
+          if (!livePair || !livePair.history) return;
+          var entry = livePair.history;
+          entry.original = livePair.original;
+          entry.translated = livePair.translated;
+          entry.sourceEdited = livePair.sourceEdited;
+          entry.translationEdited = livePair.translationEdited;
+          if (entry.origEl) renderClickable(entry.origEl, entry.original, entry.from, false);
+          if (entry.transEl) renderClickable(entry.transEl, entry.translated, entry.to, false);
+          if (entry.editedBadge) entry.editedBadge.hidden = !(entry.sourceEdited || entry.translationEdited);
+        }
+        function wordOffsetIn(container, wordEl) {
+          var offset = 0, found = -1;
+          (function walk(node) {
+            if (found >= 0) return;
+            if (node === wordEl) { found = offset; return; }
+            if (node.nodeType === 3) { offset += node.textContent.length; return; }
+            for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+          })(container);
+          return found;
+        }
+        function openEditor(field, selectOffset, selectLength) {
+          if (!livePair || livePair.pending || !livePair.original) return;
+          if (field === "translation" && !livePair.translated) return;
+          closeWordPop();
+          editingField = field;
+          var isSrc = field === "source";
+          var input = isSrc ? srcEditInput : dstEditInput;
+          var lang = isSrc ? livePair.from : livePair.to;
+          input.value = isSrc ? livePair.original : livePair.translated;
+          input.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+          input.setAttribute("lang", lang);
+          srcEditor.hidden = !isSrc;
+          dstEditor.hidden = isSrc;
+          originalEl.hidden = isSrc;
+          translationEl.hidden = !isSrc;
+          updateEditUI();
+          input.focus();
+          var start = (typeof selectOffset === "number" && selectOffset >= 0)
+            ? selectOffset : input.value.length;
+          var end = (typeof selectLength === "number" && selectLength > 0)
+            ? start + selectLength : start;
+          try { input.setSelectionRange(start, end); } catch (e) { /* ignore */ }
+          input.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        function cancelEditor() {
+          if (!editingField) return;
+          closeEditor();
+          toast("اتلغى التعديل، الجملة زي ما هي");
+        }
+        function saveTranslationEdit() {
+          if (!livePair) return;
+          var text = dstEditInput.value.trim();
+          if (!text) { toast("مينفعش تفضّي الترجمة — اكتب تصحيحك أو دوس إلغاء"); dstEditInput.focus(); return; }
+          if (text === livePair.translated) { closeEditor(); return; }
+          livePair.translated = text;
+          livePair.translationEdited = true;
+          closeEditor();
+          renderTranslation(text, livePair.to, false);
+          syncHistoryEntry();
+          updateEditUI();
+          toast("اتحفظ تعديلك على الترجمة ومش هيتغير لوحده");
+        }
+        function saveSourceEdit() {
+          if (!livePair) return;
+          var pair = livePair;
+          var text = srcEditInput.value.trim();
+          if (!text) { toast("مينفعش تفضّي الجملة — اكتب تصحيحك أو دوس إلغاء"); srcEditInput.focus(); return; }
+          if (text === pair.original && pair.translated) { closeEditor(); return; }
+          if (text !== pair.original) pair.sourceEdited = true;
+          pair.original = text;
+          var wasTranslationEdited = pair.translationEdited;
+          pair.translationEdited = false;
+          pair.pending = true;
+          lastFinalOriginal = text;
+          closeEditor();
+          renderOriginal(text, "");
+          syncHistoryEntry();
+          updateEditUI();
+          hideAlert();
+          // Instant reply from the corrected words, then again with the
+          // fresh meaning once the re-translation lands.
+          if (pair.from === "en") {
+            if (replyPanel.classList.contains("show")) showReplySuggestion(text, pair.translated);
+            else maybeSuggestReply(text, pair.translated, false);
+          }
+          var generation = ++queueGeneration;
+          translateSeq++;
+          if (pair.translated) translationEl.classList.add("preview");
+          if (!isListening && !meetingActive) setStatus("working", "بيعيد ترجمة الجملة بعد التصحيح…");
+          translate(text, pair.from, pair.to, { noContext: true }).then(function (out) {
+            if (generation !== queueGeneration || livePair !== pair) return;
+            pair.translated = out;
+            pair.pending = false;
+            rememberSentence(text, pair.from);
+            renderTranslation(out, pair.to, false);
+            syncHistoryEntry();
+            updateEditUI();
+            if (pair.from === "en") {
+              if (replyPanel.classList.contains("show")) showReplySuggestion(text, out);
+              else maybeSuggestReply(text, out, false);
+            }
+            if (meetingActive) setStatus("listening", "بيسمع صوت الاجتماع… الترجمة بتظهر جملة جملة");
+            else if (isListening) setStatus("listening", MODES[mode].listeningStatus);
+            else setStatus("ready", "جاهز — دوس على زرار وابدأ");
+            if (autoSpeakEl.checked && !meetingActive) speakText(out, pair.to);
+            toast("اتصححت الجملة واتترجمت من جديد");
+          }).catch(function () {
+            if (generation !== queueGeneration || livePair !== pair) return;
+            pair.pending = false;
+            // The shown translation is still his edited wording, so
+            // it keeps its "معدّلة" mark and preview protection.
+            pair.translationEdited = wasTranslationEdited;
+            translationEl.classList.remove("preview");
+            updateEditUI();
+            if (!isListening && !meetingActive) setStatus("ready", "جاهز — دوس على زرار وابدأ");
+            showAlert("<b>تصحيحك اتحفظ فوق، بس إعادة الترجمة وقفت.</b> اتأكد إن النت شغال ودوس «✎ عدّل» واحفظ تاني عشان تترجم.");
+          });
+        }
+        btnEditSource.addEventListener("click", function () { openEditor("source"); });
+        btnEditTranslation.addEventListener("click", function () { openEditor("translation"); });
+        btnSrcEditSave.addEventListener("click", saveSourceEdit);
+        btnDstEditSave.addEventListener("click", saveTranslationEdit);
+        btnSrcEditCancel.addEventListener("click", cancelEditor);
+        btnDstEditCancel.addEventListener("click", cancelEditor);
+        [[srcEditInput, saveSourceEdit], [dstEditInput, saveTranslationEdit]].forEach(function (editorPair) {
+          editorPair[0].addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelEditor(); }
+            else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); editorPair[1](); }
+          });
+        });
+        originalEl.addEventListener("dblclick", function (e) {
+          var w = e.target.closest ? e.target.closest(".word") : null;
+          openEditor("source", w ? wordOffsetIn(originalEl, w) : -1, w ? w.textContent.length : 0);
+        });
+        translationEl.addEventListener("dblclick", function (e) {
+          var w = e.target.closest ? e.target.closest(".word") : null;
+          openEditor("translation", w ? wordOffsetIn(translationEl, w) : -1, w ? w.textContent.length : 0);
+        });
+
         function clearScreen() {
+          livePair = null;
+          closeEditor();
           translateSeq++;
           queueGeneration++;
           prevSentence.en = "";
@@ -4129,10 +4374,12 @@
         function addHistory(original, translated, from, to) {
           historyEmpty.hidden = true;
           btnClearHistory.hidden = false;
-          historyData.push({
+          var entry = {
             original: original, translated: translated, from: from, to: to,
-            time: new Date()
-          });
+            time: new Date(), sourceEdited: false, translationEdited: false,
+            origEl: null, transEl: null, editedBadge: null
+          };
+          historyData.push(entry);
           while (historyData.length > 60) historyData.shift();
 
           var item = document.createElement("div");
@@ -4148,6 +4395,12 @@
           time.textContent = new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
           meta.appendChild(dir);
           meta.appendChild(time);
+          var editedBadge = document.createElement("span");
+          editedBadge.className = "h-edited";
+          editedBadge.textContent = "معدّلة ✎";
+          editedBadge.hidden = true;
+          meta.appendChild(editedBadge);
+          entry.editedBadge = editedBadge;
 
           var orig = document.createElement("div");
           orig.className = "h-original";
@@ -4158,6 +4411,8 @@
           trans.className = "h-translation";
           trans.setAttribute("dir", "auto");
           renderClickable(trans, translated, to, false);
+          entry.origEl = orig;
+          entry.transEl = trans;
 
           var actions = document.createElement("div");
           actions.className = "h-actions";
@@ -4165,12 +4420,12 @@
           playBtn.type = "button";
           playBtn.className = "h-btn";
           playBtn.innerHTML = ICON_SPEAKER + " انطقها";
-          playBtn.addEventListener("click", function () { speakText(translated, to); });
+          playBtn.addEventListener("click", function () { speakText(entry.translated, entry.to); });
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "h-btn";
           copyBtn.innerHTML = ICON_COPY + " انسخها";
-          copyBtn.addEventListener("click", function () { copyText(translated); });
+          copyBtn.addEventListener("click", function () { copyText(entry.translated); });
           actions.appendChild(playBtn);
           actions.appendChild(copyBtn);
 
@@ -4183,6 +4438,7 @@
           while (historyEl.children.length > 60) {
             historyEl.removeChild(historyEl.lastChild);
           }
+          return entry;
         }
 
         /* ============ core: translate finished sentences, in order ============
@@ -4198,6 +4454,10 @@
           text = correctTranscript(text, from);
           var generation = queueGeneration;
           lastFinalOriginal = text;
+          var pair = { original: text, translated: "", from: from, to: to,
+            sourceEdited: false, translationEdited: false, history: null, pending: true };
+          livePair = pair;
+          closeEditor();
           renderOriginal(text, "");
           // Reply suggestion is local and instant: show it as soon as a
           // question is heard, without waiting for the translation.
@@ -4211,7 +4471,13 @@
               if (from === "en") { overlayState.heardEn = text; overlayState.heardAr = out; }
               else { overlayState.speakAr = text; overlayState.speakEn = out; }
               renderTranslation(out, to, false);
-              addHistory(text, out, from, to);
+              var entry = addHistory(text, out, from, to);
+              if (livePair === pair) {
+                pair.translated = out;
+                pair.history = entry;
+                pair.pending = false;
+                updateEditUI();
+              }
               if (from === "en") maybeSuggestReply(text, out, false);
               if (meetingActive) setStatus("listening", "بيسمع صوت الاجتماع… الترجمة بتظهر جملة جملة");
               else if (isListening) setStatus("listening", MODES[mode].listeningStatus);
@@ -4223,6 +4489,7 @@
             });
           }).catch(function () {
             if (generation !== queueGeneration) return "";
+            if (livePair === pair) { pair.pending = false; updateEditUI(); }
             if (meetingActive) setStatus("listening", "بيسمع صوت الاجتماع… الترجمة بتظهر جملة جملة");
             else setStatus("ready", "جاهز — دوس على زرار وابدأ");
             showAlert("<b>الترجمة مش راضية تشتغل دلوقتي.</b> اتأكد إن النت شغال عندك، واستنى ثواني وجرب تاني. الكلام اللي سمعته محفوظ فوق زي ما هو.");
@@ -4251,7 +4518,8 @@
               signal: interimController ? interimController.signal : null,
               noContext: true
             }).then(function (out) {
-              if (seq === translateSeq && isListening) renderTranslation(out, to, true);
+              if (seq === translateSeq && isListening && !editingField &&
+                  !(livePair && (livePair.translationEdited || livePair.pending))) renderTranslation(out, to, true);
             }).catch(function () { /* preview is best-effort */ });
           }, 250);
         }
@@ -5271,9 +5539,12 @@
             lastFinalOriginal = pair[0];
             overlayState.speakAr = pair[0];
             overlayState.speakEn = pair[1];
+            var phraseEntry = addHistory(pair[0], pair[1], "ar", "en");
+            livePair = { original: pair[0], translated: pair[1], from: "ar", to: "en",
+              sourceEdited: false, translationEdited: false, history: phraseEntry, pending: false };
+            closeEditor();
             renderOriginal(pair[0], "");
             renderTranslation(pair[1], "en", false);
-            addHistory(pair[0], pair[1], "ar", "en");
             setStatus("ready", "قولها بصوتك زي ما سمعتها");
             speakText(pair[1], "en", { localSrc: "assets/phrase-" + (phraseIdx + 1) + ".mp3" });
             if (window.innerWidth < 900) {
@@ -7804,7 +8075,13 @@
         }
         function openWordPop(word, lang, context, sourceEl) {
           var seq = ++wordSeq;
-          currentWord = { word: word, lang: lang, meaning: "" };
+          var editField = null;
+          if (sourceEl && livePair && !livePair.pending && livePair.original) {
+            if (originalEl.contains(sourceEl)) editField = "source";
+            else if (translationEl.contains(sourceEl) && livePair.translated) editField = "translation";
+          }
+          currentWord = { word: word, lang: lang, meaning: "", editField: editField, sourceEl: sourceEl || null };
+          wordPopEdit.hidden = !editField;
           clearSelectedWords();
           if (sourceEl) sourceEl.classList.add("selected");
           wordPopWord.textContent = word;
@@ -7834,6 +8111,15 @@
         });
         wordPopCopy.addEventListener("click", function () {
           if (currentWord.word) copyText(currentWord.word);
+        });
+        wordPopEdit.addEventListener("click", function () {
+          if (!currentWord.editField) return;
+          var field = currentWord.editField;
+          var container = field === "source" ? originalEl : translationEl;
+          var offset = currentWord.sourceEl ? wordOffsetIn(container, currentWord.sourceEl) : -1;
+          var len = currentWord.word.length;
+          closeWordPop();
+          openEditor(field, offset, len);
         });
         wordPopClose.addEventListener("click", closeWordPop);
         document.addEventListener("click", function (e) {
