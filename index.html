@@ -1479,6 +1479,31 @@
       .kb-chip.tool { border-color:rgba(45,212,191,.55); color:var(--teal); }
       .kb-chip.linked { border-color:rgba(251,191,36,.65); color:var(--amber); }
       .kb-chip.warn { border-color:rgba(251,191,36,.65); color:#fde68a; }
+      .kb-chip.marking { border-color:rgba(45,212,191,.65); color:var(--teal); }
+      /* focused-project tools + which of them have an explanatory file */
+      .focus-tools {
+        display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+        margin:8px 0 0; padding:9px 12px; border-radius:16px;
+        background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.35);
+        font-size:13px; font-weight:800; color:var(--muted); line-height:1.6;
+      }
+      .focus-tools[hidden] { display:none; }
+      .focus-tools .focus-tools-label { color:var(--amber); }
+      .tool-mark-chip {
+        display:inline-flex; align-items:center; min-height:30px;
+        border:1px solid var(--line); border-radius:999px; padding:3px 11px;
+        background:var(--panel); color:var(--muted);
+        font-size:12.5px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
+      }
+      .tool-mark-chip.has-file { border-color:rgba(45,212,191,.65); color:var(--teal); }
+      .project-tool-marking {
+        border:1px solid rgba(45,212,191,.45); border-radius:14px;
+        padding:11px 12px; background:rgba(45,212,191,.06);
+        display:flex; flex-direction:column; gap:8px;
+      }
+      .project-tool-marking h5 { margin:0; font-size:14.5px; font-weight:800; color:var(--teal); }
+      .project-tool-marking .tool-mark-chips { display:flex; flex-wrap:wrap; gap:7px; }
+      .project-tool-marking p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; font-weight:700; }
       .kb-link-box {
         border:1px solid rgba(251,191,36,.55); border-radius:14px;
         padding:12px; background:rgba(251,191,36,.07);
@@ -1542,6 +1567,7 @@
         <select id="focusProjectSelect" aria-label="المشروع المركّز عليه — الردود والمقابلة على قده"></select>
         <button type="button" class="focus-add" id="btnFocusAdd" aria-label="ضيف مشروع من لينك GitHub">+ ضيف مشروع من لينك GitHub</button>
       </div>
+      <div class="focus-tools" id="focusToolMarking" hidden></div>
 
       <div class="webview-note has-close" id="webviewNote" role="note">
         <button type="button" class="panel-close" data-close="webviewNote" aria-label="اقفل التنبيه">×</button>
@@ -1942,7 +1968,7 @@
           </div>
 </section>
 <section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — <b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيقترح مشروع بس لو الأداة مستخدمة فيه فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. محفوظة على جهازك بس.</p></div></div>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>CV وأدوات وملفات شركة — <b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من الملف أو المعرفة العامة ومش من المشروع، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد من المشروع بس. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
           <div class="kb-dropzone" id="kbDropZone" aria-label="ضيف ملفات كتير مرة واحدة — اختار أو اسحب وافلت">
@@ -2094,7 +2120,7 @@
           <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
           <p>وكل جملة بتتنسب لمتحدث ثابت — <b>متحدث ١ لحد ٤</b> — كل واحد بلون وبصمة صوت من نبرته وطابعه، محفوظة مع اسمه على جهازك. دوس <b>✎</b> وسمّيه باسمه الحقيقي زي Ahmed أو Mohamed، والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وفي الاجتماعات اللي بعدها، ومش هيتبدل مع حد تاني. النسبة اللي جنب الاسم هي <b>ثقة</b> الصفحة إن الصوت ده هو نفس الشخص. دوس على أي متحدث عشان الجملة الجاية تتنسب له وتثبّت صوته على اسمه، ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في السجل — الصفحة هتتعلم الصوت الصح. ولو اتنين طلعوا نفس الشخص أو صوتين اتلخبطوا في متحدث واحد، دوس <b>⚙</b> جنبه عشان تدمج أو تفصل. الفصل تقريبي بطبيعته، خصوصاً لو الأصوات شبه بعض أو جاية من سماعة واحدة.</p>
           <h3>ضيف مشروعك من لينك</h3>
-          <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فالرد المقترح وأسئلة المقابلة بيتاخدوا منه على طول — وسؤال أداة واحدة زي Terraform بيرد بالجزء اللي عملته بيها في المشروع ده بس.</p>
+          <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فأسئلة المشروع وأسئلة المقابلة بيتاخدوا منه على طول. ولو السؤال عن أداة واحدة <b>في مشروعك</b> زي <b dir="ltr">What did you do with Terraform in your project?</b> الرد بيبقى بالجزء اللي عملته بيها في المشروع ده بس، أما السؤال العام عن الأداة زي <b dir="ltr">What is Terraform?</b> فبيرد عام ومش من المشروع.</p>
           <h3>جملك المثبتة</h3>
           <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها في تبويب <b>«جمل سريعة»</b> تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة بتظهر فوق على الشاشة الرئيسية، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
           <h3>النافذة العائمة والضغط على الكلمات</h3>
@@ -2102,8 +2128,8 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو ملف أداة أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الـ CV والملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. الربط القديم اللي مش مؤكد بيبان عليه تنبيه وزر <b>فك الربط</b>، والردود بتحترم الربط المؤكد بس. لو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه، الرد هييجي من المشروع نفسه أو من ملف مربوط بيه بتأكيدك، مش من ملف عام. ولو مش مختار مشروع، الرد هييجي من ملفاتك، ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
-          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك المركّز بالظبط، من غير ما يعدد باقي الأدوات. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو ملف أداة أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الـ CV والملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف عام أو المعرفة العامة، ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة في مشروعك</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك بالظبط، من غير ما يعدد باقي الأدوات ومن غير تعريف عام. أما لو السؤال <b>عام عن الأداة نفسها</b> زي <b dir="ltr">What is Terraform?</b> فالرد بيبقى تعريف عام بس، ومش بيجيب سيرة المشروع. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
             <li>اتكلم بجمل قصيرة وواضحة وقريب من المايك، وسيب وقفة صغيرة بين كل جملة والتانية عشان الترجمة تطلع على طول.</li>
@@ -2769,6 +2795,23 @@
               return focus && p.id === focus.id;
             })[0] || matching[0];
           }
+          var legacy = !!file.projectId && !confirmed;
+          var orphan = !!file.projectId && !linkedProject;
+          var showSuggestion = !file.projectId && decision !== "none" && !!suggested;
+          /* One clear status per file, shown on its card:
+             linked-confirmed / suggested (the tool really is
+             used in that project — confirm or unlink) /
+             legacy-unconfirmed / orphan / general. A legacy
+             link whose tool really is used in the linked
+             project is a SUGGESTION awaiting his decision,
+             not a confusing "unconfirmed, treated as general". */
+          var legacySuggested = legacy && !!linkedProject &&
+            matching.some(function (p) { return p.id === linkedProject.id; });
+          var status = confirmed && linkedProject ? "linked-confirmed"
+            : orphan ? "orphan"
+            : legacySuggested || showSuggestion ? "suggested"
+            : legacy ? "legacy-unconfirmed"
+            : "general";
           return {
             kind: cls.kind,
             detectedTool: cls.detectedTool || "",
@@ -2777,15 +2820,48 @@
             confirmed: confirmed,
             linkedProject: linkedProject,
             effectiveProjectId: effectiveProjectId,
-            legacy: !!file.projectId && !confirmed,
-            orphan: !!file.projectId && !linkedProject,
+            legacy: legacy,
+            orphan: orphan,
             matchingProjects: matching,
-            suggestedProject: suggested,
-            showSuggestion: !file.projectId && decision !== "none" && !!suggested
+            suggestedProject: legacySuggested ? linkedProject : suggested,
+            showSuggestion: showSuggestion,
+            status: status
           };
         }
         function kbEffectiveProjectId(file) {
           return kbFileLinkInfo(file).effectiveProjectId;
+        }
+        /* Tool-file marking: which explanatory files exist for a
+           tool, and for every tool of a project whether such a
+           file exists. A tool file counts whatever its link
+           status (confirmed / suggested / general) — the marking
+           shows presence; the card status shows the link. */
+        function kbToolFiles(tool) {
+          var wanted = normalizeToolName(tool);
+          return activeKnowledgeFiles().filter(function (f) {
+            var info = kbFileLinkInfo(f);
+            return info.kind === "tool" && info.detectedTools.some(function (t) {
+              return normalizeToolName(t) === wanted;
+            });
+          });
+        }
+        function kbProjectToolMarking(project) {
+          if (!project) return [];
+          return projectToolsList(project).map(function (tool) {
+            var files = kbToolFiles(tool);
+            return { tool: tool, files: files, hasFile: !!files.length };
+          });
+        }
+        /* The project (focused first) a tool file's tool is used
+           in, for the files-list badge. */
+        function kbToolUsedInProject(info) {
+          if (!info || info.kind !== "tool" || !info.detectedTools.length)
+            return null;
+          var focus = userProfile ? focusedProject() : null;
+          if (focus && info.detectedTools.some(function (t) {
+            return projectUsesTool(focus, t);
+          })) return focus;
+          return (info.matchingProjects || [])[0] || null;
         }
         var PROJECT_STOP = { the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, from: 1,
           into: 1, your: 1, you: 1, have: 1, has: 1, had: 1, did: 1, does: 1, what: 1,
@@ -3697,6 +3773,7 @@
           var s = String(sentence || "").trim();
           var words = s.split(/\s+/).filter(Boolean);
           if (words.length < 7) return s;
+          if (/^with\s+[A-Z]/i.test(s)) return s;
           var generic = /^(infrastructure|code|services|service|engineer|manager|project|projects|system|systems|platform|tools|tool|skills|skill|experience|design|development|management|security|monitoring|cloud|network|server|servers|application|applications)$/i;
           for (var i = 2; i <= Math.min(14, words.length - 4); i++) {
             var w = kbCleanWord(words[i]);
@@ -9742,16 +9819,28 @@
 
           /* Tool questions beat generic project/experience wording:
              "experience with Terraform" is about Terraform. */
-          if (tools.length >= 2 && a.form !== "statement" && /\b(vs\.?|versus|difference|or|compared)\b/i.test(text))
+          if (tools.length >= 2 && a.form !== "statement" && /\b(vs\.?|versus|difference|or|compared)\b/i.test(text) &&
+              !/why (did|do) you (choose|chose|use|pick)|how (did|do) you use/i.test(text))
             return set("toolCompare", "مقارنة بين " + tools[0] + " و" + tools[1]);
-          if (tools.length && a.form !== "statement" && /why (did you )?(choose|chose|use|pick)/i.test(text))
+          if (tools.length && a.form !== "statement" && /why ((did|do) you )?(choose|chose|use|pick)/i.test(text) &&
+              !/^why (use|choose|pick)\b/i.test(text.trim()))
             return set("toolWhy", "سؤال: ليه اخترت " + tools[0]);
           if (tools.length && a.form !== "statement" && /how (do|did) you use/i.test(text))
             return set("toolUse", "سؤال عن استخدامك لـ " + tools[0] + " عملياً");
-          if (tools.length && a.form !== "statement" && /experience|know|used|familiar|worked with|hands[- ]?on|skills?/i.test(text))
+          /* General tool question FIRST: what the tool IS, with
+             no personal / project wording. "Can you explain
+             Terraform?" and "What is Terraform used for?" are
+             general even though they say "you" / "used";
+             "tell me about your Terraform work" and "what is
+             your experience with Terraform" are not. */
+          if (tools.length && a.form !== "statement" &&
+              (/^(what is|what'?s|what does|explain|describe|how does|why (is|are|use|choose)|tell me about|talk about)\b/i.test(text) ||
+               /\b(can|could|would) you (explain|describe|tell me about)\b/i.test(text) ||
+               /\bwhat is\b[^?]*\bused for\b/i.test(text)) &&
+              !/\b(your|my)\s+(graduation\s+)?projects?\b|graduation project|\byour (experience|work)\b|\b(did|do) you (use|build|choose|work)\b/i.test(text))
+            return set("toolWhat", "سؤال عام عن " + tools[0] + " نفسها: بتعمل إيه");
+          if (tools.length && a.form !== "statement" && /experience|know|used|familiar|work(ed)? with|your work|hands[- ]?on|skills?/i.test(text))
             return set("toolExperience", "سؤال عن خبرتك في " + tools.join(" و"));
-          if (tools.length && a.form !== "statement" && /^(what is|what'?s|explain|describe|how does)\b/i.test(text))
-            return set("toolWhat", "سؤال عن " + tools[0] + " نفسها: بتعمل إيه");
           /* "What did you do with Terraform in your project?" is a
              question about that one tool's part, not the whole
              project — however it is phrased. */
@@ -9836,72 +9925,98 @@
           var matchedProj = matchProject(a.text).project;
           var firstProj = profileProjects()[0] || null;
           var workProj = matchedProj || firstProj;
-          /* Source routing, exactly as asked:
-             - A focused (selected) project answers questions about
-               what he did in that project — including "what did
-               you do with Terraform in your project?" — from that
-               project's own complete English sentences, or from a
-               file the user confirmed belongs to that project.
-               A general / unlinked file is never quoted as work
-               done in a project it is not linked to.
-             - With nothing selected, a general answer comes from
-               his knowledge files first (clean complete English
-               sentences only; headings and reversed/scrambled
-               Arabic file text are ignored), and only when no
-               file has a usable sentence does it fall back to a
-               saved project / the profile below. A question about
-               a named / matched project searches only files
-               confirmed as belonging to that project.
-             - With a focused project, only a general question
-               that is not about that project (a tool he did not
-               use in it, the company, his education) may still
-               come from a file.
+          /* STRICT source routing by question intent:
+             - PROJECT route: the question is about his project /
+               his own work with a tool ("in your project", "what
+               did you build/use", "your experience with X",
+               focused project + personal wording). The answer
+               comes ONLY from that project's specific work (or a
+               file he confirmed belongs to that project, quoted
+               as specific work) — never a general definition.
+             - GENERAL route: the question is about the tool /
+               topic itself ("What is Terraform?", "How does
+               Terraform work?", "Explain monitoring"). The
+               answer comes ONLY generally — a general (unlinked)
+               knowledge file or the general definition — never
+               his project, even when a project is focused and
+               the tool is used in it.
+             - Mixed multi-part questions are split upstream in
+               suggestRepliesFor; each part routes on its own and
+               the parts are labelled in the one answer.
              The card names the source in one minimal English line. */
           var focusProj = focusedProject();
           var routeProj = focusProj || matchedProj;
           var toolInFocusProj = projectUsesTool(focusProj, tool);
-          var mentionsProject = /\b(your|the|this|that)\s+(graduation\s+)?projects?\b|graduation project/i
+          var mentionsProject = /\b(your|the|this|that|my)\s+(graduation\s+)?projects?\b|graduation project/i
             .test(a.text) ||
             !!(routeProj && routeProj.name &&
                a.text.toLowerCase().indexOf(routeProj.name.toLowerCase()) >= 0);
-          var projectSpecific = !!focusProj && (
-            ["project", "experience", "results", "challenge", "learned",
-             "toolsUsed", "introduce", "yearsExperience", "strengthWeakness",
-             "security", "monitoring"].indexOf(a.intent) >= 0 ||
-            (["toolExperience", "toolUse", "toolWhy", "toolWhat", "toolCompare"]
-              .indexOf(a.intent) >= 0 && toolInFocusProj) ||
-            mentionsProject);
+          var personalWording = /\b(your|yours|yourself)\b|\b(did|do|have) you (use|used|build|built|choose|chose|work|worked|secure|monitor|handle|prefer|do|done|have)\b|\byou (used|built|chose|worked)\b/i
+            .test(a.text);
+          var personalToolIntent = ["toolExperience", "toolUse", "toolWhy"]
+            .indexOf(a.intent) >= 0;
+          var generalRoute = !mentionsProject && !personalWording &&
+            (["toolWhat", "toolCompare"].indexOf(a.intent) >= 0 ||
+             ["security", "monitoring", "toolsUsed"].indexOf(a.intent) >= 0);
+          var toolInRouteProj = projectUsesTool(routeProj, tool);
+          var projectRoute = !generalRoute && (mentionsProject ||
+            (personalToolIntent && toolInRouteProj) ||
+            a.intent === "project" ||
+            (!!focusProj && personalWording && !personalToolIntent));
+          a.route = generalRoute ? "general"
+            : projectRoute ? "project"
+            : personalWording ? "personal" : "other";
+          var projectSpecific = !!focusProj && !generalRoute && (
+            mentionsProject || (personalToolIntent && toolInFocusProj) ||
+            ["project", "challenge", "results", "learned"]
+              .indexOf(a.intent) >= 0 ||
+            (personalWording &&
+             ["experience", "toolsUsed", "introduce", "yearsExperience",
+              "strengthWeakness", "security", "monitoring", "toolWhat",
+              "toolCompare"].indexOf(a.intent) >= 0));
           a.routeSource = projectSpecific ? "project" : "";
           if (projectSpecific &&
               ["project", "experience", "toolsUsed", "security", "monitoring",
                "toolExperience", "toolUse", "toolWhy", "toolWhat"].indexOf(a.intent) >= 0) {
             a.projectSource = focusProj.name || "";
-            /* One tool asked: only that tool's specific part in the
-               focused project — never the whole project, never the
-               other tools. */
-            if (tool && a.tools.length === 1 &&
-                ["toolExperience", "toolUse", "toolWhy",
-                 "project", "experience"].indexOf(a.intent) >= 0) {
-              var focusedToolReplies = toolWorkReplies(focusProj, tool,
-                a.intent === "toolWhy" ? "toolWhy" :
-                a.intent === "toolExperience" ? "toolExperience" : "toolUse");
-              if (focusedToolReplies) return focusedToolReplies;
-            }
-            if (tool && a.intent === "toolWhat") {
-              var focusedSpecific = toolSpecificSentence(focusProj, tool);
-              var focusedProfile = TOOL_PROFILE[tool];
-              if (focusedProfile && focusedSpecific) {
-                var whatMain = ensureSentence(focusedProfile.whatEn);
-                return [[whatMain, "", focusedSpecific.source],
-                        [whatMain + " " + focusedSpecific.sentence, "", focusedSpecific.source],
-                        [focusedSpecific.sentence, "", focusedSpecific.source]];
+            /* Asked tools only: each asked tool's specific part in
+               the focused project — never the whole project, never
+               a general definition, never unasked tools. */
+            if (tool && a.tools.length >= 1 &&
+                ["toolExperience", "toolUse", "toolWhy", "toolWhat",
+                 "project", "experience"].indexOf(a.intent) >= 0 &&
+                (personalToolIntent || mentionsProject ||
+                 a.intent === "toolWhat")) {
+              var focusParts = a.tools.map(function (t) {
+                var r = toolWorkReplies(focusProj, t,
+                  a.intent === "toolWhy" ? "toolWhy" :
+                  a.intent === "toolExperience" ? "toolExperience" : "toolUse");
+                return r ? { text: r[1][0], source: r[1][2] } : null;
+              }).filter(Boolean);
+              if (focusParts.length) {
+                var focusText = focusParts.map(function (x) { return x.text; }).join(" ");
+                var focusSource = focusParts[0].source;
+                return [[focusText, "", focusSource],
+                        [focusText, "", focusSource],
+                        [focusText, "", focusSource]];
+              }
+              if (mentionsProject && tool && !toolInFocusProj) {
+                var notUsed = "In " + projectNameQuoted(focusProj) +
+                  ", I did not use " + tool + ".";
+                var notUsedSource = { kind: "project",
+                  name: focusProj.name || "my project", focused: true };
+                return [[notUsed, "", notUsedSource],
+                        [notUsed, "", notUsedSource],
+                        [notUsed, "", notUsedSource]];
               }
             }
-            return projectReplies(focusProj);
+            if (["security", "monitoring", "toolsUsed"].indexOf(a.intent) < 0)
+              return projectReplies(focusProj);
           }
-          /* Comparing two tools in the focused project: each tool's
-             own specific part, and no third tool. */
-          if (focusProj && a.intent === "toolCompare" && a.tools.length >= 2) {
+          /* Comparing two tools in the focused project (project
+             route only): each tool's own specific part, and no
+             third tool. A general comparison never reaches here. */
+          if (focusProj && !generalRoute && a.intent === "toolCompare" && a.tools.length >= 2) {
             var cmpA = toolSpecificSentence(focusProj, a.tools[0]);
             var cmpB = toolSpecificSentence(focusProj, a.tools[1]);
             if (cmpA && cmpB) {
@@ -9927,14 +10042,18 @@
             "monitoring", "salary", "salaryAndStart", "availability", "remote",
             "timezone", "location", "onCall", "contractType", "visa",
             "englishLevel", "clarify", "statementTool"];
-          /* A question about a specific project (named, or a tool
-             actually used in the matched project) may only quote
-             files confirmed as belonging to that project. General
-             questions keep searching the general files, so an
-             unlinked Terraform file still answers a general
-             Terraform question — as a file, not as a project. */
+          /* File scope follows the route, strictly:
+             - GENERAL route searches general (unlinked) files
+               only — a file confirmed as belonging to a project
+               never answers a general question, and an unlinked
+               Terraform file answers "What is Terraform?" as a
+               general file, not as a project.
+             - PROJECT route searches only files confirmed as
+               belonging to that project; a general / suggested /
+               legacy file is never quoted as project work. */
           var kbScopeProj = null;
-          if (mentionsProject) kbScopeProj = routeProj || firstProj;
+          if (generalRoute) kbScopeProj = null;
+          else if (mentionsProject) kbScopeProj = routeProj || firstProj;
           else if (matchedProj && tool && projectUsesTool(matchedProj, tool) &&
                    ["toolExperience", "toolUse", "toolWhy",
                     "project", "experience"].indexOf(a.intent) >= 0)
@@ -9943,11 +10062,14 @@
                    ["project", "results", "challenge", "learned"]
                      .indexOf(a.intent) >= 0)
             kbScopeProj = matchedProj;
-          var kbScope = kbScopeProj ? { projectId: kbScopeProj.id } : {};
+          var kbScope = generalRoute ? { generalOnly: true }
+            : kbScopeProj ? { projectId: kbScopeProj.id } : {};
           if (!projectSpecific && KB_INTENTS.indexOf(a.intent) >= 0 &&
               scopedKnowledgeFiles(kbScope).length) {
             var kbExtra = [];
-            if (["toolsUsed", "experience"].indexOf(a.intent) >= 0)
+            if (generalRoute)
+              kbExtra = [];
+            else if (["toolsUsed", "experience"].indexOf(a.intent) >= 0)
               kbExtra = (focusProj ? projectToolsList(focusProj) : P.tools)
                 .concat([P.title]);
             else if (["introduce", "yearsExperience", "strengthWeakness"]
@@ -9961,7 +10083,8 @@
             else if (a.intent === "education")
               kbExtra = ["university", "degree", "graduated", "studied"];
             var kbHit = searchKnowledge(a.text, { tools: a.tools, extraTerms: kbExtra,
-              projectId: kbScope.projectId || "" });
+              projectId: kbScope.projectId || "",
+              generalOnly: !!kbScope.generalOnly });
             if (kbHit) {
               var kbReplies = knowledgeReplies(kbHit, a.intent);
               if (kbReplies && a.intent === "toolCompare" &&
@@ -9969,10 +10092,47 @@
                     return kbReplies[2][0].toLowerCase()
                       .indexOf(t.toLowerCase()) < 0;
                   })) kbReplies = null;
+              var kbMain = kbReplies ? (kbReplies[2][0] || "") : "";
+              var kbAction = new RegExp("\\b(?:" + TOOL_ACTION_VERBS + ")\\b", "i");
+              /* Route-clean the file passage sentence by sentence:
+                 - GENERAL route drops sentences that are really
+                   his project work ("With Terraform, I created
+                   the VPC in my project") and keeps the general
+                   definition from the same file.
+                 - PROJECT route drops general definitions
+                   ("Terraform is an infrastructure-as-code
+                   tool") and keeps only specific-work sentences.
+                 Nothing left after cleaning -> no file answer. */
+              if (kbReplies && (generalRoute || (projectRoute &&
+                  ["project", "results", "challenge", "learned", "security",
+                   "monitoring", "toolExperience", "toolUse", "toolWhy",
+                   "toolWhat", "toolCompare"].indexOf(a.intent) >= 0))) {
+                var projectNames = allProfileProjects().map(function (p) {
+                  return (p.name || "").trim().toLowerCase();
+                }).filter(function (n) { return n.length >= 4; });
+                var routeSentences = kbSentences(kbMain).filter(function (sentence) {
+                  if (generalRoute) {
+                    return !/\b(my|our)\s+(graduation\s+)?projects?\b|graduation project/i.test(sentence) &&
+                      !/\bI\s+(built|created|configured|used|deployed|designed|set up)\b/i.test(sentence) &&
+                      !projectNames.some(function (n) {
+                        return sentence.toLowerCase().indexOf(n) >= 0;
+                      });
+                  }
+                  return kbAction.test(sentence) &&
+                    !/^[A-Z][A-Za-z0-9 /-]{0,40}\s+is\s+(a|an|the)\b/.test(sentence.trim());
+                });
+                if (!routeSentences.length) kbReplies = null;
+                else {
+                  var routeClean = routeSentences.join(" ");
+                  var routeSource = kbReplies[0][2];
+                  kbReplies = [[routeClean, "", routeSource],
+                               [routeClean, "", routeSource],
+                               [routeClean, "", routeSource]];
+                  kbMain = routeClean;
+                }
+              }
               if (kbReplies && tool &&
                   ["toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0) {
-                var kbMain = kbReplies[2][0] || "";
-                var kbAction = new RegExp("\\b(?:" + TOOL_ACTION_VERBS + ")\\b", "i");
                 if (!wordInText(tool.toLowerCase(), kbMain.toLowerCase()) ||
                     !kbAction.test(kbMain) || otherToolsIn(kbMain, tool).length) {
                   kbReplies = null;
@@ -9984,6 +10144,25 @@
                 return kbReplies;
               }
             }
+          }
+          /* General topic questions with no usable general file:
+             a general definition only — never his project. */
+          if (generalRoute && a.intent === "monitoring") {
+            var monGeneral = P.isDevOps
+              ? "Monitoring means collecting metrics and logs from servers and applications over time, showing them in dashboards, and alerting when something crosses a threshold, so problems are noticed early."
+              : "Monitoring means following the numbers and reports for your work over time, so a problem is noticed early instead of at the end.";
+            return [[monGeneral, ""], [monGeneral, ""], [monGeneral, ""]];
+          }
+          if (generalRoute && a.intent === "security") {
+            var secGeneral = P.isDevOps
+              ? "Infrastructure security means giving only the access that is needed, keeping servers off the public internet where possible, encrypting data, and recording who did what, so one mistake does not expose everything."
+              : "Security means giving only the access that is needed, using strong passwords with two-factor authentication, keeping tools updated, and reporting anything suspicious immediately.";
+            return [[secGeneral, ""], [secGeneral, ""], [secGeneral, ""]];
+          }
+          if (generalRoute && a.intent === "toolsUsed") {
+            var toolsGeneral = "In " + P.fieldEn + ", common tools include " +
+              toolsText + ", and the right choice depends on the job each tool has to do.";
+            return [[toolsGeneral, ""], [toolsGeneral, ""], [toolsGeneral, ""]];
           }
           if (["project", "experience", "results"].indexOf(a.intent) >= 0 && !matchedProj && firstProj) {
             var stray = unmatchedTopicWords(a.text);
@@ -10079,29 +10258,63 @@
                "على سبيل المثال، " + projectReplies(workProj)[0][1] +
                " الخبرة العملية دي، بما فيها الأخطاء، هي اللي بقدمها للفريق."]];
           }
-          if (matchedProj && tool && a.tools.length === 1 &&
+          if (matchedProj && tool && !generalRoute &&
+              (projectRoute || personalWording) &&
               ["toolExperience", "toolUse", "toolWhy", "toolWhat",
                "security", "monitoring", "project", "experience"].indexOf(a.intent) >= 0) {
-            /* One tool asked about a matched project: only that
-               tool's specific part in it, never the whole project
-               and never the other tools. */
-            var matchedToolReplies = toolWorkReplies(matchedProj, tool,
-              a.intent === "toolWhy" ? "toolWhy" :
-              a.intent === "toolExperience" ? "toolExperience" : "toolUse");
-            if (matchedToolReplies) {
-              if (a.intent === "toolWhat" && profile) {
-                var whatMain2 = ensureSentence(profile.whatEn);
-                var spec2 = toolSpecificSentence(matchedProj, tool);
-                return [[whatMain2, "", spec2 ? spec2.source : null],
-                        [whatMain2 + " " + matchedToolReplies[0][0], "",
-                         matchedToolReplies[0][2]],
-                        matchedToolReplies[0]];
-              }
-              return matchedToolReplies;
+            /* Asked tool(s) about a matched project: only each
+               asked tool's specific part in it — never the whole
+               project, never a general definition, never unasked
+               tools. (A general "What is Terraform?" never
+               reaches here, focused or not.) */
+            var matchedParts = a.tools.map(function (t) {
+              var r = toolWorkReplies(matchedProj, t,
+                a.intent === "toolWhy" ? "toolWhy" :
+                a.intent === "toolExperience" ? "toolExperience" : "toolUse");
+              return r ? { text: r[1][0], source: r[1][2] } : null;
+            }).filter(Boolean);
+            if (matchedParts.length) {
+              var matchedText = matchedParts.map(function (x) { return x.text; }).join(" ");
+              var matchedSource = matchedParts[0].source;
+              return [[matchedText, "", matchedSource],
+                      [matchedText, "", matchedSource],
+                      [matchedText, "", matchedSource]];
+            }
+            if (mentionsProject && tool && !projectUsesTool(matchedProj, tool)) {
+              var notUsedMatched = "In " + projectNameQuoted(matchedProj) +
+                ", I did not use " + tool + ".";
+              var notUsedMatchedSource = { kind: "project",
+                name: matchedProj.name || "my project",
+                focused: !!(focusProj && focusProj.id === matchedProj.id) };
+              return [[notUsedMatched, "", notUsedMatchedSource],
+                      [notUsedMatched, "", notUsedMatchedSource],
+                      [notUsedMatched, "", notUsedMatchedSource]];
             }
           }
-          if (matchedProj && (a.intent === "security" || a.intent === "monitoring"))
+          if (matchedProj && !generalRoute && !P.isDevOps &&
+              (a.intent === "security" || a.intent === "monitoring"))
             return projectReplies(matchedProj);
+          /* "What is Kubernetes in your project?" with no focus and
+             no matched project: answer about his (first) project
+             specifically — used there or honestly not used. */
+          if (!matchedProj && mentionsProject && tool && firstProj &&
+              ["toolExperience", "toolUse", "toolWhy", "toolWhat"]
+                .indexOf(a.intent) >= 0) {
+            var firstParts = a.tools.map(function (t) {
+              var r = toolWorkReplies(firstProj, t,
+                a.intent === "toolWhy" ? "toolWhy" :
+                a.intent === "toolExperience" ? "toolExperience" : "toolUse");
+              if (r) return { text: r[1][0], source: r[1][2] };
+              return { text: "In " + projectNameQuoted(firstProj) +
+                  ", I did not use " + t + ".",
+                source: { kind: "project", name: firstProj.name || "my project",
+                  focused: false } };
+            });
+            var firstText = firstParts.map(function (x) { return x.text; }).join(" ");
+            return [[firstText, "", firstParts[0].source],
+                    [firstText, "", firstParts[0].source],
+                    [firstText, "", firstParts[0].source]];
+          }
           switch (a.intent) {
             case "repeat":
               return [
@@ -10435,14 +10648,23 @@
             }
             case "toolCompare": {
               var t1 = a.tools[0], t2 = a.tools[1];
-              var spec1 = workProj ? toolSpecificSentence(workProj, t1) : null;
-              var spec2 = workProj ? toolSpecificSentence(workProj, t2) : null;
-              if (spec1 && spec2) {
-                var cmpSrc = spec1.source || spec2.source;
-                return [[spec1.sentence + " " + spec2.sentence, "", cmpSrc],
-                        [t1 + " and " + t2 + " do different jobs. " +
-                         spec1.sentence + " " + spec2.sentence, "", cmpSrc],
-                        [spec2.sentence + " " + spec1.sentence, "", cmpSrc]];
+              /* Project-route comparison: each tool's specific
+                 part in the project only. General comparison:
+                 general definitions only, never his project. */
+              if (!generalRoute && workProj) {
+                var cmpParts = [t1, t2].map(function (t) {
+                  var spec = toolSpecificSentence(workProj, t);
+                  if (spec) return spec;
+                  return { sentence: "In " + projectNameQuoted(workProj) +
+                      ", I did not use " + t + ".",
+                    source: { kind: "project",
+                      name: workProj.name || "my project",
+                      focused: !!(focusProj && focusProj.id === workProj.id) } };
+                });
+                var cmpText = cmpParts.map(function (x) { return x.sentence; }).join(" ");
+                var cmpSrc = cmpParts[0].source || cmpParts[1].source;
+                return [[cmpText, "", cmpSrc], [cmpText, "", cmpSrc],
+                        [cmpText, "", cmpSrc]];
               }
               var p1 = TOOL_PROFILE[t1], p2 = TOOL_PROFILE[t2];
               var first = (p1 ? p1.whatEn : t1 + " is a tool I am still learning");
@@ -10450,13 +10672,13 @@
               var firstAr = (p1 ? p1.whatAr : t1 + " أداة لسه بتعلمها");
               var secondAr = (p2 ? p2.whatAr : t2 + " أداة لسه بتعلمها");
               return [
-                [t1 + " and " + t2 + " do different jobs, so in my project I used each one for what it does best.",
-                 t1 + " و" + t2 + " بيعملوا شغل مختلف، ففي مشروعي استخدمت كل واحدة في اللي هي أحسن فيه."],
                 [first + ". " + second + ".",
                  firstAr + ". " + secondAr + "."],
+                [t1 + " and " + t2 + " do different jobs. " + first + ". " + second + ".",
+                 t1 + " و" + t2 + " بيعملوا شغل مختلف. " + firstAr + ". " + secondAr + "."],
                 ["So the difference is the responsibility: " + t1 + " handles its part, and " + t2 +
-                 " handles the other part. Using both keeps the work clear and repeatable.",
-                 "فالفرق في المسؤولية: " + t1 + " بتتولى جزئها، و" + t2 + " بتتولى الجزء التاني. استخدام الاتنين بيخلي الشغل واضح وقابل للتكرار."]];
+                 " handles the other part.",
+                 "فالفرق في المسؤولية: " + t1 + " بتتولى جزئها، و" + t2 + " بتتولى الجزء التاني."]]; 
             }
             case "toolWhy": {
               var whyReplies = workProj ? toolWorkReplies(workProj, tool, "toolWhy") : null;
@@ -10472,16 +10694,22 @@
                  "بمعنى آخر " + tool + " شال خطوات يدوية معرضة للغلط من مشروعي، وكل اللي بيعمله مكتوب في مكان الفريق كله يشوفه."]];
             }
             case "toolWhat": {
+              /* General definition only. His project part is
+                 never added here; that belongs to a project
+                 question. */
+              if (!generalRoute && mentionsProject) {
+                var noDetail = "I do not have the " + tool +
+                  " part of my project written down yet, so I would rather not guess about it.";
+                return [[noDetail, ""], [noDetail, ""], [noDetail, ""]];
+              }
+              var whatGeneral = ensureSentence(profile ? profile.whatEn
+                : tool + " is a tool I am still learning, so I would rather explain what I know than guess");
+              var whatGeneralAr = ensureSentence(profile ? profile.whatAr
+                : tool + " أداة لسه بتعلمها، فأفضل أشرح اللي أعرفه بدل ما أخمن");
               return [
-                [(profile ? profile.whatEn : tool + " is a tool I am still learning, so I would rather explain what I know than guess") + ".",
-                 (profile ? profile.whatAr : tool + " أداة لسه بتعلمها، فأفضل أشرح اللي أعرفه بدل ما أخمن") + "."],
-                [(profile ? profile.whatEn : "I am still learning " + tool) +
-                 (toolSpecificSentence(workProj, tool)
-                   ? ". " + toolSpecificSentence(workProj, tool).sentence : "."),
-                 (profile ? profile.whatAr : "لسه بتعلم " + tool) +
-                 (profile && profile.known ? ". وفي مشروعي، " + profile.useAr + "." : ".")],
-                ["Would you like me to explain how " + tool + " fits into my project, or how it compares with the other tools I used?",
-                 "تحب أشرح " + tool + " بيتناسب إزاي مع مشروعي، ولا بيقارن إزاي بالأدوات التانية اللي استخدمتها؟"]];
+                [whatGeneral, whatGeneralAr],
+                [whatGeneral, whatGeneralAr],
+                [whatGeneral, whatGeneralAr]];
             }
             case "toolUse": {
               var useReplies = workProj ? toolWorkReplies(workProj, tool, "toolUse") : null;
@@ -10964,7 +11192,18 @@
             }).length < 2) continue;
             shingles[run.join(" ")] = 1;
           }
+          var sentenceTools = typeof detectTools === "function"
+            ? detectTools(sentence) : [];
           var sharesRun = keptSentences.some(function (kept) {
+            /* "I chose Terraform for that part because..." does
+               not cover "I chose Ansible for that part
+               because..." — different tool, different fact. */
+            if (sentenceTools.length && typeof detectTools === "function") {
+              var keptTools = detectTools(kept);
+              if (!sentenceTools.every(function (t) {
+                return keptTools.indexOf(t) >= 0;
+              })) return false;
+            }
             var keptRaw = String(kept).toLowerCase()
               .replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
             for (var j = 0; j + runLen <= keptRaw.length; j++)
@@ -11018,7 +11257,11 @@
                   !detectTools(sentence).some(function (t) {
                     return enKept.join(" ").indexOf(t) < 0;
                   })) return;
-              if (!sentenceCovered(sentence, enKept)) enKept.push(sentence);
+              var namesNewTool = detectTools(sentence).some(function (t) {
+                return enKept.join(" ").indexOf(t) < 0;
+              });
+              if (namesNewTool || !sentenceCovered(sentence, enKept))
+                enKept.push(sentence);
             });
             kbSentences(draft[1] || "").forEach(function (sentence) {
               if (isFillerSentence(sentence, intent)) return;
@@ -11047,7 +11290,7 @@
           var clauses = text
             .split(/\?\s+|;\s*|,\s+and\s+|\s+and\s+(?=(?:what|how|why|when|where|who|which|tell|explain|describe|have|do|did|are|is|can|could|your)\b)/i)
             .map(function (c) { return c.replace(/[?.\s]+$/, "").trim(); })
-            .filter(function (c) { return c.split(/\s+/).length >= 3; });
+            .filter(function (c) { return c.split(/\s+/).length >= 3 || detectTools(c).length; });
           return clauses.length >= 2 ? clauses : [];
         }
         function suggestRepliesFor(question, contextText) {
@@ -11077,10 +11320,34 @@
           var single, sources = [];
           if (partAnswers.length >= 2) {
             var enParts = [];
+            /* Mixed routes stay visibly separate in the one
+               answer: "In general, Terraform is... In my
+               project, with Terraform, I created..." */
+            var partRoutes = partAnswers.map(function (p) {
+              return p.analysis.route || "other";
+            });
+            var mixedRoutes = partRoutes.indexOf("general") >= 0 &&
+              partRoutes.indexOf("project") >= 0;
+            analysis.route = mixedRoutes ? "mixed" : partRoutes[0];
             partAnswers.forEach(function (part) {
-              kbSentences(part.answer[0] || "").forEach(function (sentence) {
-                if (!isFillerSentence(sentence, part.analysis.intent) &&
-                    !sentenceCovered(sentence, enParts))
+              var partSentences = kbSentences(part.answer[0] || "")
+                .filter(function (sentence) {
+                  return !isFillerSentence(sentence, part.analysis.intent);
+                });
+              if (mixedRoutes && partSentences.length) {
+                var firstSentence = partSentences[0];
+                var label = part.analysis.route === "general" ? "In general, "
+                  : part.analysis.route === "project" ? "In my project, " : "";
+                if (label && !/^(in general|in my project|in ")/i.test(firstSentence)) {
+                  var lowered = /^(With|The|It|This|Monitoring|Security|An|A)\b/
+                    .test(firstSentence)
+                    ? firstSentence.charAt(0).toLowerCase() + firstSentence.slice(1)
+                    : firstSentence;
+                  partSentences[0] = label + lowered;
+                }
+              }
+              partSentences.forEach(function (sentence) {
+                if (!sentenceCovered(sentence, enParts))
                   enParts.push(sentence);
               });
               if (part.answer[2]) sources.push(part.answer[2]);
@@ -11106,7 +11373,8 @@
           var cleanedSource = single[2];
           if (!cleanedEn) {
             var fallbackProj = focusedProject() || profileProjects()[0] || null;
-            var noProjectFallback = ["clarify", "statement", "repeat",
+            var noProjectFallback = analysis.route === "general" ||
+              ["clarify", "statement", "repeat",
               "greeting", "howAreYou", "closing", "hearScreen",
               "shareScreen"].indexOf(analysis.intent) >= 0;
             if (fallbackProj && !noProjectFallback) {
@@ -12174,6 +12442,66 @@
           label.appendChild(input);
           return label;
         }
+        function toolMarkChip(mark) {
+          var chip = document.createElement("span");
+          chip.className = "tool-mark-chip" + (mark.hasFile ? " has-file" : "");
+          chip.textContent = mark.hasFile
+            ? mark.tool + " ✓ أداة مستخدمة في المشروع + ملف شرح موجود (" +
+              mark.files.map(function (f) { return f.name; }).join("، ") + ")"
+            : mark.tool + " — أداة مستخدمة في المشروع، مفيش ملف شرح";
+          return chip;
+        }
+        function buildProjectToolMarking(project) {
+          var box = document.createElement("div");
+          box.className = "project-tool-marking";
+          var title = document.createElement("h5");
+          title.textContent = "أدوات المشروع المركّز وملفات شرحها";
+          box.appendChild(title);
+          var marking = kbProjectToolMarking(project);
+          if (!marking.length) {
+            var none = document.createElement("p");
+            none.textContent = "لسه مفيش أدوات مكتوبة للمشروع ده — اكتبها تحت، وكل أداة هيبان جنبها ملف شرحها موجود ولا لا.";
+            box.appendChild(none);
+            return box;
+          }
+          var chips = document.createElement("div");
+          chips.className = "tool-mark-chips";
+          marking.forEach(function (mark) { chips.appendChild(toolMarkChip(mark)); });
+          box.appendChild(chips);
+          var note = document.createElement("p");
+          note.textContent = "سؤال المشروع عن أداة من دول بيرد من المشروع نفسه، والسؤال العام عنها بيرد عام من ملف شرحها أو المعرفة العامة.";
+          box.appendChild(note);
+          return box;
+        }
+        /* Main-screen strip under the focused-project selector:
+           its tools, and which of them have an explanatory file. */
+        function renderFocusToolMarking() {
+          var el = $("focusToolMarking");
+          if (!el) return;
+          var focus = focusedProject();
+          el.innerHTML = "";
+          if (!focus) { el.hidden = true; return; }
+          el.hidden = false;
+          var label = document.createElement("span");
+          label.className = "focus-tools-label";
+          label.textContent = "أدوات «" + ((focus.name || "").trim() || "المشروع المركّز") + "»:";
+          el.appendChild(label);
+          var marking = kbProjectToolMarking(focus);
+          if (!marking.length) {
+            var none = document.createElement("span");
+            none.textContent = "لسه مفيش أدوات مكتوبة للمشروع ده.";
+            el.appendChild(none);
+            return;
+          }
+          marking.forEach(function (mark) {
+            var chip = document.createElement("span");
+            chip.className = "tool-mark-chip" + (mark.hasFile ? " has-file" : "");
+            chip.textContent = mark.hasFile
+              ? mark.tool + " ✓ ملف شرح موجود"
+              : mark.tool + " — مفيش ملف شرح";
+            el.appendChild(chip);
+          });
+        }
         function renderProjects() {
           var list = $("projectList");
           list.innerHTML = "";
@@ -12220,6 +12548,7 @@
               ? "✓ ده المشروع المركّز عليه — دوس عشان تلغي التركيز"
               : "ركّز على المشروع ده";
             card.appendChild(focusBtn);
+            if (isFocused) card.appendChild(buildProjectToolMarking(p));
             card.appendChild(projectField("اسم المشروع", "name", p.name,
               "مثال: secure-cloud-infra", false));
             card.appendChild(projectField("عملت إيه فيه / دورك (جملة إنجليزي قصيرة)", "did", p.did,
@@ -12272,6 +12601,7 @@
         function saveProjectsFromForm(refresh) {
           readProjectsFromForm();
           saveProfile();
+          renderFocusToolMarking();
           renderProfileSwitcher();
           if (refresh) refreshProfileDependents();
         }
@@ -13095,6 +13425,7 @@
           });
           var bar = $("focusBar");
           if (bar) bar.hidden = false;
+          renderFocusToolMarking();
           var addBtn = $("btnFocusAdd");
           /* Always visible: adding a project from a GitHub link
              must be findable even when projects already exist. */
@@ -13150,14 +13481,15 @@
         function kbUploadLinkMessage(file) {
           var info = kbFileLinkInfo(file);
           if (info.effectiveProjectId && info.linkedProject)
-            return "فضل مربوط بمشروع «" + (info.linkedProject.name || "") +
+            return "الحالة: مربوط ومؤكد بمشروع «" + (info.linkedProject.name || "") +
               "» بتأكيدك السابق.";
-          if (info.showSuggestion && info.suggestedProject)
-            return "اتعرف كـ" + kbKindLabel(info) + " — و" +
+          if (info.status === "suggested" && info.suggestedProject)
+            return "اتعرف كـ" + kbKindLabel(info) +
+              ". الحالة: اقتراح ربط بمشروع «" +
+              (info.suggestedProject.name || "") + "» لأن " +
               (info.detectedTools.length
-                ? "الأداة مستخدمة فعلاً" : "الاسم مطابق") +
-              " في مشروع «" + (info.suggestedProject.name || "") +
-              "»، فاقترحنا ربطه بيه تحت. لسه مش مربوط لحد ما تأكد بنفسك.";
+                ? "الأداة مستخدمة فعلاً فيه" : "اسم الملف مطابق له") +
+              " — دوس «أكد الربط» في الكارت تحت عشان يتربط رسمياً، أو سيبه عام. لسه مش مربوط رسمياً لحد ما تختار.";
           if (info.kind === "cv")
             return "اتعرف كـ CV عام — مش مربوط بأي مشروع.";
           if (info.kind === "tool" && info.detectedTools.length)
@@ -13183,7 +13515,7 @@
                 return p.id === file.projectId;
               })[0] : null;
           var message = project
-            ? "«" + file.name + "» بقى مربوط بمشروع «" +
+            ? "«" + file.name + "» بقى مربوط ومؤكد بمشروع «" +
               (project.name || "") + "» بتأكيدك."
             : "«" + file.name + "» بقى عام — مش مربوط بأي مشروع.";
           return kbWriteRecord(file).then(function () {
@@ -13268,39 +13600,44 @@
             });
           } else if (info.legacy && info.linkedProject) {
             var linkedName = info.linkedProject.name || "من غير اسم";
-            var reason;
-            if (info.kind === "cv" || info.kind === "general")
-              reason = "ده " + kbKindLabel(info) +
-                "، لكنه مربوط من قبل بمشروع «" + linkedName +
-                "» من غير تأكيد مسجل منك.";
-            else if (info.kind === "tool" && info.detectedTools.length &&
-                     !info.matchingProjects.some(function (p) {
-                       return p.id === info.linkedProject.id;
-                     }))
-              reason = "اتعرف كـ" + kbKindLabel(info) + "، والأداة مش باينة في أدوات مشروع «" +
-                linkedName + "» ولا في تفاصيله، فالربط القديم ده غالباً غلط.";
-            else
-              reason = "الملف ده مربوط من قبل بمشروع «" + linkedName +
-                "» من غير تأكيد مسجل منك" +
-                (info.kind === "tool" && info.detectedTools.length
-                  ? "، مع إن الأداة مستخدمة فعلاً في المشروع ده" : "") + ".";
-            text.textContent = reason +
-              " الردود بتعامله كملف عام لحد ما تأكد الربط بنفسك أو تفكه.";
-            addButton("فك الربط — خليه عام", "kb-unlink-btn", function () {
-              setKnowledgeFileLink(file, "", "none");
-            });
-            addButton("أكد الربط بـ «" + linkedName + "»", "primary", function () {
-              setKnowledgeFileLink(file, info.linkedProject.id, "confirmed");
-            });
+            if (info.status === "suggested") {
+              /* Tool really is used in that project: this is a
+                 suggested link awaiting his tap, stated plainly. */
+              text.textContent = "الحالة: اقتراح ربط بمشروع «" + linkedName +
+                "». اتعرف كـ" + kbKindLabel(info) + "، والأداة مستخدمة فعلاً في المشروع ده، فالملف غالباً يخصه — بس الربط لسه مش مؤكد منك. دوس «أكد الربط» عشان أسئلة المشروع ترد منه، أو «فك الربط» عشان يفضل عام. لحد ما تختار: السؤال العام عن الأداة ممكن يرد من الملف كمعلومة عامة، وسؤال المشروع هيرد من المشروع نفسه مش من الملف.";
+              addButton("أكد الربط بـ «" + linkedName + "»", "primary", function () {
+                setKnowledgeFileLink(file, info.linkedProject.id, "confirmed");
+              });
+              addButton("فك الربط — خليه عام", "kb-unlink-btn", function () {
+                setKnowledgeFileLink(file, "", "none");
+              });
+            } else {
+              var reason;
+              if (info.kind === "cv" || info.kind === "general")
+                reason = "ده " + kbKindLabel(info) +
+                  "، لكنه مربوط من قبل بمشروع «" + linkedName + "».";
+              else if (info.kind === "tool" && info.detectedTools.length)
+                reason = "اتعرف كـ" + kbKindLabel(info) + "، والأداة مش باينة في أدوات مشروع «" +
+                  linkedName + "» ولا في تفاصيله، فالربط القديم ده غالباً غلط.";
+              else
+                reason = "الملف ده مربوط من قبل بمشروع «" + linkedName + "».";
+              text.textContent = "الحالة: ربط قديم مش مؤكد. " + reason +
+                " دوس «فك الربط» عشان يبقى عام، أو «أكد الربط» لو انت متأكد إنه يخص المشروع. لحد ما تختار: السؤال العام ممكن يرد من الملف كمعلومة عامة، وسؤال المشروع هيرد من المشروع نفسه مش من الملف.";
+              addButton("فك الربط — خليه عام", "kb-unlink-btn", function () {
+                setKnowledgeFileLink(file, "", "none");
+              });
+              addButton("أكد الربط بـ «" + linkedName + "»", "primary", function () {
+                setKnowledgeFileLink(file, info.linkedProject.id, "confirmed");
+              });
+            }
           } else if (info.showSuggestion && info.suggestedProject) {
             var suggestedName = info.suggestedProject.name || "من غير اسم";
-            text.textContent = "اتعرف كـ" + kbKindLabel(info) + ". " +
+            text.textContent = "الحالة: اقتراح ربط بمشروع «" + suggestedName +
+              "». اتعرف كـ" + kbKindLabel(info) + "، و" +
               (info.detectedTools.length
-                ? "الأداة دي مستخدمة فعلاً في مشروع «" + suggestedName +
-                  "» (في أدواته أو تفاصيله)، فبنقترح ربط الملف بيه."
-                : "اسم الملف مطابق لمشروع «" + suggestedName +
-                  "»، فبنقترح ربطه بيه.") +
-              " لسه مش مربوط — الربط بيحصل بس لو أكدت." +
+                ? "الأداة مستخدمة فعلاً في المشروع ده (في أدواته أو تفاصيله)"
+                : "اسم الملف مطابق للمشروع ده") +
+              "، فالملف غالباً يخصه. دوس «أكد الربط» عشان أسئلة المشروع ترد منه، أو «سيبه عام». لحد ما تختار: السؤال العام عن الأداة ممكن يرد من الملف كمعلومة عامة، وسؤال المشروع هيرد من المشروع نفسه مش من الملف." +
               (info.matchingProjects.length > 1
                 ? " الأداة مستخدمة كمان في " +
                   (info.matchingProjects.length - 1) +
@@ -13322,6 +13659,13 @@
         function renderKnowledge() {
           var list = $("knowledgeList");
           if (!list) return;
+          renderFocusToolMarking();
+          /* The focused project card's tool-file marking follows
+             the files: re-render it (keeping any form edits). */
+          if ($("projectList") && $("projectList").children.length) {
+            readProjectsFromForm();
+            renderProjects();
+          }
           list.innerHTML = "";
           var files = activeKnowledgeFiles();
           if (!files.length) {
@@ -13378,25 +13722,43 @@
             kindChip.textContent = kbKindLabel(info);
             chips.appendChild(kindChip);
             var linkChip = document.createElement("span");
-            if (info.effectiveProjectId && info.linkedProject) {
+            if (info.status === "linked-confirmed" && info.linkedProject) {
               linkChip.className = "kb-chip linked";
-              linkChip.textContent = "مربوط بمشروع: " +
-                (info.linkedProject.name || "من غير اسم") + " ✓ بتأكيدك";
-            } else if (info.orphan) {
+              linkChip.textContent = "مربوط ومؤكد بمشروع: " +
+                (info.linkedProject.name || "من غير اسم") + " ✓";
+            } else if (info.status === "orphan") {
               linkChip.className = "kb-chip warn";
-              linkChip.textContent = "ربط قديم لمشروع اتحذف — محتاج قرارك";
-            } else if (info.legacy && info.linkedProject) {
+              linkChip.textContent = "الحالة: ربط قديم لمشروع اتحذف — فك الربط";
+            } else if (info.status === "suggested" && info.suggestedProject) {
               linkChip.className = "kb-chip warn";
-              linkChip.textContent = "ربط قديم غير مؤكد: " +
-                (info.linkedProject.name || "من غير اسم");
-            } else if (info.showSuggestion) {
+              linkChip.textContent = "اقتراح ربط: " +
+                (info.suggestedProject.name || "من غير اسم") +
+                (info.detectedTools.length
+                  ? " — الأداة مستخدمة فيه، أكد أو فك"
+                  : " — أكد أو فك");
+            } else if (info.status === "legacy-unconfirmed" && info.linkedProject) {
               linkChip.className = "kb-chip warn";
-              linkChip.textContent = "لسه مش مربوط بمشروع — فيه اقتراح تحت";
+              linkChip.textContent = "الحالة: ربط قديم مش مؤكد: " +
+                (info.linkedProject.name || "من غير اسم") + " — أكد أو فك";
             } else {
               linkChip.className = "kb-chip";
               linkChip.textContent = "عام — مش مربوط بمشروع";
             }
             chips.appendChild(linkChip);
+            var markChip = document.createElement("span");
+            var usedIn = kbToolUsedInProject(info);
+            if (usedIn) {
+              markChip.className = "kb-chip marking";
+              markChip.textContent = "أداة مستخدمة في المشروع + ملف شرح موجود" +
+                ((usedIn.name || "").trim() ? " («" + usedIn.name.trim() + "»)" : "");
+            } else if (info.kind === "tool") {
+              markChip.className = "kb-chip";
+              markChip.textContent = "ملف شرح أداة عام — الأداة مش مستخدمة في مشروع عندك";
+            } else {
+              markChip.className = "kb-chip";
+              markChip.textContent = "ملف عام";
+            }
+            chips.appendChild(markChip);
             card.appendChild(chips);
             if (info.kind === "tool" && info.detectedTools.length &&
                 !info.matchingProjects.length && !info.effectiveProjectId &&
@@ -14175,6 +14537,7 @@
           suggest: function (q) {
             var r = suggestRepliesFor(q, "");
             return { replies: r.replies, intent: r.analysis.intent,
+              route: r.analysis.route || "",
               labelAr: r.analysis.labelAr,
               sourceKinds: r.analysis.replySourceKinds || [] };
           },
@@ -14211,7 +14574,7 @@
             var info = kbFileLinkInfo(f);
             return { kind: info.kind, detectedTool: info.detectedTool,
               detectedTools: info.detectedTools,
-              decision: info.decision, legacy: info.legacy,
+              decision: info.decision, legacy: info.legacy, status: info.status,
               effectiveProjectId: info.effectiveProjectId,
               linkedProject: info.linkedProject ? info.linkedProject.name : "",
               suggestedProject: info.suggestedProject
@@ -14229,9 +14592,17 @@
                   ? info.suggestedProject.name : "" };
             });
           },
+          toolMarking: function () {
+            var focus = focusedProject();
+            return kbProjectToolMarking(focus).map(function (m) {
+              return { tool: m.tool, hasFile: m.hasFile,
+                files: m.files.map(function (f) { return f.name; }) };
+            });
+          },
           setFocus: function (projectId) {
             userProfile.focusProjectId = projectId || "";
             renderProjects();
+            renderFocusToolMarking();
           },
           projects: function () { return allProfileProjects(); },
           parseGithubUrl: parseGithubProjectUrl,
