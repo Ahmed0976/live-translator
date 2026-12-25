@@ -361,6 +361,8 @@
       }
       .manual button:hover { background: #6d4fc4; }
       .manual button:disabled { opacity: 0.5; cursor: wait; }
+      .manual-dir { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 8px 2px 0; }
+      .manual-dir.detected { color: var(--teal); font-weight: 700; }
 
       /* ---------- sections ---------- */
       .section-title { font-size: 19px; font-weight: 800; margin: 26px 0 6px; }
@@ -1729,9 +1731,10 @@
       <section class="panel manual-panel" aria-label="ترجمة مكتوبة">
         <span id="manualLabel" class="sr-only">اكتب وترجم</span>
         <div class="manual">
-          <textarea id="manualInput" rows="1" dir="auto" placeholder="اكتب هنا بالإنجليزي وهيتترجم عربي…"></textarea>
+          <textarea id="manualInput" rows="1" dir="auto" placeholder="اكتب هنا عربي أو إنجليزي…"></textarea>
           <button type="button" id="btnManual">ترجم</button>
         </div>
+        <p class="manual-dir" id="manualDir" aria-live="polite">اكتب عربي أو إنجليزي ودوس «ترجم» — الأداة هتفهم لوحدها وتترجم للغة التانية.</p>
       </section>
 
       <div class="tabs" role="tablist" aria-label="أقسام إضافية">
@@ -2051,7 +2054,7 @@
         <ol class="meeting-steps">
           <li>افتح الاجتماع أو فيديو الشرح الأول، وبعدين ارجع هنا ودوس <b>«افتح النافذة العائمة»</b>. النافذة هتفضل فوق الاجتماع، اسحبها لجنب الشاشة وكبّرها أو صغّرها من طرفها زي ما تحب.</li>
           <li>من النافذة العائمة نفسها: <b>«اسمع إنجليزي»</b> بالمايك، أو <b>«صوت الاجتماع»</b> لسماع اللي قدامك من التبويب وانت لابس سماعة، والترجمة هتمشي قدامك جملة جملة.</li>
-          <li>عايز تتكلم؟ دوس <b>«اتكلم عربي»</b> في النافذة العائمة وقول جملتك، هيظهر الإنجليزي بخط كبير تقراه على طول. ولو سماع صوت الاجتماع شغال، هيقف لحظة وانت بتتكلم ويرجع لوحده بعد جملتك. أو اكتب عربي في الخانة ودوس «ترجم» من غير ما توقف السماع.</li>
+          <li>عايز تتكلم؟ دوس <b>«اتكلم عربي»</b> في النافذة العائمة وقول جملتك، هيظهر الإنجليزي بخط كبير تقراه على طول. ولو سماع صوت الاجتماع شغال، هيقف لحظة وانت بتتكلم ويرجع لوحده بعد جملتك. أو اكتب في الخانة عربي أو إنجليزي ودوس «ترجم» — الأداة هتفهم اللغة لوحدها وتترجم للتانية — من غير ما توقف السماع.</li>
           <li>كلمة وقفت معاك؟ <b>دوس عليها</b> في اللي اتقال أو الترجمة أو سجل المحادثة أو إجابات المقابلة، هيظهر كارت فيه معناها وزرار <b>سماعة</b> تسمع نطقها، من غير ما تخرج من الصفحة.</li>
         </ol>
         <div class="word-hint">جرّب دلوقتي: ترجم أي جملة، وبعدين دوس على أي كلمة فيها عشان تشوف معناها وتسمع نطقها.</div>
@@ -2096,7 +2099,7 @@
           <h3>جملك المثبتة</h3>
           <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها في تبويب <b>«جمل سريعة»</b> تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة بتظهر فوق على الشاشة الرئيسية، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
           <h3>النافذة العائمة والضغط على الكلمات</h3>
-          <p>دوس أيقونة <b>«النافذة العائمة»</b> (أو اختصار <b>O</b>) وهتظهر نافذة مترجم صغيرة فوق Zoom أو Meet وفوق فيديو الشرح حتى والكاميرا شغالة، فيها اللي بيتقال وترجمته وخانة تتكلم أو تكتب فيها عربي فيطلع الإنجليزي قدامك على طول. ولو وقفت معاك كلمة، <b>دوس عليها</b> في أي نص — اللي اتقال، الترجمة، سجل المحادثة، أو إجابات المقابلة — هيظهر كارت فيه معناها وزرار سماعة تسمع نطقها. النافذة العائمة محتاجة Chrome على اللاب؛ لو مش متاحة عندك، «الوضع المصغّر» من الإعدادات بيخلي الصفحة صغيرة تحطها جنب الاجتماع.</p>
+          <p>دوس أيقونة <b>«النافذة العائمة»</b> (أو اختصار <b>O</b>) وهتظهر نافذة مترجم صغيرة فوق Zoom أو Meet وفوق فيديو الشرح حتى والكاميرا شغالة، فيها اللي بيتقال وترجمته وخانة تكتب فيها عربي أو إنجليزي وتدوس «ترجم» فتطلع الترجمة للغة التانية قدامك على طول. ولو وقفت معاك كلمة، <b>دوس عليها</b> في أي نص — اللي اتقال، الترجمة، سجل المحادثة، أو إجابات المقابلة — هيظهر كارت فيه معناها وزرار سماعة تسمع نطقها. النافذة العائمة محتاجة Chrome على اللاب؛ لو مش متاحة عندك، «الوضع المصغّر» من الإعدادات بيخلي الصفحة صغيرة تحطها جنب الاجتماع.</p>
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
@@ -2162,7 +2165,7 @@
         var conversationFeed = $("conversationFeed");
         var pauseState = $("pauseState");
         var autoSpeakEl = $("autoSpeak");
-        var manualInput = $("manualInput"), btnManual = $("btnManual"), manualLabel = $("manualLabel");
+        var manualInput = $("manualInput"), btnManual = $("btnManual"), manualLabel = $("manualLabel"), manualDir = $("manualDir");
         var phrasesEl = $("phrases");
         var historyEl = $("history"), historyEmpty = $("historyEmpty"), btnClearHistory = $("btnClearHistory");
         var toastEl = $("toast");
@@ -4873,15 +4876,15 @@
             recLang: "en-US", from: "en", to: "ar",
             srcChip: "ENGLISH", dstChip: "عربي",
             listeningStatus: "بيسمع إنجليزي… اتكلم أو شغّل صوت اللي قدامك",
-            manualPlaceholder: "اكتب هنا بالإنجليزي وهيتترجم عربي…",
-            manualLabel: "اكتب إنجليزي"
+            manualPlaceholder: "اكتب هنا عربي أو إنجليزي…",
+            manualLabel: "اكتب عربي أو إنجليزي"
           },
           speak: {
             recLang: "ar-EG", from: "ar", to: "en",
             srcChip: "عربي", dstChip: "ENGLISH",
             listeningStatus: "بيسمع عربي… قول جملتك",
-            manualPlaceholder: "اكتب هنا بالعربي وهيتترجم إنجليزي…",
-            manualLabel: "اكتب عربي"
+            manualPlaceholder: "اكتب هنا عربي أو إنجليزي…",
+            manualLabel: "اكتب عربي أو إنجليزي"
           }
         };
 
@@ -8285,6 +8288,7 @@
           dstChip.textContent = MODES[mode].dstChip;
           manualInput.placeholder = MODES[mode].manualPlaceholder;
           manualLabel.textContent = MODES[mode].manualLabel;
+          refreshManualDir();
           syncPip();
         }
 
@@ -9218,10 +9222,40 @@
 
         /* ============ manual translation ============ */
         function detectWrittenLang(text) {
-          var arabic = (text.match(/[؀-ۿ]/g) || []).length;
-          var latin = (text.match(/[A-Za-z]/g) || []).length;
-          if (!arabic && !latin) return null;
-          return arabic >= latin ? "ar" : "en";
+          // Tech terms stay in Latin inside Arabic sentences ("استخدمت
+          // Terraform وAnsible في المشروع"), so they must not flip the
+          // direction: strip them before counting, unless nothing else
+          // is left (a lone English word still reads as English).
+          var stripped = text.replace(/\b(terraform|ansible|kubernetes|docker|prometheus|grafana|alertmanager|jenkins|linux|bash|python|aws|ec2|vpc|devops|github|gitlab|argo\s*cd|ci\/cd|deployment|rollback|pipeline|bastion|cloudtrail)\b/gi, " ");
+          function counts(t) {
+            return [(t.match(/[؀-ۿ]/g) || []).length, (t.match(/[A-Za-z]/g) || []).length];
+          }
+          var c = counts(stripped);
+          if (!c[0] && !c[1]) c = counts(text);
+          if (!c[0] && !c[1]) return null;
+          if (!c[0]) return "en";
+          if (!c[1]) return "ar";
+          return c[0] >= c[1] * 0.4 ? "ar" : "en";
+        }
+
+        // The typed box understands both languages on its own: as Ahmed
+        // types, say which way it will translate and label the button.
+        function refreshManualDir() {
+          if (!manualDir || btnManual.disabled) return;
+          var lang = detectWrittenLang(manualInput.value.trim());
+          if (lang === "ar") {
+            manualDir.textContent = "فهمت إنك كاتب عربي — دوس «ترجم» وهيطلع إنجليزي.";
+            manualDir.classList.add("detected");
+            btnManual.textContent = "ترجم لإنجليزي";
+          } else if (lang === "en") {
+            manualDir.textContent = "فهمت إنك كاتب إنجليزي — دوس «ترجم» وهيطلع عربي.";
+            manualDir.classList.add("detected");
+            btnManual.textContent = "ترجم لعربي";
+          } else {
+            manualDir.textContent = "اكتب عربي أو إنجليزي ودوس «ترجم» — الأداة هتفهم لوحدها وتترجم للغة التانية.";
+            manualDir.classList.remove("detected");
+            btnManual.textContent = "ترجم";
+          }
         }
 
         function submitManual() {
@@ -9250,12 +9284,13 @@
           btnManual.textContent = "بيترجم…";
           handleFinalSentence(text, MODES[mode].from, MODES[mode].to).then(function () {
             btnManual.disabled = false;
-            btnManual.textContent = "ترجم";
+            refreshManualDir();
           });
         }
         btnManual.addEventListener("click", submitManual);
+        manualInput.addEventListener("input", refreshManualDir);
         manualInput.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submitManual();
+          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitManual(); }
         });
 
         /* ============ quick phrases ============ */
@@ -13213,13 +13248,13 @@
                 '<button type="button" class="pip-btn" id="pipWordClose">اقفل</button>' +
               "</div>" +
             "</div>" +
-            '<div class="pip-label">عايز تتكلم؟ دوس «اتكلم عربي» فوق وقول جملتك، أو اكتبها هنا</div>' +
+            '<div class="pip-label">عايز تتكلم؟ دوس «اتكلم عربي» فوق وقول جملتك، أو اكتب هنا عربي أو إنجليزي</div>' +
             '<div class="pip-speak-ar" id="pipSpeakAr" dir="rtl"></div>' +
             '<div class="pip-label">قولها بالإنجليزي كدا</div>' +
             '<div class="pip-speak-en" id="pipSpeakEn" dir="ltr" lang="en"></div>' +
-            '<textarea class="pip-input" id="pipInput" rows="2" dir="rtl" placeholder="اكتب عربي هنا وهيتترجم إنجليزي على طول…"></textarea>' +
+            '<textarea class="pip-input" id="pipInput" rows="2" dir="auto" placeholder="اكتب هنا عربي أو إنجليزي ودوس ترجم — الأداة هتفهم لوحدها…"></textarea>' +
             '<div class="pip-row">' +
-              '<button type="button" class="pip-btn" id="pipTranslateBtn">ترجم للإنجليزي</button>' +
+              '<button type="button" class="pip-btn" id="pipTranslateBtn">ترجم</button>' +
               '<button type="button" class="pip-btn" id="pipSpeakPlay">اسمع الإنجليزي</button>' +
             "</div>" +
             '<div class="pip-hint">النافذة دي هتفضل فوق الاجتماع وفيديو الشرح. اسحبها لجنب الشاشة، وكبّرها أو صغّرها من طرفها. دوس على أي كلمة عشان معناها ونطقها.</div>';
@@ -13259,6 +13294,7 @@
           });
           pipEls.speakBtn.addEventListener("click", pipSpeakArabic);
           pipEls.translateBtn.addEventListener("click", pipTranslateTyped);
+          pipEls.input.addEventListener("input", refreshPipTranslateBtn);
           pipEls.input.addEventListener("keydown", function (e) {
             if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); pipTranslateTyped(); }
           });
@@ -13427,28 +13463,41 @@
             }
           }, 30000);
         }
+        function refreshPipTranslateBtn() {
+          if (!pipEls.translateBtn || pipEls.translateBtn.disabled) return;
+          var lang = pipEls.input ? detectWrittenLang(pipEls.input.value.trim()) : null;
+          pipEls.translateBtn.textContent =
+            lang === "ar" ? "ترجم لإنجليزي" : lang === "en" ? "ترجم لعربي" : "ترجم";
+        }
         function pipTranslateTyped() {
           if (!pipEls.input) return;
           var text = pipEls.input.value.trim();
           if (!text) { pipEls.input.focus(); return; }
-          overlayState.speakAr = text;
+          // Same rule as the main typed box: the written language decides
+          // the direction. Arabic lands in the "say it in English" area,
+          // English lands in the heard/translation area above.
+          var from = detectWrittenLang(text) || "ar";
+          var to = from === "ar" ? "en" : "ar";
+          if (from === "ar") overlayState.speakAr = text;
+          else overlayState.heardEn = text;
           pipEls.translateBtn.disabled = true;
           pipEls.translateBtn.textContent = "بيترجم…";
           syncPip();
-          translate(text, "ar", "en").then(function (out) {
-            overlayState.speakEn = out;
-            rememberPair(text, out, "ar", "en");
-            addHistory(text, out, "ar", "en");
+          translate(text, from, to).then(function (out) {
+            if (from === "ar") overlayState.speakEn = out;
+            else overlayState.heardAr = out;
+            rememberPair(text, out, from, to);
+            addHistory(text, out, from, to);
             if (pipEls.input) pipEls.input.value = "";
             setStatus(meetingActive || wantListening ? "listening" : "ready",
-              "الإنجليزي جاهز في النافذة العائمة — اقراه بصوتك");
+              from === "ar"
+                ? "الإنجليزي جاهز في النافذة العائمة — اقراه بصوتك"
+                : "الترجمة بالعربي جاهزة في النافذة العائمة");
           }).catch(function () {
             setStatus("ready", "الترجمة مش راضية تشتغل — اتأكد من النت وجرب تاني");
           }).then(function () {
-            if (pipEls.translateBtn) {
-              pipEls.translateBtn.disabled = false;
-              pipEls.translateBtn.textContent = "ترجم للإنجليزي";
-            }
+            if (pipEls.translateBtn) pipEls.translateBtn.disabled = false;
+            refreshPipTranslateBtn();
             syncPip();
           });
         }
