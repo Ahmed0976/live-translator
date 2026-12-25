@@ -1435,6 +1435,62 @@
       }
       .speaker-manage .action-btn { min-height:48px; font-size:14.5px; }
       .speaker-voice-note { color:var(--muted); font-size:12.5px; line-height:1.65; margin-top:9px; }
+      /* automatic diarization: chips are a live readout, not buttons */
+      .speaker-auto-badge {
+        display:inline-flex; align-items:center; gap:6px; flex:none;
+        background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.55);
+        color:var(--teal); border-radius:999px; padding:3px 12px;
+        font-size:12.5px; font-weight:800;
+      }
+      .speaker-auto-state { color:var(--teal); font-size:13.5px; font-weight:700; line-height:1.65; margin-top:9px; }
+      .speaker-auto-state:empty { display:none; }
+      .speaker-auto-state.warn { color:var(--amber); }
+      .speaker-chip-main { cursor:default; }
+      .speaker-now {
+        font-size:11px; font-weight:800; color:#04241f; background:var(--sp-color,#2dd4bf);
+        border-radius:999px; padding:1px 8px; white-space:nowrap;
+      }
+      /* live conversation: Peter said… / Michael said… in order */
+      .conversation-panel { padding:13px 14px; }
+      .conversation-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+      .conversation-head h2 { font-size:17px; font-weight:800; margin:0; }
+      .conversation-head-sub { color:var(--muted); font-size:12.5px; line-height:1.6; }
+      .conversation-feed {
+        display:flex; flex-direction:column; gap:10px;
+        max-height:340px; overflow-y:auto; overscroll-behavior:contain;
+        padding-inline-end:2px; scrollbar-width:thin;
+      }
+      .conversation-empty { color:var(--faint); font-size:14.5px; line-height:1.7; padding:4px 2px; }
+      .turn {
+        display:grid; grid-template-columns:118px 1fr; gap:12px;
+        background:var(--bg-2); border:1px solid var(--line);
+        border-inline-start:4px solid var(--sp-color,#2dd4bf);
+        border-radius:14px; padding:11px 13px;
+      }
+      .turn.live { border-style:dashed; border-inline-start-style:solid; }
+      .turn-who { min-width:0; }
+      .turn-name {
+        display:flex; align-items:center; gap:7px;
+        font-size:15px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
+      }
+      .turn-name .speaker-dot { width:10px; height:10px; }
+      .turn-said { color:var(--muted); font-size:12px; font-weight:700; margin-top:2px; }
+      .turn-time { color:var(--faint); font-size:11.5px; margin-top:2px; }
+      .turn-body { min-width:0; }
+      .turn-original { font-size:16px; line-height:1.65; color:var(--muted); overflow-wrap:anywhere; }
+      .turn-translation { font-size:19px; font-weight:700; line-height:1.6; margin-top:3px; overflow-wrap:anywhere; }
+      .turn-translation.waiting { color:var(--faint); font-size:15px; font-weight:600; }
+      .turn-line-label { color:var(--sp-color,#2dd4bf); font-weight:800; }
+      body.mini-mode .conversation-panel { display:none !important; }
+      @media (max-width:560px) {
+        .turn { grid-template-columns:1fr; gap:5px; }
+        .turn-who { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .turn-said, .turn-time { margin-top:0; }
+        .conversation-feed { max-height:300px; }
+      }
+      /* history tab reads as the same chronological conversation */
+      .history { display:flex; flex-direction:column; }
+      .h-speaker { font-size:13.5px; padding:3px 12px; }
       /* ---------- knowledge files: many at once, drag & drop ---------- */
       .kb-dropzone {
         border:2px dashed rgba(45,212,191,.55); border-radius:18px;
@@ -1482,13 +1538,32 @@
       .kb-chip.marking { border-color:rgba(45,212,191,.65); color:var(--teal); }
       /* focused-project tools + which of them have an explanatory file */
       .focus-tools {
-        display:flex; align-items:center; gap:7px; flex-wrap:wrap;
-        margin:8px 0 0; padding:9px 12px; border-radius:16px;
+        display:flex; flex-direction:column; align-items:stretch; gap:8px;
+        margin:8px 0 0; padding:4px 8px; border-radius:14px;
         background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.35);
         font-size:13px; font-weight:800; color:var(--muted); line-height:1.6;
       }
       .focus-tools[hidden] { display:none; }
       .focus-tools .focus-tools-label { color:var(--amber); }
+      /* One small summary line by default; the per-tool chips only
+         appear when he taps to expand. */
+      .focus-tools-summary {
+        display:flex; align-items:center; gap:8px; width:100%;
+        min-height:40px; padding:6px 6px; border:none; background:transparent;
+        color:var(--muted); font-size:13.5px; font-weight:800;
+        text-align:start; line-height:1.5;
+      }
+      .focus-tools-summary .fts-counts { color:var(--text); }
+      .focus-tools-summary .fts-chevron {
+        margin-inline-start:auto; color:var(--amber); flex:none;
+        transition:transform .15s ease;
+      }
+      .focus-tools.expanded .fts-chevron { transform:rotate(180deg); }
+      .focus-tools-details {
+        display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+        padding:2px 6px 8px;
+      }
+      .focus-tools-details[hidden] { display:none; }
       .tool-mark-chip {
         display:inline-flex; align-items:center; min-height:30px;
         border:1px solid var(--line); border-radius:999px; padding:3px 11px;
@@ -1624,7 +1699,7 @@
       </section>
 
       <section class="speaker-bar" id="speakerBar" aria-label="المتحدثون">
-        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-head-sub">كل صوت ليه متحدث ثابت (١–٤) وبصمة صوت محفوظة على جهازك — سمّيه بـ✎ والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وبعده، ومن نفس المكان تقدر تحذف المتحدث واسمه. دوس على متحدث عشان الجملة الجاية تتنسب له، و⚙ للدمج أو الفصل لو حصل لخبطة.</span></div>
+        <div class="speaker-head"><span>المتحدثون</span><span class="speaker-auto-badge">أوتوماتيك — من غير ما تدوس</span><span class="speaker-head-sub">شغّل «صوت الاجتماع» أو «اسمع إنجليزي» وسيبها: أول صوت هيبقى <b>متحدث ١</b>، وأول ما صوت تاني يتكلم هيتعمل له <b>متحدث ٢</b> لوحده، والتالت <b>متحدث ٣</b> وهكذا لحد ٦ — وكل جملة هتتكتب في المحادثة تحت باسم اللي قالها وترجمتها جنبها. انت مش محتاج تدوس على حد ولا تضيف حد بإيدك. لو عايز تسمّي صوت باسمه الحقيقي زي Peter دوس ✎ مرة واحدة بعد الاجتماع، والاسم هيفضل مربوط بنفس الصوت على طول.</span></div>
         <div class="speaker-chips" id="speakerChips"></div>
         <form class="speaker-rename" id="speakerRename" hidden aria-label="تعديل اسم المتحدث">
           <input type="text" id="speakerRenameInput" placeholder="اسم المتحدث — مثال: Ahmed" autocomplete="off" aria-label="اسم المتحدث" />
@@ -1639,7 +1714,8 @@
           <button type="button" class="action-btn" id="btnSpeakerSplit">افصل لمتحدث جديد</button>
           <button type="button" class="action-btn" id="btnSpeakerManageClose" aria-label="اقفل إدارة المتحدث">×</button>
         </div>
-        <div class="speaker-voice-note" id="speakerVoiceNote">النسبة اللي جنب الاسم هي ثقة الصفحة إن الصوت ده هو نفس الشخص. لو النسبة قليلة أو الاسم غلط، صحّح الجملة من السجل تحت — الصفحة هتتعلم الصوت الصح ومش هتكرر الغلطة.</div>
+        <div class="speaker-auto-state" id="speakerAutoState" role="status" aria-live="polite"></div>
+        <div class="speaker-voice-note" id="speakerVoiceNote">النسبة اللي جنب الاسم هي ثقة الصفحة إن الصوت ده هو نفس الشخص. التمييز بيتم من نبرة الصوت وطابعه، فهو تقريبي خصوصاً لو الأصوات شبه بعض أو بتتكلم فوق بعض. لو جملة اتنسبت لحد غلط، صحّحها من قائمة المتحدث جنبها في المحادثة — الصفحة هتتعلم الصوت الصح ومش هتكرر الغلطة، و⚙ للدمج أو الفصل لو حصل لخبطة.</div>
       </section>
 
       <div class="level-row" id="meetingLevelRow" aria-hidden="true">
@@ -1749,6 +1825,14 @@
         </div>
       </section>
 
+      <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة بالمتحدثين">
+        <div class="conversation-head">
+          <h2>المحادثة</h2>
+          <span class="conversation-head-sub">كل واحد بيظهر باسمه ولونه أول ما يتكلم — متحدث ١ قال، متحدث ٢ قال — والترجمة تحت كلامه على طول، من غير ما تدوس حاجة.</span>
+        </div>
+        <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
+      </section>
+
       <section class="panel reply-panel has-close" id="replyPanel" aria-label="Suggested reply" dir="ltr" lang="en">
         <div class="reply-head">
           <div>
@@ -1823,7 +1907,7 @@
       </section>
 
       <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
-<div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>كل جملة اترجمت في الجلسة دي، تقدر تنطقها أو تنسخها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
+<div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>المحادثة كاملة بالترتيب، كل جملة باسم اللي قالها وترجمتها. تقدر تنطقها أو تنسخها، وتصحّح متحدث أي جملة من القائمة جنبها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
       <div class="history-head">
         <span></span>
         <button type="button" class="clear-history" id="btnClearHistory" hidden>امسح الكل</button>
@@ -2118,7 +2202,7 @@
           <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
           <h3>الوقفات وفصل المتحدثين</h3>
           <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
-          <p>وكل جملة بتتنسب لمتحدث ثابت — <b>متحدث ١ لحد ٤</b> — كل واحد بلون وبصمة صوت من نبرته وطابعه، محفوظة مع اسمه على جهازك. دوس <b>✎</b> وسمّيه باسمه الحقيقي زي Ahmed أو Mohamed، والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وفي الاجتماعات اللي بعدها، ومش هيتبدل مع حد تاني. النسبة اللي جنب الاسم هي <b>ثقة</b> الصفحة إن الصوت ده هو نفس الشخص. دوس على أي متحدث عشان الجملة الجاية تتنسب له وتثبّت صوته على اسمه، ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في السجل — الصفحة هتتعلم الصوت الصح. ولو اتنين طلعوا نفس الشخص أو صوتين اتلخبطوا في متحدث واحد، دوس <b>⚙</b> جنبه عشان تدمج أو تفصل. الفصل تقريبي بطبيعته، خصوصاً لو الأصوات شبه بعض أو جاية من سماعة واحدة.</p>
+          <p>تمييز المتحدثين <b>أوتوماتيك بالكامل</b>: انت مش بتدوس على حد ولا بتضيف حد. أول صوت يتكلم بيبقى <b>متحدث ١</b>، وأول ما صوت مختلف يتكلم بيتعمل له <b>متحدث ٢</b> لوحده، والتالت <b>متحدث ٣</b> وهكذا لحد ٦، وكل واحد بلون وبصمة صوت من نبرته وطابعه محفوظة على جهازك. المحادثة بتتكتب قدامك بالترتيب — <b>Peter قال</b> كذا وترجمته، <b>Michael قال</b> كذا وترجمته — في خانة «المحادثة» على الشاشة الرئيسية وفي النافذة العائمة. لو عايز الاسم الحقيقي بدل «متحدث ١» دوس <b>✎</b> مرة واحدة وسمّيه، والاسم هيفضل مربوط بنفس الصوت طول الاجتماع وفي الاجتماعات اللي بعدها ومش هيتبدل مع حد تاني. النسبة اللي جنب الاسم هي <b>ثقة</b> الصفحة إن الصوت ده هو نفس الشخص. ولو جملة اتنسبت لحد غلط صحّحها من القائمة اللي جنبها في المحادثة — الصفحة هتتعلم الصوت الصح — ولو اتنين طلعوا نفس الشخص أو صوتين اتلخبطوا في متحدث واحد، دوس <b>⚙</b> عشان تدمج أو تفصل. التمييز تقريبي بطبيعته، خصوصاً لو الأصوات شبه بعض أو الناس بتتكلم فوق بعض في نفس اللحظة.</p>
           <h3>ضيف مشروعك من لينك</h3>
           <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فأسئلة المشروع وأسئلة المقابلة بيتاخدوا منه على طول. ولو السؤال عن أداة واحدة <b>في مشروعك</b> زي <b dir="ltr">What did you do with Terraform in your project?</b> الرد بيبقى بالجزء اللي عملته بيها في المشروع ده بس، أما السؤال العام عن الأداة زي <b dir="ltr">What is Terraform?</b> فبيرد عام ومش من المشروع.</p>
           <h3>جملك المثبتة</h3>
@@ -2186,6 +2270,8 @@
         var speakerChips = $("speakerChips"), speakerRename = $("speakerRename");
         var speakerRenameInput = $("speakerRenameInput");
         var liveSpeakerChip = $("liveSpeakerChip"), liveSpeakerName = $("liveSpeakerName");
+        var speakerAutoState = $("speakerAutoState");
+        var conversationFeed = $("conversationFeed");
         var pauseState = $("pauseState");
         var autoSpeakEl = $("autoSpeak");
         var manualInput = $("manualInput"), btnManual = $("btnManual"), manualLabel = $("manualLabel");
@@ -2256,7 +2342,7 @@
         /* Floating overlay (Document Picture-in-Picture) state: the latest
            heard English + Arabic, and the latest Arabic reply + English,
            mirrored live into the always-on-top window. */
-        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", replyQ: "", replyEn: "", replyAr: "", replyMeaning: "" };
+        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", speaker: "", replyQ: "", replyEn: "", replyAr: "", replyMeaning: "" };
         var pipWindow = null;
         var pipEls = {};
         var pipResumeMeeting = false;
@@ -6313,12 +6399,25 @@
           item.appendChild(orig);
           item.appendChild(trans);
           item.appendChild(actions);
-          historyEl.insertBefore(item, historyEl.firstChild);
+          /* Chronological, like a conversation: Peter's turn, then
+             Michael's, then Jimmy's — newest at the bottom. */
+          historyEl.appendChild(item);
           refreshHistorySpeakerControls();
           // Cap the DOM so a long meeting never makes the page heavy.
           while (historyEl.children.length > 60) {
-            historyEl.removeChild(historyEl.lastChild);
+            historyEl.removeChild(historyEl.firstChild);
           }
+          if (typeof pendingTurns !== "undefined") {
+            for (var pi = 0; pi < pendingTurns.length; pi++) {
+              if (pendingTurns[pi].original === original &&
+                  pendingTurns[pi].speakerId === entry.speakerId) {
+                pendingTurns.splice(pi, 1);
+                break;
+              }
+            }
+          }
+          if (typeof renderConversationFeed === "function")
+            renderConversationFeed();
           return entry;
         }
 
@@ -6371,7 +6470,8 @@
           return (a + " " + b).replace(/\s+([.,!?؟;:])/g, "$1").replace(/\s{2,}/g, " ");
         }
 
-        var SPEAKER_COLORS = ["#2dd4bf", "#a78bfa", "#fbbf24", "#f472b6"];
+        var SPEAKER_COLORS = ["#2dd4bf", "#a78bfa", "#fbbf24", "#f472b6", "#38bdf8", "#34d399"];
+        var MAX_SPEAKERS = 6;
         var SPEAKERS_KEY = "liveTranslatorSpeakers.v1";
         var SPEAKERS_V2_KEY = "liveTranslatorSpeakers.v2";
         var speakers = [];
@@ -6383,6 +6483,19 @@
         var speakerDeleteArmed = false;
         var managingSpeakerId = null;
         var lastSpeakerAssignment = null;
+        /* Turns already spoken but still translating, and the live
+           turn being built, so the conversation feed never has a
+           gap between one speaker finishing and the next starting. */
+        var pendingTurns = [];
+        var liveTurnTranslation = { forText: "", text: "" };
+        var conversationFeedPinned = true;
+        if (conversationFeed) {
+          conversationFeed.addEventListener("scroll", function () {
+            var gap = conversationFeed.scrollHeight -
+              conversationFeed.scrollTop - conversationFeed.clientHeight;
+            conversationFeedPinned = gap < 90;
+          });
+        }
         /* A speaker is a stable identity: the name the user gives
            stays attached to that speaker's saved voice profile
            (anchor + exemplars + centroid) on this device, across
@@ -6412,14 +6525,14 @@
           var storedV2 = JSON.parse(
             window.localStorage.getItem(SPEAKERS_V2_KEY) || "null");
           if (storedV2 && Array.isArray(storedV2.speakers)) {
-            speakers = storedV2.speakers.slice(0, 4).map(cleanStoredSpeaker);
+            speakers = storedV2.speakers.slice(0, MAX_SPEAKERS).map(cleanStoredSpeaker);
             if (storedV2.currentSpeakerId) currentSpeakerId = storedV2.currentSpeakerId;
             if (storedV2.lastSpeakerId) lastSpeakerId = storedV2.lastSpeakerId;
           } else {
             var storedSpeakers = JSON.parse(
               window.localStorage.getItem(SPEAKERS_KEY) || "[]");
             if (Array.isArray(storedSpeakers))
-              speakers = storedSpeakers.slice(0, 4).map(cleanStoredSpeaker);
+              speakers = storedSpeakers.slice(0, MAX_SPEAKERS).map(cleanStoredSpeaker);
           }
         } catch (e) { speakers = []; }
         if (currentSpeakerId &&
@@ -6454,7 +6567,7 @@
           } catch (e) { /* profiles still work this session */ }
         }
         function createSpeaker(name, features) {
-          if (speakers.length >= 4) return speakers[speakers.length - 1];
+          if (speakers.length >= MAX_SPEAKERS) return speakers[speakers.length - 1];
           var sp = { id: "sp" + Date.now().toString(36) + "-" +
                        Math.random().toString(36).slice(2, 7),
                      name: name || "",
@@ -6548,6 +6661,8 @@
           liveSpeakerChip.title = typeof conf === "number"
             ? "ثقة إن الصوت ده هو " + speakerLabel(sp) + ": " + conf + "%"
             : speakerLabel(sp);
+          overlayState.speaker = speakerLabel(sp);
+          if (typeof syncPip === "function") syncPip();
         }
         function setCurrentSpeaker(id, manual) {
           var sp = getSpeaker(id);
@@ -6640,19 +6755,29 @@
           if (!speakerChips) return;
           if (!speakers.length) ensureSpeaker();
           speakerChips.textContent = "";
+          var hearingNow =
+            (typeof wantListening !== "undefined" && wantListening) ||
+            (typeof meetingActive !== "undefined" && meetingActive) ||
+            (typeof isRecording !== "undefined" && isRecording);
           speakers.forEach(function (sp) {
             var chip = document.createElement("span");
             chip.className = "speaker-chip" +
-              ((manualNextSpeakerId || currentSpeakerId) === sp.id ? " active" : "");
+              (currentSpeakerId === sp.id ? " active" : "");
             chip.style.setProperty("--sp-color", sp.color);
-            var main = document.createElement("button");
-            main.type = "button";
+            /* A readout, not a button: who speaks next is decided
+               by the voice itself, never by a mouse click. */
+            var main = document.createElement("span");
             main.className = "speaker-chip-main";
-            main.setAttribute("aria-label", "الجملة الجاية من " + speakerLabel(sp));
             var dot = document.createElement("span");
             dot.className = "speaker-dot";
             main.appendChild(dot);
             main.appendChild(document.createTextNode(speakerLabel(sp)));
+            if (currentSpeakerId === sp.id && sp.count > 0) {
+              var now = document.createElement("span");
+              now.className = "speaker-now";
+              now.textContent = hearingNow ? "بيتكلم دلوقتي" : "آخر صوت";
+              main.appendChild(now);
+            }
             if (typeof sp.lastConfidence === "number" && sp.count > 0) {
               var conf = document.createElement("span");
               conf.className = "speaker-conf";
@@ -6660,10 +6785,6 @@
               conf.title = "آخر ثقة إن الصوت ده هو " + speakerLabel(sp);
               main.appendChild(conf);
             }
-            main.addEventListener("click", function () {
-              setCurrentSpeaker(sp.id, true);
-              toast("الجملة الجاية هتتنسب لـ " + speakerLabel(sp));
-            });
             var edit = document.createElement("button");
             edit.type = "button";
             edit.className = "speaker-chip-edit";
@@ -6688,19 +6809,110 @@
             chip.appendChild(manage);
             speakerChips.appendChild(chip);
           });
-          if (speakers.length < 4) {
-            var add = document.createElement("button");
-            add.type = "button";
-            add.className = "speaker-add";
-            add.textContent = "+ متحدث";
-            add.addEventListener("click", function () {
-              var sp = createSpeaker("");
-              setCurrentSpeaker(sp.id, true);
-              toast("اتضاف " + speakerLabel(sp) + " — الجملة الجاية هتتنسب له");
-            });
-            speakerChips.appendChild(add);
-          }
           refreshHistorySpeakerControls();
+          renderConversationFeed();
+        }
+
+        /* The live conversation, in speaking order. Every turn is
+           labelled twice, exactly as asked:
+             متحدث ١: [the English he said]
+             ترجمة متحدث ١: [the Arabic]
+             متحدث ٢: …
+           Finished turns come from the history, the turn still
+           translating and the turn being spoken right now are
+           appended live, so the dialogue never waits for a click. */
+        function renderConversationFeed() {
+          if (!conversationFeed) return;
+          var turns = [];
+          if (typeof historyData !== "undefined") {
+            historyData.slice(-30).forEach(function (entry) {
+              turns.push({ speakerId: entry.speakerId,
+                original: entry.original, translated: entry.translated,
+                from: entry.from, to: entry.to, time: entry.time,
+                live: false });
+            });
+          }
+          pendingTurns.forEach(function (turn) { turns.push(turn); });
+          if (typeof utteranceBuffer !== "undefined" && utteranceBuffer &&
+              utteranceBuffer.text) {
+            var liveText = utteranceBuffer.text;
+            var liveTranslation =
+              (liveTurnTranslation.forText &&
+               (liveText.indexOf(liveTurnTranslation.forText) === 0 ||
+                liveTurnTranslation.forText.indexOf(liveText) === 0))
+                ? liveTurnTranslation.text : "";
+            turns.push({ speakerId: utteranceBuffer.speakerId,
+              original: liveText, translated: liveTranslation,
+              from: utteranceBuffer.from, to: utteranceBuffer.to,
+              time: null, live: true });
+          }
+          conversationFeed.textContent = "";
+          if (!turns.length) {
+            var empty = document.createElement("div");
+            empty.className = "conversation-empty";
+            empty.textContent = "لسه مفيش كلام. شغّل «صوت الاجتماع» أو «اسمع إنجليزي» وكل متحدث هيظهر هنا باسمه وكلامه وترجمته أول ما يتكلم.";
+            conversationFeed.appendChild(empty);
+            return;
+          }
+          turns.forEach(function (turn) {
+            var sp = getSpeaker(turn.speakerId);
+            var label = speakerLabel(sp);
+            var item = document.createElement("div");
+            item.className = "turn" + (turn.live ? " live" : "");
+            item.style.setProperty("--sp-color", sp ? sp.color : "#6b7f9f");
+            item.dataset.speakerLabel = label;
+            var who = document.createElement("div");
+            who.className = "turn-who";
+            var name = document.createElement("div");
+            name.className = "turn-name";
+            var dot = document.createElement("span");
+            dot.className = "speaker-dot";
+            name.appendChild(dot);
+            name.appendChild(document.createTextNode(label));
+            who.appendChild(name);
+            var said = document.createElement("div");
+            said.className = "turn-said";
+            said.textContent = turn.live ? "بيتكلم دلوقتي…" : "قال:";
+            who.appendChild(said);
+            if (turn.time) {
+              var time = document.createElement("div");
+              time.className = "turn-time";
+              time.textContent = turn.time.toLocaleTimeString("ar-EG",
+                { hour: "numeric", minute: "2-digit" });
+              who.appendChild(time);
+            }
+            var body = document.createElement("div");
+            body.className = "turn-body";
+            var orig = document.createElement("div");
+            orig.className = "turn-original";
+            orig.setAttribute("dir", turn.from === "ar" ? "rtl" : "ltr");
+            orig.setAttribute("lang", turn.from || "en");
+            var origLabel = document.createElement("span");
+            origLabel.className = "turn-line-label";
+            origLabel.setAttribute("dir", "rtl");
+            origLabel.textContent = label + ": ";
+            orig.appendChild(origLabel);
+            orig.appendChild(document.createTextNode(turn.original));
+            body.appendChild(orig);
+            var trans = document.createElement("div");
+            trans.className = "turn-translation" +
+              (turn.translated ? "" : " waiting");
+            trans.setAttribute("dir", turn.to === "en" ? "ltr" : "rtl");
+            trans.setAttribute("lang", turn.to || "ar");
+            var transLabel = document.createElement("span");
+            transLabel.className = "turn-line-label";
+            transLabel.setAttribute("dir", "rtl");
+            transLabel.textContent = "ترجمة " + label + ": ";
+            trans.appendChild(transLabel);
+            trans.appendChild(document.createTextNode(
+              turn.translated || "بيترجم…"));
+            body.appendChild(trans);
+            item.appendChild(who);
+            item.appendChild(body);
+            conversationFeed.appendChild(item);
+          });
+          if (conversationFeedPinned)
+            conversationFeed.scrollTop = conversationFeed.scrollHeight;
         }
         function refreshHistorySpeakerControls() {
           if (typeof historyData === "undefined") return;
@@ -6738,7 +6950,7 @@
                 opt.textContent = speakerLabel(sp2);
                 entry.speakerSelect.appendChild(opt);
               });
-              if (speakers.length < 4) {
+              if (speakers.length < MAX_SPEAKERS) {
                 var newOpt = document.createElement("option");
                 newOpt.value = "__new__";
                 newOpt.textContent = "+ متحدث جديد";
@@ -6865,8 +7077,8 @@
         function splitSpeaker(id) {
           var sp = getSpeaker(id);
           if (!sp) return null;
-          if (speakers.length >= 4) {
-            toast("عندك ٤ متحدثين خلاص — ادمج اتنين الأول عشان تقدر تفصل");
+          if (speakers.length >= MAX_SPEAKERS) {
+            toast("عندك ٦ متحدثين خلاص — ادمج اتنين الأول عشان تقدر تفصل");
             return null;
           }
           var entries = (typeof historyData !== "undefined" ? historyData : [])
@@ -7003,7 +7215,21 @@
         function extractVoiceFeatures(samples, sampleRate) {
           if (!samples || !samples.length || !sampleRate) return null;
           var frameSize = Math.round(sampleRate * 0.064);
-          var hop = Math.round(sampleRate * 0.1);
+          var hop = Math.round(sampleRate * 0.06);
+          /* Adaptive loudness gate: a quiet meeting voice still
+             counts as voiced, instead of returning no fingerprint
+             and silently keeping the previous speaker. */
+          var peakRms = 0;
+          for (var ps = 0; ps + frameSize <= samples.length; ps += hop) {
+            var pSum = 0;
+            for (var pi2 = 0; pi2 < frameSize; pi2 += 2) {
+              var pv = samples[ps + pi2];
+              pSum += pv * pv;
+            }
+            var pRms = Math.sqrt(pSum / (frameSize / 2));
+            if (pRms > peakRms) peakRms = pRms;
+          }
+          var voicedGate = Math.min(0.015, Math.max(0.006, peakRms * 0.25));
           var bandFreqs = [200, 300, 450, 650, 900, 1200, 1600, 2100, 2800, 3700, 4800, 6200];
           var pitches = [], bandSums = bandFreqs.map(function () { return 0; });
           var centroidSum = 0, zcrSum = 0, voiced = 0;
@@ -7016,7 +7242,7 @@
               if (i > 0 && (v >= 0) !== (samples[start + i - 1] >= 0)) crossings++;
             }
             var rms = Math.sqrt(sumSq / frameSize);
-            if (rms < 0.015) continue;
+            if (rms < voicedGate) continue;
             voiced++;
             zcrSum += crossings / frameSize;
             var energies = bandFreqs.map(function (freq) {
@@ -7047,7 +7273,9 @@
             }
             if (bestLag > 0 && bestCorr > 0.55) pitches.push(sampleRate / bestLag);
           }
-          if (voiced < 3 || pitches.length < 2) return null;
+          /* Even a short "Yes." / "Okay." gets a fingerprint, so a
+             brief interjection is attributed to its own voice. */
+          if (voiced < 2 || pitches.length < 1) return null;
           pitches.sort(function (a, b) { return a - b; });
           var medianPitch = pitches[Math.floor(pitches.length / 2)];
           var pitchMean = pitches.reduce(function (a, b) { return a + b; }, 0) / pitches.length;
@@ -7072,12 +7300,16 @@
           for (var i = 0; i < a.length; i++) sum += (a[i] - b[i]) * (a[i] - b[i]);
           return Math.sqrt(sum);
         }
-        var SPEAKER_DISTANCE_THRESHOLD = 0.75;
+        /* Tight enough that a clearly different voice (another
+           pitch range) starts its own speaker instead of being
+           absorbed by the previous one; same-voice segments land
+           well inside it, and merge/split remains for edge cases. */
+        var SPEAKER_DISTANCE_THRESHOLD = 0.55;
         /* Stable assignment: match against the saved voice
            profiles, give the current speaker a small hysteresis
            bonus so borderline frames never flip-flop between two
            names, refuse to learn from ambiguous or far matches,
-           and only create a new speaker (up to ٤) when the voice
+           and only create a new speaker (up to ٦) when the voice
            is clearly different from every known profile. */
         function assignSpeakerByVoice(features) {
           var ranked = speakers.filter(function (sp) { return sp.centroid; })
@@ -7085,7 +7317,7 @@
               var raw = speakerVoiceDistance(sp, features);
               return { speaker: sp, raw: raw,
                 adjusted: sp.id === currentSpeakerId
-                  ? Math.max(0, raw - 0.07) : raw };
+                  ? Math.max(0, raw - 0.03) : raw };
             }).sort(function (a, b) { return a.adjusted - b.adjusted; });
           var best = ranked[0] || null;
           var second = ranked[1] || null;
@@ -7103,7 +7335,7 @@
               second ? second.raw : Infinity, false);
             if (ambiguous) confidence = Math.min(confidence, 58);
             chosen.lastConfidence = confidence;
-            if (!ambiguous && best.raw <= 0.55)
+            if (!ambiguous && best.raw <= 0.4)
               learnSpeakerVoice(chosen, features, false);
             saveSpeakers();
             return { speaker: chosen, confidence: confidence,
@@ -7116,7 +7348,7 @@
             return !sp.centroid && sp.name;
           })[0];
           var created = emptyUnnamed ||
-            (speakers.length < 4 ? createSpeaker("") : null) || emptyNamed;
+            (speakers.length < MAX_SPEAKERS ? createSpeaker("") : null) || emptyNamed;
           if (created) {
             learnSpeakerVoice(created, features, true);
             var newConfidence = speakerConfidence(
@@ -7127,7 +7359,7 @@
               distance: best ? best.raw : Infinity,
               isNew: true, ambiguous: false };
           }
-          /* All four profiles exist and this voice matches none:
+          /* All six profiles exist and this voice matches none:
              keep the closest name, show low confidence, and do
              not learn — merging/splitting is the user's call. */
           var fallback = best ? best.speaker : ensureSpeaker();
@@ -7141,6 +7373,9 @@
         }
         function assignSpeakerForSegment(features, source) {
           var chosen = null, confidence = null;
+          var previousSpeakerId = currentSpeakerId;
+          var isNewSpeaker = false;
+          var heardVoice = !!(features && validVoiceVector(features));
           if (manualNextSpeakerId && getSpeaker(manualNextSpeakerId)) {
             /* The user named who speaks next: that confirmation
                anchors this voice to that name for good. */
@@ -7153,6 +7388,7 @@
             var result = assignSpeakerByVoice(features);
             chosen = result.speaker;
             confidence = result.confidence;
+            isNewSpeaker = !!result.isNew;
           }
           if (!chosen) {
             /* No voice to match (typed text, or recognition with
@@ -7173,6 +7409,31 @@
             source: source || "", at: Date.now() };
           saveSpeakers();
           updateLiveSpeakerChip(chosen.id, confidence);
+          /* Say what the automation just did, so he can see the
+             turn was detected from the voice, not from a click. */
+          if (speakerAutoState &&
+              (source === "mic" || source === "meeting" ||
+               source === "record")) {
+            if (!heardVoice) {
+              speakerAutoState.className = "speaker-auto-state warn";
+              speakerAutoState.textContent =
+                "مش واصلني صوت أميّز بيه المتحدث في اللحظة دي، فالجملة دي اتنسبت لـ" +
+                speakerLabel(chosen) +
+                ". «صوت الاجتماع» من التبويب هو الأدق لتمييز الأصوات.";
+            } else if (isNewSpeaker) {
+              speakerAutoState.className = "speaker-auto-state";
+              speakerAutoState.textContent =
+                "اتعرف على صوت جديد لوحده: " + speakerLabel(chosen) +
+                " — اتكتب في المحادثة باسمه من غير ما تدوس حاجة.";
+            } else if (previousSpeakerId &&
+                       previousSpeakerId !== chosen.id) {
+              speakerAutoState.className = "speaker-auto-state";
+              speakerAutoState.textContent =
+                "الصوت اتغير: اللي بيتكلم دلوقتي " +
+                speakerLabel(chosen) +
+                " — المحادثة كملت باسمه لوحدها.";
+            }
+          }
           renderSpeakers();
           return chosen.id;
         }
@@ -7212,7 +7473,8 @@
               var sum = 0;
               for (var i = 0; i < frame.length; i++) sum += frame[i] * frame[i];
               if (Math.sqrt(sum / frame.length) > 0.012) {
-                speakerMicFrames.push(new Float32Array(frame));
+                speakerMicFrames.push({ data: new Float32Array(frame),
+                  at: Date.now() });
                 while (speakerMicFrames.length > 300) speakerMicFrames.shift();
               }
             }, 100);
@@ -7236,10 +7498,23 @@
         }
         function takeSpeakerMicFeatures() {
           if (!speakerMicFrames.length) return null;
+          /* Only the LAST speech burst identifies who just spoke:
+             frames from the previous speaker, before a >450ms gap,
+             must not pollute this voice's fingerprint. */
+          var startIdx = 0;
+          for (var i = 1; i < speakerMicFrames.length; i++) {
+            if (speakerMicFrames[i].at - speakerMicFrames[i - 1].at > 450)
+              startIdx = i;
+          }
+          var burst = speakerMicFrames.slice(startIdx);
+          if (burst.length < 4)
+            burst = speakerMicFrames.slice(-12);
           var total = 0;
-          speakerMicFrames.forEach(function (f) { total += f.length; });
+          burst.forEach(function (f) { total += f.data.length; });
           var merged = new Float32Array(total), offset = 0;
-          speakerMicFrames.forEach(function (f) { merged.set(f, offset); offset += f.length; });
+          burst.forEach(function (f) {
+            merged.set(f.data, offset); offset += f.data.length;
+          });
           speakerMicFrames = [];
           return extractVoiceFeatures(merged, speakerMicRate);
         }
@@ -7283,6 +7558,11 @@
           var speakerFeatures = utteranceBuffer.speakerFeatures;
           cancelUtteranceBuffer();
           lastUtteranceEndedAt = Date.now();
+          pendingTurns.push({ speakerId: speakerId, original: text,
+            translated: (liveTurnTranslation.forText === text
+              ? liveTurnTranslation.text : ""),
+            from: from, to: to, time: new Date(), live: false });
+          renderConversationFeed();
           var job = handleFinalSentence(text, from, to,
             { speakerId: speakerId, speakerConfidence: speakerConfidence,
               speakerFeatures: speakerFeatures });
@@ -7307,10 +7587,14 @@
           var segment = String(text || "").trim();
           if (!segment) return;
           var now = Date.now();
+          var speakerId = assignSpeakerForSegment(features || null, source);
+          /* A repeated short reply ("Yes.") from a DIFFERENT voice
+             is a new turn, not a duplicate: only the same speaker
+             repeating the same segment is dropped. */
           if (segment === utteranceBuffer.lastSegment &&
               now - utteranceBuffer.lastSegmentAt < 2500 &&
-              utteranceBuffer.text) return;
-          var speakerId = assignSpeakerForSegment(features || null, source);
+              utteranceBuffer.text &&
+              utteranceBuffer.speakerId === speakerId) return;
           var assignment = lastSpeakerAssignment;
           /* A low-confidence flip mid-utterance is noise, not a
              new person: keep building the same speaker's sentence
@@ -7349,6 +7633,7 @@
           utteranceBuffer.lastSegmentAt = now;
           lastFinalOriginal = utteranceBuffer.text;
           renderOriginal(utteranceBuffer.text, "");
+          renderConversationFeed();
           /* Live interim translation while waiting for the speaker
              to continue — the utterance stays open. */
           scheduleInterimTranslation(utteranceBuffer.text, from, to);
@@ -7423,6 +7708,11 @@
               if (from === "en") { overlayState.heardEn = text; overlayState.heardAr = out; }
               else { overlayState.speakAr = text; overlayState.speakEn = out; }
               renderTranslation(out, to, false);
+              pendingTurns.forEach(function (turn) {
+                if (turn.original === text &&
+                    turn.speakerId === pair.speakerId)
+                  turn.translated = out;
+              });
               var entry = addHistory(text, out, from, to, pair.speakerId,
                 pair.speakerConfidence, pair.speakerFeatures);
               if (utteranceBuffer.text) {
@@ -7475,6 +7765,9 @@
               signal: interimController ? interimController.signal : null,
               noContext: true
             }).then(function (out) {
+              liveTurnTranslation = { forText: text, text: out };
+              if (typeof renderConversationFeed === "function")
+                renderConversationFeed();
               if (seq === translateSeq && !editingField &&
                   (isListening || meetingActive || utteranceBuffer.text) &&
                   !(livePair && livePair.translationEdited)) renderTranslation(out, to, true);
@@ -8423,6 +8716,9 @@
         btnClearHistory.addEventListener("click", function () {
           historyEl.innerHTML = "";
           historyData = [];
+          pendingTurns = [];
+          liveTurnTranslation = { forText: "", text: "" };
+          renderConversationFeed();
           historyEmpty.hidden = false;
           btnClearHistory.hidden = true;
           resetConversationContext();
@@ -8881,6 +9177,7 @@
         var meetingPending = 0;
         var meetingLastText = "";
         var meetingLastTextAt = 0;
+        var meetingLastFeatures = null;
         var meetingModelErrorShown = false;
 
         var meetingStateDismissedText = "";
@@ -8988,9 +9285,15 @@
               text = text.replace(/\[[^\]]*\]/g, "").replace(/\([^)]*\)/g, "").trim();
               if (!text || text.length < 2 || isWhisperHallucination(text)) return;
               var now = Date.now();
-              if (text === meetingLastText && now - meetingLastTextAt < 12000) return;
+              /* Same words from a different voice are a new turn
+                 ("Yes." … "Yes."), not a duplicate chunk. */
+              var sameVoice = !voiceFeatures || !meetingLastFeatures ||
+                voiceDistance(voiceFeatures, meetingLastFeatures) < 0.3;
+              if (text === meetingLastText &&
+                  now - meetingLastTextAt < 12000 && sameVoice) return;
               meetingLastText = text;
               meetingLastTextAt = now;
+              meetingLastFeatures = voiceFeatures || null;
               mode = "listen";
               updateModeUI();
               /* Same pause rule as the mic: a 1-3s pause between
@@ -9012,6 +9315,58 @@
           return job;
         }
 
+        /* One captured chunk can hold two people: Peter finishes,
+           half a second of silence, Michael answers — all before
+           the chunk is cut. Split at internal silences of ~440ms+
+           so each part is transcribed and fingerprinted as its
+           own turn instead of averaging two voices into one. */
+        function splitMeetingSamplesAtSilences(samples) {
+          var win = 320; /* 20ms at 16kHz */
+          var windows = Math.floor(samples.length / win);
+          if (windows < 50) return [samples];
+          var rmsList = [], peak = 0;
+          for (var w = 0; w < windows; w++) {
+            var sum = 0;
+            for (var i = 0; i < win; i += 2) {
+              var v = samples[w * win + i];
+              sum += v * v;
+            }
+            var rms = Math.sqrt(sum / (win / 2));
+            rmsList.push(rms);
+            if (rms > peak) peak = rms;
+          }
+          var gate = Math.max(0.008, peak * 0.14);
+          var cuts = [], silentRun = 0, seenSpeech = false;
+          for (var w2 = 0; w2 < windows; w2++) {
+            if (rmsList[w2] > gate) {
+              if (seenSpeech && silentRun >= 22)
+                cuts.push((w2 - Math.floor(silentRun / 2)) * win);
+              seenSpeech = true;
+              silentRun = 0;
+            } else if (seenSpeech) {
+              silentRun++;
+            }
+          }
+          if (!cuts.length) return [samples];
+          var parts = [], start = 0;
+          cuts.concat([samples.length]).forEach(function (cut) {
+            var part = samples.subarray(start, cut);
+            start = cut;
+            /* Merge a fragment too short to be a turn into the
+               previous part instead of transcribing noise. */
+            if (part.length < 5600 && parts.length) {
+              var prev = parts[parts.length - 1];
+              var joined = new Float32Array(prev.length + part.length);
+              joined.set(prev, 0);
+              joined.set(part, prev.length);
+              parts[parts.length - 1] = joined;
+            } else if (part.length >= 3200) {
+              parts.push(part);
+            }
+          });
+          return parts.length ? parts : [samples];
+        }
+
         function flushMeetingChunk() {
           if (!meetingHasSpeech || !meetingChunks.length) { resetMeetingChunk(); return; }
           var chunks = meetingChunks;
@@ -9023,8 +9378,11 @@
             setMeetingState("الكلام أسرع من التحويل دلوقتي، ففي جملة اتخطت عشان منتراكمش. الترجمة مكملة مع اللي جاي.");
             return;
           }
-          transcribeMeetingChunk(converted.samples,
-            extractVoiceFeatures(converted.samples, 16000));
+          splitMeetingSamplesAtSilences(converted.samples)
+            .forEach(function (part) {
+              transcribeMeetingChunk(part,
+                extractVoiceFeatures(part, 16000));
+            });
         }
 
         function stopMeetingAudio(announce) {
@@ -9166,7 +9524,7 @@
               }
               var seconds = meetingSamples / meetingSampleRate;
               if (meetingHasSpeech &&
-                  ((now - meetingLastSpeechAt > 950 && seconds >= 1.0) || seconds >= 12)) {
+                  ((now - meetingLastSpeechAt > 700 && seconds >= 0.8) || seconds >= 10)) {
                 flushMeetingChunk();
               } else if (!meetingHasSpeech && seconds >= 4) {
                 resetMeetingChunk();
@@ -12150,9 +12508,9 @@
               '<button type="button" class="pip-btn" id="pipMeetingBtn">صوت الاجتماع</button>' +
               '<button type="button" class="pip-btn speak" id="pipSpeakBtn">اتكلم عربي</button>' +
             "</div>" +
-            '<div class="pip-label">اللي بيتقال بالإنجليزي — دوس على أي كلمة لمعناها ونطقها</div>' +
+            '<div class="pip-label" id="pipHeardLabel">اللي بيتقال بالإنجليزي — دوس على أي كلمة لمعناها ونطقها</div>' +
             '<div class="pip-heard" id="pipHeardEn" dir="ltr" lang="en"></div>' +
-            '<div class="pip-label">الترجمة بالعربي</div>' +
+            '<div class="pip-label" id="pipTranslationLabel">الترجمة بالعربي</div>' +
             '<div class="pip-translation" id="pipHeardAr" dir="rtl"></div>' +
             '<div class="pip-row"><button type="button" class="pip-btn" id="pipHeardPlay">انطق الترجمة العربية</button></div>' +
             '<div class="pip-replybox" id="pipReplyBox" hidden>' +
@@ -12184,6 +12542,8 @@
             listenBtn: doc.getElementById("pipListenBtn"),
             meetingBtn: doc.getElementById("pipMeetingBtn"),
             speakBtn: doc.getElementById("pipSpeakBtn"),
+            heardLabel: doc.getElementById("pipHeardLabel"),
+            translationLabel: doc.getElementById("pipTranslationLabel"),
             heardEn: doc.getElementById("pipHeardEn"),
             heardAr: doc.getElementById("pipHeardAr"),
             heardPlay: doc.getElementById("pipHeardPlay"),
@@ -12272,6 +12632,16 @@
         }
         function syncPip() {
           if (!pipWindow || pipWindow.closed || !pipEls.heardEn) return;
+          if (pipEls.heardLabel) {
+            pipEls.heardLabel.textContent = overlayState.speaker
+              ? overlayState.speaker + ": اللي قاله بالإنجليزي — دوس على أي كلمة لمعناها ونطقها"
+              : "اللي بيتقال بالإنجليزي — دوس على أي كلمة لمعناها ونطقها";
+          }
+          if (pipEls.translationLabel) {
+            pipEls.translationLabel.textContent = overlayState.speaker
+              ? "ترجمة " + overlayState.speaker + ":"
+              : "الترجمة بالعربي";
+          }
           pipField(pipEls.heardEn, "heardEn", overlayState.heardEn, "en",
             "English will appear here as it is spoken…");
           pipField(pipEls.heardAr, "heardAr", overlayState.heardAr, "ar",
@@ -12523,8 +12893,12 @@
           box.appendChild(note);
           return box;
         }
-        /* Main-screen strip under the focused-project selector:
-           its tools, and which of them have an explanatory file. */
+        /* Main-screen strip under the focused-project selector.
+           Collapsed by default to ONE small summary line — tool
+           count and how many have an explanatory file — so it
+           never eats the screen; tapping expands the per-tool
+           marking chips. Full marking also lives in Settings. */
+        var focusToolsExpanded = false;
         function renderFocusToolMarking() {
           var el = $("focusToolMarking");
           if (!el) return;
@@ -12532,25 +12906,73 @@
           el.innerHTML = "";
           if (!focus) { el.hidden = true; return; }
           el.hidden = false;
+          el.classList.toggle("expanded", focusToolsExpanded);
+          var marking = kbProjectToolMarking(focus);
+          /* Only tools WITH an explanatory file are ever listed
+             here, with a ✓ — tools without a file do not appear
+             at all on the main screen. */
+          var withFileMarks = marking.filter(function (m) {
+            return m.hasFile;
+          });
+          var withFile = withFileMarks.length;
+          var summary = document.createElement("button");
+          summary.type = "button";
+          summary.className = "focus-tools-summary";
+          summary.setAttribute("aria-expanded",
+            focusToolsExpanded ? "true" : "false");
+          summary.setAttribute("aria-label",
+            focusToolsExpanded
+              ? "اقفل تفاصيل أدوات المشروع"
+              : "افتح تفاصيل أدوات المشروع وملفات شرحها");
+          var summaryLabel = document.createElement("span");
+          summaryLabel.className = "focus-tools-label";
+          summaryLabel.textContent = "أدوات المشروع:";
+          summary.appendChild(summaryLabel);
+          var counts = document.createElement("span");
+          counts.className = "fts-counts";
+          counts.textContent = marking.length
+            ? arabicNumeral(marking.length) + " أداة · ملف شرح موجود لـ" +
+              arabicNumeral(withFile) + " منها" +
+              (withFile
+                ? ": " + withFileMarks.slice(0, 4).map(function (m) {
+                    return m.tool + " ✓";
+                  }).join("، ") +
+                  (withFile > 4
+                    ? " +" + arabicNumeral(withFile - 4) : "")
+                : "")
+            : "لسه مفيش أدوات مكتوبة";
+          summary.appendChild(counts);
+          var chevron = document.createElement("span");
+          chevron.className = "fts-chevron";
+          chevron.setAttribute("aria-hidden", "true");
+          chevron.textContent = "▾";
+          summary.appendChild(chevron);
+          summary.addEventListener("click", function () {
+            focusToolsExpanded = !focusToolsExpanded;
+            renderFocusToolMarking();
+          });
+          el.appendChild(summary);
+          var details = document.createElement("div");
+          details.className = "focus-tools-details";
+          details.hidden = !focusToolsExpanded;
           var label = document.createElement("span");
           label.className = "focus-tools-label";
           label.textContent = "أدوات «" + ((focus.name || "").trim() || "المشروع المركّز") + "»:";
-          el.appendChild(label);
-          var marking = kbProjectToolMarking(focus);
-          if (!marking.length) {
+          details.appendChild(label);
+          if (!withFileMarks.length) {
             var none = document.createElement("span");
-            none.textContent = "لسه مفيش أدوات مكتوبة للمشروع ده.";
-            el.appendChild(none);
-            return;
+            none.textContent = marking.length
+              ? "لسه مفيش أداة ليها ملف شرح — ضيف ملفات الشرح من الإعدادات."
+              : "لسه مفيش أدوات مكتوبة للمشروع ده.";
+            details.appendChild(none);
           }
-          marking.forEach(function (mark) {
+          withFileMarks.forEach(function (mark) {
             var chip = document.createElement("span");
-            chip.className = "tool-mark-chip" + (mark.hasFile ? " has-file" : "");
-            chip.textContent = mark.hasFile
-              ? mark.tool + " ✓ ملف شرح موجود"
-              : mark.tool + " — مفيش ملف شرح";
-            el.appendChild(chip);
+            chip.className = "tool-mark-chip has-file";
+            chip.textContent = mark.tool + " ✓ ملف شرح موجود";
+            details.appendChild(chip);
           });
+          el.appendChild(details);
         }
         function renderProjects() {
           var list = $("projectList");
@@ -14666,6 +15088,24 @@
             return activeKnowledgeFiles().map(function (f) { return f.name; });
           },
           voiceFeatures: extractVoiceFeatures,
+          splitSilences: function (samples) {
+            return splitMeetingSamplesAtSilences(samples)
+              .map(function (part) { return part.length; });
+          },
+          bufferSegment: function (text, features) {
+            bufferUtteranceSegment(text, "en", "ar", "meeting",
+              features || null);
+            return utteranceBuffer.speakerId;
+          },
+          flushTurn: function () { return flushUtterance("test"); },
+          conversationTurns: function () {
+            return Array.prototype.map.call(
+              conversationFeed.querySelectorAll(".turn"),
+              function (el) {
+                return { label: el.dataset.speakerLabel,
+                  text: el.textContent.replace(/\s+/g, " ").trim() };
+              });
+          },
           assignVoice: function (features) {
             var id = assignSpeakerForSegment(features, "test");
             return { speakerId: id,
@@ -14709,6 +15149,8 @@
           },
           resetSpeakers: function () {
             closeSpeakerRename();
+            pendingTurns = [];
+            liveTurnTranslation = { forText: "", text: "" };
             speakers = [];
             currentSpeakerId = null;
             manualNextSpeakerId = null;
