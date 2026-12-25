@@ -985,6 +985,65 @@
       .project-delete:hover { border-color:rgba(248,113,113,.65); color:#fecaca; }
       .project-add { align-self:flex-start; min-height:46px; }
       .projects-empty { color:var(--faint); font-size:14px; line-height:1.7; margin:0; }
+      /* knowledge files inside each field profile: replies come from these */
+      .kb-upload { align-self:flex-start; min-height:46px; }
+      .kb-state { color:var(--muted); font-size:13.5px; line-height:1.7; margin:0; white-space:pre-line; }
+      .kb-state:empty { display:none; }
+      .kb-state.error { color:#fecaca; }
+      .kb-list { display:flex; flex-direction:column; gap:10px; }
+      .kb-card {
+        border:1px solid rgba(45,212,191,.35); border-radius:16px;
+        padding:12px; background:rgba(45,212,191,.05);
+        display:flex; flex-direction:column; gap:8px; min-width:0;
+      }
+      .kb-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+      .kb-name { font-size:14.5px; font-weight:800; color:var(--teal); overflow-wrap:anywhere; min-width:0; }
+      .kb-meta { color:var(--muted); font-size:12.5px; line-height:1.6; overflow-wrap:anywhere; }
+      .kb-actions { display:flex; flex-wrap:wrap; gap:8px; }
+      .kb-actions .action-btn { min-height:42px; font-size:13.5px; padding:7px 14px; }
+      .kb-snippet-wrap { position:relative; }
+      .kb-snippet {
+        margin:0; max-height:220px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;
+        background:var(--panel); border:1px solid var(--line); border-radius:12px;
+        padding:12px 52px 12px 12px; font-size:13px; line-height:1.75; color:var(--text);
+        font-family:inherit;
+      }
+      .kb-snippet-x {
+        position:absolute; top:8px; inset-inline-end:8px; z-index:2;
+        width:38px; height:38px; border-radius:50%; flex:none;
+        border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+        font-size:20px; font-weight:800; line-height:1; padding:0;
+      }
+      .kb-snippet-x:hover { border-color:rgba(248,113,113,.65); color:#fecaca; }
+      .reply-source, .answer-source {
+        margin-top:10px; font-size:13px; font-weight:800; line-height:1.7;
+        color:var(--teal); overflow-wrap:anywhere;
+      }
+      .answer-source:empty { display:none; }
+      /* focused project: replies + interview scope to it */
+      .focus-bar {
+        display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+        margin:10px 0 0; padding:7px 12px; border-radius:999px;
+        background:var(--panel); border:1px solid rgba(251,191,36,.35);
+        font-size:13.5px; font-weight:800; color:var(--muted);
+      }
+      .focus-bar[hidden] { display:none; }
+      .focus-bar .focus-dot { width:9px; height:9px; border-radius:50%; background:var(--amber); flex:none; }
+      .focus-bar select {
+        flex:1; min-width:0; background:transparent; color:var(--text);
+        border:none; font-family:inherit; font-size:14px; font-weight:800;
+        padding:5px 2px; cursor:pointer; text-overflow:ellipsis;
+      }
+      .focus-bar select:focus-visible { outline:2px solid var(--teal); outline-offset:2px; border-radius:8px; }
+      .focus-bar select option { background:var(--panel-2); color:var(--text); }
+      .project-card.focused { border-color:var(--amber); background:rgba(251,191,36,.10); }
+      .project-focus-btn { min-height:42px; font-size:13.5px; padding:7px 14px; align-self:flex-start; }
+      .project-focus-btn[aria-pressed="true"] { border-color:var(--amber); color:var(--amber); }
+      .kb-project-select {
+        background:var(--panel); color:var(--text); border:1px solid var(--line);
+        border-radius:10px; font-family:inherit; font-size:13px; font-weight:700;
+        padding:8px; max-width:100%; min-height:42px;
+      }
       /* ---------- one clear X on everything that opens ---------- */
       .has-close { position:relative; }
       .panel-close {
@@ -1026,6 +1085,12 @@
           <span class="sr-only">المجال المفعّل</span>
           <select id="activeProfileSelect" aria-label="المجال المفعّل"></select>
         </label>
+      </div>
+
+      <div class="focus-bar" id="focusBar" hidden>
+        <span class="focus-dot" aria-hidden="true"></span>
+        <label for="focusProjectSelect">المشروع المركّز عليه:</label>
+        <select id="focusProjectSelect" aria-label="المشروع المركّز عليه — الردود والمقابلة على قده"></select>
       </div>
 
       <div class="webview-note has-close" id="webviewNote" role="note">
@@ -1198,6 +1263,7 @@
             <div class="answer-q" id="answerQuestion">اختر سؤال من القائمة…</div>
             <div class="answer-en" id="answerEnglish" dir="ltr" lang="en">Your ready answer will appear here, big and clear.</div>
             <div class="answer-ar" id="answerArabic"></div>
+            <div class="answer-source" id="answerSource"></div>
             <div class="answer-actions">
               <button type="button" class="action-btn primary" id="btnAnswerSpeak" disabled>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -1250,7 +1316,7 @@
           <button type="button" class="settings-close" id="btnSettingsClose" aria-label="اقفل الإعدادات">×</button>
         </div>
         <h3 class="settings-h" style="margin-top:2px">مجالاتي</h3>
-        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته ومشاريعه اللي تحت. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
+        <p class="profile-note">اعمل أكتر من مجال واحفظهم — رئيسي وفرعي — وفعّل اللي عندك مقابلته. الرد المقترح وتصحيح المصطلحات وأسئلة المقابلة بيشتغلوا على حسب <b>المجال المفعّل</b> وأدواته ومشاريعه وملفاته اللي تحت. دوس على مجال عشان تفعّله وتعدّله. بيتحفظ على الجهاز ده بس.</p>
         <div class="profile-chips" id="profileList" role="group" aria-label="مجالاتي المحفوظة"></div>
         <div class="profile-manage-row">
           <button type="button" class="action-btn" id="btnProfileNew">+ مجال جديد</button>
@@ -1300,9 +1366,19 @@
             <input type="text" id="profileTools" placeholder="Terraform, Ansible, AWS" autocomplete="off" />
           </label>
           <div class="projects-head">مشاريعي في المجال ده</div>
-          <p class="projects-note">دي أهم خانة: لما تتسأل في الاجتماع عن خبرتك أو مشروع أو أداة أو تحدي أو نتيجة، <b>الرد المقترح هيتاخد من مشاريعك دي</b> — اسم المشروع واللي عملته فيه فعلاً — مش رد من بره. اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها على الجهاز ده، وكل مجال ليه مشاريعه.</p>
+          <p class="projects-note">دي أهم خانة: لما تتسأل في الاجتماع عن خبرتك أو مشروع أو أداة أو تحدي أو نتيجة، <b>الرد المقترح هيتاخد من مشاريعك دي</b> — اسم المشروع واللي عملته فيه فعلاً — مش رد من بره. اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها على الجهاز ده، وكل مجال ليه مشاريعه. ولو اخترت <b>مشروع مركّز عليه</b>، الردود وأسئلة المقابلة هتبقى على قد المشروع ده بس (دوره وأدواته ونتيجته وملفاته)، وتقدر تبدّل بين المشاريع من فوق الشاشة على طول أو تختار «كل المشاريع».</p>
+          <label class="profile-field">
+            <span>المشروع المركّز عليه (الردود والمقابلة على قده)</span>
+            <select id="focusProjectSettings" aria-label="المشروع المركّز عليه في الإعدادات"></select>
+          </label>
           <div class="project-list" id="projectList"></div>
           <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
+          <div class="projects-head">ملفاتي في المجال ده</div>
+          <p class="projects-note">ارفع ملفاتك هنا — <b>CV، قائمة أدواتك ولغات البرمجة، أو ملفات الشركة</b> — ولما تتسأل عن أداة أو لغة أو الشركة أو خبرتك، <b>الرد المقترح هيتدوّر عليه في ملفاتك دي الأول</b> ويتاخد منها، وهيبان اسم الملف اللي جه منه الرد. أسئلة المقابلة كمان بتستخدمها. الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b> وكل مجال ليه ملفاته لوحده.</p>
+          <button type="button" class="action-btn kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات (CV / أدوات / شركة)</button>
+          <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل" />
+          <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
+          <div class="kb-list" id="knowledgeList"></div>
           <div class="profile-save-row">
             <button type="button" class="action-btn primary" id="btnProfileSave">احفظ المجال ده</button>
             <span class="profile-state" id="profileState" role="status" aria-live="polite"></span>
@@ -1430,6 +1506,7 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX) — ولما تتسأل عن أداة أو لغة أو الشركة، الرد المقترح بيتدوّر عليه في ملفات المجال المفعّل الأول ويبان اسم الملف اللي جه منه. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح</b> بتلات صيغ: قصير سريع، ومهذب رسمي، ومفصّل أكتر، وكل رد تحته معناه بالعربي وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد الرئيسي بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
@@ -1708,7 +1785,7 @@
           return { id: newProfileId(), label: label || "مجالي الرئيسي",
             field: "devops", customField: "", name: "Ahmed", nameAr: "أحمد",
             title: "", tools: "", location: "Egypt", locationAr: "مصر", setupDone: false,
-            projects: [seedDevOpsProject()] };
+            focusProjectId: "", projects: [seedDevOpsProject()] };
         }
         function cleanProject(raw) {
           if (!raw || typeof raw !== "object") return null;
@@ -1733,6 +1810,9 @@
             p.projects = [];
           }
           p.setupDone = !!raw.setupDone;
+          p.focusProjectId = (typeof raw.focusProjectId === "string" &&
+            p.projects.some(function (pr) { return pr.id === raw.focusProjectId; }))
+            ? raw.focusProjectId : "";
           return p;
         }
         try {
@@ -1817,10 +1897,23 @@
            named and what he actually did in it is quoted. A question
            about something no project covers never invents a project:
            it falls back to the general profile or says so honestly. */
-        function profileProjects() {
+        function allProfileProjects() {
           return (userProfile.projects || []).filter(function (p) {
             return p && ((p.name || "").trim() || (p.did || "").trim());
           });
+        }
+        /* The focused project scopes everything downstream: when one
+           project is selected, replies, interview answers, project
+           tools and knowledge-file search see that project only.
+           No focus ("") means all projects, as before. */
+        function focusedProject() {
+          var id = userProfile.focusProjectId || "";
+          if (!id) return null;
+          return allProfileProjects().filter(function (p) { return p.id === id; })[0] || null;
+        }
+        function profileProjects() {
+          var focus = focusedProject();
+          return focus ? [focus] : allProfileProjects();
         }
         function projectToolsList(p) {
           return (p.tools || "").split(/[,،\n]/).map(function (t) { return t.trim(); }).filter(Boolean);
@@ -1980,6 +2073,345 @@
             [base[2][0], base[2][1]]];
         }
         /*PROJECTS-END*/
+        /* ============ knowledge files inside the active profile ============
+           CV / tools & languages list / company docs the user uploads
+           in Settings. Text is extracted in the browser, stored on
+           this device only (IndexedDB, localStorage fallback), per
+           profile, and suggested replies + interview answers search
+           the ACTIVE profile's files first: a relevant passage becomes
+           the reply and the reply card names the file it came from.
+           Nothing relevant -> no file content is invented; the reply
+           falls back to projects/profile as before. A file can belong
+           to one project; with a focused project, files of other
+           projects are out of scope. */
+        var KB_MAX_FILES = 20;
+        var KB_MAX_FILE_BYTES = 10 * 1024 * 1024;
+        var KB_MAX_TEXT_CHARS = 200000;
+        var KB_MAX_TOTAL_CHARS = 1000000;
+        var kbCache = {};        /* profileId -> [file records with chunks] */
+        var kbLoaded = {};       /* profileId -> true once read from storage */
+        var kbDbPromise = null;
+        var kbUseLocalStorage = false;
+        function kbOpenDb() {
+          if (kbDbPromise) return kbDbPromise;
+          kbDbPromise = new Promise(function (resolve, reject) {
+            if (!window.indexedDB) { reject(new Error("no indexedDB")); return; }
+            var req = window.indexedDB.open("liveTranslatorKnowledge.v1", 1);
+            req.onupgradeneeded = function () {
+              var db = req.result;
+              if (!db.objectStoreNames.contains("files")) {
+                var store = db.createObjectStore("files", { keyPath: "id" });
+                store.createIndex("profileId", "profileId", { unique: false });
+              }
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error || new Error("indexedDB open failed")); };
+          }).catch(function (err) {
+            kbUseLocalStorage = true;
+            throw err;
+          });
+          return kbDbPromise;
+        }
+        function kbLsKey(profileId) { return "liveTranslatorKnowledge.v1." + profileId; }
+        function kbLsRead(profileId) {
+          try {
+            var raw = window.localStorage.getItem(kbLsKey(profileId));
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) { return []; }
+        }
+        function kbLsWrite(profileId, records) {
+          window.localStorage.setItem(kbLsKey(profileId), JSON.stringify(records.map(kbStorable)));
+        }
+        function kbStorable(f) {
+          return { id: f.id, profileId: f.profileId, projectId: f.projectId || "",
+            name: f.name, ext: f.ext, size: f.size, addedAt: f.addedAt, text: f.text };
+        }
+        function kbWithChunks(record) {
+          record.chunks = kbChunks(record.text || "");
+          record.chunkWords = record.chunks.map(function (chunk) {
+            var set = {};
+            kbWords(chunk).forEach(function (w) { set[w] = 1; });
+            return set;
+          });
+          return record;
+        }
+        function kbReadProfile(profileId) {
+          return kbOpenDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction("files", "readonly");
+              var req = tx.objectStore("files").index("profileId").getAll(profileId);
+              req.onsuccess = function () { resolve(req.result || []); };
+              req.onerror = function () { reject(req.error); };
+            });
+          }).catch(function () { return kbLsRead(profileId); });
+        }
+        function kbWriteRecord(record) {
+          return kbOpenDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction("files", "readwrite");
+              tx.objectStore("files").put(kbStorable(record));
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { reject(tx.error); };
+              tx.onabort = function () { reject(tx.error || new Error("storage aborted")); };
+            });
+          }).catch(function (err) {
+            if (!kbUseLocalStorage) throw err;
+            var records = kbLsRead(record.profileId).filter(function (f) { return f.id !== record.id; });
+            records.push(kbStorable(record));
+            kbLsWrite(record.profileId, records);
+          });
+        }
+        function kbRemoveRecord(profileId, fileId) {
+          return kbOpenDb().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction("files", "readwrite");
+              tx.objectStore("files").delete(fileId);
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { reject(tx.error); };
+            });
+          }).catch(function (err) {
+            if (!kbUseLocalStorage) throw err;
+            kbLsWrite(profileId, kbLsRead(profileId).filter(function (f) { return f.id !== fileId; }));
+          });
+        }
+        function loadKnowledgeForProfile(profileId) {
+          if (kbLoaded[profileId]) return Promise.resolve(kbCache[profileId] || []);
+          return kbReadProfile(profileId).then(function (records) {
+            kbCache[profileId] = records.map(kbWithChunks)
+              .sort(function (a, b) { return (a.addedAt || 0) - (b.addedAt || 0); });
+            kbLoaded[profileId] = true;
+            if (profileId === activeProfileId) {
+              if (typeof renderKnowledge === "function") renderKnowledge();
+              if (typeof renderProfileSwitcher === "function") renderProfileSwitcher();
+              if (typeof refreshProfileDependents === "function") refreshProfileDependents();
+            }
+            return kbCache[profileId];
+          }).catch(function () {
+            kbCache[profileId] = kbCache[profileId] || [];
+            kbLoaded[profileId] = true;
+            return kbCache[profileId];
+          });
+        }
+        function deleteKnowledgeForProfile(profileId) {
+          var files = (kbCache[profileId] || []).slice();
+          delete kbCache[profileId];
+          delete kbLoaded[profileId];
+          try { window.localStorage.removeItem(kbLsKey(profileId)); } catch (e) { /* ignore */ }
+          files.forEach(function (f) { kbRemoveRecord(profileId, f.id).catch(function () {}); });
+          if (!files.length) {
+            kbReadProfile(profileId).then(function (records) {
+              records.forEach(function (f) { kbRemoveRecord(profileId, f.id).catch(function () {}); });
+            }).catch(function () {});
+          }
+        }
+        function activeKnowledgeFiles() {
+          return kbCache[activeProfileId] || [];
+        }
+        /* Focus scope: general files (CV, company, tools list) always
+           count; a file assigned to another project does not. */
+        function scopedKnowledgeFiles() {
+          var focus = focusedProject();
+          return activeKnowledgeFiles().filter(function (f) {
+            return !focus || !f.projectId || f.projectId === focus.id;
+          });
+        }
+        function kbChunks(text) {
+          var chunks = [];
+          String(text || "").replace(/\r\n?/g, "\n").split(/\n+/).forEach(function (line) {
+            line = line.replace(/\s+/g, " ").trim();
+            if (line.length < 3) return;
+            if (line.length <= 420) { chunks.push(line); return; }
+            var sentences = line.match(/[^.!?؟]+[.!?؟]?/g) || [line];
+            var current = "";
+            sentences.forEach(function (sentence) {
+              sentence = sentence.trim();
+              if (!sentence) return;
+              if (current && (current.length + sentence.length + 1) > 420) {
+                chunks.push(current); current = sentence;
+              } else {
+                current = current ? current + " " + sentence : sentence;
+              }
+              while (current.length > 640) { chunks.push(current.slice(0, 420)); current = current.slice(420); }
+            });
+            if (current) chunks.push(current);
+          });
+          return chunks.slice(0, 4000);
+        }
+        var KB_STOP = { the:1, and:1, for:1, with:1, that:1, this:1, from:1, into:1,
+          your:1, you:1, have:1, has:1, had:1, did:1, does:1, what:1, when:1, where:1,
+          which:1, about:1, tell:1, describe:1, explain:1, please:1, can:1, could:1,
+          would:1, will:1, are:1, was:1, were:1, been:1, being:1, then:1, than:1,
+          them:1, they:1, their:1, there:1, here:1, also:1, just:1, really:1, much:1,
+          many:1, more:1, most:1, some:1, any:1, all:1, one:1, two:1, first:1,
+          last:1, every:1, each:1, other:1, same:1, like:1, well:1, good:1, give:1,
+          know:1, using:1, used:1, use:1, work:1, worked:1, working:1, role:1,
+          "في":1, "من":1, "إلى":1, "على":1, "أن":1, "إن":1, "ما":1, "لا":1,
+          "هو":1, "هي":1, "أنا":1, "انت":1, "إنت":1, "ده":1, "دي":1, "كده":1,
+          "عشان":1, "لما":1, "لو":1, "أو":1, "يا":1, "مع":1, "عند":1, "بعد":1,
+          "قبل":1, "كل":1, "أي":1, "إيه":1, "ليه":1, "إزاي":1, "هل":1, "متى":1,
+          "أين":1, "كان":1, "عندك":1, "عندي":1, "بتاع":1, "بتاعة":1 };
+        var KB_SHORT_OK = { c:1, go:1, ai:1, ml:1, ui:1, ux:1, os:1, ip:1, ci:1, cd:1, qa:1, hr:1, it:1, js:1, ts:1 };
+        var KB_GENERIC = { experience:1, company:1, project:1, projects:1, tools:1,
+          tool:1, team:1, skills:1, skill:1, background:1, job:1, field:1,
+          technologies:1, technology:1, stack:1, languages:1, language:1,
+          programming:1, general:1, main:1, work:1, "خبرة":1, "شركة":1,
+          "مشروع":1, "أدوات":1, "مهارات":1, "فريق":1, "شغل":1 };
+        var KB_SYNONYMS = {
+          experience: ["experience", "worked", "background", "skills", "hands-on"],
+          tools: ["tools", "technologies", "stack", "skills", "languages"],
+          technologies: ["technologies", "tools", "stack"],
+          languages: ["languages", "programming", "python", "javascript", "java", "golang", "bash"],
+          language: ["language", "programming"],
+          company: ["company", "team", "product", "mission", "values", "customers"],
+          project: ["project", "built", "developed", "created"],
+          projects: ["projects", "project", "built", "developed"],
+          salary: ["salary", "compensation", "pay", "range", "budget"],
+          start: ["start", "available", "joining", "notice"],
+          education: ["university", "degree", "graduated", "studied", "college"],
+          university: ["university", "degree", "graduated", "studied"],
+          challenge: ["challenge", "problem", "solved", "difficult", "issue"],
+          results: ["result", "results", "improved", "reduced", "increased", "impact", "achieved"],
+          result: ["result", "improved", "reduced", "increased", "impact"],
+          remote: ["remote", "timezone", "overlap", "distributed"],
+          security: ["security", "secure", "private", "least", "privilege", "encrypted"],
+          monitoring: ["monitoring", "prometheus", "grafana", "alerts", "dashboards", "metrics"],
+          yourself: ["experience", "skills", "background", "summary", "profile"],
+          strengths: ["strength", "strengths", "skills", "experience"],
+          weakness: ["weakness", "improving", "learning"],
+          "خبرة": ["خبرة", "experience", "skills"],
+          "شركة": ["شركة", "company", "team"],
+          "أدوات": ["أدوات", "tools", "technologies"]
+        };
+        function kbWords(text) {
+          var seen = {}, out = [];
+          var tokens = String(text || "").toLowerCase()
+            .match(/[a-z][a-z0-9+#.-]*|\d+(?:\.\d+)?|[؀-ۿ]+/g) || [];
+          tokens.forEach(function (token) {
+            token = token.replace(/^[.-]+|[.-]+$/g, "");
+            var parts = token.split("-").filter(Boolean);
+            var candidates = parts.length > 1 ? [token].concat(parts) : [token];
+            candidates.forEach(function (w) {
+              if (!w || KB_STOP[w] || seen[w]) return;
+              if (w.length >= 3 || KB_SHORT_OK[w]) { seen[w] = 1; out.push(w); }
+            });
+          });
+          return out;
+        }
+        /* Keyword search over the scoped files' passages. A hit needs
+           a specific word (a tool, a language, a company/project name)
+           or at least two matching words, so generic wording alone
+           never pulls a random passage into the reply. */
+        function searchKnowledge(query, options) {
+          options = options || {};
+          var files = scopedKnowledgeFiles();
+          if (!files.length) return null;
+          var qWords = kbWords(query);
+          (options.extraTerms || []).forEach(function (term) {
+            kbWords(term).forEach(function (w) { if (qWords.indexOf(w) < 0) qWords.push(w); });
+          });
+          var expanded = {};
+          qWords.forEach(function (w) {
+            expanded[w] = 1;
+            (KB_SYNONYMS[w] || []).forEach(function (syn) { expanded[syn] = 1; });
+          });
+          var toolWords = {};
+          (options.tools || []).forEach(function (tool) {
+            kbWords(tool).forEach(function (w) { toolWords[w] = 1; expanded[w] = 1; });
+          });
+          var searchWords = Object.keys(expanded);
+          if (!searchWords.length) return null;
+          var focus = focusedProject();
+          var scored = [];
+          files.forEach(function (file) {
+            var nameWords = {};
+            kbWords(file.name.replace(/\.[a-z0-9]+$/i, "")).forEach(function (w) { nameWords[w] = 1; });
+            (file.chunks || []).forEach(function (chunk, chunkIdx) {
+              var chunkWords = (file.chunkWords && file.chunkWords[chunkIdx]) || {};
+              if (!file.chunkWords) kbWords(chunk).forEach(function (w) { chunkWords[w] = 1; });
+              var lower = chunk.toLowerCase();
+              var hits = [], score = 0, specific = 0;
+              searchWords.forEach(function (w) {
+                var present = chunkWords[w] || (w.indexOf("-") > 0 && lower.indexOf(w) >= 0);
+                if (!present) return;
+                hits.push(w);
+                if (toolWords[w]) { score += 7; specific++; }
+                else if (!KB_GENERIC[w]) { score += w.length >= 7 ? 3 : 2; specific++; }
+                else score += 1;
+                if (nameWords[w]) score += 3;
+              });
+              if (!hits.length) return;
+              if (focus && file.projectId === focus.id) score += 2;
+              score -= Math.min(2, Math.floor(chunk.length / 220));
+              scored.push({ file: file, chunk: chunk, score: score,
+                hits: hits, specific: specific });
+            });
+          });
+          scored.sort(function (a, b) { return b.score - a.score; });
+          var best = scored[0];
+          if (!best) return null;
+          var minSpecific = options.minSpecific == null ? 1 : options.minSpecific;
+          if (best.specific < minSpecific && best.hits.length < 2) return null;
+          if (best.score < 2) return null;
+          var second = null;
+          for (var i = 1; i < scored.length; i++) {
+            if (scored[i].chunk !== best.chunk && scored[i].score >= 2 &&
+                (scored[i].specific >= 1 || scored[i].hits.length >= 2)) {
+              second = scored[i]; break;
+            }
+          }
+          best.second = second;
+          return best;
+        }
+        function kbCleanPassage(chunk, maxChars) {
+          var text = String(chunk || "")
+            .replace(/^#{1,6}\s+/, "")
+            .replace(/^[-*•>]\s+/, "")
+            .replace(/\*\*([^*]+)\*\*/g, "$1")
+            .replace(/`([^`]+)`/g, "$1")
+            .replace(/\s+/g, " ").trim();
+          if (text.length > (maxChars || 520)) {
+            text = text.slice(0, maxChars || 520).replace(/\s+\S*$/, "") + "…";
+          }
+          return text;
+        }
+        function kbPassageAr(file, passage) {
+          return "الرد ده من ملفك «" + file.name + "»: " + passage;
+        }
+        /* Three sayable variants composed only from the found passage
+           (plus a second relevant passage in the detailed one). The
+           third element of each variant is the source file name, shown
+           on the reply card. */
+        function knowledgeReplies(hit, intent) {
+          var file = hit.file;
+          var passage = ensureSentence(kbCleanPassage(hit.chunk, 420));
+          var shortPassage = ensureSentence(kbCleanPassage(hit.chunk, 260));
+          var second = hit.second ? ensureSentence(kbCleanPassage(hit.second.chunk, 320)) : "";
+          var lead = "To answer your question: ";
+          var leadAr = "رداً على سؤالك: ";
+          if (intent === "toolExperience" || intent === "toolUse" || intent === "toolsUsed") {
+            lead = "Yes — "; leadAr = "أيوه — ";
+          } else if (intent === "whyJob") {
+            lead = "What I know is this: "; leadAr = "اللي أعرفه هو: ";
+          }
+          var detailEn = passage + (second && second !== passage ? " " + second : "") +
+            " I can walk you through the details step by step.";
+          var detailAr = kbPassageAr(file, passage) +
+            (second && second !== passage ? " " + second : "") +
+            " أقدر أشرح التفاصيل خطوة بخطوة.";
+          return [
+            [shortPassage, kbPassageAr(file, shortPassage), file.name],
+            [lead + (/^(I|The|A|An|My|We|Our|In|At|For)\s/.test(passage)
+                ? decapitalize(passage) : passage),
+             leadAr + kbPassageAr(file, passage), file.name],
+            [detailEn, detailAr, file.name]
+          ];
+        }
+        function knowledgeInterviewAnswer(hit) {
+          var replies = knowledgeReplies(hit, "experience");
+          return { a: replies[2][0], aa: replies[2][1], source: hit.file.name };
+        }
+        /*KB-END*/
         function fieldMisheard(from) {
           var def = fieldDef();
           var pairs = from === "ar" ? def.misheardAr : def.misheardEn;
@@ -5018,9 +5450,21 @@
         var meetingLastTextAt = 0;
         var meetingModelErrorShown = false;
 
+        var meetingStateDismissedText = "";
         function setMeetingState(text) {
+          /* A message the user closed with its X stays closed even if
+             the same state is reported again; a new message shows. */
+          if (text && text === meetingStateDismissedText) return;
+          meetingState.dataset.text = text || "";
           meetingState.textContent = text;
-          if (text) appendCloseButton(meetingState, "meetingState", "اقفل رسالة صوت الاجتماع");
+          if (text) {
+            appendCloseButton(meetingState, "meetingState", "اقفل رسالة صوت الاجتماع");
+            var closeBtn = meetingState.querySelector("[data-close='meetingState']");
+            if (closeBtn) closeBtn.addEventListener("click", function () {
+              meetingStateDismissedText = meetingState.dataset.text || "";
+              meetingState.textContent = "";
+            });
+          }
         }
 
         function updateMeetingUI() {
@@ -5380,16 +5824,50 @@
         var currentAnswer = "";
         var interviewFilter = "all";
 
-        function showAnswer(question, english, arabic) {
+        function showAnswer(question, english, arabic, source) {
           currentAnswer = english;
           answerQuestion.textContent = question;
           renderClickable(answerEnglish, english, "en", false);
           if (arabic) renderClickable(answerArabic, arabic, "ar", false);
           else answerArabic.textContent = "";
+          var sourceEl = $("answerSource");
+          if (sourceEl) sourceEl.textContent = source ? "المصدر: ملفك «" + source + "»" : "";
           btnAnswerSpeak.disabled = !english;
           btnAnswerCopy.disabled = !english;
         }
 
+        /* Interview answers search the active profile's knowledge
+           files too: a strong passage match replaces the ready answer
+           and names its file; each scoped file also gets its own
+           question. With a focused project, only its files count. */
+        function augmentInterviewWithKnowledge(items) {
+          var focus = focusedProject();
+          var extraTools = focus ? projectToolsList(focus) : profileToolsList();
+          items.forEach(function (item) {
+            var extra = [];
+            if (item.cat === "technical" || item.cat === "project") extra = extraTools;
+            else if (item.cat === "about") extra = [profileSummary().title].concat(extraTools.slice(0, 3));
+            var hit = searchKnowledge(item.q + " " + item.qa,
+              { extraTerms: extra, minSpecific: item.cat === "remote" ? 2 : 1 });
+            if (hit && hit.score >= 4) {
+              var ans = knowledgeInterviewAnswer(hit);
+              item.a = ans.a; item.aa = ans.aa; item.source = ans.source;
+            }
+          });
+          scopedKnowledgeFiles().forEach(function (file) {
+            var first = (file.chunks || []).filter(function (c) {
+              return kbCleanPassage(c).length >= 40;
+            })[0] || (file.chunks || [])[0];
+            if (!first) return;
+            var passage = ensureSentence(kbCleanPassage(first, 420));
+            items.push({ cat: "project",
+              q: "Tell me about what is in your file \"" + file.name + "\".",
+              qa: "احكي عن اللي في ملفك «" + file.name + "»",
+              a: passage + " I can walk you through the details step by step.",
+              aa: kbPassageAr(file, passage), source: file.name });
+          });
+          return items;
+        }
         function interviewItems() {
           var P = profileSummary();
           var projs = profileProjects();
@@ -5406,7 +5884,7 @@
             var devopsItems = INTERVIEW.slice();
             if (projectItems.length) devopsItems.splice(2, 0, projectItems[0]);
             projectItems.slice(1).forEach(function (item) { devopsItems.push(item); });
-            return devopsItems;
+            return augmentInterviewWithKnowledge(devopsItems);
           }
           var toolsText = P.tools.slice(0, 4).join(", ");
           var toolsTextAr = P.tools.slice(0, 4).join(" و");
@@ -5473,7 +5951,7 @@
             genericItems.splice(2, 0, projectItems[0]);
             projectItems.slice(1).forEach(function (item) { genericItems.push(item); });
           }
-          return genericItems;
+          return augmentInterviewWithKnowledge(genericItems);
         }
         function renderInterview() {
           interviewFilters.innerHTML = "";
@@ -5511,7 +5989,7 @@
               var siblings = questionList.querySelectorAll(".q-btn");
               siblings.forEach(function (s) { s.classList.remove("selected"); });
               btn.classList.add("selected");
-              showAnswer(item.q + " — " + item.qa, item.a, item.aa);
+              showAnswer(item.q + " — " + item.qa, item.a, item.aa, item.source || "");
               if (window.innerWidth < 900) {
                 $("answerBox").scrollIntoView({ behavior: "smooth", block: "center" });
               }
@@ -5953,6 +6431,39 @@
           var matchedProj = matchProject(a.text).project;
           var firstProj = profileProjects()[0] || null;
           var workProj = matchedProj || firstProj;
+          /* His own files first: when a question about a tool, a
+             language, the company, his experience or his project
+             matches a passage in the active profile's uploaded files
+             (scoped to the focused project when one is selected), the
+             suggested reply is composed from that passage and the
+             card names the file. No relevant passage -> nothing is
+             invented from the files; projects/profile answer below. */
+          var KB_INTENTS = ["project", "experience", "results", "challenge",
+            "learned", "toolsUsed", "toolExperience", "toolUse", "toolWhy",
+            "toolWhat", "toolCompare", "introduce", "strengthWeakness",
+            "yearsExperience", "education", "whyJob", "whyDevOps", "security",
+            "monitoring", "salary", "salaryAndStart", "availability", "remote",
+            "timezone", "location", "onCall", "contractType", "visa",
+            "englishLevel", "clarify", "statementTool"];
+          if (KB_INTENTS.indexOf(a.intent) >= 0 && scopedKnowledgeFiles().length) {
+            var kbExtra = [];
+            if (["toolsUsed", "introduce", "experience", "yearsExperience",
+                 "strengthWeakness"].indexOf(a.intent) >= 0)
+              kbExtra = (focusedProject() ? projectToolsList(focusedProject()) : P.tools)
+                .concat([P.title]);
+            else if (workProj && ["project", "results", "challenge", "learned",
+                     "security", "monitoring"].indexOf(a.intent) >= 0)
+              kbExtra = projectToolsList(workProj).concat([workProj.name || ""]);
+            else if (a.intent === "whyJob")
+              kbExtra = ["company", "team", "product", "mission", "values"];
+            else if (a.intent === "education")
+              kbExtra = ["university", "degree", "graduated", "studied"];
+            var kbHit = searchKnowledge(a.text, { tools: a.tools, extraTerms: kbExtra });
+            if (kbHit) {
+              a.knowledgeSource = kbHit.file.name;
+              return knowledgeReplies(kbHit, a.intent);
+            }
+          }
           if (["project", "experience", "results"].indexOf(a.intent) >= 0 && !matchedProj && firstProj) {
             var stray = unmatchedTopicWords(a.text);
             if (stray.length) return noSuchProjectReplies(stray);
@@ -6811,6 +7322,7 @@
           var all = anchors.specific.concat(anchors.generic);
           return replies.map(function (reply, idx) {
             var en = reply[0], ar = reply[1];
+            if (reply[2]) return [en, ar, reply[2]];
             var missingEn = all.filter(function (anchor) { return !anchorPresent(anchor.checks, en); }).slice(0, 3);
             if (missingEn.length) {
               var phrases = missingEn.map(function (anchor) { return anchor.phrase; }).join(" and ");
@@ -6832,7 +7344,10 @@
         var REPLY_LABELS = ["قصير سريع", "مهذب ورسمي", "مفصّل أكتر"];
         function suggestRepliesFor(question, contextText) {
           var analysis = analyzeUtterance(question, contextText || "");
-          return { replies: groundReplies(analysis, composeReplies(analysis)), analysis: analysis };
+          var replies = groundReplies(analysis, composeReplies(analysis));
+          if (analysis.knowledgeSource)
+            analysis.labelAr = "الرد من ملفك «" + analysis.knowledgeSource + "»";
+          return { replies: replies, analysis: analysis };
         }
         /*REPLY-END*/
 
@@ -6881,7 +7396,8 @@
           }
           replyQuestion.appendChild(document.createElement("br"));
           var understood = document.createElement("b");
-          understood.textContent = "فهمتها: " + analysis.labelAr;
+          understood.textContent = "فهمتها: " + analysis.labelAr +
+            (focusedProject() ? " · المشروع المركّز: " + (focusedProject().name || "") : "");
           replyQuestion.appendChild(understood);
           replyGrid.innerHTML = "";
           replies.forEach(function (reply, idx) {
@@ -6898,6 +7414,12 @@
             var ar = document.createElement("div");
             ar.className = "reply-ar";
             renderClickable(ar, reply[1], "ar", false);
+            var sourceLine = null;
+            if (reply[2]) {
+              sourceLine = document.createElement("div");
+              sourceLine.className = "reply-source";
+              sourceLine.textContent = "المصدر: ملفك «" + reply[2] + "»";
+            }
             var actions = document.createElement("div");
             actions.className = "reply-actions";
             var speakBtn = document.createElement("button");
@@ -6915,6 +7437,7 @@
             card.appendChild(label);
             card.appendChild(en);
             card.appendChild(ar);
+            if (sourceLine) card.appendChild(sourceLine);
             card.appendChild(actions);
             replyGrid.appendChild(card);
           });
@@ -7747,6 +8270,7 @@
           answerQuestion.textContent = "اختر سؤال من القائمة…";
           answerEnglish.textContent = "Your ready answer will appear here, big and clear.";
           $("answerArabic").textContent = "";
+          if ($("answerSource")) $("answerSource").textContent = "";
           btnAnswerSpeak.disabled = true;
           btnAnswerCopy.disabled = true;
           var selected = questionList.querySelectorAll(".q-btn.selected");
@@ -7783,7 +8307,8 @@
           }
           projs.forEach(function (p, idx) {
             var card = document.createElement("div");
-            card.className = "project-card";
+            var isFocused = (userProfile.focusProjectId || "") === p.id;
+            card.className = "project-card" + (isFocused ? " focused" : "");
             card.setAttribute("data-project-id", p.id);
             var head = document.createElement("div");
             head.className = "project-card-head";
@@ -7799,6 +8324,15 @@
             head.appendChild(title);
             head.appendChild(del);
             card.appendChild(head);
+            var focusBtn = document.createElement("button");
+            focusBtn.type = "button";
+            focusBtn.className = "action-btn project-focus-btn";
+            focusBtn.setAttribute("data-project-focus", p.id);
+            focusBtn.setAttribute("aria-pressed", isFocused ? "true" : "false");
+            focusBtn.textContent = isFocused
+              ? "✓ ده المشروع المركّز عليه — دوس عشان تلغي التركيز"
+              : "ركّز على المشروع ده";
+            card.appendChild(focusBtn);
             card.appendChild(projectField("اسم المشروع", "name", p.name,
               "مثال: secure-cloud-infra", false));
             card.appendChild(projectField("عملت إيه فيه / دورك (جملة إنجليزي قصيرة)", "did", p.did,
@@ -7844,9 +8378,18 @@
         $("projectList").addEventListener("input", function () { saveProjectsFromForm(false); });
         $("projectList").addEventListener("change", function () { saveProjectsFromForm(true); });
         $("projectList").addEventListener("click", function (e) {
+          var focusBtn = e.target.closest ? e.target.closest("[data-project-focus]") : null;
+          if (focusBtn) {
+            readProjectsFromForm();
+            var focusId = focusBtn.getAttribute("data-project-focus");
+            setFocusedProject(userProfile.focusProjectId === focusId ? "" : focusId, true);
+            return;
+          }
           var btn = e.target.closest ? e.target.closest("[data-project-delete]") : null;
           if (!btn) return;
           readProjectsFromForm();
+          if (userProfile.focusProjectId === btn.getAttribute("data-project-delete"))
+            userProfile.focusProjectId = "";
           userProfile.projects = (userProfile.projects || []).filter(function (p) {
             return p.id !== btn.getAttribute("data-project-delete");
           });
@@ -7871,6 +8414,388 @@
             var nameInput = last.querySelector('[data-project-field="name"]');
             if (nameInput) nameInput.focus({ preventScroll: true });
           }
+        });
+        /* ---- focused project switch: main-screen pill + settings ---- */
+        function renderFocusSwitcher() {
+          var projs = allProfileProjects();
+          var focus = focusedProject();
+          [$("focusProjectSelect"), $("focusProjectSettings")].forEach(function (sel) {
+            if (!sel) return;
+            sel.innerHTML = "";
+            var all = document.createElement("option");
+            all.value = "";
+            all.textContent = projs.length ? "كل المشاريع (من غير تركيز)" : "لسه مفيش مشاريع";
+            sel.appendChild(all);
+            projs.forEach(function (p) {
+              var opt = document.createElement("option");
+              opt.value = p.id;
+              opt.textContent = (p.name || "").trim() || "مشروع من غير اسم";
+              sel.appendChild(opt);
+            });
+            sel.value = focus ? focus.id : "";
+            sel.disabled = !projs.length;
+          });
+          var bar = $("focusBar");
+          if (bar) bar.hidden = !projs.length;
+        }
+        function setFocusedProject(id, announce) {
+          userProfile.focusProjectId = id || "";
+          saveProfile();
+          renderProjects();
+          renderProfileSwitcher();
+          /* Replies on screen and interview questions re-scope now. */
+          refreshProfileDependents();
+          if (announce) {
+            var focus = focusedProject();
+            toast(focus
+              ? "المشروع المركّز: " + (focus.name || "") + " — الردود والمقابلة على قده"
+              : "كل المشاريع — من غير تركيز على مشروع واحد");
+          }
+        }
+        $("focusProjectSelect").addEventListener("change", function () {
+          setFocusedProject($("focusProjectSelect").value, true);
+        });
+        $("focusProjectSettings").addEventListener("change", function () {
+          readProjectsFromForm();
+          setFocusedProject($("focusProjectSettings").value, true);
+        });
+
+        /* ---- knowledge files of the ACTIVE profile: upload, list,
+           snippet, project assignment, X delete. Extraction happens
+           in the browser; PDF/DOCX readers load from a free CDN only
+           when such a file is actually uploaded. ---- */
+        function kbFormatSize(bytes) {
+          if (!bytes && bytes !== 0) return "";
+          if (bytes < 1024) return bytes + " بايت";
+          if (bytes < 1024 * 1024) return Math.round(bytes / 102.4) / 10 + " كيلوبايت";
+          return Math.round(bytes / 104857.6) / 10 + " ميجا";
+        }
+        function kbSetState(message, isError) {
+          var el = $("knowledgeState");
+          if (!el) return;
+          el.textContent = message || "";
+          el.classList.toggle("error", !!isError);
+        }
+        function renderKnowledge() {
+          var list = $("knowledgeList");
+          if (!list) return;
+          list.innerHTML = "";
+          var files = activeKnowledgeFiles();
+          if (!files.length) {
+            var empty = document.createElement("p");
+            empty.className = "projects-empty";
+            empty.textContent = kbLoaded[activeProfileId]
+              ? "لسه مفيش ملفات في المجال ده — ارفع CV أو قائمة أدواتك ولغاتك أو ملفات الشركة، والردود هتتاخد منها."
+              : "بيحمّل ملفاتك من على الجهاز…";
+            list.appendChild(empty);
+            return;
+          }
+          files.forEach(function (file) {
+            var card = document.createElement("div");
+            card.className = "kb-card";
+            card.setAttribute("data-kb-id", file.id);
+            var head = document.createElement("div");
+            head.className = "kb-card-head";
+            var name = document.createElement("span");
+            name.className = "kb-name";
+            name.textContent = file.name;
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "project-delete";
+            del.textContent = "×";
+            del.setAttribute("aria-label", "احذف الملف ده: " + file.name);
+            del.setAttribute("data-kb-delete", file.id);
+            head.appendChild(name);
+            head.appendChild(del);
+            card.appendChild(head);
+            var meta = document.createElement("div");
+            meta.className = "kb-meta";
+            var when = file.addedAt ? new Date(file.addedAt).toLocaleDateString("ar-EG") : "";
+            meta.textContent = (file.ext || "").toUpperCase() + " · " + kbFormatSize(file.size) +
+              " · " + (file.text || "").length.toLocaleString("ar-EG") + " حرف اتقرأ" +
+              (when ? " · اتضاف " + when : "") + " · محفوظ على الجهاز ده بس";
+            card.appendChild(meta);
+            var actions = document.createElement("div");
+            actions.className = "kb-actions";
+            var viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "action-btn";
+            viewBtn.textContent = "شوف النص اللي اتقرأ";
+            viewBtn.setAttribute("data-kb-view", file.id);
+            viewBtn.setAttribute("aria-expanded", "false");
+            actions.appendChild(viewBtn);
+            var assignLabel = document.createElement("label");
+            assignLabel.className = "kb-meta";
+            assignLabel.textContent = "يخص: ";
+            var assign = document.createElement("select");
+            assign.className = "kb-project-select";
+            assign.setAttribute("aria-label", "الملف ده يخص أنهي مشروع؟");
+            var general = document.createElement("option");
+            general.value = "";
+            general.textContent = "كل المشاريع (عام: CV / شركة / أدوات)";
+            assign.appendChild(general);
+            allProfileProjects().forEach(function (p) {
+              var opt = document.createElement("option");
+              opt.value = p.id;
+              opt.textContent = "مشروع: " + ((p.name || "").trim() || "من غير اسم");
+              assign.appendChild(opt);
+            });
+            assign.value = file.projectId || "";
+            assign.addEventListener("change", function () {
+              file.projectId = assign.value || "";
+              kbWriteRecord(file).catch(function () {
+                kbSetState("معرفتش أحفظ تغيير مشروع الملف «" + file.name + "» على الجهاز.", true);
+              });
+              refreshProfileDependents();
+              kbSetState("«" + file.name + "» بقى " +
+                (file.projectId ? "خاص بالمشروع المختار." : "عام لكل المشاريع."), false);
+            });
+            assignLabel.appendChild(assign);
+            actions.appendChild(assignLabel);
+            card.appendChild(actions);
+            var snippetWrap = document.createElement("div");
+            snippetWrap.className = "kb-snippet-wrap";
+            snippetWrap.hidden = true;
+            var snippetX = document.createElement("button");
+            snippetX.type = "button";
+            snippetX.className = "kb-snippet-x";
+            snippetX.textContent = "×";
+            snippetX.setAttribute("aria-label", "اقفل نص الملف");
+            snippetX.setAttribute("data-kb-snippet-close", file.id);
+            var snippet = document.createElement("pre");
+            snippet.className = "kb-snippet";
+            snippet.setAttribute("dir", "auto");
+            var text = file.text || "";
+            snippet.textContent = text.slice(0, 1500) +
+              (text.length > 1500 ? "\n… (ده أول جزء من النص، والباقي محفوظ وبيتدوّر فيه كله)" : "");
+            snippetWrap.appendChild(snippetX);
+            snippetWrap.appendChild(snippet);
+            card.appendChild(snippetWrap);
+            list.appendChild(card);
+          });
+        }
+        $("knowledgeList").addEventListener("click", function (e) {
+          var target = e.target;
+          var viewBtn = target.closest ? target.closest("[data-kb-view]") : null;
+          var closeBtn = target.closest ? target.closest("[data-kb-snippet-close]") : null;
+          var delBtn = target.closest ? target.closest("[data-kb-delete]") : null;
+          if (viewBtn || closeBtn) {
+            var card = (viewBtn || closeBtn).closest(".kb-card");
+            var wrap = card ? card.querySelector(".kb-snippet-wrap") : null;
+            if (wrap) {
+              wrap.hidden = closeBtn ? true : !wrap.hidden;
+              var btn = card.querySelector("[data-kb-view]");
+              if (btn) btn.setAttribute("aria-expanded", wrap.hidden ? "false" : "true");
+            }
+            return;
+          }
+          if (!delBtn) return;
+          var fileId = delBtn.getAttribute("data-kb-delete");
+          var profileId = activeProfileId;
+          var removed = activeKnowledgeFiles().filter(function (f) { return f.id === fileId; })[0];
+          kbCache[profileId] = activeKnowledgeFiles().filter(function (f) { return f.id !== fileId; });
+          renderKnowledge();
+          renderProfileSwitcher();
+          refreshProfileDependents();
+          kbRemoveRecord(profileId, fileId).then(function () {
+            kbSetState("اتحذف «" + (removed ? removed.name : "الملف") + "» من المجال ده.", false);
+            toast("اتحذف الملف من المجال ده");
+          }).catch(function () {
+            kbSetState("الملف اتشال من الشاشة، بس معرفتش أمسحه من تخزين الجهاز — جرّب تاني.", true);
+          });
+        });
+        var kbScriptPromises = {};
+        function loadKbScript(url) {
+          if (kbScriptPromises[url]) return kbScriptPromises[url];
+          kbScriptPromises[url] = new Promise(function (resolve, reject) {
+            var script = document.createElement("script");
+            script.src = url;
+            script.onload = function () { resolve(); };
+            script.onerror = function () {
+              delete kbScriptPromises[url];
+              reject(new Error("script load failed: " + url));
+            };
+            document.head.appendChild(script);
+          });
+          return kbScriptPromises[url];
+        }
+        function kbFileArrayBuffer(file) {
+          if (file.arrayBuffer) return file.arrayBuffer();
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () { resolve(reader.result); };
+            reader.onerror = function () { reject(reader.error); };
+            reader.readAsArrayBuffer(file);
+          });
+        }
+        function kbFileText(file) {
+          if (file.text) return file.text();
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function () { resolve(String(reader.result || "")); };
+            reader.onerror = function () { reject(reader.error); };
+            reader.readAsText(file);
+          });
+        }
+        function kbFlattenJson(value, prefix, lines) {
+          if (value == null) return;
+          if (Array.isArray(value)) {
+            value.forEach(function (item) { kbFlattenJson(item, prefix, lines); });
+          } else if (typeof value === "object") {
+            Object.keys(value).forEach(function (key) {
+              kbFlattenJson(value[key], prefix ? prefix + " " + key : key, lines);
+            });
+          } else {
+            lines.push((prefix ? prefix + ": " : "") + String(value));
+          }
+        }
+        function extractPdfText(file) {
+          return loadKbScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js")
+            .then(function () {
+              if (!window.pdfjsLib) throw new Error("pdf reader unavailable");
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+              return kbFileArrayBuffer(file);
+            })
+            .then(function (buffer) {
+              return window.pdfjsLib.getDocument({ data: buffer }).promise;
+            })
+            .then(function (pdf) {
+              var pages = [];
+              var chain = Promise.resolve();
+              var count = Math.min(pdf.numPages, 200);
+              for (var i = 1; i <= count; i++) {
+                (function (pageNo) {
+                  chain = chain.then(function () {
+                    return pdf.getPage(pageNo).then(function (page) {
+                      return page.getTextContent();
+                    }).then(function (content) {
+                      pages.push(content.items.map(function (item) {
+                        return item.str || "";
+                      }).join(" "));
+                    });
+                  });
+                })(i);
+              }
+              return chain.then(function () { return pages.join("\n"); });
+            });
+        }
+        function extractDocxText(file) {
+          return loadKbScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js")
+            .then(function () {
+              if (!window.mammoth) throw new Error("docx reader unavailable");
+              return kbFileArrayBuffer(file);
+            })
+            .then(function (buffer) {
+              return window.mammoth.extractRawText({ arrayBuffer: buffer });
+            })
+            .then(function (result) { return result.value || ""; });
+        }
+        function extractKnowledgeText(file, ext) {
+          if (ext === "pdf") return extractPdfText(file).catch(function (err) {
+            throw new Error(/script load|reader unavailable/.test(String(err && err.message))
+              ? "معرفتش أحمّل قارئ الـ PDF (محتاج نت أول مرة) — جرّب تاني أو حوّل الملف TXT وارفعه."
+              : "معرفتش أقرأ الـ PDF ده — ممكن يكون محمي بكلمة سر أو تالف أو صورة من غير نص.");
+          });
+          if (ext === "docx") return extractDocxText(file).catch(function (err) {
+            throw new Error(/script load|reader unavailable/.test(String(err && err.message))
+              ? "معرفتش أحمّل قارئ الـ DOCX (محتاج نت أول مرة) — جرّب تاني أو حوّل الملف TXT وارفعه."
+              : "معرفتش أقرأ ملف الـ DOCX ده — ممكن يكون تالف أو محمي.");
+          });
+          return kbFileText(file).then(function (text) {
+            if (ext === "json") {
+              try {
+                var lines = [];
+                kbFlattenJson(JSON.parse(text), "", lines);
+                if (lines.length) return lines.join("\n");
+              } catch (e) { /* not valid JSON: keep the raw text */ }
+            }
+            return text;
+          });
+        }
+        function processKnowledgeFile(file, profileId) {
+          var ext = (file.name.split(".").pop() || "").toLowerCase();
+          if (["txt", "md", "markdown", "csv", "json", "pdf", "docx"].indexOf(ext) < 0)
+            return Promise.reject(new Error("النوع ده مش مدعوم — المدعوم TXT وMD وCSV وJSON وPDF وDOCX بس."));
+          if (file.size > KB_MAX_FILE_BYTES)
+            return Promise.reject(new Error("الملف أكبر من 10 ميجا — صغّره أو قسّمه وارفعه تاني."));
+          return loadKnowledgeForProfile(profileId).then(function () {
+            var existing = (kbCache[profileId] || []).filter(function (f) {
+              return f.name.toLowerCase() === file.name.toLowerCase();
+            })[0] || null;
+            if (!existing && (kbCache[profileId] || []).length >= KB_MAX_FILES)
+              throw new Error("وصلت لحد " + KB_MAX_FILES + " ملف في المجال ده — احذف ملف الأول بعلامة ×.");
+            return extractKnowledgeText(file, ext).then(function (rawText) {
+              var text = String(rawText || "").replace(/\u0000/g, "").trim();
+              if (text.length < 20)
+                throw new Error("ملقيتش نص كفاية في الملف — لو PDF مصوّر (سكانر) من غير نص، حوّله لنص الأول.");
+              var truncated = false;
+              if (text.length > KB_MAX_TEXT_CHARS) {
+                text = text.slice(0, KB_MAX_TEXT_CHARS);
+                truncated = true;
+              }
+              var othersChars = (kbCache[profileId] || []).reduce(function (sum, f) {
+                return sum + (existing && f.id === existing.id ? 0 : (f.text || "").length);
+              }, 0);
+              if (othersChars + text.length > KB_MAX_TOTAL_CHARS)
+                throw new Error("مجموع نصوص ملفات المجال ده وصل للحد (مليون حرف) — احذف ملف قديم الأول.");
+              var focus = profileId === activeProfileId ? focusedProject() : null;
+              var record = { id: existing ? existing.id : newProfileId(),
+                profileId: profileId,
+                projectId: existing ? (existing.projectId || "") : (focus ? focus.id : ""),
+                name: file.name, ext: ext, size: file.size,
+                addedAt: Date.now(), text: text };
+              return kbWriteRecord(record).then(function () {
+                kbCache[profileId] = (kbCache[profileId] || [])
+                  .filter(function (f) { return f.id !== record.id; })
+                  .concat([kbWithChunks(record)]);
+                kbLoaded[profileId] = true;
+                return "اتضاف «" + file.name + "» ✓ (" +
+                  text.length.toLocaleString("ar-EG") + " حرف)" +
+                  (existing ? " — وحلّ مكان النسخة القديمة اللي بنفس الاسم" : "") +
+                  (record.projectId ? " — واتربط بالمشروع المركّز عليه" : "") +
+                  (truncated ? " — واتاخد أول 200 ألف حرف بس عشان الحجم" : "") +
+                  ". الردود هتتدوّر فيه من دلوقتي.";
+              }).catch(function (err) {
+                if (err && /^(النوع|الملف أكبر|وصلت|ملقيتش|مجموع|معرفتش)/.test(err.message || "")) throw err;
+                throw new Error("معرفتش أحفظ الملف على الجهاز — ممكن مساحة التخزين مليانة. احذف ملفات قديمة وجرّب تاني.");
+              });
+            });
+          });
+        }
+        function handleKnowledgeUpload(files) {
+          var profileId = activeProfileId;
+          kbSetState("بيقرأ الملفات على جهازك…", false);
+          var messages = [], succeeded = 0;
+          var chain = Promise.resolve();
+          files.forEach(function (file) {
+            chain = chain.then(function () {
+              return processKnowledgeFile(file, profileId).then(function (message) {
+                succeeded++;
+                messages.push(message);
+              }).catch(function (err) {
+                messages.push("«" + file.name + "»: " +
+                  (err && err.message ? err.message : "حصلت مشكلة في قراءة الملف."));
+              });
+            });
+          });
+          chain.then(function () {
+            kbSetState(messages.join("\n"), succeeded === 0);
+            if (profileId === activeProfileId) {
+              renderKnowledge();
+              renderProfileSwitcher();
+              refreshProfileDependents();
+            }
+            if (succeeded) toast("اتضافت ملفاتك — الردود هتتاخد منها");
+          });
+        }
+        $("btnKnowledgeUpload").addEventListener("click", function () {
+          $("knowledgeInput").click();
+        });
+        $("knowledgeInput").addEventListener("change", function () {
+          var files = Array.prototype.slice.call(this.files || []);
+          this.value = "";
+          if (files.length) handleKnowledgeUpload(files);
         });
         function renderProfileSwitcher() {
           var select = $("activeProfileSelect");
@@ -7897,14 +8822,21 @@
             var projCount = (prof.projects || []).filter(function (p) {
               return p && ((p.name || "").trim() || (p.did || "").trim());
             }).length;
+            var fileCount = (kbCache[prof.id] || []).length;
+            var focusName = "";
+            if (prof.id === activeProfileId && focusedProject())
+              focusName = focusedProject().name || "";
             sub.textContent = profileFieldLabel(prof) +
               (projCount ? " · " + projCount + " مشروع" : "") +
+              (fileCount ? " · " + fileCount + " ملف" : "") +
+              (focusName ? " · مركّز: " + focusName : "") +
               ((prof.tools || "").trim() ? " · " + prof.tools.trim() : "");
             chip.appendChild(name);
             chip.appendChild(sub);
             chip.addEventListener("click", function () { applyProfileSwitch(prof.id, true); });
             list.appendChild(chip);
           });
+          renderFocusSwitcher();
           var del = $("btnProfileDelete");
           del.disabled = profiles.length <= 1;
           if (!profileDeleteArmed) {
@@ -7926,6 +8858,8 @@
             ? "المفعّل دلوقتي: " + profileLabel(userProfile) + " (" + profileFieldLabel(userProfile) + ")" : "";
           renderProjects();
           renderProfileSwitcher();
+          renderKnowledge();
+          loadKnowledgeForProfile(activeProfileId);
         }
         function refreshProfileDependents() {
           renderInterview();
@@ -8001,6 +8935,7 @@
           clearTimeout(profileDeleteTimer);
           profileDeleteArmed = false;
           var removed = userProfile;
+          deleteKnowledgeForProfile(removed.id);
           profiles = profiles.filter(function (prof) { return prof.id !== removed.id; });
           userProfile = profiles[0];
           activeProfileId = userProfile.id;
@@ -8054,6 +8989,8 @@
         }
         renderProjects();
         renderProfileSwitcher();
+        renderKnowledge();
+        loadKnowledgeForProfile(activeProfileId);
 
         /* ---- one clear X closes whatever opened, back to the clean
            main screen with nothing left over ---- */
@@ -8084,7 +9021,11 @@
           var id = closeBtn.getAttribute("data-close");
           var el = $(id);
           if (!el) return;
-          if (id === "meetingState") { el.textContent = ""; return; }
+          if (id === "meetingState") {
+            meetingStateDismissedText = el.dataset.text || "";
+            el.textContent = "";
+            return;
+          }
           el.classList.remove("show");
           if (id === "alert" || id === "pipNote") el.innerHTML = "";
           if (id === "summaryBox") { summaryOutput.textContent = ""; lastSummaryText = ""; }
