@@ -734,7 +734,6 @@
       .reply-card.main { border-color:rgba(251,191,36,0.6); }
       .reply-label { font-size:13.5px; font-weight:800; color:var(--amber); margin-bottom:8px; }
       .reply-en { font-size:clamp(21px,3vw,26px); font-weight:700; line-height:1.7; overflow-wrap:anywhere; flex:1; }
-      .reply-ar { color:var(--muted); font-size:14.5px; line-height:1.75; margin-top:10px; overflow-wrap:anywhere; }
       .reply-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
       .reply-actions .action-btn { flex:1 1 42%; justify-content:center; min-height:50px; padding:9px 12px; font-size:15px; }
       body.mini-mode .reply-panel .section-title, body.mini-mode .reply-panel .section-sub { display:block !important; }
@@ -801,7 +800,6 @@
       .reply-card { padding:14px 15px; border-radius:15px; }
       .reply-label { margin-bottom:5px; }
       .reply-en { font-size:clamp(20px,5.6vw,24px); line-height:1.65; }
-      .reply-ar { font-size:15.5px; line-height:1.8; margin-top:9px; }
       .reply-actions { margin-top:10px; }
       .reply-actions .action-btn { min-height:42px; padding:7px 13px; font-size:14px; flex:1 1 42%; justify-content:center; }
       .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:2px 0 10px; }
@@ -1085,15 +1083,15 @@
         background:rgba(251,191,36,.16); color:var(--amber);
         border-color:rgba(251,191,36,.75);
       }
-      /* Arabic meaning in the reply / interview cards reads right-to-left
-         as its own isolated block; English tool and file names inside it
-         are grouped into one left-to-right run (see renderClickable) so
-         neither the Arabic nor the English comes out reversed. */
-      .reply-ar, .answer-ar, .reply-q, .reply-source, .answer-source {
-        direction:rtl; text-align:right; unicode-bidi:isolate;
+      /* The suggested-reply card is English only, left-to-right.
+         (The interview card below it still shows its Arabic meaning
+         right-to-left as its own isolated block.) */
+      .answer-ar {
+        direction:rtl; text-align:right; unicode-bidi:isolate; color:#c9d8f2;
       }
-      .reply-ar { color:#c9d8f2; font-size:16px; line-height:1.85; }
-      .answer-ar { color:#c9d8f2; }
+      .reply-q, .reply-source, .answer-source {
+        direction:ltr; text-align:left; unicode-bidi:isolate;
+      }
       .reply-en { direction:ltr; text-align:left; unicode-bidi:isolate; }
       .bidi-run { unicode-bidi:isolate; }
       .meaning-btn {
@@ -1315,13 +1313,13 @@
         </div>
       </section>
 
-      <section class="panel reply-panel has-close" id="replyPanel" aria-label="اقتراح رد جاهز">
+      <section class="panel reply-panel has-close" id="replyPanel" aria-label="Suggested reply" dir="ltr" lang="en">
         <div class="reply-head">
           <div>
-            <h2 class="section-title" id="replyTitle" style="margin-top:0">رد مقترح</h2>
-            <p class="reply-q" id="replyQuestion" dir="rtl" lang="ar"></p>
+            <h2 class="section-title" id="replyTitle" style="margin-top:0">Suggested reply</h2>
+            <p class="reply-q" id="replyQuestion" dir="ltr" lang="en"></p>
           </div>
-          <button type="button" class="panel-close" id="btnReplyClose" aria-label="اقفل الرد المقترح">×</button>
+          <button type="button" class="panel-close" id="btnReplyClose" aria-label="Close suggested reply">×</button>
         </div>
         <div class="reply-grid" id="replyGrid"></div>
       </section>
@@ -1468,7 +1466,7 @@
           <div class="project-list" id="projectList"></div>
           <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
           <div class="projects-head">ملفاتي في المجال ده</div>
-          <p class="projects-note">ارفع ملفاتك هنا — <b>CV، قائمة أدواتك ولغات البرمجة، أو ملفات الشركة</b> — السؤال العام عن أداة أو لغة أو الشركة هيترد عليه من ملفاتك دي ويبان اسم الملف اللي جه منه الرد، أما لو حددت مشروع مركّز عليه فالأسئلة عن شغلك وخبرتك هيترد عليها من المشروع نفسه الأول. أسئلة المقابلة كمان بتستخدمها. الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b> معنى الرد بالعربي بيظهر لوحده لو ترجمة Chrome على الجهاز متاحة، أو دوس زرار «معناه بالعربي» في الكارت. وكل مجال ليه ملفاته لوحده.</p>
+          <p class="projects-note">ارفع ملفاتك هنا — <b>CV، قائمة أدواتك ولغات البرمجة، أو ملفات الشركة</b> — لو مش مختار مشروع مركّز عليه، الرد المقترح هيتاخد من ملفاتك دي ويبان اسم الملف اللي جه منه. ولو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه بأداة زي Terraform، الرد هييجي من المشروع نفسه. الرد المقترح <b>إنجليزي بس</b> بجمل كاملة، والعناوين أو الكلام العربي المقلوب أو الملخبط اللي طالع من الملف مش هيتستخدم في الرد. الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b> وكل مجال ليه ملفاته لوحده.</p>
           <button type="button" class="action-btn kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات (CV / أدوات / شركة)</button>
           <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل" />
           <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
@@ -1600,8 +1598,8 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). لو حددت <b>مشروع مركّز عليه</b>، الأسئلة عن شغلك وخبرتك وأدوات المشروع ده هيترد عليها من المشروع نفسه الأول. أما السؤال العام عن أداة — زي «إيه Terraform؟» — فهيترد عليه من ملفاتك، ويبان مصدر الرد تحت الكارت: المشروع أو اسم الملف. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
-          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. تحت الرد معناه بالعربي ومصدره (مشروعك أو ملفك)، وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — CV أو قائمة أدوات ولغات أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). لو اخترت <b>مشروع مركّز عليه</b> وسألوك عن اللي عملته فيه، الرد هييجي من المشروع نفسه. ولو مش مختار مشروع، الرد هييجي من ملفاتك، ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
             <li>اتكلم بجمل قصيرة وواضحة وقريب من المايك، وسيب وقفة صغيرة بين كل جملة والتانية عشان الترجمة تطلع على طول.</li>
@@ -2122,16 +2120,29 @@
           if (!s) return "";
           return /[.!?؟]$/.test(s) ? s : s + ".";
         }
+        /* Only complete English sentences from the project reach
+           the reply. A fragment, a heading, a comma list or Arabic
+           text typed into "what I did" / "result" is dropped, and
+           projectReplies falls back to the project's tools instead
+           of showing the fragment. */
+        function cleanProjectEnglish(text) {
+          var raw = String(text || "").trim();
+          if (!raw || /[\u0600-\u06FF]/.test(raw)) return "";
+          return kbSentences(raw).map(function (sentence) {
+            return kbComposeSentence(sentence) ||
+              (/^I(\s|'|$)/.test(sentence.trim())
+                ? kbCompleteEnglishSentence(sentence) : "");
+          }).filter(Boolean).slice(0, 3).join(" ");
+        }
         function projectDidSentence(p) {
-          var did = (p.did || "").trim();
-          if (!did) return "";
-          if (/^I(\s|'|$)/.test(did)) return ensureSentence(did);
-          return ensureSentence("my role was " + did.charAt(0).toLowerCase() + did.slice(1));
+          return cleanProjectEnglish(p.did || "");
         }
         function projectDidAr(p) {
           return ensureSentence((p.didAr || p.did || "").trim());
         }
-        function projectResultSentence(p) { return ensureSentence((p.result || "").trim()); }
+        function projectResultSentence(p) {
+          return cleanProjectEnglish(p.result || "");
+        }
         function projectResultAr(p) { return ensureSentence((p.resultAr || p.result || "").trim()); }
         function projectNameQuoted(p) { return '"' + ((p.name || "").trim() || "my project") + '"'; }
         /* Three reply variants composed only from this project.
@@ -2144,7 +2155,22 @@
           var toolsAr = projectToolsList(p).join(" و");
           var result = projectResultSentence(p);
           var resultAr = projectResultAr(p);
-          var shortEn = ensureSentence("In my project " + name + (did ? ", " + did.replace(/\.$/, "") : ""));
+          var toolList = projectToolsList(p);
+          var toolsJoined = toolList.length > 1
+            ? toolList.slice(0, -1).join(", ") + " and " + toolList[toolList.length - 1]
+            : (toolList[0] || "");
+          var didClause = did
+            ? did.replace(/^(The|My|Access|It|This)\b/, function (m) {
+                return m.toLowerCase();
+              }).replace(/\.$/, "")
+            : "";
+          var shortEn = didClause
+            ? ensureSentence("In my project " + name + ", " + didClause)
+            : toolsJoined
+              ? "In my project " + name + ", I used " + toolsJoined +
+                " and I can explain what I did with each tool and why I chose it."
+              : "In my project " + name +
+                ", I did the work myself and I can explain what I did, why I did it, and what the result was.";
           var shortAr = "في مشروعي «" + ((p.name || "").trim() || "مشروعي") + "»" +
             (didAr ? "، " + didAr : ".");
           var politeEn = (leadEn ? leadEn + " " : "") + shortEn + (result ? " " + result : "");
@@ -2157,7 +2183,7 @@
             (toolsAr ? " الأدوات اللي استخدمتها: " + toolsAr + "." : "") +
             (resultAr ? " " + resultAr : "") +
             " أقدر أشرحه لك خطوة بخطوة: عملت إيه وليه وإيه النتيجة.";
-          var source = { kind: "project", name: (p.name || "").trim() || "مشروعي",
+          var source = { kind: "project", name: (p.name || "").trim() || "my project",
             focused: !!(focusedProject() && focusedProject().id === p.id) };
           return [[shortEn, shortAr, source], [politeEn, politeAr, source],
                   [detailEn, detailAr, source]];
@@ -2438,8 +2464,15 @@
           }
           lines.forEach(function (line) {
             var startsBlock = /^(#{1,6}\s|[-*•▪>]\s|\d+[.)]\s)/.test(line);
-            if (startsBlock || isHeadingLine(line)) flush();
-            if (isHeadingLine(line)) { paragraphs.push(line); return; }
+            /* Arabic lines and "Skills: a, b, c" list lines are
+               their own paragraph: joining them to the English
+               sentence after them contaminates that sentence with
+               reversed Arabic / list fragments and it gets lost. */
+            var ownBlock = kbIsMostlyArabic(line) ||
+              (/^[A-Z][A-Za-z ]{1,30}:\s/.test(line) &&
+               (line.match(/,/g) || []).length >= 2);
+            if (startsBlock || isHeadingLine(line) || ownBlock) flush();
+            if (isHeadingLine(line) || ownBlock) { paragraphs.push(line); return; }
             if (current && isHeadingLine(current)) flush();
             if (!current) current = line;
             else if (/[.!?؟:;]["')\]]?$/.test(current) && /^[A-Z\u0600-\u06FF#\-*•]/.test(line)) {
@@ -2649,19 +2682,78 @@
             .replace(/\(\s*see\s+[^)]*\)/gi, "")
             .replace(/\s+/g, " ").trim();
         }
-        function kbSentenceQuality(sentence) {
-          var s = kbStripMarkup(sentence);
-          if (!s) return -999;
+        /* ---- complete English sentences only ----
+           A heading glued to the sentence after it by PDF extraction
+           ("Immutable vs Mutable Infrastructure as Code Terraform is
+           a tool...", "Ahmed Saied DevOps Engineer I built...") is
+           stripped back to the real sentence when a clear restart
+           exists; otherwise the fragment is rejected below. Arabic
+           file text is never used in a reply: extracted Arabic PDFs
+           often come out reversed or scrambled, and the reply he
+           reads aloud must be clean English. */
+        function kbCleanWord(w) {
+          return String(w || "").replace(/^[^A-Za-z0-9+#]+/, "")
+            .replace(/[^A-Za-z0-9+#.-]+$/, "");
+        }
+        function kbIsTitleWord(w) {
+          var c = kbCleanWord(w);
+          return /^[A-Z][a-z]+(?:-[A-Z][a-z]+)?$/.test(c) ||
+            /^[A-Z][a-z]+[A-Z][A-Za-z]*$/.test(c) || /^[A-Z]{2,}$/.test(c);
+        }
+        function kbIsVerbWord(w) {
+          var raw = kbCleanWord(w);
+          var c = raw.toLowerCase();
+          /* "-ed"/"-ing" only counts on a lowercase word: a name
+             like "Ahmed Saied" or a heading like "Monitoring"
+             must not look like a verb. */
+          return !!(KB_VERBS[c] || (/(ed|ing)$/.test(c) && raw === c) ||
+            /^(go|goes|get|gets|stay|stays|keep|keeps|show|shows|send|sends|mean|means|let|lets|work|works|run|runs|help|helps|make|makes|use|uses|create|creates|build|builds|provide|provides|include|includes|support|supports|manage|manages|collect|collects|record|records|protect|protects|handle|handles|automate|automates|ensure|ensures|enable|enables|require|requires|contain|contains|configure|configures|deploy|deploys|monitor|monitors|track|tracks|store|stores|give|gives|need|needs|start|starts|stop|stops|connect|connects|detect|detects|prevent|prevents|check|checks|test|tests|write|writes|read|reads|set|sets|add|adds|remove|removes|change|changes|update|updates|scale|scales|serve|serves|host|hosts|cross|crosses|expose|exposes|replace|replaces|define|defines|describe|describes|allow|allows|follow|follows|reach|reaches|become|becomes|remain|remains|depend|depends|belong|belongs|matter|matters|fit|fits|look|looks|seem|seems|feel|feels|sound|sounds|arrive|arrives|stay|stays)$/.test(c));
+        }
+        function kbStripHeadingPrefix(sentence) {
+          var s = String(sentence || "").trim();
           var words = s.split(/\s+/).filter(Boolean);
-          if (kbIsMostlyArabic(s)) {
-            if (words.length < 4 || words.length > 45) return -999;
-            var singleAr = words.filter(function (w) {
-              return w.replace(/[^\u0600-\u06FF]/g, "").length === 1;
-            }).length;
-            if (singleAr / words.length > 0.3) return -999;  /* spaced letters */
-            if (/(،|؛|:)$/.test(s)) return -999;
-            return 5 + Math.min(words.length, 20) / 4;
+          if (words.length < 7) return s;
+          var generic = /^(infrastructure|code|services|service|engineer|manager|project|projects|system|systems|platform|tools|tool|skills|skill|experience|design|development|management|security|monitoring|cloud|network|server|servers|application|applications)$/i;
+          for (var i = 2; i <= Math.min(14, words.length - 4); i++) {
+            var w = kbCleanWord(words[i]);
+            var next = kbCleanWord(words[i + 1] || "");
+            var restart = false;
+            if (/^(I|We|You|It|This|That|He|She|They)$/.test(w) &&
+                kbIsVerbWord(next)) restart = true;
+            else if (w === "The" && kbIsVerbWord(words[i + 2] || "")) restart = true;
+            else if (kbIsTitleWord(words[i]) && !generic.test(w) &&
+                     kbIsVerbWord(next) &&
+                     /^(is|are|was|were|lets|allows|creates|builds|uses|manages|provides|helps|makes|runs|works|collects|sends|shows|configures|deploys|monitors|records|protects|automates|enables|ensures|requires|contains|includes|supports|handles|tracks|stores|keeps|gives|starts|stops|connects|detects|prevents|checks|tests|defines|describes|replaces)$/i.test(next))
+              restart = true;
+            if (!restart) continue;
+            var prefix = words.slice(0, i);
+            var prefixText = prefix.join(" ");
+            if (/\band\b/i.test(prefixText) && !/\bvs\.?\b/i.test(prefixText) &&
+                !/as code/i.test(prefixText)) continue;
+            var content = prefix.filter(function (x) {
+              return !/^(vs\.?|as|of|and|the|for|in|on|with|to|a|an)$/i
+                .test(kbCleanWord(x));
+            });
+            var titleRatio = content.length
+              ? content.filter(kbIsTitleWord).length / content.length : 0;
+            var prefixHasVerb = prefix.some(function (x) {
+              return kbIsVerbWord(x) &&
+                !/^(vs\.?|as|code)$/i.test(kbCleanWord(x));
+            });
+            var marker = /\bvs\.?\b/i.test(prefixText) ||
+              /as code/i.test(prefixText) || titleRatio >= 0.6;
+            if (!prefixHasVerb && marker)
+              return words.slice(i).join(" ");
           }
+          return s;
+        }
+        function kbSentenceQuality(sentence) {
+          var s = kbStripHeadingPrefix(kbStripMarkup(sentence));
+          if (!s) return -999;
+          /* Any Arabic in the sentence means extracted file text that
+             may be reversed/scrambled: never put it in the reply. */
+          if (/[\u0600-\u06FF]/.test(s)) return -999;
+          var words = s.split(/\s+/).filter(Boolean);
           if (words.length < 5 || words.length > 48) return -999;
           if (s.length < 28) return -999;
           if (/[{}\[\]<>=|\\^~`$#@]/.test(s)) return -999;    /* code / markup */
@@ -2672,12 +2764,24 @@
           var lower = words.map(function (w) {
             return w.toLowerCase().replace(/[^a-z0-9+#.-]/g, "");
           });
-          var hasVerb = lower.some(function (w) {
-            return KB_VERBS[w] || /(ed|ing)$/.test(w);
+          var hasVerb = words.some(function (w) { return kbIsVerbWord(w); });
+          if (!hasVerb) return -999;                           /* heading/list */
+          /* A label with a comma list ("Skills: Terraform, Ansible,
+             AWS") is a fragment, not an answer sentence. */
+          if (/^[A-Z][A-Za-z ]{1,30}:\s/.test(s) &&
+              (s.match(/,/g) || []).length >= 2) return -999;
+          if (/\b([A-Za-z]{3,})\s+\1\b/i.test(s)) return -999; /* glued repeat */
+          var firstVerb = -1;
+          words.forEach(function (w, idx) {
+            if (firstVerb < 0 && kbIsVerbWord(w)) firstVerb = idx;
           });
-          var isListLabel = /^[A-Z][A-Za-z ]{1,30}:\s/.test(s) &&
-            (s.match(/,/g) || []).length >= 2;
-          if (!hasVerb && !isListLabel) return -999;           /* heading/list */
+          /* Heading still glued on: the real verb arrives too late,
+             or a "vs" heading never becomes a sentence. */
+          if (firstVerb > 9) return -999;
+          if (/\bvs\.?\b/i.test(words.slice(0, 6).join(" ")) &&
+              firstVerb > 7) return -999;
+          var titleRatio = words.filter(kbIsTitleWord).length / words.length;
+          if (titleRatio > 0.55 && firstVerb > 5) return -999;
           var caps = words.filter(function (w) {
             return /^[A-Z]{3,}$/.test(w.replace(/[^A-Za-z]/g, ""));
           }).length;
@@ -2699,27 +2803,17 @@
           return score;
         }
         /* Recompose one clean sentence into something he can say:
-           CV fragments become first person, manual imperatives
-           become plain statements, labels become sentences. */
+           CV fragments become first person and manual imperatives
+           become plain statements. Headings, name/title fragments,
+           comma lists and any Arabic file text return "" so they
+           can never reach the reply card. */
         function kbComposeSentence(sentence) {
-          var s = kbStripMarkup(sentence)
+          var s = kbStripHeadingPrefix(kbStripMarkup(sentence)
             .replace(/^\d+(\.\d+)*[.)]\s+/, "")
             .replace(/^(note|example|tip|warning|definition)\s*:\s*/i, "")
-            .trim();
-          if (!s || kbSentenceQuality(s) < 0) return "";
-          if (kbIsMostlyArabic(s)) return ensureSentence(s);
-          var listMatch = s.match(/^([A-Z][A-Za-z ]{1,30}):\s*(.+)$/);
-          if (listMatch && (listMatch[2].match(/,/g) || []).length >= 2) {
-            var label = listMatch[1].trim().toLowerCase();
-            var items = listMatch[2].replace(/\.$/, "").split(",")
-              .map(function (x) { return x.trim(); }).filter(Boolean);
-            if (items.length >= 2) {
-              var joined = items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
-              if (/skill|tool|technolog|language|stack/.test(label))
-                return ensureSentence("My " + label + " include " + joined);
-              return ensureSentence("The " + label + " are " + joined);
-            }
-          }
+            .trim());
+          if (!s || /[\u0600-\u06FF]/.test(s)) return "";
+          if (kbSentenceQuality(s) < 0) return "";
           if (/^responsible for\b/i.test(s))
             s = "I was responsible for " + s.replace(/^responsible for\s+/i, "");
           else if (/^experience (with|in)\b/i.test(s))
@@ -2733,6 +2827,55 @@
             s = s.charAt(0).toUpperCase() + s.slice(1);
           s = s.replace(/\s+/g, " ").trim();
           return ensureSentence(s);
+        }
+        /* Final gate for anything shown as the suggested reply:
+           one complete English sentence or nothing. Short complete
+           replies ("Yes, I can hear you clearly.") pass; headings,
+           name-only fragments, comma lists without a verb, cut-off
+           clauses and any Arabic text do not. */
+        function kbCompleteEnglishSentence(sentence) {
+          var s = kbStripHeadingPrefix(kbStripMarkup(sentence));
+          if (!s || /[\u0600-\u06FF]/.test(s)) return "";
+          s = s.replace(/^about\s+[^:]{1,60}:\s*/i, function (m) {
+            return /^(about myself|about the project)\b/i.test(m) ? m : "";
+          }).trim();
+          if (!s) return "";
+          if (/^(and|or|but|which)\b/i.test(s)) return "";
+          if (/[,;:]$/.test(s)) return "";
+          if (/\b(and|or|the|a|an|of|to|with|for|in|on|by|from|that|which),?$/.test(s))
+            return "";
+          var words = s.split(/\s+/).filter(Boolean);
+          if (words.length < 3 || words.length > 60) return "";
+          var firstVerb = -1;
+          words.forEach(function (w, idx) {
+            if (firstVerb < 0 && kbIsVerbWord(w)) firstVerb = idx;
+          });
+          var shortOk = /^(yes|no|sure|thank you|thanks|of course|please)\b/i.test(s);
+          if (firstVerb < 0 && !shortOk) return "";
+          if (firstVerb > 10) return "";
+          if (/\bvs\.?\b/i.test(words.slice(0, 6).join(" ")) &&
+              firstVerb > 7) return "";
+          var titleRatio = words.filter(kbIsTitleWord).length / words.length;
+          if (titleRatio > 0.6 && firstVerb > 5) return "";
+          if (/^[A-Z][A-Za-z ]{1,30}:\s/.test(s) &&
+              (s.match(/,/g) || []).length >= 2 &&
+              !/^(in my project|about myself|first of all|in other words|for example|in addition|to be honest|as a result)/i.test(s))
+            return "";
+          if (!/^[A-Z"']/.test(s) && !/^I\b/.test(s))
+            s = s.charAt(0).toUpperCase() + s.slice(1);
+          return ensureSentence(s);
+        }
+        function cleanEnglishText(text, maxSentences) {
+          var kept = [];
+          kbSentences(text || "").forEach(function (sentence) {
+            var clean = kbCompleteEnglishSentence(sentence);
+            if (!clean) return;
+            var lower = clean.toLowerCase();
+            if (kept.some(function (k) { return k.toLowerCase() === lower; }))
+              return;
+            kept.push(clean);
+          });
+          return kept.slice(0, maxSentences || 7).join(" ");
         }
         /* Clean complete sentences from a chunk, best first.
            Relevance words (the tool/topic asked about) rank first. */
@@ -2768,24 +2911,14 @@
           var lat = (String(text || "").match(/[A-Za-z]/g) || []).length;
           return ar > 0 && ar >= lat;
         }
-        /* The Arabic line under a file-sourced reply must stay Arabic.
-           Dumping the raw English passage after an Arabic prefix put a
-           long left-to-right run inside a right-to-left paragraph and it
-           rendered scrambled and reversed. An Arabic passage can be shown
-           as-is; an English one gets a clean Arabic note here. Its Arabic
-           meaning is only translated if he taps the opt-in button on the
-           card, because his files were promised to stay on this device
-           and are never sent to a translation service on their own. */
-        function kbPassageAr(file, passage) {
-          if (kbIsMostlyArabic(passage))
-            return "الرد ده من ملفك «" + file.name + "»: " + passage;
-          return "الرد اللي فوق مأخوذ من ملفك «" + file.name + "» — دوس على أي كلمة إنجليزية فيه عشان معناها ونطقها.";
-        }
         /* Internal variants composed only from clean complete
-           sentences found in the file (the caller merges them into
-           ONE answer). Returns null when the passage has no usable
-           sentence, so no fragmented text is ever shown. The third
-           element names the source file for the reply card. */
+           English sentences found in the file (the caller merges
+           them into ONE answer). Returns null when the passage has
+           no usable English sentence — headings, fragments and
+           reversed/scrambled Arabic file text yield no file reply
+           at all, so the caller falls back instead of showing them.
+           The Arabic slot stays empty: the reply card is English
+           only. The third element names the source file. */
         function knowledgeReplies(hit, intent) {
           var file = hit.file;
           var relevance = (hit.hits || []).concat(hit.queryWords || []);
@@ -2803,28 +2936,17 @@
                 .indexOf(passage.toLowerCase().slice(0, 40)) >= 0) continue;
             extraSentences.push(candidate);
           }
-          var second = extraSentences[0] || "";
           var lead = "";
-          var leadAr = "";
           if (intent === "toolExperience" || intent === "toolUse" || intent === "toolsUsed") {
             lead = /^I\s/.test(passage) ? "" : "Yes. ";
-            leadAr = "أيوه. ";
-          } else if (intent === "whyJob") {
-            lead = "What I know about the company is this: ";
-            leadAr = "اللي أعرفه عن الشركة هو: ";
           }
           var source = { kind: "file", name: file.name };
           var detailEn = passage +
             (extraSentences.length ? " " + extraSentences.join(" ") : "");
-          var detailAr = kbIsMostlyArabic(passage)
-            ? kbPassageAr(file, passage) +
-              extraSentences.filter(kbIsMostlyArabic)
-                .map(function (x) { return " " + x; }).join("")
-            : kbPassageAr(file, passage);
           return [
-            [passage, kbPassageAr(file, passage), source],
-            [lead + passage, leadAr + kbPassageAr(file, passage), source],
-            [detailEn, detailAr, source]
+            [passage, "", source],
+            [lead + passage, "", source],
+            [detailEn, "", source]
           ];
         }
         function knowledgeInterviewAnswer(hit) {
@@ -6597,7 +6719,7 @@
               q: "Tell me about what is in your file \"" + file.name + "\".",
               qa: "احكي عن اللي في ملفك «" + file.name + "»",
               a: passage,
-              aa: kbPassageAr(file, passage), source: file.name });
+              aa: "", source: file.name });
           });
           return items;
         }
@@ -7166,47 +7288,58 @@
           var workProj = matchedProj || firstProj;
           /* Source routing, exactly as asked:
              - A focused (selected) project answers questions about
-               his work/experience/tools-in-that-project FIRST, from
-               that project's role, tools and result.
-             - A general question about a tool ("What is Terraform?",
-               a comparison, or a tool that is not in the focused
-               project) is answered from his knowledge files.
-             - With no focus, a question matching a saved project is
-               answered from that project; other questions may use
-               the files. The card always names the source used. */
+               what he did in that project — including "what did
+               you do with Terraform in your project?" — from that
+               project's own complete English sentences, never
+               from a file.
+             - With nothing selected, the answer comes from his
+               knowledge files first (clean complete English
+               sentences only; headings and reversed/scrambled
+               Arabic file text are ignored), and only when no
+               file has a usable sentence does it fall back to a
+               saved project / the profile below.
+             - With a focused project, only a general question
+               that is not about that project (a tool he did not
+               use in it, the company, his education) may still
+               come from a file.
+             The card names the source in one minimal English line. */
           var focusProj = focusedProject();
           var routeProj = focusProj || matchedProj;
-          var toolInRouteProj = !!(tool && routeProj &&
-            (projectToolsList(routeProj).some(function (t) {
+          var toolInFocusProj = !!(tool && focusProj &&
+            (projectToolsList(focusProj).some(function (t) {
               return t.toLowerCase() === tool.toLowerCase();
             }) || wordInText(tool.toLowerCase(),
-              ((routeProj.did || "") + " " + (routeProj.result || "")).toLowerCase())));
+              ((focusProj.did || "") + " " + (focusProj.result || "")).toLowerCase())));
           var mentionsProject = /\b(your|the|this|that)\s+(graduation\s+)?projects?\b|graduation project/i
             .test(a.text) ||
             !!(routeProj && routeProj.name &&
                a.text.toLowerCase().indexOf(routeProj.name.toLowerCase()) >= 0);
-          var projectSpecific = !!routeProj && (
-            ["project", "experience", "results", "challenge", "learned"]
-              .indexOf(a.intent) >= 0 ||
-            (["toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0 &&
-              toolInRouteProj) ||
-            (["security", "monitoring"].indexOf(a.intent) >= 0 && !!focusProj) ||
-            (["toolsUsed", "introduce", "yearsExperience", "strengthWeakness"]
-              .indexOf(a.intent) >= 0 && !!focusProj) ||
-            (mentionsProject &&
-              ["toolWhat", "toolCompare"].indexOf(a.intent) < 0));
+          var projectSpecific = !!focusProj && (
+            ["project", "experience", "results", "challenge", "learned",
+             "toolsUsed", "introduce", "yearsExperience", "strengthWeakness",
+             "security", "monitoring"].indexOf(a.intent) >= 0 ||
+            (["toolExperience", "toolUse", "toolWhy", "toolWhat", "toolCompare"]
+              .indexOf(a.intent) >= 0 && toolInFocusProj) ||
+            mentionsProject);
           a.routeSource = projectSpecific ? "project" : "";
-          if (projectSpecific && focusProj &&
-              ["toolsUsed", "security", "monitoring"].indexOf(a.intent) >= 0) {
+          if (projectSpecific &&
+              ["project", "experience", "toolsUsed", "security", "monitoring",
+               "toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0) {
             a.projectSource = focusProj.name || "";
+            if (a.intent === "toolWhy" && tool)
+              return projectReplies(focusProj,
+                "I chose " + tool + " in this project because the work had to be documented and repeatable, not manual.",
+                "");
+            if ((a.intent === "toolExperience" || a.intent === "toolUse") && tool)
+              return projectReplies(focusProj,
+                "Yes, I used " + tool + " in this project.", "");
             return projectReplies(focusProj);
           }
-          /* Knowledge files: general tool questions, company/CV
-             questions, and anything not routed to a project above.
-             Scoped files only (general files + the focused
-             project's files). No clean sentence in the passage ->
-             nothing is shown from the file; the project/profile
-             answer below is used instead. */
+          /* Knowledge files (nothing selected, or a general
+             question outside the focused project). Scoped files
+             only. No clean complete English sentence in the
+             passage -> nothing is shown from the file; the
+             project/profile answer below is used instead. */
           var KB_INTENTS = ["project", "experience", "results", "challenge",
             "learned", "toolsUsed", "toolExperience", "toolUse", "toolWhy",
             "toolWhat", "toolCompare", "introduce", "strengthWeakness",
@@ -8099,51 +8232,18 @@
           if (/^I(\s|'|$)/.test(t)) return t;
           return t.charAt(0).toLowerCase() + t.slice(1);
         }
+        /* No "About X:" / Arabic prefix is glued onto the answer:
+           the reply is complete English sentences only, and the
+           Arabic slot is always empty. Relevance comes from the
+           routing above, not from a fragment prefix. */
         function groundReplies(a, replies) {
           var anchors = replyAnchors(a);
           if ((a.intent === "clarify" || a.intent === "statement") &&
               !anchors.specific.length && !anchors.generic.length) {
-            return [["Sorry, I want to answer exactly what you said. Could you say it once more, a little slower, or write it in the chat?",
-                     "آسف، عايز أرد على اللي قلته بالظبط. ممكن تقوله مرة كمان أبطأ شوية، أو تكتبه في الشات؟"]];
+            return [["Sorry, I want to answer exactly what you said. Could you say it once more, a little slower, or write it in the chat?", ""]];
           }
-          var all = anchors.specific.concat(anchors.generic);
           return replies.map(function (reply) {
-            var kinds = sourceKinds(reply[2]);
-            var usable = all.filter(function (anchor) {
-              if (kinds.indexOf("project") >= 0 &&
-                  ["my experience", "the project", "my studies", "myself"]
-                    .indexOf(anchor.phrase) >= 0) return false;
-              if (anchor.phrase === "my experience" &&
-                  ["experience", "toolExperience"].indexOf(a.intent) >= 0)
-                return false;
-              return true;
-            });
-            var en = reply[0], ar = reply[1];
-            var missingEn = usable.filter(function (anchor) {
-              return !anchorPresent(anchor.checks, en);
-            }).slice(0, 3);
-            if (missingEn.length) {
-              var phrases = missingEn.map(function (anchor) {
-                return anchor.phrase;
-              }).join(" and ");
-              en = "About " + phrases + ": " + en;
-            }
-            /* A file-sourced Arabic line is a source note, not the
-               meaning; prefixing anchors into it would scramble it. */
-            var arIsFileNote = reply[2] && sourceKinds(reply[2]).indexOf("file") >= 0 &&
-              sourceKinds(reply[2]).indexOf("project") < 0;
-            if (!arIsFileNote) {
-              var missingAr = usable.filter(function (anchor) {
-                return !anchorPresent(anchor.arChecks, ar);
-              }).slice(0, 3);
-              if (missingAr.length) {
-                var arPhrases = missingAr.map(function (anchor) {
-                  return anchor.arPhrase;
-                }).join(" و");
-                ar = "بخصوص " + arPhrases + ": " + ar;
-              }
-            }
-            return reply[2] ? [en, ar, reply[2]] : [en, ar];
+            return reply[2] ? [reply[0], "", reply[2]] : [reply[0], ""];
           });
         }
 
@@ -8325,24 +8425,18 @@
           }
           var single, sources = [];
           if (partAnswers.length >= 2) {
-            var enParts = [], arParts = [];
+            var enParts = [];
             partAnswers.forEach(function (part) {
               kbSentences(part.answer[0] || "").forEach(function (sentence) {
                 if (!isFillerSentence(sentence, part.analysis.intent) &&
                     !sentenceCovered(sentence, enParts))
                   enParts.push(sentence);
               });
-              kbSentences(part.answer[1] || "").forEach(function (sentence) {
-                if (!isFillerSentence(sentence, part.analysis.intent) &&
-                    !sentenceCovered(sentence, arParts))
-                  arParts.push(sentence);
-              });
               if (part.answer[2]) sources.push(part.answer[2]);
               if (part.analysis.knowledgeSource)
                 analysis.knowledgeSource = part.analysis.knowledgeSource;
             });
-            single = [enParts.slice(0, 10).join(" "),
-                      arParts.slice(0, 10).join(" ")];
+            single = [enParts.slice(0, 10).join(" "), ""];
             var mergedSource = mergeSources(sources);
             if (mergedSource &&
                 (!Array.isArray(mergedSource) || mergedSource.length))
@@ -8351,6 +8445,31 @@
           } else {
             single = mergeDrafts(composeReplies(analysis), analysis.intent);
           }
+          /* Final gate, whatever the source was: complete English
+             sentences only, no Arabic in the card at all. Headings,
+             fragments and reversed Arabic file text are dropped
+             here even if they slipped through earlier. If nothing
+             clean remains, the focused (or first) project answers
+             in its own complete sentences instead. */
+          var cleanedEn = cleanEnglishText(single[0] || "", 7);
+          var cleanedSource = single[2];
+          if (!cleanedEn) {
+            var fallbackProj = focusedProject() || profileProjects()[0] || null;
+            var noProjectFallback = ["clarify", "statement", "repeat",
+              "greeting", "howAreYou", "closing", "hearScreen",
+              "shareScreen"].indexOf(analysis.intent) >= 0;
+            if (fallbackProj && !noProjectFallback) {
+              var fallbackReplies = projectReplies(fallbackProj);
+              cleanedEn = cleanEnglishText(fallbackReplies[2][0], 7);
+              cleanedSource = fallbackReplies[2][2];
+            }
+            if (!cleanedEn) {
+              cleanedEn = "Sorry, I want to answer exactly what you said. Could you say it once more, a little slower, or write it in the chat?";
+              cleanedSource = null;
+            }
+          }
+          single = cleanedSource ? [cleanedEn, "", cleanedSource]
+                                 : [cleanedEn, ""];
           var replies = groundReplies(analysis, [single]);
           var finalSource = replies[0] && replies[0][2];
           var kinds = sourceKinds(finalSource);
@@ -8372,30 +8491,29 @@
         }
         /*REPLY-END*/
 
-        /* Source line with the file name isolated left-to-right, so
-           "terraform.pdf" keeps its dot and order inside the Arabic. */
+        /* Minimal English source line: "Source: project X" or
+           "Source: file terraform.pdf". A name with Arabic in it
+           is not shown, so the reply card stays English only. */
         function setSourceLine(el, source) {
           el.textContent = "";
-          el.setAttribute("dir", "rtl");
-          el.setAttribute("lang", "ar");
+          el.setAttribute("dir", "ltr");
+          el.setAttribute("lang", "en");
           var items = (Array.isArray(source) ? source : [source])
             .filter(Boolean).map(function (s) {
               return typeof s === "string" ? { kind: "file", name: s } : s;
             });
-          el.appendChild(document.createTextNode("المصدر: "));
+          if (!items.length) return;
+          el.appendChild(document.createTextNode("Source: "));
           items.forEach(function (item, idx) {
-            if (idx) el.appendChild(document.createTextNode(" و"));
+            if (idx) el.appendChild(document.createTextNode(" + "));
+            var rawName = String(item.name || "").trim();
+            var safeName = rawName && !/[\u0600-\u06FF]/.test(rawName)
+              ? rawName
+              : (item.kind === "project" ? "my project" : "my file");
             el.appendChild(document.createTextNode(
-              item.kind === "project"
-                ? (item.focused ? "مشروعك المركّز عليه «" : "مشروعك «")
-                : "ملفك «"));
-            var name = document.createElement("bdi");
-            name.className = "bidi-run";
-            name.setAttribute("dir", "ltr");
-            name.setAttribute("lang", "en");
-            name.textContent = item.name;
-            el.appendChild(name);
-            el.appendChild(document.createTextNode("»"));
+              (item.kind === "project"
+                ? (item.focused ? "focused project " : "project ")
+                : "file ") + safeName));
           });
         }
         /* Opt-in only: called from the "معناه بالعربي" button on a
@@ -8459,6 +8577,10 @@
           }
           return parts.join(" ");
         }
+        /* English only: no Arabic meaning, no Arabic labels in
+           the reply card at all. The question, the one complete
+           English answer, a minimal English source line, Listen
+           and Copy — nothing else. */
         function showReplySuggestion(question, arabicMeaning) {
           var result = suggestRepliesFor(question, recentReplyContext(question));
           var replies = result.replies;
@@ -8466,93 +8588,40 @@
           var replyTitle = document.getElementById("replyTitle");
           if (replyTitle) {
             replyTitle.textContent = analysis.intent === "clarify"
-              ? "مش واضح قصده — اطلب توضيح"
+              ? "Ask for clarification"
               : analysis.intent === "request" || analysis.intent === "shareScreen"
-                ? "رد على طلبه"
+                ? "Reply to his request"
                 : analysis.form === "statement"
-                  ? "رد على كلامه"
-                  : "رد على سؤاله";
+                  ? "Reply to what he said"
+                  : "Suggested reply";
           }
           replyQuestion.innerHTML = "";
+          replyQuestion.setAttribute("dir", "ltr");
+          replyQuestion.setAttribute("lang", "en");
           var qLabel = document.createElement("b");
-          qLabel.textContent = "هو قال: ";
+          qLabel.textContent = "He said: ";
           replyQuestion.appendChild(qLabel);
           var qSpan = document.createElement("span");
           qSpan.setAttribute("dir", "ltr");
           qSpan.setAttribute("lang", "en");
           renderClickable(qSpan, question, "en", false);
           replyQuestion.appendChild(qSpan);
-          if (arabicMeaning) {
-            replyQuestion.appendChild(document.createElement("br"));
-            var meaningSpan = document.createElement("span");
-            renderClickable(meaningSpan, "معناه: " + arabicMeaning, "ar", false);
-            replyQuestion.appendChild(meaningSpan);
-          }
-          replyQuestion.appendChild(document.createElement("br"));
-          var understood = document.createElement("b");
-          renderClickable(understood, "فهمتها: " + analysis.labelAr +
-            (focusedProject() &&
-             analysis.labelAr.indexOf(focusedProject().name || "\u0000") < 0
-              ? " · المشروع المركّز: " + (focusedProject().name || "") : ""), "ar", false);
-          replyQuestion.appendChild(understood);
           replyGrid.innerHTML = "";
-          var seq = ++replyRenderSeq;
-          var arEls = [];
-          replies.forEach(function (reply, idx) {
+          ++replyRenderSeq;
+          replies.forEach(function (reply) {
             var card = document.createElement("div");
             card.className = "reply-card main";
+            card.setAttribute("dir", "ltr");
+            card.setAttribute("lang", "en");
             var label = document.createElement("div");
             label.className = "reply-label";
             label.textContent = analysis.intent === "clarify"
-              ? "طلب توضيح" : "الرد المقترح — قوله زي ما هو";
+              ? "Say this" : "Say it like this";
             var en = document.createElement("div");
             en.className = "reply-en";
             en.setAttribute("dir", "ltr");
             en.setAttribute("lang", "en");
             renderClickable(en, reply[0], "en", false);
-            var ar = document.createElement("div");
-            ar.className = "reply-ar";
-            ar.setAttribute("dir", "rtl");
-            ar.setAttribute("lang", "ar");
-            renderClickable(ar, reply[1], "ar", false);
-            arEls.push(ar);
-            var meaningBtn = null;
-            var replyKinds = sourceKinds(reply[2]);
-            if (replyKinds.length === 1 && replyKinds[0] === "file" &&
-                reply[0] && !kbIsMostlyArabic(reply[0])) {
-              meaningBtn = document.createElement("button");
-              meaningBtn.type = "button";
-              meaningBtn.className = "meaning-btn";
-              meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
-              meaningBtn.addEventListener("click", function () {
-                meaningBtn.disabled = true;
-                meaningBtn.textContent = "بيجيب المعنى بالعربي…";
-                translateReplyMeaning(reply[0], reply[2].name || reply[2], function (arabicText, ok) {
-                  if (seq !== replyRenderSeq || !replyGrid.contains(ar)) return;
-                  renderClickable(ar, arabicText, "ar", false);
-                  if (ok) meaningBtn.hidden = true;
-                  else {
-                    meaningBtn.disabled = false;
-                    meaningBtn.textContent = "معناه بالعربي؟ دوس هنا (بيبعت نص الرد لخدمة ترجمة خارجية)";
-                  }
-                  if (idx === 0) {
-                    overlayState.replyAr = arabicText;
-                    syncPip();
-                  }
-                });
-              });
-            }
-            if (meaningBtn) {
-              fillArabicMeaning(reply[0], function (arabicText, ok) {
-                if (seq !== replyRenderSeq || !replyGrid.contains(ar)) return;
-                renderClickable(ar, arabicText, "ar", false);
-                meaningBtn.hidden = !!ok;
-                if (ok) {
-                  overlayState.replyAr = arabicText;
-                  syncPip();
-                }
-              });
-            }
             var sourceLine = null;
             if (reply[2]) {
               sourceLine = document.createElement("div");
@@ -8564,28 +8633,26 @@
             var speakBtn = document.createElement("button");
             speakBtn.type = "button";
             speakBtn.className = "action-btn primary";
-            speakBtn.innerHTML = ICON_SPEAKER + " اسمع نطقه";
+            speakBtn.innerHTML = ICON_SPEAKER + " Listen";
             speakBtn.addEventListener("click", function () { speakText(reply[0], "en"); });
             var copyBtn = document.createElement("button");
             copyBtn.type = "button";
             copyBtn.className = "action-btn";
-            copyBtn.innerHTML = ICON_COPY + " انسخه";
+            copyBtn.innerHTML = ICON_COPY + " Copy";
             copyBtn.addEventListener("click", function () { copyText(reply[0]); });
             actions.appendChild(speakBtn);
             actions.appendChild(copyBtn);
             card.appendChild(label);
             card.appendChild(en);
-            card.appendChild(ar);
-            if (meaningBtn) card.appendChild(meaningBtn);
             if (sourceLine) card.appendChild(sourceLine);
             card.appendChild(actions);
             replyGrid.appendChild(card);
           });
           replyPanel.classList.add("show");
           overlayState.replyQ = question;
-          overlayState.replyMeaning = arabicMeaning || "";
+          overlayState.replyMeaning = "";
           overlayState.replyEn = replies[0][0];
-          overlayState.replyAr = replies[0][1];
+          overlayState.replyAr = "";
           syncPip();
           return true;
         }
@@ -9095,7 +9162,6 @@
             ".pip-replybox[hidden]{display:none}",
             ".pip-reply-q{color:#9db0cc;font-size:14px;line-height:1.6;overflow-wrap:anywhere}",
             ".pip-reply-en{font-size:23px;font-weight:800;line-height:1.55;overflow-wrap:anywhere;margin-top:6px;direction:ltr;text-align:left;unicode-bidi:isolate}",
-            ".pip-reply-ar{color:#c9d8f2;font-size:16px;line-height:1.85;overflow-wrap:anywhere;margin-top:6px;direction:rtl;text-align:right;unicode-bidi:isolate}",
             ".pip-hint{color:#9db0cc;font-size:13px;line-height:1.7;margin-top:14px}"
           ].join("");
           doc.head.appendChild(style);
@@ -9114,11 +9180,10 @@
             '<div class="pip-translation" id="pipHeardAr" dir="rtl"></div>' +
             '<div class="pip-row"><button type="button" class="pip-btn" id="pipHeardPlay">انطق الترجمة العربية</button></div>' +
             '<div class="pip-replybox" id="pipReplyBox" hidden>' +
-              '<div class="pip-label" style="margin-top:0">رد مقترح على الكلام اللي اتقال — قول الرد ده</div>' +
+              '<div class="pip-label" style="margin-top:0" dir="ltr" lang="en">Suggested reply — say this</div>' +
               '<div class="pip-reply-q" id="pipReplyQ" dir="ltr" lang="en"></div>' +
               '<div class="pip-reply-en" id="pipReplyEn" dir="ltr" lang="en"></div>' +
-              '<div class="pip-reply-ar" id="pipReplyAr" dir="rtl"></div>' +
-              '<div class="pip-row"><button type="button" class="pip-btn" id="pipReplyPlay">اسمع نطق الرد</button></div>' +
+              '<div class="pip-row"><button type="button" class="pip-btn" id="pipReplyPlay">Listen</button></div>' +
             "</div>" +
             '<div class="pip-wordbox" id="pipWordBox" hidden>' +
               '<div class="pip-word" id="pipWord" dir="auto"></div>' +
@@ -9149,7 +9214,6 @@
             replyBox: doc.getElementById("pipReplyBox"),
             replyQ: doc.getElementById("pipReplyQ"),
             replyEn: doc.getElementById("pipReplyEn"),
-            replyAr: doc.getElementById("pipReplyAr"),
             replyPlay: doc.getElementById("pipReplyPlay"),
             wordBox: doc.getElementById("pipWordBox"),
             word: doc.getElementById("pipWord"),
@@ -9246,7 +9310,6 @@
             if (hasReply) {
               pipField(pipEls.replyQ, "replyQ", overlayState.replyQ, "en", "");
               pipField(pipEls.replyEn, "replyEn", overlayState.replyEn, "en", "");
-              pipField(pipEls.replyAr, "replyAr", overlayState.replyAr, "ar", "");
             }
           }
           var listenActive = (wantListening || isRecording) && mode === "listen";
@@ -10227,6 +10290,7 @@
           chunks: kbChunks,
           repair: kbRepairText,
           cleanSentences: kbCleanSentences,
+          cleanEnglish: cleanEnglishText,
           setKnowledge: function (files) {
             kbCache[activeProfileId] = (files || []).map(function (f) {
               return kbWithChunks({ id: f.id || newProfileId(),
