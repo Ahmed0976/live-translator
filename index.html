@@ -1453,6 +1453,26 @@
         font-size:12.5px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
       }
       .tool-mark-chip.has-file { border-color:rgba(45,212,191,.65); color:var(--teal); }
+      .tool-mark-chip.official { border-color:rgba(167,139,250,.7); color:var(--violet); }
+      .official-docs-box {
+        border:1px solid rgba(167,139,250,.5); border-radius:14px;
+        padding:12px; background:rgba(167,139,250,.07);
+        display:flex; flex-direction:column; gap:10px; margin-bottom:12px;
+      }
+      .official-docs-box h4 { margin:0; font-size:15.5px; font-weight:800; color:var(--violet); }
+      .official-docs-box p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.75; font-weight:700; }
+      .official-docs-box p b { color:var(--text); }
+      .official-docs-list { display:flex; flex-wrap:wrap; gap:7px; }
+      .official-docs-list:empty { display:none; }
+      .official-doc-chip {
+        display:inline-flex; align-items:center; gap:6px; min-height:34px;
+        border:1px solid var(--line); border-radius:999px; padding:4px 12px;
+        background:var(--panel); color:var(--muted);
+        font-size:12.5px; font-weight:800; line-height:1.45; overflow-wrap:anywhere;
+      }
+      .official-doc-chip.ok { border-color:rgba(167,139,250,.7); color:var(--violet); }
+      .official-doc-chip a { color:inherit; }
+      .reply-source a { color:var(--teal); }
       .project-tool-marking {
         border:1px solid rgba(45,212,191,.45); border-radius:14px;
         padding:11px 12px; background:rgba(45,212,191,.06);
@@ -1914,9 +1934,16 @@
           </div>
 </section>
 <section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>ملفات أدوات عامة وملفات شركة — <b>الـ CV اتشال خالص ومش بيستخدم في الردود</b>، و<b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من <b>ملف الأداة العامة</b> بس (أو المعرفة العامة لو مفيش ملف)، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b>. محفوظة على جهازك بس.</p></div></div>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>ملفات أدوات عامة وملفات شركة — <b>الـ CV اتشال خالص ومش بيستخدم في الردود</b>، و<b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من <b>ملف الأداة العامة</b> بس (أو من <b>توثيق الأداة الرسمي المتحمّل من موقعها</b> لو مفيش ملف، أو المعرفة العامة لو التحميل فشل)، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b>. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
           <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
+          <div class="official-docs-box" id="officialDocsBox">
+            <h4>شرح الأدوات من مواقعها الرسمية</h4>
+            <p>لو أداة من أدوات مشروعك أو مجالك <b>ملهاش ملف شرح عندك</b> — زي Ansible وGrafana — الصفحة <b>بتحمّل شرحها من موقعها الرسمي لوحدها</b> وبتحفظه على جهازك، والسؤال العام عنها زي <b dir="ltr">What is Ansible?</b> بيرد <b>من التوثيق الرسمي</b> ومكتوب مصدره ولينكه تحت الرد. ملفك انت لو موجود بييجي الأول. ولو موقع رسمي مانع التحميل المباشر من المتصفح، الرد العام بيبقى من المعرفة العامة المدمجة ومكتوب كدا بصراحة في المصدر، مع لينك الموقع الرسمي هنا تفتحه بنفسك.</p>
+            <button type="button" class="action-btn" id="btnOfficialDocs">حمّل / حدّث شرح الأدوات من مواقعها الرسمية</button>
+            <p class="kb-state" id="officialDocsState" role="status" aria-live="polite"></p>
+            <div class="official-docs-list" id="officialDocsList" aria-label="حالة شرح كل أداة من موقعها الرسمي"></div>
+          </div>
           <div class="kb-dropzone" id="kbDropZone" aria-label="ضيف ملفات كتير مرة واحدة — اختار أو اسحب وافلت">
             <button type="button" class="action-btn primary kb-upload" id="btnKnowledgeUpload">+ ضيف ملفات كتير مرة واحدة</button>
             <p class="kb-drop-hint">اختار <b>كذا ملف مع بعض</b> (بـ Ctrl أو Shift) أو <b>اسحبهم وافلتهم هنا</b> — كل ملف أداة لوحده: ملف Terraform وملف Ansible وملف Prometheus وهكذا، وكمان ملفات الشركة. <b>الـ CV مش بيضاف ومش بيستخدم في الردود خالص.</b> بعد الرفع هنقولك <b>الأداة اللي اتعرفت</b> و<b>المشروع المقترح لو الأداة مستخدمة فيه فعلاً</b>، وانت <b>تأكد الربط أو تغيّره أو تسيب الملف عام</b> — والملفات العامة بتفضل <b>من غير مشروع</b>. <b>الملفات اللي عندك هتفضل زي ما هي</b>، والملف اللي اسمه متكرر <b>هيتحدث مكان القديم</b> مش هيتكرر.</p>
@@ -2073,7 +2100,7 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة أو المعرفة العامة، ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة، أو من <b>توثيق الأداة الرسمي اللي الصفحة بتحمّله من موقعها الرسمي وبتحفظه على جهازك</b> لو مفيش ملف ليها (زي Ansible وGrafana)، أو المعرفة العامة لو التحميل فشل — والمصدر مكتوب تحت الرد بلينكه — ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة في مشروعك</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك بالظبط، من غير ما يعدد باقي الأدوات ومن غير تعريف عام. أما لو السؤال <b>عام عن الأداة نفسها</b> زي <b dir="ltr">What is Terraform?</b> فالرد بيبقى تعريف عام بس، ومش بيجيب سيرة المشروع. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
@@ -2804,8 +2831,401 @@
           if (!project) return [];
           return projectToolsList(project).map(function (tool) {
             var files = kbToolFiles(tool);
-            return { tool: tool, files: files, hasFile: !!files.length };
+            var official = officialDocRecord(tool);
+            return { tool: tool, files: files, hasFile: !!files.length,
+              official: official || null, hasOfficial: !!official,
+              officialInfo: officialDocInfo(tool) };
           });
+        }
+        /* ============ official tool documentation ============
+           When a tool has no explanatory file of his own, its
+           explanation is downloaded from the tool's OFFICIAL
+           documentation (the official docs source the official
+           site is built from, or the official docs page itself),
+           cached on this device as that tool's knowledge file,
+           and a GENERAL question about the tool (what / how /
+           why / features / compare) answers from it, with the
+           official source named and linked under the reply.
+           His own general tool file still comes first, and a
+           project question still answers from the project only.
+           If the official site blocks a direct browser download
+           (CORS) or the network fails, nothing is invented: the
+           general answer falls back to the built-in general
+           knowledge and its source line says so honestly. */
+        var OFFICIAL_TOOL_DOCS = {
+          "Terraform": { site: "developer.hashicorp.com/terraform",
+            url: "https://developer.hashicorp.com/terraform/intro",
+            fetchUrls: ["https://raw.githubusercontent.com/hashicorp/terraform/main/README.md"] },
+          "Ansible": { site: "docs.ansible.com",
+            url: "https://docs.ansible.com/ansible/latest/getting_started/introduction.html",
+            fetchUrls: ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/getting_started/introduction.rst",
+                        "https://docs.ansible.com/ansible/latest/getting_started/introduction.html"] },
+          "Grafana": { site: "grafana.com/docs",
+            url: "https://grafana.com/docs/grafana/latest/introduction/",
+            fetchUrls: ["https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/introduction/_index.md",
+                        "https://grafana.com/docs/grafana/latest/introduction/"] },
+          "Prometheus": { site: "prometheus.io/docs",
+            url: "https://prometheus.io/docs/introduction/overview/",
+            fetchUrls: ["https://raw.githubusercontent.com/prometheus/docs/main/docs/introduction/overview.md"] },
+          "Alertmanager": { site: "prometheus.io/docs",
+            url: "https://prometheus.io/docs/alerting/latest/alertmanager/",
+            fetchUrls: ["https://raw.githubusercontent.com/prometheus/alertmanager/main/README.md"] },
+          "Kubernetes": { site: "kubernetes.io/docs",
+            url: "https://kubernetes.io/docs/concepts/overview/",
+            fetchUrls: ["https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/overview/_index.md"] },
+          "Docker": { site: "docs.docker.com",
+            url: "https://docs.docker.com/get-started/docker-overview/",
+            fetchUrls: ["https://docs.docker.com/get-started/docker-overview/"] },
+          "GitHub Actions": { site: "docs.github.com",
+            url: "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+            fetchUrls: ["https://raw.githubusercontent.com/github/docs/main/content/actions/get-started/understand-github-actions.md"] },
+          "AWS": { site: "docs.aws.amazon.com",
+            url: "https://aws.amazon.com/what-is-aws/",
+            fetchUrls: ["https://aws.amazon.com/what-is-aws/"] },
+          "EC2": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+            fetchUrls: ["https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"] },
+          "VPC": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+            fetchUrls: ["https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"] },
+          "IAM": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+            fetchUrls: ["https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"] },
+          "CloudTrail": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+            fetchUrls: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"] },
+          "S3": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+            fetchUrls: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"] },
+          "CloudWatch": { site: "docs.aws.amazon.com",
+            url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+            fetchUrls: ["https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"] },
+          "Helm": { site: "helm.sh/docs",
+            url: "https://helm.sh/docs/intro/quickstart/",
+            fetchUrls: ["https://raw.githubusercontent.com/helm/helm/main/README.md"] },
+          "Argo CD": { site: "argo-cd.readthedocs.io",
+            url: "https://argo-cd.readthedocs.io/en/stable/",
+            fetchUrls: ["https://raw.githubusercontent.com/argoproj/argo-cd/master/docs/index.md"] },
+          "Vault": { site: "developer.hashicorp.com/vault",
+            url: "https://developer.hashicorp.com/vault",
+            fetchUrls: ["https://raw.githubusercontent.com/hashicorp/vault/main/README.md"] },
+          "Git": { site: "git-scm.com/doc",
+            url: "https://git-scm.com/doc",
+            fetchUrls: ["https://raw.githubusercontent.com/git/git/master/README.md"] },
+          "Linux": { site: "kernel.org/doc",
+            url: "https://www.kernel.org/doc/html/latest/",
+            fetchUrls: ["https://raw.githubusercontent.com/torvalds/linux/master/README"] },
+          "Jenkins": { site: "jenkins.io/doc",
+            url: "https://www.jenkins.io/doc/",
+            fetchUrls: ["https://www.jenkins.io/doc/"] },
+          "GitLab": { site: "docs.gitlab.com",
+            url: "https://docs.gitlab.com/",
+            fetchUrls: ["https://docs.gitlab.com/"] },
+          "Nginx": { site: "nginx.org/en/docs",
+            url: "https://nginx.org/en/docs/",
+            fetchUrls: ["https://nginx.org/en/docs/"] }
+        };
+        var OFFICIAL_DOCS_KEY = "liveTranslatorOfficialDocs.v1";
+        var officialDocsCache = {};
+        var officialDocsInflight = {};
+        var officialDocsFailed = {};
+        try {
+          var storedOfficial = JSON.parse(
+            window.localStorage.getItem(OFFICIAL_DOCS_KEY) || "{}");
+          if (storedOfficial && typeof storedOfficial === "object")
+            officialDocsCache = storedOfficial;
+        } catch (e) { officialDocsCache = {}; }
+        function officialDocInfo(tool) {
+          if (!tool) return null;
+          if (OFFICIAL_TOOL_DOCS[tool]) return OFFICIAL_TOOL_DOCS[tool];
+          var wanted = normalizeToolName(tool);
+          var keys = Object.keys(OFFICIAL_TOOL_DOCS);
+          for (var i = 0; i < keys.length; i++)
+            if (normalizeToolName(keys[i]) === wanted)
+              return OFFICIAL_TOOL_DOCS[keys[i]];
+          return null;
+        }
+        function officialDocRecord(tool) {
+          if (!tool) return null;
+          if (officialDocsCache[tool] && officialDocsCache[tool].text)
+            return officialDocsCache[tool];
+          var wanted = normalizeToolName(tool);
+          var keys = Object.keys(officialDocsCache);
+          for (var i = 0; i < keys.length; i++)
+            if (normalizeToolName(keys[i]) === wanted &&
+                officialDocsCache[keys[i]].text)
+              return officialDocsCache[keys[i]];
+          return null;
+        }
+        function officialDocsSave() {
+          try {
+            window.localStorage.setItem(OFFICIAL_DOCS_KEY,
+              JSON.stringify(officialDocsCache));
+          } catch (e) {
+            /* Quota: keep a shorter copy of each doc on device;
+               the full text stays in memory for this session. */
+            try {
+              var trimmed = {};
+              Object.keys(officialDocsCache).forEach(function (tool) {
+                var rec = officialDocsCache[tool];
+                trimmed[tool] = { text: String(rec.text || "").slice(0, 12000),
+                  url: rec.url, site: rec.site, fetchedAt: rec.fetchedAt };
+              });
+              window.localStorage.setItem(OFFICIAL_DOCS_KEY,
+                JSON.stringify(trimmed));
+            } catch (e2) { /* memory only */ }
+          }
+        }
+        /* Official docs arrive as Markdown / reStructuredText /
+           HTML. Strip markup down to plain sentences; the reply
+           is composed only from complete clean sentences picked
+           out of it, never from headings or link lists. */
+        function officialCleanText(raw) {
+          var text = String(raw || "");
+          if (/^\s*(<!doctype|<html)/i.test(text)) {
+            try {
+              var doc = new DOMParser().parseFromString(text, "text/html");
+              ["script", "style", "nav", "header", "footer", "noscript",
+               "svg", "form", "button"].forEach(function (tag) {
+                Array.prototype.forEach.call(
+                  doc.querySelectorAll(tag), function (el) { el.remove(); });
+              });
+              var main = doc.querySelector("main") || doc.body;
+              text = main ? (main.innerText || main.textContent || "") : "";
+            } catch (e) {
+              text = text.replace(/<script[\s\S]*?<\/script>/gi, " ")
+                .replace(/<style[\s\S]*?<\/style>/gi, " ")
+                .replace(/<[^>]+>/g, " ");
+            }
+          }
+          text = text
+            .replace(/\{%\s*data variables\.product\.prodname_actions\s*%\}/g,
+              "GitHub Actions")
+            .replace(/\{%\s*data variables\.product\.prodname_dotcom\s*%\}/g,
+              "GitHub");
+          /* Front-matter description/intro is often the official
+             one-line definition — keep it, drop the rest. */
+          var lead = "";
+          var fm = text.match(/^---\n([\s\S]*?)\n---\n?/);
+          if (fm) {
+            var desc = fm[1].match(/^(?:description|intro):\s*>?\s*\n?((?:[ \t]+.+\n?)+|.+)/m);
+            if (desc) lead = desc[1].replace(/\s+/g, " ").trim();
+            text = text.slice(fm[0].length);
+          }
+          text = text
+            .replace(/```[\s\S]*?```/g, " ")
+            .replace(/<!--[\s\S]*?-->/g, " ")
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+            .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+            .replace(/\{%[\s\S]*?%\}/g, " ")
+            .replace(/\{\{[\s\S]*?\}\}/g, " ")
+            .replace(/<[^>]+>/g, " ")
+            .replace(/^\s*\.\.\s+[a-z_-]+::.*$/gim, " ")
+            .replace(/^\s*:[a-z_-]+:.*$/gim, " ")
+            .replace(/``([^`]+)``/g, "$1")
+            .replace(/`([^`]+)`/g, "$1")
+            .replace(/\*\*([^*]+)\*\*/g, "$1")
+            .replace(/\*([^*\n]+)\*/g, "$1")
+            .replace(/^#{1,6}\s+.*$/gm, " ")
+            .replace(/^\s*\.\.\s+_[^:\n]+:\s*$/gm, " ")
+            .replace(/^[=*\-~^#"]{3,}\s*$/gm, " ")
+            .replace(/^\s*[-*+]\s+[^.\n]{0,80}:\s*$/gm, " ")
+            .replace(/^\s*[-*+]\s+[^.!?\n]{0,90}$/gm, " ")
+            .replace(/^\s*[-*+]\s+[A-Z][A-Za-z ]{2,30}:\s+/gm, " ")
+            .replace(/^\s*\|.*\|\s*$/gm, " ")
+            .replace(/https?:\/\/\S+/g, " ")
+            .replace(/[ \t]+/g, " ");
+          return ((lead ? lead + "\n" : "") + text).trim();
+        }
+        /* The definitional sentences of the official doc for the
+           asked question: what the tool is first, then sentences
+           matching how/why/features wording in the question. */
+        function officialDocSentences(tool, question, maxSentences) {
+          var record = officialDocRecord(tool);
+          if (!record) return [];
+          var q = String(question || "").toLowerCase();
+          var qWords = contentWords(question || "");
+          var toolLower = tool.toLowerCase();
+          var scored = [];
+          kbSentences(record.text).forEach(function (sentence, idx) {
+            var s = sentence.trim();
+            if (s.length < 35 || s.length > 320) return;
+            if (/[\u0600-\u06FF]/.test(s)) return;
+            if (/https?:|www\.|[{}<>|\\*]|^\W|^[a-z]/.test(s)) return;
+            if (/\b(click|see the|learn more|read more|documentation|install|download|sign up|get started|following (steps|example)|for example,? (run|use|create)|AUTOTITLE)\b/i.test(s)) return;
+            if (/:\s/.test(s)) return;
+            if (/\bAPI\b|\bversion \d|example of usage/i.test(s)) return;
+            if (/--\w|\$\s|^(learn|see|note|important)\b/i.test(s)) return;
+            if (/,\s+(then|and\/or)\b/i.test(s)) return;
+            /* A page heading merged into the definition sentence
+               ("Introduction to Ansible Ansible provides...") is
+               cut back to where the definition itself starts. */
+            var defStart = s.search(new RegExp("\\b" +
+              toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "\\b[^.]{0,40}\\b(is|provides|enables|allows|lets|helps|handles|collects|turns|manages|automates|records|controls|can|uses|builds|creates|sends|shows)\\b", "i"));
+            if (defStart > 0 && defStart < 60) s = s.slice(defStart);
+            var dupRe = new RegExp("^(" +
+              toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              ")\\s+\\1\\b", "i");
+            s = s.replace(dupRe, "$1");
+            var lower = s.toLowerCase();
+            var mentions = lower.indexOf(toolLower) >= 0 ||
+              (tool === "Linux" && /linux kernel/.test(lower)) ||
+              (tool === "Alertmanager" && /alertmanager/.test(lower));
+            if (!mentions) return;
+            var score = 0;
+            var defRe = new RegExp("\\b" +
+              toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "\\b[^.]{0,40}\\b(is|provides|enables|allows|lets|helps|handles|collects|turns|manages|automates|records|controls|can|uses|builds|creates|sends|shows)\\b");
+            if (defRe.test(lower)) score += 42;
+            if (/\b(cloud|enterprise)\b/.test(lower) &&
+                !/\b(cloud|enterprise)\b/.test(q)) score -= 18;
+            if (s.length < 60) score -= 5;
+            if (new RegExp("^" +
+                toolLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b")
+                .test(lower)) score += 8;
+            qWords.forEach(function (w) {
+              /* another tool named in a comparison must not pull
+                 this tool's answer toward sentences about it */
+              var otherToolWord = Object.keys(OFFICIAL_TOOL_DOCS)
+                .some(function (name) {
+                  return name.toLowerCase() !== toolLower &&
+                    name.toLowerCase().split(/\s+/).indexOf(w) >= 0;
+                });
+              if (!otherToolWord && w !== toolLower &&
+                  wordInText(w, lower)) score += 4;
+            });
+            if (/\b(features?|benefits?|advantages?)\b/.test(q) &&
+                /\b(provides|enables|allows|supports|includes|features?)\b/.test(lower))
+              score += 10;
+            if (/\bhow\b/.test(q) &&
+                /\b(by|using|through|automat\w+|works?)\b/.test(lower))
+              score += 6;
+            if (/\bwhy\b/.test(q) &&
+                /\b(because|so that|instead|without|reduce|safe|easier)\b/.test(lower))
+              score += 6;
+            score -= Math.min(idx, 40) * 0.15;
+            if (s.length > 240) score -= 4;
+            scored.push({ sentence: ensureSentence(s), score: score, idx: idx });
+          });
+          scored.sort(function (a, b) { return b.score - a.score; });
+          /* Only strong definitional sentences: one good official
+             sentence beats two with a weak filler second. */
+          var strong = scored.filter(function (x) { return x.score >= 15; });
+          var picked = (strong.length ? strong : scored)
+            .slice(0, maxSentences || 2);
+          picked.sort(function (a, b) { return a.idx - b.idx; });
+          return picked.map(function (x) { return x.sentence; });
+        }
+        function officialDocSource(tool) {
+          var info = officialDocInfo(tool);
+          var record = officialDocRecord(tool);
+          if (!info || !record) return null;
+          return { kind: "official", name: tool, url: info.url,
+            site: info.site };
+        }
+        /* Download one tool's official explanation and cache it
+           on this device as its knowledge file. Resolves to the
+           record, or null when every official source failed
+           (offline / CORS) — the caller then labels the fallback
+           honestly instead of inventing an official answer. */
+        function fetchOfficialDoc(tool, force) {
+          var info = officialDocInfo(tool);
+          if (!info) return Promise.resolve(null);
+          if (!force && officialDocRecord(tool))
+            return Promise.resolve(officialDocRecord(tool));
+          if (officialDocsInflight[tool])
+            return officialDocsInflight[tool];
+          var urls = info.fetchUrls.slice();
+          function attempt() {
+            if (!urls.length) return Promise.resolve(null);
+            var url = urls.shift();
+            var controller = window.AbortController
+              ? new AbortController() : null;
+            var timer = controller ? setTimeout(function () {
+              controller.abort();
+            }, 15000) : null;
+            return fetch(url, controller
+              ? { signal: controller.signal } : undefined)
+              .then(function (res) {
+                if (timer) clearTimeout(timer);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.text();
+              })
+              .then(function (raw) {
+                var cleaned = officialCleanText(raw).slice(0, 60000);
+                var probe = { text: cleaned };
+                var prev = officialDocsCache[tool];
+                officialDocsCache[tool] = probe;
+                var usable = cleaned.length >= 300 &&
+                  officialDocSentences(tool, "What is " + tool + "?", 1).length;
+                if (!usable) {
+                  if (prev) officialDocsCache[tool] = prev;
+                  else delete officialDocsCache[tool];
+                  return attempt();
+                }
+                var record = { text: cleaned, url: info.url,
+                  site: info.site, fetchedAt: Date.now() };
+                officialDocsCache[tool] = record;
+                delete officialDocsFailed[tool];
+                officialDocsSave();
+                return record;
+              })
+              .catch(function () {
+                if (timer) clearTimeout(timer);
+                return attempt();
+              });
+          }
+          officialDocsInflight[tool] = attempt().then(function (record) {
+            delete officialDocsInflight[tool];
+            if (!record) officialDocsFailed[tool] = true;
+            if (typeof renderOfficialDocs === "function")
+              renderOfficialDocs();
+            if (typeof renderFocusToolMarking === "function")
+              renderFocusToolMarking();
+            return record;
+          });
+          return officialDocsInflight[tool];
+        }
+        /* Tools that should have an official explanation ready:
+           the focused project's tools first, then the active
+           field's tools — only ones with no file of his own and
+           a known official source. */
+        function officialDocToolsWanted() {
+          var wanted = [], seen = {};
+          var focus = typeof focusedProject === "function"
+            ? focusedProject() : null;
+          var lists = [];
+          if (focus) lists.push(projectToolsList(focus));
+          if (typeof profileToolsList === "function")
+            lists.push(profileToolsList());
+          lists.forEach(function (list) {
+            list.forEach(function (tool) {
+              var key = normalizeToolName(tool);
+              if (seen[key]) return;
+              seen[key] = 1;
+              if (!officialDocInfo(tool)) return;
+              if (kbToolFiles(tool).length) return;
+              wanted.push(tool);
+            });
+          });
+          return wanted;
+        }
+        var officialAutoFetchStarted = false;
+        function autoFetchOfficialDocs() {
+          if (officialAutoFetchStarted) return;
+          officialAutoFetchStarted = true;
+          var queue = officialDocToolsWanted().filter(function (tool) {
+            return !officialDocRecord(tool);
+          });
+          /* Sequential, so a burst of downloads never hammers
+             the official sites or the meeting connection. */
+          (function next() {
+            var tool = queue.shift();
+            if (!tool) return;
+            fetchOfficialDoc(tool, false).then(next, next);
+          })();
         }
         /* The project (focused first) a tool file's tool is used
            in, for the files-list badge. */
@@ -9846,9 +10266,11 @@
              "tell me about your Terraform work" and "what is
              your experience with Terraform" are not. */
           if (tools.length && a.form !== "statement" &&
-              (/^(what is|what'?s|what does|explain|describe|how does|why (is|are|use|choose)|tell me about|talk about)\b/i.test(text) ||
+              (/^(what is|what'?s|what are|what does|explain|describe|how does|why (is|are|use|choose)|tell me about|talk about)\b/i.test(text) ||
                /\b(can|could|would) you (explain|describe|tell me about)\b/i.test(text) ||
-               /\bwhat is\b[^?]*\bused for\b/i.test(text)) &&
+               /\bwhat is\b[^?]*\bused for\b/i.test(text) ||
+               /\b(features?|benefits?|advantages?|purpose) of\b/i.test(text) ||
+               /\bhow does\b[^?]*\bwork\b/i.test(text)) &&
               !/\b(your|my)\s+(graduation\s+)?projects?\b|graduation project|\byour (experience|work)\b|\b(did|do) you (use|build|choose|work)\b/i.test(text))
             return set("toolWhat", "سؤال عام عن " + tools[0] + " نفسها: بتعمل إيه");
           if (tools.length && a.form !== "statement" && /experience|know|used|familiar|work(ed)? with|your work|hands[- ]?on|skills?/i.test(text))
@@ -10173,6 +10595,46 @@
                 a.routeSource = "file";
                 return kbReplies;
               }
+            }
+          }
+          /* General tool question with no general file of his:
+             answer from the tool's OFFICIAL documentation,
+             downloaded from its official site and cached on this
+             device. Not downloaded yet -> mark it pending so the
+             card fetches it and re-renders from the official
+             text; download failed -> built-in general knowledge,
+             labelled honestly in the source line. Never his
+             project on this route. */
+          if (generalRoute && a.tools.length &&
+              ["toolWhat", "toolCompare"].indexOf(a.intent) >= 0) {
+            var officialParts = [], officialSources = [],
+              officialMissing = [];
+            a.tools.forEach(function (t) {
+              var sentences = officialDocSentences(t, a.text,
+                a.intent === "toolCompare" ? 1 : 2);
+              if (sentences.length) {
+                officialParts.push(sentences.join(" "));
+                officialSources.push(officialDocSource(t));
+              } else if (officialDocInfo(t) && !kbToolFiles(t).length) {
+                officialMissing.push(t);
+              }
+            });
+            if (officialParts.length === a.tools.length) {
+              var officialText = officialParts.join(" ");
+              var officialSource = officialSources.length === 1
+                ? officialSources[0] : officialSources;
+              a.routeSource = "official";
+              return [[officialText, "", officialSource],
+                      [officialText, "", officialSource],
+                      [officialText, "", officialSource]];
+            }
+            if (officialMissing.length) {
+              a.officialPending = officialMissing.filter(function (t) {
+                return !officialDocsFailed[t];
+              });
+              a.officialFailedTools = officialMissing.filter(function (t) {
+                return !!officialDocsFailed[t];
+              });
             }
           }
           /* General topic questions with no usable general file:
@@ -10701,14 +11163,18 @@
               var second = (p2 ? p2.whatEn : t2 + " is a tool I am still learning");
               var firstAr = (p1 ? p1.whatAr : t1 + " أداة لسه بتعلمها");
               var secondAr = (p2 ? p2.whatAr : t2 + " أداة لسه بتعلمها");
+              var cmpGeneralSource = { kind: "general",
+                name: "built-in general knowledge" };
               return [
                 [first + ". " + second + ".",
-                 firstAr + ". " + secondAr + "."],
+                 firstAr + ". " + secondAr + ".", cmpGeneralSource],
                 [t1 + " and " + t2 + " do different jobs. " + first + ". " + second + ".",
-                 t1 + " و" + t2 + " بيعملوا شغل مختلف. " + firstAr + ". " + secondAr + "."],
+                 t1 + " و" + t2 + " بيعملوا شغل مختلف. " + firstAr + ". " + secondAr + ".",
+                 cmpGeneralSource],
                 ["So the difference is the responsibility: " + t1 + " handles its part, and " + t2 +
                  " handles the other part.",
-                 "فالفرق في المسؤولية: " + t1 + " بتتولى جزئها، و" + t2 + " بتتولى الجزء التاني."]]; 
+                 "فالفرق في المسؤولية: " + t1 + " بتتولى جزئها، و" + t2 + " بتتولى الجزء التاني.",
+                 cmpGeneralSource]]; 
             }
             case "toolWhy": {
               var whyReplies = workProj ? toolWorkReplies(workProj, tool, "toolWhy") : null;
@@ -10736,10 +11202,21 @@
                 : tool + " is a tool I am still learning, so I would rather explain what I know than guess");
               var whatGeneralAr = ensureSentence(profile ? profile.whatAr
                 : tool + " أداة لسه بتعلمها، فأفضل أشرح اللي أعرفه بدل ما أخمن");
+              var whatSource = officialDocInfo(tool)
+                ? { kind: "general",
+                    name: officialDocsFailed[tool]
+                      ? "built-in general knowledge — official " + tool +
+                        " documentation could not be loaded"
+                      : "built-in general knowledge — official " + tool +
+                        " documentation is loading" }
+                : { kind: "general", name: "built-in general knowledge" };
+              if (officialDocInfo(tool) && !officialDocRecord(tool) &&
+                  !kbToolFiles(tool).length && !officialDocsFailed[tool])
+                a.officialPending = [tool];
               return [
-                [whatGeneral, whatGeneralAr],
-                [whatGeneral, whatGeneralAr],
-                [whatGeneral, whatGeneralAr]];
+                [whatGeneral, whatGeneralAr, whatSource],
+                [whatGeneral, whatGeneralAr, whatSource],
+                [whatGeneral, whatGeneralAr, whatSource]];
             }
             case "toolUse": {
               var useReplies = workProj ? toolWorkReplies(workProj, tool, "toolUse") : null;
@@ -11383,6 +11860,11 @@
               if (part.answer[2]) sources.push(part.answer[2]);
               if (part.analysis.knowledgeSource)
                 analysis.knowledgeSource = part.analysis.knowledgeSource;
+              if (part.analysis.officialPending &&
+                  part.analysis.officialPending.length)
+                analysis.officialPending =
+                  (analysis.officialPending || [])
+                    .concat(part.analysis.officialPending);
             });
             single = [enParts.slice(0, 10).join(" "), ""];
             var mergedSource = mergeSources(sources);
@@ -11432,6 +11914,10 @@
               return s.kind === "project"
                 ? (s.focused ? "مشروعك المركّز عليه «" : "مشروعك «") +
                   s.name + "»"
+                : s.kind === "official"
+                ? "التوثيق الرسمي لـ " + s.name + " (" + (s.site || "") + ")"
+                : s.kind === "general"
+                ? "المعرفة العامة المدمجة"
                 : "ملفك «" + s.name + "»";
             }).join(" و");
           }
@@ -11459,9 +11945,22 @@
             var safeName = rawName && !/[\u0600-\u06FF]/.test(rawName)
               ? rawName
               : (item.kind === "project" ? "my project" : "my file");
+            if (item.kind === "official") {
+              el.appendChild(document.createTextNode(
+                "official " + safeName + " documentation ("));
+              var link = document.createElement("a");
+              link.href = item.url || "#";
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = item.site || item.url || "official site";
+              el.appendChild(link);
+              el.appendChild(document.createTextNode(")"));
+              return;
+            }
             el.appendChild(document.createTextNode(
               (item.kind === "project"
                 ? (item.focused ? "focused project " : "project ")
+                : item.kind === "general" ? ""
                 : "file ") + safeName));
           });
         }
@@ -11530,7 +12029,7 @@
            the reply card at all. The question, the one complete
            English answer, a minimal English source line, Listen
            and Copy — nothing else. */
-        function showReplySuggestion(question, arabicMeaning) {
+        function showReplySuggestion(question, arabicMeaning, officialTried) {
           var result = suggestRepliesFor(question, recentReplyContext(question));
           var replies = result.replies;
           var analysis = result.analysis;
@@ -11603,6 +12102,25 @@
           overlayState.replyEn = replies[0][0];
           overlayState.replyAr = "";
           syncPip();
+          /* General tool question whose official explanation is
+             not on the device yet: download it from the official
+             site now and re-render this same card from the
+             official text. If the download fails, re-render once
+             so the source line honestly says built-in general
+             knowledge instead of "loading". */
+          if (!officialTried && analysis.officialPending &&
+              analysis.officialPending.length) {
+            var seqAtFetch = replyRenderSeq;
+            var pendingTools = analysis.officialPending.slice();
+            Promise.all(pendingTools.map(function (t) {
+              return fetchOfficialDoc(t, false);
+            })).then(function () {
+              if (replyRenderSeq !== seqAtFetch) return;
+              if (!replyPanel.classList.contains("show")) return;
+              if (overlayState.replyQ !== question) return;
+              showReplySuggestion(question, arabicMeaning, true);
+            }).catch(function () { /* source line already honest */ });
+          }
           return true;
         }
         function maybeSuggestReply(enText, arText, force) {
@@ -12480,10 +12998,17 @@
         }
         function toolMarkChip(mark) {
           var chip = document.createElement("span");
-          chip.className = "tool-mark-chip" + (mark.hasFile ? " has-file" : "");
+          chip.className = "tool-mark-chip" +
+            (mark.hasFile ? " has-file" : mark.hasOfficial ? " official" : "");
           chip.textContent = mark.hasFile
             ? mark.tool + " ✓ أداة مستخدمة في المشروع + ملف شرح موجود (" +
               mark.files.map(function (f) { return f.name; }).join("، ") + ")"
+            : mark.hasOfficial
+            ? mark.tool + " ✓ أداة مستخدمة في المشروع + توثيق رسمي متحمّل من " +
+              (mark.officialInfo ? mark.officialInfo.site : "الموقع الرسمي")
+            : mark.officialInfo
+            ? mark.tool + " — أداة مستخدمة في المشروع، مفيش ملف شرح — هيتحمّل من " +
+              mark.officialInfo.site
             : mark.tool + " — أداة مستخدمة في المشروع، مفيش ملف شرح";
           return chip;
         }
@@ -12505,7 +13030,7 @@
           marking.forEach(function (mark) { chips.appendChild(toolMarkChip(mark)); });
           box.appendChild(chips);
           var note = document.createElement("p");
-          note.textContent = "سؤال المشروع عن أداة من دول بيرد من المشروع نفسه، والسؤال العام عنها بيرد عام من ملف شرحها أو المعرفة العامة.";
+          note.textContent = "سؤال المشروع عن أداة من دول بيرد من المشروع نفسه، والسؤال العام عنها بيرد عام من ملف شرحها، أو من توثيقها الرسمي المتحمّل من موقعها لو مفيش ملف.";
           box.appendChild(note);
           return box;
         }
@@ -12524,11 +13049,12 @@
           el.hidden = false;
           el.classList.toggle("expanded", focusToolsExpanded);
           var marking = kbProjectToolMarking(focus);
-          /* Only tools WITH an explanatory file are ever listed
-             here, with a ✓ — tools without a file do not appear
-             at all on the main screen. */
+          /* Only tools WITH an explanation are ever listed here,
+             with a ✓ — his own file, or the official documentation
+             downloaded from the tool's official site. Tools with
+             neither do not appear at all on the main screen. */
           var withFileMarks = marking.filter(function (m) {
-            return m.hasFile;
+            return m.hasFile || m.hasOfficial;
           });
           var withFile = withFileMarks.length;
           var summary = document.createElement("button");
@@ -12547,7 +13073,7 @@
           var counts = document.createElement("span");
           counts.className = "fts-counts";
           counts.textContent = marking.length
-            ? arabicNumeral(marking.length) + " أداة · ملف شرح موجود لـ" +
+            ? arabicNumeral(marking.length) + " أداة · شرح موجود لـ" +
               arabicNumeral(withFile) + " منها" +
               (withFile
                 ? ": " + withFileMarks.slice(0, 4).map(function (m) {
@@ -12578,14 +13104,17 @@
           if (!withFileMarks.length) {
             var none = document.createElement("span");
             none.textContent = marking.length
-              ? "لسه مفيش أداة ليها ملف شرح — ضيف ملفات الشرح من الإعدادات."
+              ? "لسه مفيش أداة ليها شرح — الشرح الرسمي بيتحمّل من موقع كل أداة، أو ضيف ملفاتك من الإعدادات."
               : "لسه مفيش أدوات مكتوبة للمشروع ده.";
             details.appendChild(none);
           }
           withFileMarks.forEach(function (mark) {
             var chip = document.createElement("span");
-            chip.className = "tool-mark-chip has-file";
-            chip.textContent = mark.tool + " ✓ ملف شرح موجود";
+            chip.className = "tool-mark-chip " +
+              (mark.hasFile ? "has-file" : "official");
+            chip.textContent = mark.tool + (mark.hasFile
+              ? " ✓ ملف شرح موجود"
+              : " ✓ توثيق رسمي");
             details.appendChild(chip);
           });
           el.appendChild(details);
@@ -13744,10 +14273,102 @@
           box.appendChild(actions);
           return box;
         }
+        /* Official-docs status in Settings: one chip per wanted
+           tool — downloaded from its official site (with link),
+           his own file covers it, still loading, or the official
+           site blocked the direct download. */
+        function renderOfficialDocs() {
+          var list = $("officialDocsList");
+          if (!list) return;
+          list.innerHTML = "";
+          var wanted = officialDocToolsWanted();
+          var focus = focusedProject();
+          var focusTools = focus ? projectToolsList(focus) : [];
+          var shown = {};
+          focusTools.concat(wanted).forEach(function (tool) {
+            var key = normalizeToolName(tool);
+            if (shown[key]) return;
+            shown[key] = 1;
+            var info = officialDocInfo(tool);
+            if (!info && !kbToolFiles(tool).length) return;
+            var chip = document.createElement("span");
+            var record = officialDocRecord(tool);
+            if (kbToolFiles(tool).length) {
+              chip.className = "official-doc-chip ok";
+              chip.textContent = tool + " ✓ ملف شرحك موجود";
+            } else if (record) {
+              chip.className = "official-doc-chip ok";
+              chip.appendChild(document.createTextNode(
+                tool + " ✓ توثيق رسمي متحمّل من "));
+              var link = document.createElement("a");
+              link.href = info.url;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = info.site;
+              chip.appendChild(link);
+            } else if (officialDocsFailed[tool]) {
+              chip.className = "official-doc-chip";
+              chip.appendChild(document.createTextNode(
+                tool + " — الموقع الرسمي مانع التحميل المباشر، الرد العام من المعرفة العامة · "));
+              var failLink = document.createElement("a");
+              failLink.href = info.url;
+              failLink.target = "_blank";
+              failLink.rel = "noopener noreferrer";
+              failLink.textContent = info.site;
+              chip.appendChild(failLink);
+            } else if (info) {
+              chip.className = "official-doc-chip";
+              chip.textContent = tool + " — هيتحمّل من " + info.site;
+            } else {
+              return;
+            }
+            list.appendChild(chip);
+          });
+        }
+        function downloadOfficialDocs(force) {
+          var btn = $("btnOfficialDocs");
+          var state = $("officialDocsState");
+          var tools = officialDocToolsWanted();
+          if (!tools.length) {
+            if (state) state.textContent =
+              "كل أدواتك ليها ملف شرح عندك، أو مفيش أدوات مكتوبة لسه — اكتب أدوات مشروعك أو مجالك الأول.";
+            renderOfficialDocs();
+            return Promise.resolve([]);
+          }
+          if (btn) btn.disabled = true;
+          var done = 0, ok = 0;
+          if (state) state.textContent =
+            "بيحمّل شرح الأدوات من مواقعها الرسمية…";
+          var queue = tools.slice();
+          function next() {
+            var tool = queue.shift();
+            if (!tool) {
+              if (btn) btn.disabled = false;
+              if (state) state.textContent = ok
+                ? "اتحمّل شرح " + arabicNumeral(ok) + " أداة من موقعها الرسمي واتحفظ على جهازك ✓ السؤال العام عنها هيرد من التوثيق الرسمي."
+                : "معرفتش أحمّل من المواقع الرسمية دلوقتي (النت أو منع التحميل المباشر) — الرد العام هيبقى من المعرفة العامة ومكتوب كدا في المصدر.";
+              renderOfficialDocs();
+              renderFocusToolMarking();
+              return Promise.resolve(tools);
+            }
+            return fetchOfficialDoc(tool, !!force).then(function (record) {
+              done++;
+              if (record) ok++;
+              if (state) state.textContent =
+                "بيحمّل من المواقع الرسمية… " + arabicNumeral(done) +
+                " من " + arabicNumeral(tools.length) +
+                (record ? " — " + tool + " ✓" : " — " + tool + " متحمّلش");
+              renderOfficialDocs();
+              return next();
+            });
+          }
+          return next();
+        }
         function renderKnowledge() {
           var list = $("knowledgeList");
           if (!list) return;
           renderFocusToolMarking();
+          renderOfficialDocs();
           /* The focused project card's tool-file marking follows
              the files: re-render it (keeping any form edits). */
           if ($("projectList") && $("projectList").children.length) {
@@ -14246,6 +14867,10 @@
         $("btnKnowledgeUpload").addEventListener("click", function () {
           $("knowledgeInput").click();
         });
+        if ($("btnOfficialDocs"))
+          $("btnOfficialDocs").addEventListener("click", function () {
+            downloadOfficialDocs(true);
+          });
         $("knowledgeInput").addEventListener("change", function () {
           var files = Array.prototype.slice.call(this.files || []);
           this.value = "";
@@ -14478,7 +15103,12 @@
         renderProjects();
         renderProfileSwitcher();
         renderKnowledge();
-        loadKnowledgeForProfile(activeProfileId);
+        loadKnowledgeForProfile(activeProfileId).then(function () {
+          /* Tools with no file of his get their explanation
+             downloaded from their official sites automatically,
+             ready before the first general question. */
+          setTimeout(autoFetchOfficialDocs, 1200);
+        });
 
 
         /* ---- organization: settings sections, list search, counts ---- */
@@ -14686,9 +15316,26 @@
             var focus = focusedProject();
             return kbProjectToolMarking(focus).map(function (m) {
               return { tool: m.tool, hasFile: m.hasFile,
+                hasOfficial: !!m.hasOfficial,
                 files: m.files.map(function (f) { return f.name; }) };
             });
           },
+          officialDocs: function () {
+            return Object.keys(officialDocsCache).map(function (tool) {
+              var rec = officialDocsCache[tool];
+              return { tool: tool, site: rec.site, url: rec.url,
+                chars: (rec.text || "").length,
+                sentences: officialDocSentences(tool,
+                  "What is " + tool + "?", 2) };
+            });
+          },
+          fetchOfficial: function (tool) {
+            return fetchOfficialDoc(tool, false).then(function (rec) {
+              return rec ? { tool: tool, site: rec.site, url: rec.url,
+                chars: (rec.text || "").length } : null;
+            });
+          },
+          downloadOfficialDocs: downloadOfficialDocs,
           setFocus: function (projectId) {
             userProfile.focusProjectId = projectId || "";
             renderProjects();
