@@ -1561,6 +1561,40 @@
         font-weight:800; line-height:1; padding:0; flex:none;
       }
       .gh-tools-empty { margin:0; color:var(--muted); font-size:13.5px; line-height:1.7; }
+      /* ---------- add a source by link (same place as files) ---------- */
+      .source-add {
+        border:2px solid rgba(167,139,250,.75); border-radius:18px;
+        padding:16px; margin:8px 0 16px;
+        background:linear-gradient(180deg, rgba(167,139,250,.18), rgba(167,139,250,.06));
+        display:flex; flex-direction:column; gap:11px;
+      }
+      .source-add h4 { margin:0; font-size:20px; font-weight:800; color:#fff; line-height:1.45; }
+      .source-add p { margin:0; color:#ddd3fb; font-size:14.5px; line-height:1.75; }
+      .source-add p b { color:#fff; }
+      .source-add label { display:flex; flex-direction:column; gap:6px; font-size:13.5px; font-weight:800; color:#ddd3fb; }
+      .source-add input {
+        width:100%; min-width:0; min-height:54px; padding:12px 14px;
+        border-radius:14px; background:#0a101d; color:var(--text);
+        border:2px solid rgba(167,139,250,.65); font-family:inherit;
+        font-size:16px; font-weight:600;
+      }
+      .source-add input#sourceUrl { direction:ltr; text-align:left; }
+      .source-add input::placeholder { color:var(--faint); }
+      .source-add input:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+      .source-add .action-btn {
+        width:100%; min-height:56px; justify-content:center;
+        font-size:17px; font-weight:800; border-radius:14px;
+        background:var(--violet-deep); border-color:transparent; color:#fff;
+      }
+      .source-add .action-btn:disabled { opacity:.55; cursor:wait; }
+      .source-state { font-size:14px; font-weight:700; line-height:1.75; margin:0; color:var(--teal); }
+      .source-state:empty { display:none; }
+      .source-state.error { color:#fecaca; }
+      .kb-card.is-source { border-color:rgba(167,139,250,.55); background:rgba(167,139,250,.06); }
+      .kb-chip.source { border-color:rgba(167,139,250,.75); color:var(--violet); }
+      .kb-source-link { direction:ltr; text-align:left; unicode-bidi:isolate; font-size:13px; overflow-wrap:anywhere; }
+      .kb-source-link a { color:var(--violet); font-weight:700; }
+      .kb-actions a.action-btn { text-decoration:none; display:inline-flex; align-items:center; }
     </style>
   </head>
   <body>
@@ -1878,7 +1912,7 @@
         <nav class="settings-nav" role="tablist" aria-label="أقسام الإعدادات">
 <button type="button" class="settings-nav-btn active" data-settings-tab="fields" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>المجالات</span></button>
 <button type="button" class="settings-nav-btn" data-settings-tab="projects" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>المشاريع</span><span class="nav-count" id="navCountProjects" hidden></span></button>
-<button type="button" class="settings-nav-btn" data-settings-tab="files" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>الملفات</span><span class="nav-count" id="navCountFiles" hidden></span></button>
+<button type="button" class="settings-nav-btn" data-settings-tab="files" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>مصادر وملفات</span><span class="nav-count" id="navCountFiles" hidden></span></button>
 <button type="button" class="settings-nav-btn" data-settings-tab="audio" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>الصوت</span></button>
 <button type="button" class="settings-nav-btn" data-settings-tab="help" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>المساعدة</span></button>
 </nav>
@@ -1980,10 +2014,22 @@
           <button type="button" class="action-btn project-add" id="btnProjectAdd">+ ضيف مشروع</button>
           </div>
 </section>
-<section class="settings-section" data-settings-section="files" aria-label="ملفاتي في المجال المفعّل" hidden>
-<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>ملفاتي في المجال المفعّل</h3><p>ملفات أدوات عامة وملفات شركة — <b>الـ CV اتشال خالص ومش بيستخدم في الردود</b>، و<b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من <b>ملف الأداة العامة</b> بس (أو من <b>توثيق الأداة الرسمي المتحمّل من موقعها</b> لو مفيش ملف، أو المعرفة العامة لو التحميل فشل)، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b>. محفوظة على جهازك بس.</p></div></div>
+<section class="settings-section" data-settings-section="files" aria-label="مصادري وملفاتي في المجال المفعّل" hidden>
+<div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></span><div><h3>مصادري وملفاتي في المجال المفعّل</h3><p><b>المصادر اللي تضيفها بالروابط تحت هي مرجع أساسي في الردود</b> — الأداة بتقرأ نصها وبتدوّر فيها الأول، وبعدها في ملفاتك والتوثيق الرسمي والمصادر الحرة. وملفات أدوات عامة وملفات شركة — <b>الـ CV اتشال خالص ومش بيستخدم في الردود</b>، و<b>مفيش ملف بيتربط بمشروع لوحده</b>. ملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة مستخدمة في المشروع فعلاً، وانت تأكد أو تغيّر أو تسيبه عام. والرد بيفرّق: سؤال عام زي <b dir="ltr">What is Terraform?</b> بيرد عام من <b>ملف الأداة العامة</b> بس (أو من <b>توثيق الأداة الرسمي المتحمّل من موقعها</b> لو مفيش ملف، أو المعرفة العامة لو التحميل فشل)، وسؤال عن المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b>. محفوظة على جهازك بس.</p></div></div>
 <div class="profile-form">
-          <p class="projects-note">الأنواع المدعومة: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا، ولحد 20 ملف في المجال). <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
+          <div class="source-add" id="sourceAddBox" aria-label="ضيف مصدر بالرابط">
+            <h4>ضيف مصدر بالرابط</h4>
+            <p>بدل ما ترفع ملف، <b>اكتب اسم المصدر والصق رابطه</b> — زي التوثيق الرسمي من الشركة الأساسية نفسها — ودوس «ضيف المصدر». الأداة <b>هتقرأ نص الصفحة وتحفظه على جهازك</b>، والردود <b>هتعتمد على مصادرك دي الأول</b> ومكتوب اسم المصدر ورابطه تحت الرد. خلصت واحد؟ <b>ضيف اللي بعده على طول</b> — مصادر كتيرة براحتك، وكل مجال ليه مصادره. لو الموقع مانع التحميل المباشر من المتصفح، هنحاول نقراه بطريقة تانية، ولو معرفناش هنحفظ الرابط ونقولك بصراحة إن نصه لسه متحمّلش. متضيفش روابط خاصة فيها كلمة سر أو بيانات دخول.</p>
+            <label>اسم المصدر
+              <input type="text" id="sourceName" placeholder="مثال: توثيق Ansible الرسمي" autocomplete="off" />
+            </label>
+            <label>رابط المصدر
+              <input type="url" id="sourceUrl" placeholder="https://docs.ansible.com/ansible/latest/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="رابط المصدر" />
+            </label>
+            <button type="button" class="action-btn" id="btnAddSource">+ ضيف المصدر ده</button>
+            <p class="source-state" id="sourceAddState" role="status" aria-live="polite"></p>
+          </div>
+          <p class="projects-note">الأنواع المدعومة للملفات: <b>TXT وMD وCSV وJSON وPDF وDOCX</b> (الملف لحد 10 ميجا). تقدر تضيف <b>مصادر وملفات كتيرة براحتك</b> في المجال الواحد. <b>الملفات بتتقرأ وتتحفظ على جهازك بس، ومش بتتبعت لأي مكان.</b></p>
           <div class="official-docs-box" id="officialDocsBox">
             <h4>شرح الأدوات من مواقعها الرسمية</h4>
             <p>لو أداة من أدوات مشروعك أو مجالك <b>ملهاش ملف شرح عندك</b> — زي Ansible وGrafana — الصفحة <b>بتحمّل شرحها من موقعها الرسمي لوحدها</b> وبتحفظه على جهازك، والسؤال العام عنها زي <b dir="ltr">What is Ansible?</b> بيرد <b>من التوثيق الرسمي</b> ومكتوب مصدره ولينكه تحت الرد. ملفك انت لو موجود بييجي الأول. والأدوات الأساسية دي بتتجهز دايماً حتى لو مش في مشروعك المركّز عليه: <b>Jenkins وLinux وBash scripting وPython وDocker وKubernetes وAnsible وTerraform وAWS وPrometheus وGrafana وGitHub Actions وArgo CD وAlertmanager وGit وHelm وNginx</b> — حالة كل واحدة فيهم باينة في القائمة اللي تحت. ومش التعريف بس: أي سؤال عام عن <b>جزء أو تفصيلة</b> في أداة — زي playbook أو idempotency في Ansible، أو Pod وService في Kubernetes، أو dashboard وalerting في Grafana، أو الفرق بين image وcontainer في Docker — بيتدوّر عليه في التوثيق الرسمي المحمّل، ولو مش موجود فيه بتتحمّل صفحة التوثيق الرسمية الخاصة بالتفصيلة دي ويترد منها بمصدرها. ولو موقع رسمي مانع التحميل المباشر من المتصفح، الرد العام بيبقى من المعرفة العامة المدمجة ومكتوب كدا بصراحة في المصدر، مع لينك الموقع الرسمي هنا تفتحه بنفسك. والمفاهيم العامة في المجال مدمجة جاهزة وبتتجاوب على طول من غير تحميل، زي الفرق بين <b dir="ltr">CI</b> و<b dir="ltr">CD</b> و<b dir="ltr">DevOps</b> و<b dir="ltr">IaC</b> و<b dir="ltr">GitOps</b> والمراقبة. ولو سؤال عام مفهوم مش موجود في المعرفة المحلية، الصفحة بتبين «بدوّر» لحظة وبتدور في التوثيق الرسمي ومصادر حرة على الويب وبتجيب الرد بمصدره ولينكه وبتحفظه على جهازك، ومش بتطلب توضيح طول ما السؤال مفهوم.</p>
@@ -1998,8 +2044,8 @@
           <input type="file" id="knowledgeInput" multiple hidden accept=".txt,.md,.markdown,.csv,.json,.pdf,.docx,text/plain,text/markdown,text/csv,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="ضيف ملفات معرفة للمجال المفعّل — تقدر تختار كذا ملف مرة واحدة" />
           <div class="kb-progress" id="kbProgressList" aria-live="polite" aria-label="حالة إضافة كل ملف"></div>
           <p class="kb-state" id="knowledgeState" role="status" aria-live="polite"></p>
-          <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="knowledgeSearch" placeholder="دوّر في ملفاتك…" aria-label="دوّر في ملفاتك…" data-search-for="knowledgeList" data-search-items=".kb-card" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="knowledgeSearch" aria-label="امسح البحث" hidden>×</button></div>
-          <p class="search-empty" id="knowledgeSearchEmpty" hidden>مفيش ملف مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+          <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="knowledgeSearch" placeholder="دوّر في مصادرك وملفاتك…" aria-label="دوّر في مصادرك وملفاتك…" data-search-for="knowledgeList" data-search-items=".kb-card" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="knowledgeSearch" aria-label="امسح البحث" hidden>×</button></div>
+          <p class="search-empty" id="knowledgeSearchEmpty" hidden>مفيش مصدر أو ملف مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
           <div class="kb-list" id="knowledgeList"></div>
           </div>
 </section>
@@ -2147,7 +2193,7 @@
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
           <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
-          <p>من الإعدادات تقدر ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة، أو من <b>توثيق الأداة الرسمي اللي الصفحة بتحمّله من موقعها الرسمي وبتحفظه على جهازك</b> لو مفيش ملف ليها (زي Ansible وGrafana)، أو المعرفة العامة لو التحميل فشل — والمصدر مكتوب تحت الرد بلينكه — ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
+          <p>من الإعدادات ← <b>المصادر والملفات</b> تقدر تضيف <b>مصادر بالروابط</b> — اكتب اسم المصدر والصق رابطه (زي التوثيق الرسمي من الشركة الأساسية) ودوس «ضيف المصدر»، وضيف اللي بعده على طول، مصادر كتيرة براحتك لكل مجال. الأداة بتقرأ نص الصفحة وبتحفظه على جهازك، و<b>الردود بتعتمد على مصادرك دي الأول</b> ومكتوب اسم المصدر ورابطه تحت الرد، وبعدها ملفاتك والتوثيق الرسمي والمصادر الحرة. ولو موقع مانع التحميل المباشر، الرابط بيتحفظ وبيبان في كارته إن النص لسه متحمّلش مع زرار «حدّث النص من الرابط». وتقدر كمان ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة، أو من <b>توثيق الأداة الرسمي اللي الصفحة بتحمّله من موقعها الرسمي وبتحفظه على جهازك</b> لو مفيش ملف ليها (زي Ansible وGrafana)، أو المعرفة العامة لو التحميل فشل — والمصدر مكتوب تحت الرد بلينكه — ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة في مشروعك</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك بالظبط، من غير ما يعدد باقي الأدوات ومن غير تعريف عام. أما لو السؤال <b>عام عن الأداة نفسها</b> زي <b dir="ltr">What is Terraform?</b> فالرد بيبقى تعريف عام بس، ومش بيجيب سيرة المشروع. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
           <ol>
@@ -3293,6 +3339,7 @@
           ],
           "Kubernetes": [
             ["pod", "pod,pods", "https://kubernetes.io/docs/concepts/workloads/pods/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md"],
+            ["taint", "taint,taints,toleration,tolerations,tolerate", "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/scheduling-eviction/taint-and-toleration.md"],
             ["service", "service,services,clusterip,nodeport,loadbalancer service", "https://kubernetes.io/docs/concepts/services-networking/service/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/services-networking/service.md"],
             ["deployment", "deployment,deployments,rolling update,rollout", "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/controllers/deployment.md"],
             ["configmap", "configmap,configmaps,config map", "https://kubernetes.io/docs/concepts/configuration/configmap/", "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/configuration/configmap.md"],
@@ -4558,10 +4605,10 @@
            falls back to projects/profile as before. A file can belong
            to one project; with a focused project, files of other
            projects are out of scope. */
-        var KB_MAX_FILES = 20;
+        var KB_MAX_FILES = 60;
         var KB_MAX_FILE_BYTES = 10 * 1024 * 1024;
         var KB_MAX_TEXT_CHARS = 200000;
-        var KB_MAX_TOTAL_CHARS = 1000000;
+        var KB_MAX_TOTAL_CHARS = 3000000;
         var kbCache = {};        /* profileId -> [file records with chunks] */
         var kbLoaded = {};       /* profileId -> true once read from storage */
         var kbDbPromise = null;
@@ -4597,13 +4644,20 @@
         function kbLsWrite(profileId, records) {
           window.localStorage.setItem(kbLsKey(profileId), JSON.stringify(records.map(kbStorable)));
         }
+        function kbSourceHost(url) {
+          try { return new URL(url).hostname.replace(/^www\./, ""); }
+          catch (e) { return ""; }
+        }
         function kbStorable(f) {
           return { id: f.id, profileId: f.profileId, projectId: f.projectId || "",
             name: f.name, ext: f.ext, size: f.size, addedAt: f.addedAt, text: f.text,
             fileKind: f.fileKind || "", detectedTool: f.detectedTool || "",
             detectedTools: Array.isArray(f.detectedTools) ? f.detectedTools.slice() : [],
             detectedProjectId: f.detectedProjectId || "",
-            linkDecision: f.linkDecision || "" };
+            linkDecision: f.linkDecision || "",
+            sourceUrl: f.sourceUrl || "",
+            sourceStatus: f.sourceStatus || "",
+            fetchedAt: f.fetchedAt || 0 };
         }
         function kbWithChunks(record) {
           record.chunks = kbChunks(record.text || "");
@@ -4711,15 +4765,29 @@
             if (options.toolOnly) {
               /* General route: the general tool file only — for
                  the asked tool when one is named. A skills/tools
-                 list or company file never answers it. */
+                 list or company file never answers it. A source
+                 the user added by link is different: he chose it
+                 as a reference, so it is searched on the general
+                 route whatever its kind — except a source clearly
+                 about a different tool than the one asked. */
               var info = kbFileLinkInfo(f);
-              if (info.kind !== "tool") return false;
-              if (options.tools && options.tools.length &&
-                  !options.tools.some(function (t) {
-                    return info.detectedTools.some(function (d) {
-                      return normalizeToolName(d) === normalizeToolName(t);
-                    });
-                  })) return false;
+              if (f.sourceUrl) {
+                if (options.tools && options.tools.length &&
+                    info.detectedTools.length &&
+                    !options.tools.some(function (t) {
+                      return info.detectedTools.some(function (d) {
+                        return normalizeToolName(d) === normalizeToolName(t);
+                      });
+                    })) return false;
+              } else {
+                if (info.kind !== "tool") return false;
+                if (options.tools && options.tools.length &&
+                    !options.tools.some(function (t) {
+                      return info.detectedTools.some(function (d) {
+                        return normalizeToolName(d) === normalizeToolName(t);
+                      });
+                    })) return false;
+              }
             }
             var effective = kbEffectiveProjectId(f);
             if (options.projectId) return effective === options.projectId;
@@ -4964,6 +5032,8 @@
           files.forEach(function (file) {
             var nameWords = {};
             kbWords(file.name.replace(/\.[a-z0-9]+$/i, "")).forEach(function (w) { nameWords[w] = 1; });
+            if (file.sourceUrl)
+              kbWords(file.sourceUrl).forEach(function (w) { nameWords[w] = 1; });
             (file.chunks || []).forEach(function (chunk, chunkIdx) {
               var chunkWords = (file.chunkWords && file.chunkWords[chunkIdx]) || {};
               if (!file.chunkWords) kbWords(chunk).forEach(function (w) { chunkWords[w] = 1; });
@@ -4979,6 +5049,10 @@
                 if (nameWords[w]) score += 3;
               });
               if (!hits.length) return;
+              /* His own added sources are the first reference:
+                 a relevant passage in one beats the same passage
+                 in an uploaded file, official docs, or the web. */
+              if (file.sourceUrl) score += 6;
               if (focus && kbEffectiveProjectId(file) === focus.id) score += 2;
               score -= Math.min(2, Math.floor(chunk.length / 220));
               /* A chunk with a clean complete sentence about the
@@ -4986,6 +5060,22 @@
                  the reply must be readable, not just relevant. */
               var clean = kbCleanSentences(chunk, hits);
               score += clean.length ? 4 : -6;
+              if (clean.length &&
+                  /^[A-Z][A-Za-z0-9 .+\-]{0,42}?\b(is|are|provides|enables|allows|lets|helps|handles|collects|manages|automates)\b/
+                    .test(clean[0])) score += 8;
+              /* The best sentence must actually name what was
+                 asked — a sub-product definition ("Mimir is...")
+                 never answers "What is Grafana?". */
+              if (clean.length && hits.length &&
+                  !hits.some(function (w) {
+                    return clean[0].toLowerCase().indexOf(w) >= 0;
+                  })) score -= 12;
+              if (clean.length &&
+                  /\b(enterprise|oss|cloud edition|free edition|self-managed)\b|^[A-Z][\w.+-]*(?:\s+[A-Z][\w.+-]*)?\s+(cloud|enterprise|oss)\s+(is|provides|enables)\b/i
+                    .test(clean[0]) &&
+                  !hits.some(function (w) {
+                    return /^(enterprise|oss|cloud|edition)$/.test(w);
+                  })) score -= 10;
               /* a bare skills/tools list is supporting detail, not
                  the answer itself */
               if (/^[A-Z][A-Za-z ]{1,30}:/.test(chunk) &&
@@ -5094,6 +5184,33 @@
           var words = s.split(/\s+/).filter(Boolean);
           if (words.length < 7) return s;
           if (/^with\s+[A-Z]/i.test(s)) return s;
+          /* "About Grafana Grafana open source software enables..."
+             — a page heading glued to the definition, with the
+             tool name repeated where the sentence really starts. */
+          if (/^about$/i.test(kbCleanWord(words[0] || "")) &&
+              kbCleanWord(words[1] || "") &&
+              kbCleanWord(words[1] || "").toLowerCase() ===
+                kbCleanWord(words[2] || "").toLowerCase())
+            return words.slice(2).join(" ");
+          if (kbCleanWord(words[0] || "") &&
+              kbCleanWord(words[0] || "").toLowerCase() ===
+                kbCleanWord(words[1] || "").toLowerCase() &&
+              words.slice(2, 7).some(function (w) {
+                return kbIsVerbWord(w);
+              }))
+            return words.slice(1).join(" ");
+          for (var r = 1; r <= 3 && r + 2 < words.length; r++) {
+            var head = kbCleanWord(words[r - 1] || "");
+            var again = kbCleanWord(words[r] || "");
+            if (head && again && head.toLowerCase() !== again.toLowerCase() &&
+                words.slice(r + 1, r + 5).some(function (w) {
+                  return kbIsVerbWord(w);
+                }) && /^(about|introduction|overview)$/i.test(
+                  kbCleanWord(words[0] || "")) &&
+                kbCleanWord(words[1] || "").toLowerCase() ===
+                  again.toLowerCase())
+              return words.slice(r).join(" ");
+          }
           var generic = /^(infrastructure|code|services|service|engineer|manager|project|projects|system|systems|platform|tools|tool|skills|skill|experience|design|development|management|security|monitoring|cloud|network|server|servers|application|applications)$/i;
           for (var i = 2; i <= Math.min(14, words.length - 4); i++) {
             var w = kbCleanWord(words[i]);
@@ -5138,6 +5255,17 @@
           if (words.length < 5 || words.length > 48) return -999;
           if (s.length < 28) return -999;
           if (/[{}\[\]<>=|\\^~`$#@]/.test(s)) return -999;    /* code / markup */
+          /* Page furniture from a source page (headings, "learn
+             more" pointers, webinars) is not an answer sentence. */
+          if (/\b(following sections|learn more|check out|for more (guidance|information|details)|product documentation|community forums|in this (webinar|guide|page|section|tutorial)|this (page|guide|section) (shows|explains|describes|covers)|getting started with)\b/i.test(s))
+            return -999;
+          if (/^(introduction|overview|getting started|welcome)\b[^.!?]{0,60}$/i.test(s.replace(/[.!?]$/, "")) &&
+              words.length <= 8) return -999;
+          /* A question heading ("Which Grafana is right for
+             you?") is page furniture, never the answer. */
+          if (/\?$/.test(s)) return -999;
+          if (/^(which|what|how|why|when|where|who)\b/i.test(s) &&
+              words.length <= 10) return -999;
           if ((s.match(/\//g) || []).length >= 3) return -999; /* paths */
           if (/\b(and|or|the|a|an|of|to|with|for|in|on|by|from|that|which),?$/.test(s))
             return -999;                                       /* cut off */
@@ -5272,8 +5400,21 @@
               return w.length >= 3 && lower.indexOf(w) >= 0;
             }).length;
             var listPenalty = /^(my \w+ include|the \w+ are) /.test(composed) ? 25 : 0;
+            /* A definitional sentence ("Grafana is...",
+               "Ansible provides...") is the answer to a general
+               question; rank it above incidental mentions. */
+            var definitionBonus =
+              /^[A-Z][A-Za-z0-9 .+\-]{0,42}?\b(is|are|provides|enables|allows|lets|helps|handles|collects|manages|automates)\b/
+                .test(composed) ? 10 : 0;
+            var editionPenalty =
+              /\b(enterprise|oss|cloud edition|free edition|self-managed|also)\b|^[A-Z][\w.+-]*(?:\s+[A-Z][\w.+-]*)?\s+(cloud|enterprise|oss)\s+(is|provides|enables)\b/i
+                .test(composed) &&
+              !rel.some(function (w) {
+                return /^(enterprise|oss|cloud|edition)$/.test(w);
+              }) ? 7 : 0;
             return { text: composed, idx: idx,
-              score: kbSentenceQuality(sentence) + relHits * 6 - listPenalty };
+              score: kbSentenceQuality(sentence) + relHits * 6 +
+                definitionBonus - listPenalty - editionPenalty };
           }).filter(Boolean).sort(function (a, b) {
             return b.score - a.score || a.idx - b.idx;
           }).map(function (x) { return x.text; });
@@ -5321,7 +5462,10 @@
           if (intent === "toolExperience" || intent === "toolUse" || intent === "toolsUsed") {
             lead = /^I\s/.test(passage) ? "" : "Yes. ";
           }
-          var source = { kind: "file", name: file.name };
+          var source = file.sourceUrl
+            ? { kind: "link", name: file.name, url: file.sourceUrl,
+                site: kbSourceHost(file.sourceUrl) }
+            : { kind: "file", name: file.name };
           var detailEn = passage +
             (extraSentences.length ? " " + extraSentences.join(" ") : "");
           return [
@@ -5333,7 +5477,8 @@
         function knowledgeInterviewAnswer(hit) {
           var replies = knowledgeReplies(hit, "experience");
           if (!replies) return null;
-          return { a: replies[2][0], aa: replies[2][1], source: hit.file.name };
+          return { a: replies[2][0], aa: replies[2][1],
+            source: replies[2][2] || hit.file.name };
         }
         /*KB-END*/
         function fieldMisheard(from) {
@@ -11765,8 +11910,11 @@
             .replace(/^(can|could|would) you (please )?(explain|describe|tell me about)\s+/i, "")
             .replace(/^do you know\s+(what\s+)?/i, "")
             .replace(/^(what is|what's|what are|what does|explain|describe|define|tell me about|talk about)\s+(the\s+|a\s+|an\s+)?/i, "")
-            .replace(/^how does\s+(the\s+|a\s+|an\s+)?/i, "")
-            .replace(/^why (is|are)\s+(the\s+|a\s+|an\s+)?/i, "")
+            .replace(/^what (happens|do you mean by)\s+(when\s+|by\s+)?/i, "")
+            .replace(/^how (does|do|is|are|can)\s+(the\s+|a\s+|an\s+)?/i, "")
+            .replace(/^why (is|are|does|do)\s+(the\s+|a\s+|an\s+)?/i, "")
+            .replace(/^(when|where) (is|are|does|do|should)\s+(the\s+|a\s+|an\s+)?/i, "")
+            .replace(/\s+(important|used|needed)\s+in\s+/i, " in ")
             .replace(/\s+(work|works|mean|means|stand for|used for|important|do|does)$/i, "")
             .replace(/\s+in\s+(devops|general|software|computing)$/i, "");
           single = webCleanPart(single);
@@ -11834,40 +11982,58 @@
         function fetchWebPart(part, maxSentences) {
           var query = String(part || "").trim();
           if (!query) return Promise.resolve(null);
-          var wikiSearch = "https://en.wikipedia.org/w/api.php" +
-            "?action=query&list=search&format=json&origin=*" +
-            "&srlimit=3&srsearch=" + encodeURIComponent(query);
-          return webFetchJson(wikiSearch).then(function (data) {
-            var hits = data && data.query && data.query.search;
-            if (!hits || !hits.length) throw new Error("no wiki hit");
-            var words = query.toLowerCase().split(/[^a-z0-9]+/)
-              .filter(function (w) { return w.length >= 3; });
-            var hit = hits.filter(function (h) {
-              var title = String(h.title || "").toLowerCase();
-              return words.some(function (w) {
-                return title.indexOf(w) >= 0;
-              });
-            })[0] || hits[0];
-            return webFetchJson(
-              "https://en.wikipedia.org/api/rest_v1/page/summary/" +
-              encodeURIComponent(String(hit.title).replace(/ /g, "_")))
-              .then(function (summary) {
-                var text = webSummarySentences(
-                  summary && summary.extract, query, maxSentences);
-                if (!text) throw new Error("empty summary");
-                var url = summary && summary.content_urls &&
-                  summary.content_urls.desktop &&
-                  summary.content_urls.desktop.page;
-                return { text: text, source: { kind: "web",
-                  name: "Wikipedia — " + hit.title,
-                  site: "en.wikipedia.org",
-                  url: url || ("https://en.wikipedia.org/wiki/" +
-                    encodeURIComponent(
-                      String(hit.title).replace(/ /g, "_"))) } };
-              });
-          }).catch(function () {
+          /* Several phrasings of the same topic, so one awkward
+             wording never ends the search: the full phrase, then
+             its content words, then the head words alone. */
+          var variants = [query];
+          var content = query.split(/\s+/).filter(function (w) {
+            return w.length >= 3 &&
+              !/^(the|and|for|with|that|this|from|into|work|works|used|using|important|in|on|of|to|a|an)$/i.test(w);
+          });
+          if (content.length && content.join(" ") !== query)
+            variants.push(content.join(" "));
+          if (content.length > 2) variants.push(content.slice(0, 2).join(" "));
+          if (content.length > 1) variants.push(content[0]);
+          variants = variants.filter(function (v, i) {
+            return v && variants.indexOf(v) === i;
+          });
+          function wikiFor(q) {
+            var wikiSearch = "https://en.wikipedia.org/w/api.php" +
+              "?action=query&list=search&format=json&origin=*" +
+              "&srlimit=3&srsearch=" + encodeURIComponent(q);
+            return webFetchJson(wikiSearch).then(function (data) {
+              var hits = data && data.query && data.query.search;
+              if (!hits || !hits.length) throw new Error("no wiki hit");
+              var words = q.toLowerCase().split(/[^a-z0-9]+/)
+                .filter(function (w) { return w.length >= 3; });
+              var hit = hits.filter(function (h) {
+                var title = String(h.title || "").toLowerCase();
+                return words.some(function (w) {
+                  return title.indexOf(w) >= 0;
+                });
+              })[0] || hits[0];
+              return webFetchJson(
+                "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+                encodeURIComponent(String(hit.title).replace(/ /g, "_")))
+                .then(function (summary) {
+                  var text = webSummarySentences(
+                    summary && summary.extract, query, maxSentences);
+                  if (!text) throw new Error("empty summary");
+                  var url = summary && summary.content_urls &&
+                    summary.content_urls.desktop &&
+                    summary.content_urls.desktop.page;
+                  return { text: text, source: { kind: "web",
+                    name: "Wikipedia — " + hit.title,
+                    site: "en.wikipedia.org",
+                    url: url || ("https://en.wikipedia.org/wiki/" +
+                      encodeURIComponent(
+                        String(hit.title).replace(/ /g, "_"))) } };
+                });
+            });
+          }
+          function duckFor(q) {
             return webFetchJson("https://api.duckduckgo.com/?q=" +
-              encodeURIComponent(query) +
+              encodeURIComponent(q) +
               "&format=json&no_html=1&skip_disambig=1")
               .then(function (data) {
                 var text = webSummarySentences(
@@ -11880,8 +12046,17 @@
                   site: "duckduckgo.com",
                   url: data.AbstractURL || data.DefinitionURL ||
                     "https://duckduckgo.com/" } };
-              }).catch(function () { return null; });
-          });
+              });
+          }
+          function tryVariants(i) {
+            if (i >= variants.length) return Promise.resolve(null);
+            return wikiFor(variants[i]).catch(function () {
+              return duckFor(variants[i]).catch(function () { return null; });
+            }).then(function (result) {
+              return result || tryVariants(i + 1);
+            });
+          }
+          return tryVariants(0);
         }
         function fetchWebAnswer(parts) {
           var key = (parts || []).join(" | ").toLowerCase();
@@ -11932,14 +12107,15 @@
           if (a.webTried) {
             a.intent = "webAnswer";
             var topic = parts.join(" and ");
-            var failed = "I could not load a source for " + topic +
-              " just now, so please check the connection and ask me again in a moment.";
+            var failed = "The connection dropped while searching for " +
+              topic + ". Ask me again in a moment and the answer will " +
+              "come straight from the source.";
             return [[failed, ""], [failed, ""], [failed, ""]];
           }
           a.intent = "webSearch";
           a.webPending = parts;
           a.labelAr = "سؤال عام — بدوّر على الرد في التوثيق والمصادر الحرة";
-          var searching = "The answer is being searched in official documentation and free sources now.";
+          var searching = "The answer is being searched in your sources, official documentation, and free sources now.";
           return [[searching, ""], [searching, ""], [searching, ""]];
         }
 
@@ -12418,8 +12594,15 @@
              - PROJECT route searches only files confirmed as
                belonging to that project; a general / suggested /
                legacy file is never quoted as project work. */
+          /* An understandable general question searches his added
+             sources (and general files) first, whatever intent it
+             was classified as — before official docs or the web,
+             and never with a clarification request. */
+          var kbGeneral = generalRoute ||
+            (understandableGeneralQuestion(a) && !mentionsProject &&
+             !personalWording);
           var kbScopeProj = null;
-          if (generalRoute) kbScopeProj = null;
+          if (kbGeneral) kbScopeProj = null;
           else if (mentionsProject) kbScopeProj = routeProj || firstProj;
           else if (matchedProj && tool && projectUsesTool(matchedProj, tool) &&
                    ["toolExperience", "toolUse", "toolWhy",
@@ -12429,13 +12612,14 @@
                    ["project", "results", "challenge", "learned"]
                      .indexOf(a.intent) >= 0)
             kbScopeProj = matchedProj;
-          var kbScope = generalRoute
+          var kbScope = kbGeneral
             ? { generalOnly: true, toolOnly: true, tools: a.tools }
             : kbScopeProj ? { projectId: kbScopeProj.id } : {};
-          if (!projectSpecific && KB_INTENTS.indexOf(a.intent) >= 0 &&
+          if (!projectSpecific &&
+              (KB_INTENTS.indexOf(a.intent) >= 0 || kbGeneral) &&
               scopedKnowledgeFiles(kbScope).length) {
             var kbExtra = [];
-            if (generalRoute)
+            if (kbGeneral)
               kbExtra = [];
             else if (["toolsUsed", "experience"].indexOf(a.intent) >= 0)
               kbExtra = (focusProj ? projectToolsList(focusProj) : P.tools)
@@ -12479,7 +12663,7 @@
                    ("Terraform is an infrastructure-as-code
                    tool") and keeps only specific-work sentences.
                  Nothing left after cleaning -> no file answer. */
-              if (kbReplies && (generalRoute || (projectRoute &&
+              if (kbReplies && (kbGeneral || (projectRoute &&
                   ["project", "results", "challenge", "learned", "security",
                    "monitoring", "toolExperience", "toolUse", "toolWhy",
                    "toolWhat", "toolCompare"].indexOf(a.intent) >= 0))) {
@@ -12487,7 +12671,7 @@
                   return (p.name || "").trim().toLowerCase();
                 }).filter(function (n) { return n.length >= 4; });
                 var routeSentences = kbSentences(kbMain).filter(function (sentence) {
-                  if (generalRoute) {
+                  if (kbGeneral) {
                     /* General definition only: no project work, no
                        personal experience/skills (CV-style lines),
                        no list of other tools, and a tool question
@@ -12541,7 +12725,7 @@
                  a file passage about playbooks alone does not
                  answer "ad hoc vs playbook" — the official
                  documentation below answers both instead. */
-              if (kbReplies && generalRoute && a.detailTopics) {
+              if (kbReplies && kbGeneral && a.detailTopics) {
                 var kbLower = kbMain.toLowerCase();
                 var missingDetail = a.tools.some(function (t) {
                   return ((a.detailTopics || {})[t] || [])
@@ -12562,7 +12746,8 @@
               }
               if (kbReplies) {
                 a.knowledgeSource = kbHit.file.name;
-                a.routeSource = "file";
+                a.routeSource = kbHit.file.sourceUrl ? "link" : "file";
+                if (kbGeneral) a.route = "general";
                 return kbReplies;
               }
             }
@@ -12664,7 +12849,15 @@
                a comparison is still downloading, he reads the
                full difference, then the card re-renders from
                the official pages. */
-            if (officialComplete &&
+            var uncoveredDetail = a.tools.some(function (t) {
+              var m = String(a.focus || a.text).match(
+                /^(?:what is|what's|explain|describe|define)\s+(?:a\s+|an\s+|the\s+)?(.+?)\s+in\s+/i) ||
+                String(a.focus || a.text).match(
+                /^how does\s+(?:a\s+|an\s+|the\s+)?(.+?)\s+(?:work\s+)?in\s+/i);
+              return m && m[1].trim().toLowerCase() !== t.toLowerCase() &&
+                !((a.detailTopics || {})[t] || []).length;
+            });
+            if (!uncoveredDetail && officialComplete &&
                 officialParts.length === a.tools.length &&
                 officialParts.length) {
               var officialText = officialParts.join(" ");
@@ -13188,7 +13381,7 @@
               var compareWeb = webFallbackReplies(a,
                 webPartsForQuestion(a.focus || a.text));
               if (compareWeb) return compareWeb;
-              var compareSearching = "The answer is being searched in official documentation and free sources now.";
+              var compareSearching = "The answer is being searched in your sources, official documentation, and free sources now.";
               return [[compareSearching, ""], [compareSearching, ""],
                       [compareSearching, ""]];
             }
@@ -13683,11 +13876,11 @@
               var aboutAr = topic ? " عن " + topic : "";
               if (a.form === "yesno") {
                 return [
-                  ["Sorry, I want to answer exactly what you asked" + aboutEn + ". Could you rephrase the question a little?",
+                  ["I want to answer exactly what you asked" + aboutEn + ". Could you rephrase the question a little?",
                    "آسف، عايز أجاوب على اللي سألته بالظبط" + aboutAr + ". ممكن تعيد صياغة السؤال شوية؟"],
                   ["I want to make sure I understood you correctly" + aboutEn + ". Could you explain it in a simpler way, or give me an example?",
                    "عايز أتأكد إني فهمتك صح" + aboutAr + ". ممكن تشرحها بطريقة أبسط، أو تديني مثال؟"],
-                  ["Sorry, could you write that question in the chat? Then I can answer it precisely instead of guessing.",
+                  ["Could you write that question in the chat? Then I can answer it precisely instead of guessing.",
                    "آسف، ممكن تكتب السؤال ده في الشات؟ كدا أجاوب عليه بدقة بدل ما أخمن."]];
               }
               return [
@@ -13695,7 +13888,7 @@
                  "ده سؤال كويس" + aboutAr + ". ممكن تشرح أكتر قصدك إيه، عشان أجاوب على الحاجة الصح؟"],
                 ["I want to answer precisely" + aboutEn + ". Could you give me an example of what you're asking about?",
                  "عايز أجاوب بدقة" + aboutAr + ". ممكن تديني مثال على اللي بتسأل عنه؟"],
-                ["Sorry, could you repeat that question a little slower? I want to make sure I understood every word before I answer.",
+                ["Could you repeat that question a little slower? I want to make sure I understood every word before I answer.",
                  "آسف، ممكن تعيد السؤال أبطأ شوية؟ عايز أتأكد إني فهمت كل كلمة قبل ما أجاوب."]];
             }
           }
@@ -13844,7 +14037,7 @@
           var anchors = replyAnchors(a);
           if ((a.intent === "clarify" || a.intent === "statement") &&
               !anchors.specific.length && !anchors.generic.length) {
-            return [["Sorry, I want to answer exactly what you said. Could you say it once more, a little slower, or write it in the chat?", ""]];
+            return [["Could you say that once more, a little slower, or write it in the chat? I want to answer exactly what you said.", ""]];
           }
           return replies.map(function (reply) {
             return reply[2] ? [reply[0], "", reply[2]] : [reply[0], ""];
@@ -14133,8 +14326,20 @@
               cleanedEn = cleanEnglishText(fallbackReplies[2][0], 7);
               cleanedSource = fallbackReplies[2][2];
             }
+            if (!cleanedEn && understandableGeneralQuestion(analysis) &&
+                !analysis.webTried) {
+              var safetyParts = webPartsForQuestion(
+                analysis.focus || analysis.text);
+              if (safetyParts.length) {
+                analysis.intent = "webSearch";
+                analysis.webPending = safetyParts;
+                cleanedEn = "The answer is being searched in your " +
+                  "sources, official documentation, and free sources now.";
+                cleanedSource = null;
+              }
+            }
             if (!cleanedEn) {
-              cleanedEn = "Sorry, I want to answer exactly what you said. Could you say it once more, a little slower, or write it in the chat?";
+              cleanedEn = "Could you say that once more, a little slower, or write it in the chat? I want to answer exactly what you said.";
               cleanedSource = null;
             }
           }
@@ -14155,6 +14360,8 @@
                   s.name + "»"
                 : s.kind === "official"
                 ? "التوثيق الرسمي لـ " + s.name + " (" + (s.site || "") + ")"
+                : s.kind === "link"
+                ? "مصدرك «" + s.name + "» (" + (s.site || "") + ")"
                 : s.kind === "web"
                 ? "مصدر حر على الويب: " + s.name
                 : s.kind === "general"
@@ -14185,11 +14392,17 @@
             var rawName = String(item.name || "").trim();
             var safeName = rawName && !/[\u0600-\u06FF]/.test(rawName)
               ? rawName
-              : (item.kind === "project" ? "my project" : "my file");
-            if (item.kind === "official" || item.kind === "web") {
+              : (item.kind === "project" ? "my project"
+                : item.kind === "link" ? (item.site || "my source")
+                : "my file");
+            if (item.kind === "official" || item.kind === "web" ||
+                item.kind === "link") {
               el.appendChild(document.createTextNode(
                 item.kind === "official"
                   ? "official " + safeName + " documentation ("
+                  : item.kind === "link" && safeName !== (item.site || "")
+                  ? safeName + " ("
+                  : item.kind === "link" ? ""
                   : safeName + " ("));
               var link = document.createElement("a");
               link.href = item.url || "#";
@@ -16487,7 +16700,11 @@
           el.textContent = message || "";
           el.classList.toggle("error", !!isError);
         }
-        function kbKindLabel(info) {
+        function kbKindLabel(info, file) {
+          if (file && file.sourceUrl)
+            return info.kind === "tool" && info.detectedTools.length
+              ? "مصدر أداة: " + info.detectedTools.join(" + ")
+              : "مصدر بالرابط";
           if (info.kind === "cv") return "CV عام";
           if (info.kind === "general") return "ملف عام";
           if (info.kind === "project") return "ملف مشروع";
@@ -16497,11 +16714,12 @@
         }
         function kbUploadLinkMessage(file) {
           var info = kbFileLinkInfo(file);
+          var noun = file.sourceUrl ? "المصدر" : "الملف";
           if (info.effectiveProjectId && info.linkedProject)
             return "الحالة: مربوط ومؤكد بمشروع «" + (info.linkedProject.name || "") +
               "» بتأكيدك السابق.";
           if (info.status === "suggested" && info.suggestedProject)
-            return "اتعرف كـ" + kbKindLabel(info) +
+            return "اتعرف كـ" + kbKindLabel(info, file) +
               ". الحالة: اقتراح ربط بمشروع «" +
               (info.suggestedProject.name || "") + "» لأن " +
               (info.detectedTools.length
@@ -16510,7 +16728,7 @@
           if (info.kind === "cv")
             return "اتعرف كـ CV عام — مش مربوط بأي مشروع.";
           if (info.kind === "tool" && info.detectedTools.length)
-            return "اتعرف كـ" + kbKindLabel(info) + " — الأداة مش موجودة في أدوات أي مشروع عندك ولا في تفاصيله، فمش هيتربط بأي مشروع. تقدر تربطه بنفسك من القائمة لو عايز.";
+            return "اتعرف كـ" + kbKindLabel(info, file) + " — الأداة مش موجودة في أدوات أي مشروع عندك ولا في تفاصيله، فمش هيتربط بأي مشروع. تقدر تربطه بنفسك من القائمة لو عايز.";
           if (info.kind === "general")
             return "ملف عام — مش مربوط بأي مشروع.";
           return "مش مربوط بأي مشروع — تقدر تربطه بنفسك من القائمة لو عايز.";
@@ -16621,7 +16839,7 @@
               /* Tool really is used in that project: this is a
                  suggested link awaiting his tap, stated plainly. */
               text.textContent = "الحالة: اقتراح ربط بمشروع «" + linkedName +
-                "». اتعرف كـ" + kbKindLabel(info) + "، والأداة مستخدمة فعلاً في المشروع ده، فالملف غالباً يخصه — بس الربط لسه مش مؤكد منك. دوس «أكد الربط» عشان أسئلة المشروع ترد منه، أو «فك الربط» عشان يفضل عام. لحد ما تختار: السؤال العام عن الأداة ممكن يرد من الملف كمعلومة عامة، وسؤال المشروع هيرد من المشروع نفسه مش من الملف.";
+                "». اتعرف كـ" + kbKindLabel(info, file) + "، والأداة مستخدمة فعلاً في المشروع ده، فالملف غالباً يخصه — بس الربط لسه مش مؤكد منك. دوس «أكد الربط» عشان أسئلة المشروع ترد منه، أو «فك الربط» عشان يفضل عام. لحد ما تختار: السؤال العام عن الأداة ممكن يرد من الملف كمعلومة عامة، وسؤال المشروع هيرد من المشروع نفسه مش من الملف.";
               addButton("أكد الربط بـ «" + linkedName + "»", "primary", function () {
                 setKnowledgeFileLink(file, info.linkedProject.id, "confirmed");
               });
@@ -16631,10 +16849,10 @@
             } else {
               var reason;
               if (info.kind === "cv" || info.kind === "general")
-                reason = "ده " + kbKindLabel(info) +
+                reason = "ده " + kbKindLabel(info, file) +
                   "، لكنه مربوط من قبل بمشروع «" + linkedName + "».";
               else if (info.kind === "tool" && info.detectedTools.length)
-                reason = "اتعرف كـ" + kbKindLabel(info) + "، والأداة مش باينة في أدوات مشروع «" +
+                reason = "اتعرف كـ" + kbKindLabel(info, file) + "، والأداة مش باينة في أدوات مشروع «" +
                   linkedName + "» ولا في تفاصيله، فالربط القديم ده غالباً غلط.";
               else
                 reason = "الملف ده مربوط من قبل بمشروع «" + linkedName + "».";
@@ -16650,7 +16868,7 @@
           } else if (info.showSuggestion && info.suggestedProject) {
             var suggestedName = info.suggestedProject.name || "من غير اسم";
             text.textContent = "الحالة: اقتراح ربط بمشروع «" + suggestedName +
-              "». اتعرف كـ" + kbKindLabel(info) + "، و" +
+              "». اتعرف كـ" + kbKindLabel(info, file) + "، و" +
               (info.detectedTools.length
                 ? "الأداة مستخدمة فعلاً في المشروع ده (في أدواته أو تفاصيله)"
                 : "اسم الملف مطابق للمشروع ده") +
@@ -16696,7 +16914,9 @@
             var record = officialDocRecord(tool);
             if (kbToolFiles(tool).length) {
               chip.className = "official-doc-chip ok";
-              chip.textContent = tool + " ✓ ملف شرحك موجود";
+              chip.textContent = tool + (kbToolFiles(tool).some(function (f) {
+                return !!f.sourceUrl;
+              }) ? " ✓ مصدرك بالرابط موجود" : " ✓ ملف شرحك موجود");
             } else if (record) {
               chip.className = "official-doc-chip ok";
               chip.appendChild(document.createTextNode(
@@ -16783,15 +17003,18 @@
             empty.className = "empty-state";
             var emptyText = document.createElement("p");
             emptyText.textContent = kbLoaded[activeProfileId]
-              ? "لسه مفيش ملفات في المجال ده — ارفع ملف أداة عام (ملف لكل أداة) أو ملفات الشركة، والردود هتتاخد منها. الـ CV مش بيستخدم خالص."
+              ? "لسه مفيش مصادر أو ملفات في المجال ده — ضيف مصدر بالرابط من الخانة اللي فوق (زي التوثيق الرسمي)، أو ارفع ملف أداة عام، والردود هتعتمد عليهم. الـ CV مش بيستخدم خالص."
               : "بيحمّل ملفاتك من على الجهاز…";
             empty.appendChild(emptyText);
             if (kbLoaded[activeProfileId]) {
               var emptyBtn = document.createElement("button");
               emptyBtn.type = "button";
               emptyBtn.className = "action-btn primary";
-              emptyBtn.textContent = "+ ضيف ملفات";
-              emptyBtn.addEventListener("click", function () { $("btnKnowledgeUpload").click(); });
+              emptyBtn.textContent = "+ ضيف مصدر بالرابط";
+              emptyBtn.addEventListener("click", function () {
+                var nameInput = $("sourceName");
+                if (nameInput) nameInput.focus();
+              });
               empty.appendChild(emptyBtn);
             }
             list.appendChild(empty);
@@ -16800,7 +17023,7 @@
           }
           files.forEach(function (file) {
             var card = document.createElement("div");
-            card.className = "kb-card";
+            card.className = "kb-card" + (file.sourceUrl ? " is-source" : "");
             card.setAttribute("data-kb-id", file.id);
             var head = document.createElement("div");
             head.className = "kb-card-head";
@@ -16811,7 +17034,8 @@
             del.type = "button";
             del.className = "project-delete";
             del.textContent = "×";
-            del.setAttribute("aria-label", "احذف الملف ده: " + file.name);
+            del.setAttribute("aria-label",
+              (file.sourceUrl ? "احذف المصدر ده: " : "احذف الملف ده: ") + file.name);
             del.setAttribute("data-kb-delete", file.id);
             head.appendChild(name);
             head.appendChild(del);
@@ -16819,17 +17043,38 @@
             var meta = document.createElement("div");
             meta.className = "kb-meta";
             var when = file.addedAt ? new Date(file.addedAt).toLocaleDateString("ar-EG") : "";
-            meta.textContent = (file.ext || "").toUpperCase() + " · " + kbFormatSize(file.size) +
-              " · " + (file.text || "").length.toLocaleString("ar-EG") + " حرف اتقرأ" +
-              (when ? " · اتضاف " + when : "") + " · محفوظ على الجهاز ده بس";
+            if (file.sourceUrl) {
+              meta.textContent = "مصدر بالرابط · " + kbSourceHost(file.sourceUrl) +
+                ((file.text || "").length
+                  ? " · " + (file.text || "").length.toLocaleString("ar-EG") +
+                    " حرف اتقرأ من الصفحة"
+                  : " · نص الصفحة لسه متحمّلش") +
+                (when ? " · اتضاف " + when : "") +
+                " · النص محفوظ على الجهاز ده بس";
+            } else {
+              meta.textContent = (file.ext || "").toUpperCase() + " · " + kbFormatSize(file.size) +
+                " · " + (file.text || "").length.toLocaleString("ar-EG") + " حرف اتقرأ" +
+                (when ? " · اتضاف " + when : "") + " · محفوظ على الجهاز ده بس";
+            }
             card.appendChild(meta);
+            if (file.sourceUrl) {
+              var sourceLink = document.createElement("div");
+              sourceLink.className = "kb-source-link";
+              var sourceAnchor = document.createElement("a");
+              sourceAnchor.href = file.sourceUrl;
+              sourceAnchor.target = "_blank";
+              sourceAnchor.rel = "noopener noreferrer";
+              sourceAnchor.textContent = file.sourceUrl;
+              sourceLink.appendChild(sourceAnchor);
+              card.appendChild(sourceLink);
+            }
             var info = kbFileLinkInfo(file);
             var chips = document.createElement("div");
             chips.className = "kb-chips";
             var kindChip = document.createElement("span");
             kindChip.className = "kb-chip" +
-              (info.kind === "tool" ? " tool" : "");
-            kindChip.textContent = kbKindLabel(info);
+              (file.sourceUrl ? " source" : info.kind === "tool" ? " tool" : "");
+            kindChip.textContent = kbKindLabel(info, file);
             chips.appendChild(kindChip);
             var linkChip = document.createElement("span");
             if (info.status === "linked-confirmed" && info.linkedProject) {
@@ -16859,16 +17104,27 @@
             var usedIn = kbToolUsedInProject(info);
             if (usedIn) {
               markChip.className = "kb-chip marking";
-              markChip.textContent = "أداة مستخدمة في المشروع + ملف شرح موجود" +
+              markChip.textContent = "أداة مستخدمة في المشروع + " +
+                (file.sourceUrl ? "مصدر شرح موجود" : "ملف شرح موجود") +
                 ((usedIn.name || "").trim() ? " («" + usedIn.name.trim() + "»)" : "");
             } else if (info.kind === "tool") {
               markChip.className = "kb-chip";
-              markChip.textContent = "ملف شرح أداة عام — الأداة مش مستخدمة في مشروع عندك";
+              markChip.textContent = (file.sourceUrl ? "مصدر" : "ملف") +
+                " شرح أداة عام — الأداة مش مستخدمة في مشروع عندك";
             } else {
               markChip.className = "kb-chip";
               markChip.textContent = "ملف عام";
             }
             chips.appendChild(markChip);
+            if (file.sourceUrl) {
+              var sourceChip = document.createElement("span");
+              var sourceReady = (file.text || "").length >= 200;
+              sourceChip.className = "kb-chip " + (sourceReady ? "marking" : "warn");
+              sourceChip.textContent = sourceReady
+                ? "النص متحمّل — الردود بتتاخد منه ✓"
+                : "الرابط محفوظ — دوس «حدّث النص من الرابط»";
+              chips.appendChild(sourceChip);
+            }
             card.appendChild(chips);
             if (info.kind === "tool" && info.detectedTools.length &&
                 !info.matchingProjects.length && !info.effectiveProjectId &&
@@ -16885,10 +17141,27 @@
             var viewBtn = document.createElement("button");
             viewBtn.type = "button";
             viewBtn.className = "action-btn";
-            viewBtn.textContent = "شوف النص اللي اتقرأ";
+            viewBtn.textContent = file.sourceUrl
+              ? "شوف النص اللي اتقرأ من المصدر" : "شوف النص اللي اتقرأ";
+            if (!(file.text || "").length) viewBtn.disabled = true;
             viewBtn.setAttribute("data-kb-view", file.id);
             viewBtn.setAttribute("aria-expanded", "false");
             actions.appendChild(viewBtn);
+            if (file.sourceUrl) {
+              var refreshBtn = document.createElement("button");
+              refreshBtn.type = "button";
+              refreshBtn.className = "action-btn";
+              refreshBtn.textContent = "حدّث النص من الرابط";
+              refreshBtn.setAttribute("data-kb-refresh-source", file.id);
+              actions.appendChild(refreshBtn);
+              var openLink = document.createElement("a");
+              openLink.className = "action-btn";
+              openLink.href = file.sourceUrl;
+              openLink.target = "_blank";
+              openLink.rel = "noopener noreferrer";
+              openLink.textContent = "افتح المصدر";
+              actions.appendChild(openLink);
+            }
             if (!linkBox) {
               var assignLabel = document.createElement("label");
               assignLabel.className = "kb-meta";
@@ -16916,7 +17189,8 @@
             snippetX.type = "button";
             snippetX.className = "kb-snippet-x";
             snippetX.textContent = "×";
-            snippetX.setAttribute("aria-label", "اقفل نص الملف");
+            snippetX.setAttribute("aria-label",
+              file.sourceUrl ? "اقفل نص المصدر" : "اقفل نص الملف");
             snippetX.setAttribute("data-kb-snippet-close", file.id);
             var snippet = document.createElement("pre");
             snippet.className = "kb-snippet";
@@ -16935,6 +17209,27 @@
           var viewBtn = target.closest ? target.closest("[data-kb-view]") : null;
           var closeBtn = target.closest ? target.closest("[data-kb-snippet-close]") : null;
           var delBtn = target.closest ? target.closest("[data-kb-delete]") : null;
+          var refreshBtn = target.closest
+            ? target.closest("[data-kb-refresh-source]") : null;
+          if (refreshBtn) {
+            var refreshId = refreshBtn.getAttribute("data-kb-refresh-source");
+            var refreshFile = activeKnowledgeFiles().filter(function (f) {
+              return f.id === refreshId;
+            })[0];
+            if (refreshFile) {
+              refreshBtn.disabled = true;
+              refreshBtn.textContent = "بيقرأ المصدر…";
+              refreshKnowledgeSource(refreshFile).then(function (result) {
+                kbSetState(result.message, !result.ready);
+                toast(result.ready ? "اتحدّث نص المصدر" : "النص لسه متحمّلش");
+              }).catch(function (err) {
+                kbSetState(err && err.message ? err.message
+                  : "معرفتش أحدّث المصدر — جرّب تاني.", true);
+                renderKnowledge();
+              });
+            }
+            return;
+          }
           if (viewBtn || closeBtn) {
             var card = (viewBtn || closeBtn).closest(".kb-card");
             var wrap = card ? card.querySelector(".kb-snippet-wrap") : null;
@@ -16955,9 +17250,10 @@
           refreshProfileDependents();
           kbRemoveRecord(profileId, fileId).then(function () {
             kbSetState("اتحذف «" + (removed ? removed.name : "الملف") + "» من المجال ده.", false);
-            toast("اتحذف الملف من المجال ده");
+            toast(removed && removed.sourceUrl
+              ? "اتحذف المصدر من المجال ده" : "اتحذف الملف من المجال ده");
           }).catch(function () {
-            kbSetState("الملف اتشال من الشاشة، بس معرفتش أمسحه من تخزين الجهاز — جرّب تاني.", true);
+            kbSetState("اتشال من الشاشة، بس معرفتش أمسحه من تخزين الجهاز — جرّب تاني.", true);
           });
         });
         var kbScriptPromises = {};
@@ -17093,10 +17389,11 @@
             return Promise.reject(new Error("الملف أكبر من 10 ميجا — صغّره أو قسّمه وارفعه تاني."));
           return loadKnowledgeForProfile(profileId).then(function () {
             var existing = (kbCache[profileId] || []).filter(function (f) {
-              return f.name.toLowerCase() === file.name.toLowerCase();
+              return !f.sourceUrl &&
+                f.name.toLowerCase() === file.name.toLowerCase();
             })[0] || null;
             if (!existing && (kbCache[profileId] || []).length >= KB_MAX_FILES)
-              throw new Error("وصلت لحد " + KB_MAX_FILES + " ملف في المجال ده — احذف ملف الأول بعلامة ×.");
+              throw new Error("وصلت لحد " + KB_MAX_FILES + " مصدر وملف في المجال ده — احذف واحد الأول بعلامة ×.");
             return extractKnowledgeText(file, ext).then(function (rawText) {
               var text = String(rawText || "").replace(/\u0000/g, "").trim();
               if (text.length < 20)
@@ -17110,7 +17407,7 @@
                 return sum + (existing && f.id === existing.id ? 0 : (f.text || "").length);
               }, 0);
               if (othersChars + text.length > KB_MAX_TOTAL_CHARS)
-                throw new Error("مجموع نصوص ملفات المجال ده وصل للحد (مليون حرف) — احذف ملف قديم الأول.");
+                throw new Error("مجموع نصوص مصادر وملفات المجال ده وصل للحد — احذف مصدر أو ملف قديم الأول.");
               /* No auto-linking, ever: a new file starts unlinked
                  whatever project is focused. Only a link the user
                  previously confirmed survives a same-name update;
@@ -17265,6 +17562,247 @@
             return { succeeded: succeeded, failed: failed };
           });
         }
+        /* ---- sources added by link, beside the files ----
+           Name + link, as many as he likes, one after another.
+           The page text is read in the browser and saved on this
+           device in the same knowledge store as his files, so
+           replies search it first and name it (with its link)
+           under the answer. Direct download first; when the
+           site blocks that (CORS), free reader routes are tried.
+           If every route fails the link is still saved, honestly
+           marked as not loaded yet, with a refresh button —
+           never silently treated as read. */
+        function normalizeSourceUrl(raw) {
+          var value = String(raw || "").trim();
+          if (!value) throw new Error("الصق رابط المصدر الأول.");
+          if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value))
+            value = "https://" + value;
+          var url;
+          try { url = new URL(value); }
+          catch (e) { throw new Error("الرابط ده مش مظبوط — انسخه زي ما هو من المتصفح والصقه تاني."); }
+          if (url.protocol !== "http:" && url.protocol !== "https:")
+            throw new Error("الرابط لازم يبدأ بـ http أو https.");
+          if (url.username || url.password)
+            throw new Error("الرابط ده فيه بيانات دخول — متضيفش روابط خاصة، ضيف رابط التوثيق العام.");
+          if (!url.hostname || (url.hostname.indexOf(".") < 0 &&
+              url.hostname !== "localhost"))
+            throw new Error("الرابط ده ناقص — انسخ رابط الصفحة كامل من المتصفح.");
+          url.hash = "";
+          return url.href;
+        }
+        function sourceUrlKey(url) {
+          return String(url || "").replace(/\/+$/, "").toLowerCase();
+        }
+        function sourceDefaultName(url) {
+          try {
+            var parsed = new URL(url);
+            var parts = parsed.pathname.split("/").filter(Boolean);
+            var last = parts.length
+              ? decodeURIComponent(parts[parts.length - 1])
+                  .replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ")
+              : "";
+            return (kbSourceHost(url) + (last ? " — " + last : "")).slice(0, 90);
+          } catch (e) { return "مصدر بالرابط"; }
+        }
+        function sourceIsPrivateHost(url) {
+          var host = kbSourceHost(url);
+          return host === "localhost" || /^127\./.test(host) ||
+            /^10\./.test(host) || /^192\.168\./.test(host) ||
+            /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+            /\.local$/.test(host);
+        }
+        function fetchSourceAttempt(attemptUrl, originalUrl, isProxy) {
+          var controller = window.AbortController
+            ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () {
+            controller.abort();
+          }, isProxy ? 9000 : 12000) : null;
+          function done() { if (timer) clearTimeout(timer); }
+          return fetch(attemptUrl, controller
+            ? { signal: controller.signal } : undefined)
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              var type = (res.headers.get("content-type") || "").toLowerCase();
+              var path = "";
+              try { path = new URL(originalUrl).pathname.toLowerCase(); }
+              catch (e) { /* keep empty */ }
+              if (!isProxy && (/application\/pdf/.test(type) ||
+                  /\.pdf$/.test(path)))
+                return res.blob().then(extractPdfText);
+              if (!isProxy && (/wordprocessingml/.test(type) ||
+                  /\.docx$/.test(path)))
+                return res.blob().then(extractDocxText);
+              return res.text();
+            })
+            .then(function (raw) {
+              done();
+              var text = officialCleanText(String(raw || "")
+                .replace(/^Title:.*$/gim, " ")
+                .replace(/^URL Source:.*$/gim, " ")
+                .replace(/^Markdown Content:\s*$/gim, " "));
+              if (text.length < 200)
+                throw new Error("نص قليل");
+              return text.slice(0, 150000);
+            })
+            .catch(function (err) { done(); throw err; });
+        }
+        function fetchSourceText(url) {
+          var attempts = [{ url: url, proxy: false }];
+          if (!sourceIsPrivateHost(url)) {
+            attempts.push({ url: "https://r.jina.ai/" + url, proxy: true });
+            attempts.push({ url: "https://api.allorigins.win/raw?url=" +
+              encodeURIComponent(url), proxy: true });
+          }
+          function next(i) {
+            if (i >= attempts.length)
+              return Promise.reject(new Error("معرفتش أقرأ نص الصفحة"));
+            return fetchSourceAttempt(attempts[i].url, url,
+              attempts[i].proxy).catch(function () { return next(i + 1); });
+          }
+          return next(0);
+        }
+        function saveKnowledgeSource(name, url, profileId, existing) {
+          return fetchSourceText(url).then(function (text) {
+            return { text: text, ready: true };
+          }).catch(function () {
+            return { text: existing && existing.text ? existing.text : "",
+              ready: false };
+          }).then(function (fetched) {
+            var text = fetched.text;
+            var classifyName = name + " " + kbSourceHost(url) + " " +
+              url.replace(/^https?:\/\//i, "");
+            var cls = kbClassifyFile(classifyName, text);
+            if (cls.kind === "cv")
+              throw new Error("معرفتش أضيفه لأنه CV — الـ CV مش بيستخدم في الردود. ضيف رابط التوثيق أو المصدر الرسمي بدلاً منه.");
+            var othersChars = (kbCache[profileId] || []).reduce(
+              function (sum, f) {
+                return sum + (existing && f.id === existing.id
+                  ? 0 : (f.text || "").length);
+              }, 0);
+            if (othersChars + text.length > KB_MAX_TOTAL_CHARS)
+              throw new Error("مجموع نصوص مصادر وملفات المجال ده وصل للحد — احذف مصدر أو ملف قديم الأول.");
+            var keepConfirmed = !!(existing && existing.projectId &&
+              (existing.linkDecision === "explicit" ||
+               existing.linkDecision === "confirmed") &&
+              allProfileProjects().some(function (proj) {
+                return proj.id === existing.projectId;
+              }));
+            var record = { id: existing ? existing.id : newProfileId(),
+              profileId: profileId,
+              projectId: keepConfirmed ? existing.projectId : "",
+              name: name, ext: "link", size: text.length,
+              addedAt: existing && existing.addedAt
+                ? existing.addedAt : Date.now(),
+              text: text,
+              fileKind: cls.kind,
+              detectedTool: cls.detectedTool || "",
+              detectedTools: (cls.detectedTools || []).slice(),
+              detectedProjectId: cls.detectedProjectId || "",
+              linkDecision: keepConfirmed ? existing.linkDecision
+                : (existing && existing.linkDecision === "none" ? "none"
+                  : (cls.kind === "general" ? "none" : "pending")),
+              sourceUrl: url,
+              sourceStatus: fetched.ready ? "ready" : "blocked",
+              fetchedAt: Date.now() };
+            return kbWriteRecord(record).then(function () {
+              kbCache[profileId] = (kbCache[profileId] || [])
+                .filter(function (f) { return f.id !== record.id; })
+                .concat([kbWithChunks(record)]);
+              kbLoaded[profileId] = true;
+              var saved = (kbCache[profileId] || []).filter(function (f) {
+                return f.id === record.id;
+              })[0] || record;
+              var message = fetched.ready
+                ? "اتضاف المصدر «" + name + "» ✓ واتقرأ منه " +
+                  text.length.toLocaleString("ar-EG") +
+                  " حرف واتحفظ على جهازك. الردود هتعتمد عليه من دلوقتي، واسمه ورابطه هيظهروا تحت الرد. " +
+                  kbUploadLinkMessage(saved) +
+                  " ضيف مصدر تاني على طول لو عايز."
+                : "اتحفظ رابط المصدر «" + name +
+                  "»، بس معرفتش أقرأ نص الصفحة دلوقتي (الموقع مانع التحميل المباشر أو النت). " +
+                  "لحد ما النص يتحمّل، الرد هييجي من مصادرك التانية والتوثيق الرسمي والمصادر الحرة. " +
+                  "دوس «حدّث النص من الرابط» في كارت المصدر تحت عشان نحاول تاني.";
+              return { file: saved, ready: fetched.ready,
+                message: message, existed: !!existing };
+            });
+          });
+        }
+        function addSourceFromLink(name, rawUrl) {
+          var profileId = activeProfileId;
+          var url = normalizeSourceUrl(rawUrl);
+          var cleanName = String(name || "").trim().slice(0, 120) ||
+            sourceDefaultName(url);
+          return loadKnowledgeForProfile(profileId).then(function () {
+            var existing = (kbCache[profileId] || []).filter(function (f) {
+              return f.sourceUrl &&
+                sourceUrlKey(f.sourceUrl) === sourceUrlKey(url);
+            })[0] || null;
+            if (!existing &&
+                (kbCache[profileId] || []).length >= KB_MAX_FILES)
+              throw new Error("وصلت لحد " + KB_MAX_FILES +
+                " مصدر وملف في المجال ده — احذف واحد الأول بعلامة ×.");
+            return saveKnowledgeSource(cleanName, url, profileId, existing);
+          });
+        }
+        function refreshKnowledgeSource(file) {
+          return saveKnowledgeSource(file.name, file.sourceUrl,
+            activeProfileId, file).then(function (result) {
+              renderKnowledge();
+              renderProfileSwitcher();
+              refreshProfileDependents();
+              return result;
+            });
+        }
+        function sourceSetState(message, isError) {
+          var el = $("sourceAddState");
+          if (!el) return;
+          el.textContent = message || "";
+          el.classList.toggle("error", !!isError);
+        }
+        function handleAddSource() {
+          var nameInput = $("sourceName"), urlInput = $("sourceUrl"),
+            btn = $("btnAddSource");
+          if (!urlInput || !btn || btn.disabled) return;
+          var rawUrl = urlInput.value;
+          if (!String(rawUrl || "").trim()) {
+            sourceSetState("الصق رابط المصدر الأول، واكتب اسمه في الخانة اللي فوقه.", true);
+            urlInput.focus();
+            return;
+          }
+          btn.disabled = true;
+          btn.textContent = "بيقرأ المصدر من رابطه…";
+          sourceSetState("بيقرأ نص المصدر من رابطه وبيحفظه على جهازك…", false);
+          addSourceFromLink(nameInput ? nameInput.value : "", rawUrl)
+            .then(function (result) {
+              btn.disabled = false;
+              btn.textContent = "+ ضيف المصدر ده";
+              if (nameInput) nameInput.value = "";
+              urlInput.value = "";
+              sourceSetState(result.message, !result.ready);
+              renderKnowledge();
+              renderProfileSwitcher();
+              refreshProfileDependents();
+              toast(result.ready
+                ? "اتضاف المصدر — الردود هتعتمد عليه"
+                : "اتحفظ رابط المصدر");
+              if (nameInput) nameInput.focus();
+            })
+            .catch(function (err) {
+              btn.disabled = false;
+              btn.textContent = "+ ضيف المصدر ده";
+              sourceSetState(err && err.message ? err.message
+                : "معرفتش أضيف المصدر — اتأكد من الرابط وجرّب تاني.", true);
+            });
+        }
+        if ($("btnAddSource")) {
+          $("btnAddSource").addEventListener("click", handleAddSource);
+          ["sourceName", "sourceUrl"].forEach(function (id) {
+            var input = $(id);
+            if (input) input.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") { e.preventDefault(); handleAddSource(); }
+            });
+          });
+        }
         $("btnKnowledgeUpload").addEventListener("click", function () {
           $("knowledgeInput").click();
         });
@@ -17336,12 +17874,18 @@
             var projCount = (prof.projects || []).filter(function (p) {
               return p && ((p.name || "").trim() || (p.did || "").trim());
             }).length;
-            var fileCount = (kbCache[prof.id] || []).length;
+            var fileCount = (kbCache[prof.id] || []).filter(function (f) {
+              return !f.sourceUrl;
+            }).length;
+            var sourceCount = (kbCache[prof.id] || []).filter(function (f) {
+              return !!f.sourceUrl;
+            }).length;
             var focusName = "";
             if (prof.id === activeProfileId && focusedProject())
               focusName = focusedProject().name || "";
             sub.textContent = profileFieldLabel(prof) +
               (projCount ? " · " + projCount + " مشروع" : "") +
+              (sourceCount ? " · " + sourceCount + " مصدر" : "") +
               (fileCount ? " · " + fileCount + " ملف" : "") +
               (focusName ? " · مركّز: " + focusName : "") +
               ((prof.tools || "").trim() ? " · " + prof.tools.trim() : "");
@@ -17676,6 +18220,12 @@
           },
           show: function (q) { return showReplySuggestion(q, ""); },
           chunks: kbChunks,
+          search: function (q, opts) {
+            var hit = searchKnowledge(q, opts || {});
+            return hit ? { file: hit.file.name, chunk: hit.chunk,
+              score: hit.score, hits: hit.hits,
+              clean: kbCleanSentences(hit.chunk, hit.hits) } : null;
+          },
           repair: kbRepairText,
           cleanSentences: kbCleanSentences,
           cleanEnglish: cleanEnglishText,
@@ -17693,7 +18243,10 @@
                    user's confirmed link unless it says otherwise
                    (e.g. linkDecision:"legacy" for old links). */
                 linkDecision: f.linkDecision ||
-                  (f.projectId ? "explicit" : "") });
+                  (f.projectId ? "explicit" : ""),
+                sourceUrl: f.sourceUrl || "",
+                sourceStatus: f.sourceStatus || (f.sourceUrl ? "ready" : ""),
+                fetchedAt: f.fetchedAt || 0 });
             });
             kbLoaded[activeProfileId] = true;
             renderKnowledge();
@@ -17718,6 +18271,9 @@
             return activeKnowledgeFiles().map(function (f) {
               var info = kbFileLinkInfo(f);
               return { id: f.id, name: f.name, projectId: f.projectId || "",
+                sourceUrl: f.sourceUrl || "",
+                sourceStatus: f.sourceStatus || "",
+                chars: (f.text || "").length,
                 kind: info.kind, detectedTools: info.detectedTools,
                 decision: info.decision,
                 effectiveProjectId: info.effectiveProjectId,
@@ -17781,6 +18337,14 @@
           importProject: importProjectFromLink,
           showGhPreview: ghShowPreview,
           uploadFiles: handleKnowledgeUpload,
+          addSource: function (name, url) {
+            return addSourceFromLink(name, url).then(function (result) {
+              renderKnowledge();
+              return { name: result.file.name, url: result.file.sourceUrl,
+                ready: result.ready, chars: (result.file.text || "").length,
+                message: result.message };
+            });
+          },
           knowledgeNames: function () {
             return activeKnowledgeFiles().map(function (f) { return f.name; });
           },
