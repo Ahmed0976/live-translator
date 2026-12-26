@@ -1137,7 +1137,31 @@
         border:1px solid rgba(251,191,36,.45);
       }
       .h-edited[hidden] { display:none; }
-      #wordPopEdit[hidden] { display:none; }
+      /* One-tap word fix: clicking a wrong word opens just that word,
+         ready to retype or delete — no hunting through the sentence. */
+      .word-pop { max-height:calc(100dvh - 28px); overflow-y:auto; }
+      .word-edit-box {
+        margin-top:14px; padding:14px; border-radius:16px;
+        background:rgba(251,191,36,.09); border:2px solid rgba(251,191,36,.55);
+      }
+      .word-edit-box[hidden] { display:none; }
+      .word-edit-label { font-size:16px; font-weight:800; color:var(--amber); margin-bottom:9px; }
+      .word-edit-input {
+        width:100%; min-height:58px; padding:10px 14px; border-radius:13px;
+        background:var(--bg-2); color:var(--text);
+        border:2px solid rgba(251,191,36,.65);
+        font-family:inherit; font-size:26px; font-weight:800; line-height:1.4;
+      }
+      .word-edit-input:focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+      .word-edit-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:11px; }
+      .word-edit-actions .action-btn { min-height:54px; justify-content:center; font-size:16.5px; }
+      .word-edit-actions .word-save { flex:2 1 180px; }
+      .word-edit-actions .word-delete {
+        flex:1 1 140px; background:rgba(248,113,113,.14);
+        border-color:rgba(248,113,113,.6); color:#fecaca;
+      }
+      .word-edit-actions .word-delete:hover { background:rgba(248,113,113,.24); border-color:var(--danger); }
+      .word-edit-hint { color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.65; margin-top:9px; }
 
       /* ---------- organization: clear sections everywhere ---------- */
       .ctx-label { font-size:12.5px; font-weight:800; color:var(--muted); flex:none; }
@@ -1644,7 +1668,7 @@
               <span>اللي اتقال</span>
               <span class="lang-chip" id="srcChip">ENGLISH</span>
               <span class="edited-badge" id="srcEditedBadge" hidden>معدّل ✎</span>
-              <button type="button" class="edit-btn is-waiting" id="btnEditSource" aria-label="عدّل الكلام اللي اتقال" title="صلّح كلمة غلط في الكلام اللي اتقال">✎ عدّل الكلمة الغلط</button>
+              <button type="button" class="edit-btn is-waiting" id="btnEditSource" aria-label="عدّل الجملة كلها" title="عدّل الجملة كلها — أو دوس على الكلمة الغلط نفسها تعدّلها لوحدها">✎ عدّل الجملة كلها</button>
             </div>
             <div class="original" id="original" dir="auto">
               <span class="placeholder" id="originalPlaceholder">اللي يتقال هيظهر هنا…</span>
@@ -1668,7 +1692,7 @@
               <span>الترجمة</span>
               <span class="lang-chip" id="dstChip">عربي</span>
               <span class="edited-badge" id="dstEditedBadge" hidden>معدّلة ✎</span>
-              <button type="button" class="edit-btn is-waiting" id="btnEditTranslation" aria-label="عدّل الترجمة" title="صلّح كلمة غلط في الترجمة">✎ عدّل الكلمة الغلط</button>
+              <button type="button" class="edit-btn is-waiting" id="btnEditTranslation" aria-label="عدّل الترجمة كلها" title="عدّل الترجمة كلها — أو دوس على الكلمة الغلط نفسها تعدّلها لوحدها">✎ عدّل الترجمة كلها</button>
             </div>
             <div class="translation" id="translation" dir="auto" aria-live="polite">
               <span class="placeholder">الترجمة هنا…</span>
@@ -1684,7 +1708,7 @@
           </div>
         </div>
 
-        <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس «✎ عدّل الكلمة الغلط» جنب الجملة وصلّح الكلمة بس، أو دوس مرتين على الكلمة نفسها.</div>
+        <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس على الكلمة نفسها مرة واحدة، عدّلها أو امسحها، والترجمة هتتحدث لوحدها.</div>
 
         <div class="panel-actions">
           <button type="button" class="action-btn primary" id="btnPlay" disabled>
@@ -1729,7 +1753,7 @@
       <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة">
         <div class="conversation-head">
           <h2>المحادثة</h2>
-          <span class="conversation-head-sub">كل الكلام بيظهر هنا بالترتيب وترجمته تحته على طول، من غير ما تدوس حاجة.</span>
+          <span class="conversation-head-sub">كل الكلام بيظهر هنا بالترتيب وترجمته تحته على طول. كلمة اتكتبت غلط؟ دوس عليها وعدّلها أو امسحها.</span>
         </div>
         <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
       </section>
@@ -2077,7 +2101,7 @@
           <li>عايز تتكلم؟ دوس <b>«اتكلم عربي»</b> في النافذة العائمة وقول جملتك، هيظهر الإنجليزي بخط كبير تقراه على طول. ولو سماع صوت الاجتماع شغال، هيقف لحظة وانت بتتكلم ويرجع لوحده بعد جملتك. أو اكتب في الخانة عربي أو إنجليزي ودوس «ترجم» — الأداة هتفهم اللغة لوحدها وتترجم للتانية — من غير ما توقف السماع.</li>
           <li>كلمة وقفت معاك؟ <b>دوس عليها</b> في اللي اتقال أو الترجمة أو سجل المحادثة أو إجابات المقابلة، هيظهر كارت فيه معناها وزرار <b>سماعة</b> تسمع نطقها، من غير ما تخرج من الصفحة.</li>
         </ol>
-        <div class="word-hint">جرّب دلوقتي: ترجم أي جملة، وبعدين دوس على أي كلمة فيها عشان تشوف معناها وتسمع نطقها.</div>
+        <div class="word-hint">جرّب دلوقتي: ترجم أي جملة، وبعدين دوس على أي كلمة فيها عشان تعدّلها أو تمسحها لو اتكتبت غلط، وتشوف معناها وتسمع نطقها.</div>
         <h3 class="settings-h">اختصارات الكيبورد</h3>
       <div class="shortcuts" aria-label="اختصارات الكيبورد">
         <span><kbd>L</kbd> اسمع إنجليزي</span>
@@ -2139,11 +2163,20 @@
       </div>
     </div>
 
-    <div class="word-pop" id="wordPop" role="dialog" aria-label="معنى الكلمة ونطقها" hidden>
+    <div class="word-pop" id="wordPop" role="dialog" aria-label="تعديل الكلمة ومعناها ونطقها" hidden>
       <div class="word-pop-head">
         <div class="word-pop-word" id="wordPopWord" dir="auto"></div>
         <span class="lang-chip" id="wordPopLang"></span>
         <button type="button" class="word-pop-close" id="wordPopClose" aria-label="اقفل كارت الكلمة">×</button>
+      </div>
+      <div class="word-edit-box" id="wordEditBox" hidden>
+        <div class="word-edit-label">✎ عدّل الكلمة دي بس</div>
+        <input type="text" class="word-edit-input" id="wordEditInput" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اكتب الكلمة الصح" />
+        <div class="word-edit-actions">
+          <button type="button" class="action-btn primary word-save" id="wordPopSaveEdit">احفظ وترجم</button>
+          <button type="button" class="action-btn word-delete" id="wordPopDeleteWord">امسح الكلمة</button>
+        </div>
+        <div class="word-edit-hint" id="wordEditHint">اكتب الكلمة الصح ودوس «احفظ وترجم» — أو دوس «امسح الكلمة» تشيلها خالص، والترجمة هتتحدث لوحدها.</div>
       </div>
       <div class="word-pop-label" id="wordPopMeaningLabel">المعنى</div>
       <div class="word-pop-meaning" id="wordPopMeaning" dir="auto">بيجيب المعنى…</div>
@@ -2154,7 +2187,6 @@
           اسمع نطق الكلمة
         </button>
         <button type="button" class="action-btn" id="wordPopCopy">انسخ الكلمة</button>
-        <button type="button" class="action-btn" id="wordPopEdit" hidden>✎ عدّل الكلمة دي</button>
       </div>
     </div>
 
@@ -2223,7 +2255,8 @@
         var wordPopMeaning = $("wordPopMeaning"), wordPopMeaningLabel = $("wordPopMeaningLabel");
         var wordPopContext = $("wordPopContext");
         var wordPopSpeak = $("wordPopSpeak"), wordPopCopy = $("wordPopCopy"), wordPopClose = $("wordPopClose");
-        var wordPopEdit = $("wordPopEdit");
+        var wordEditBox = $("wordEditBox"), wordEditInput = $("wordEditInput"), wordEditHint = $("wordEditHint");
+        var wordPopSaveEdit = $("wordPopSaveEdit"), wordPopDeleteWord = $("wordPopDeleteWord");
         var btnEditSource = $("btnEditSource"), btnEditTranslation = $("btnEditTranslation");
         var srcEditedBadge = $("srcEditedBadge"), dstEditedBadge = $("dstEditedBadge");
         var srcEditor = $("srcEditor"), dstEditor = $("dstEditor");
@@ -2259,7 +2292,7 @@
         var pipEls = {};
         var pipResumeMeeting = false;
         var pipSpeakTimer = null;
-        var currentWord = { word: "", lang: "en", meaning: "", editField: null, sourceEl: null };
+        var currentWord = { word: "", lang: "en", meaning: "", editTarget: null, sourceEl: null };
         var wordSeq = 0;
         var wordCache = new Map();
 
@@ -6888,7 +6921,7 @@
           originalEl.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
           originalEl.setAttribute("lang", lang);
           if (!finalText && !interimText) {
-            originalEl.innerHTML = '<span class="placeholder">الكلام اللي هيتسمع هيظهر هنا… دوس على أي كلمة بعد ما تظهر عشان تعرف معناها وتسمع نطقها</span>';
+            originalEl.innerHTML = '<span class="placeholder">الكلام اللي هيتسمع هيظهر هنا… كلمة اتكتبت غلط؟ دوس عليها وعدّلها أو امسحها</span>';
           } else {
             originalEl.textContent = "";
             if (finalText) {
@@ -6921,14 +6954,15 @@
         }
 
         /* ============ edit the shown sentence in place ============
-           A misheard word no longer means deleting the whole sentence:
-           the heard/spoken text and its translation each have an
-           "✎ عدّل" button (double-clicking a word, or "عدّل الكلمة دي"
-           in the word card, opens the same editor with that word
-           selected). Saving the source re-translates it and
-           regenerates the suggested reply from the corrected words;
-           saving the translation keeps his wording, marked "معدّلة",
-           and interim previews never overwrite it. */
+           A misheard word no longer means deleting the whole sentence,
+           or hunting for it inside a full-sentence editor: one tap on
+           the wrong word itself opens just that word, ready to retype
+           or delete (applyWordEdit below). The "✎ عدّل الجملة كلها"
+           buttons remain for fixing more than one word at once.
+           Saving the source re-translates it and regenerates the
+           suggested reply from the corrected words; saving the
+           translation keeps his wording, marked "معدّلة", and interim
+           previews never overwrite it. */
         var livePair = null;
         var editingField = null;
 
@@ -6971,6 +7005,7 @@
           if (entry.origEl) renderClickable(entry.origEl, entry.original, entry.from, false);
           if (entry.transEl) renderClickable(entry.transEl, entry.translated, entry.to, false);
           if (entry.editedBadge) entry.editedBadge.hidden = !(entry.sourceEdited || entry.translationEdited);
+          if (typeof renderConversationFeed === "function") renderConversationFeed();
         }
         function wordOffsetIn(container, wordEl) {
           var offset = 0, found = -1;
@@ -6985,12 +7020,12 @@
         function openEditor(field, selectOffset, selectLength) {
           if (!livePair || livePair.pending || !livePair.original) {
             toast(field === "translation"
-              ? "لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس «✎ عدّل الكلمة الغلط»"
-              : "لسه مفيش كلام يتعدل — اسمع أو اكتب جملة الأول وبعدين دوس «✎ عدّل الكلمة الغلط»");
+              ? "لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس على الكلمة الغلط"
+              : "لسه مفيش كلام يتعدل — اسمع أو اكتب جملة الأول وبعدين دوس على الكلمة الغلط");
             return;
           }
           if (field === "translation" && !livePair.translated) {
-            toast("لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس «✎ عدّل الكلمة الغلط»");
+            toast("لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس على الكلمة الغلط");
             return;
           }
           closeWordPop();
@@ -7063,6 +7098,12 @@
             if (generation !== queueGeneration || livePair !== pair) return;
             pair.translated = out;
             pair.pending = false;
+            // A word fixed while the first translation was still
+            // running has no history entry yet — add the corrected
+            // sentence so the conversation shows it too.
+            if (!pair.history)
+              pair.history = addHistory(text, out, pair.from, pair.to,
+                pair.speakerId, pair.speakerConfidence, pair.speakerFeatures);
             rememberPair(text, out, pair.from, pair.to);
             renderTranslation(out, pair.to, false);
             syncHistoryEntry();
@@ -7085,8 +7126,143 @@
             translationEl.classList.remove("preview");
             updateEditUI();
             if (!isListening && !meetingActive) setStatus("ready", "جاهز — دوس على زرار وابدأ");
-            showAlert("<b>تصحيحك اتحفظ فوق، بس إعادة الترجمة وقفت.</b> اتأكد إن النت شغال ودوس «✎ عدّل الكلمة الغلط» واحفظ تاني عشان تترجم.");
+            showAlert("<b>تصحيحك اتحفظ فوق، بس إعادة الترجمة وقفت.</b> اتأكد إن النت شغال ودوس على الكلمة واحفظ تاني عشان تترجم.");
           });
+        }
+        /* ============ one-tap word fix ============
+           Tap the wrong word — in the live sentence, the conversation
+           feed, or the history, heard English or spoken Arabic — and
+           only that word opens, ready to retype or delete. Saving
+           replaces that one occurrence in place and re-translates the
+           sentence (and the suggested reply) by itself. Words still
+           being spoken (interim) and words in replies/answers only
+           show their meaning, as before. */
+        function cleanEditedSentence(text) {
+          return String(text || "")
+            .replace(/\s+/g, " ")
+            .replace(/\s+([.,!?؟;:،])/g, "$1")
+            .replace(/([,،;:])\s*([,،;:])/g, "$1")
+            .replace(/^[\s,،;:]+/, "")
+            .trim();
+        }
+        function wordEditCurrentText(target) {
+          if (!target) return "";
+          if (target.entry)
+            return target.field === "source" ? target.entry.original : target.entry.translated;
+          if (!livePair) return "";
+          return target.field === "source" ? livePair.original : livePair.translated;
+        }
+        function makeWordEditTarget(field, entry, container, wordEl, word) {
+          var text = entry
+            ? (field === "source" ? entry.original : entry.translated)
+            : (livePair
+                ? (field === "source" ? livePair.original : livePair.translated)
+                : "");
+          if (!text || !wordEl || wordEl.classList.contains("interim")) return null;
+          var offset = wordOffsetIn(container, wordEl);
+          if (offset < 0 || text.substr(offset, word.length) !== word) return null;
+          /* The newest sentence, tapped from the feed or history, still
+             edits through livePair so the main panel, the suggested
+             reply, and the history all stay in sync. */
+          var live = !entry || (livePair && livePair.history === entry);
+          return { field: field, entry: live ? null : entry, offset: offset, word: word };
+        }
+        function wordEditTargetFor(sourceEl, word) {
+          if (!sourceEl) return null;
+          if (originalEl.contains(sourceEl))
+            return makeWordEditTarget("source", null, originalEl, sourceEl, word);
+          if (translationEl.contains(sourceEl))
+            return makeWordEditTarget("translation", null, translationEl, sourceEl, word);
+          if (typeof historyData !== "undefined" && historyData) {
+            for (var i = 0; i < historyData.length; i++) {
+              var entry = historyData[i];
+              if (entry.origEl && entry.origEl.contains(sourceEl))
+                return makeWordEditTarget("source", entry, entry.origEl, sourceEl, word);
+              if (entry.transEl && entry.transEl.contains(sourceEl))
+                return makeWordEditTarget("translation", entry, entry.transEl, sourceEl, word);
+            }
+          }
+          var turnEl = sourceEl.closest ? sourceEl.closest(".turn") : null;
+          if (turnEl && turnEl.dataset.entryIndex != null &&
+              typeof historyData !== "undefined" && historyData) {
+            var turnEntry = historyData[Number(turnEl.dataset.entryIndex)];
+            if (turnEntry) {
+              var origBox = sourceEl.closest(".turn-original");
+              var transBox = sourceEl.closest(".turn-translation");
+              if (origBox)
+                return makeWordEditTarget("source", turnEntry, origBox, sourceEl, word);
+              if (transBox)
+                return makeWordEditTarget("translation", turnEntry, transBox, sourceEl, word);
+            }
+          }
+          return null;
+        }
+        /* replacement "" deletes the word. Returns false when the pop
+           should stay open (last word, or the sentence moved on). */
+        function applyWordEdit(target, replacement) {
+          if (!target) return false;
+          var current = wordEditCurrentText(target);
+          if (!current ||
+              current.substr(target.offset, target.word.length) !== target.word) {
+            toast("الجملة اتغيرت — دوس على الكلمة الغلط تاني وعدّلها");
+            return false;
+          }
+          var newText = cleanEditedSentence(
+            current.slice(0, target.offset) + " " +
+            String(replacement || "").trim() + " " +
+            current.slice(target.offset + target.word.length));
+          if (!newText) {
+            toast("دي آخر كلمة في الجملة — لو عايز تمسح الجملة كلها دوس «امسح» تحت الترجمة");
+            return false;
+          }
+          if (newText === current) {
+            toast("الكلمة زي ما هي، مفيش تغيير");
+            return true;
+          }
+          if (!target.entry) {
+            if (target.field === "source") {
+              srcEditInput.value = newText;
+              saveSourceEdit();
+            } else {
+              dstEditInput.value = newText;
+              saveTranslationEdit();
+            }
+            return true;
+          }
+          var entry = target.entry;
+          if (target.field === "translation") {
+            entry.translated = newText;
+            entry.translationEdited = true;
+            if (entry.transEl) renderClickable(entry.transEl, newText, entry.to, false);
+            if (entry.editedBadge) entry.editedBadge.hidden = false;
+            if (typeof renderConversationFeed === "function") renderConversationFeed();
+            toast("اتحفظ تعديلك على الترجمة");
+            return true;
+          }
+          entry.original = newText;
+          entry.sourceEdited = true;
+          var wasTranslationEdited = entry.translationEdited;
+          entry.translationEdited = false;
+          var seq = (entry.editSeq = (entry.editSeq || 0) + 1);
+          if (entry.origEl) renderClickable(entry.origEl, newText, entry.from, false);
+          if (entry.editedBadge) entry.editedBadge.hidden = false;
+          if (typeof renderConversationFeed === "function") renderConversationFeed();
+          toast("بيعيد ترجمة الجملة بعد التصحيح…");
+          translate(newText, entry.from, entry.to, { noContext: true })
+            .then(function (out) {
+              if (entry.editSeq !== seq) return;
+              entry.translated = out;
+              rememberPair(newText, out, entry.from, entry.to);
+              if (entry.transEl) renderClickable(entry.transEl, out, entry.to, false);
+              if (typeof renderConversationFeed === "function") renderConversationFeed();
+              toast("اتصححت الكلمة واتترجمت الجملة من جديد");
+            })
+            .catch(function () {
+              if (entry.editSeq !== seq) return;
+              entry.translationEdited = wasTranslationEdited;
+              toast("تصحيحك اتحفظ، بس إعادة الترجمة وقفت — اتأكد من النت وجرّب تاني");
+            });
+          return true;
         }
         updateEditUI();
         btnEditSource.addEventListener("click", function () { openEditor("source"); });
@@ -7101,14 +7277,8 @@
             else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); editorPair[1](); }
           });
         });
-        originalEl.addEventListener("dblclick", function (e) {
-          var w = e.target.closest ? e.target.closest(".word") : null;
-          openEditor("source", w ? wordOffsetIn(originalEl, w) : -1, w ? w.textContent.length : 0);
-        });
-        translationEl.addEventListener("dblclick", function (e) {
-          var w = e.target.closest ? e.target.closest(".word") : null;
-          openEditor("translation", w ? wordOffsetIn(translationEl, w) : -1, w ? w.textContent.length : 0);
-        });
+        /* No double-click editor any more: a single tap on the word
+           itself opens just that word (see openWordPop). */
 
         function clearScreen() {
           cancelUtteranceBuffer();
@@ -7886,12 +8056,13 @@
         function renderConversationFeed() {
           if (!conversationFeed) return;
           var turns = [];
-          if (typeof historyData !== "undefined") {
-            historyData.slice(-30).forEach(function (entry) {
+          if (typeof historyData !== "undefined" && historyData) {
+            var startIndex = Math.max(0, historyData.length - 30);
+            historyData.slice(-30).forEach(function (entry, i) {
               turns.push({ original: entry.original,
                 translated: entry.translated,
                 from: entry.from, to: entry.to, time: entry.time,
-                live: false });
+                live: false, entryIndex: startIndex + i });
             });
           }
           pendingTurns.forEach(function (turn) { turns.push(turn); });
@@ -7918,6 +8089,10 @@
           turns.forEach(function (turn) {
             var item = document.createElement("div");
             item.className = "turn" + (turn.live ? " live" : "");
+            /* Finished turns know their history entry, so tapping a
+               wrong word here edits that sentence in place. */
+            if (turn.entryIndex != null)
+              item.dataset.entryIndex = String(turn.entryIndex);
             if (turn.live) {
               var live = document.createElement("div");
               live.className = "turn-live";
@@ -7928,14 +8103,18 @@
             orig.className = "turn-original";
             orig.setAttribute("dir", turn.from === "ar" ? "rtl" : "ltr");
             orig.setAttribute("lang", turn.from || "en");
-            orig.textContent = turn.original;
+            if (turn.entryIndex != null)
+              renderClickable(orig, turn.original, turn.from, false);
+            else orig.textContent = turn.original;
             item.appendChild(orig);
             var trans = document.createElement("div");
             trans.className = "turn-translation" +
               (turn.translated ? "" : " waiting");
             trans.setAttribute("dir", turn.to === "en" ? "ltr" : "rtl");
             trans.setAttribute("lang", turn.to || "ar");
-            trans.textContent = turn.translated || "بيترجم…";
+            if (turn.entryIndex != null && turn.translated)
+              renderClickable(trans, turn.translated, turn.to, false);
+            else trans.textContent = turn.translated || "بيترجم…";
             item.appendChild(trans);
             if (turn.time) {
               var time = document.createElement("div");
@@ -14574,13 +14753,21 @@
         }
         function openWordPop(word, lang, context, sourceEl) {
           var seq = ++wordSeq;
-          var editField = null;
-          if (sourceEl && livePair && !livePair.pending && livePair.original) {
-            if (originalEl.contains(sourceEl)) editField = "source";
-            else if (translationEl.contains(sourceEl) && livePair.translated) editField = "translation";
+          /* One tap on a word in a heard/spoken sentence opens just
+             that word for fixing; other words only show meaning. */
+          var editTarget = wordEditTargetFor(sourceEl, word);
+          currentWord = { word: word, lang: lang, meaning: "", editTarget: editTarget, sourceEl: sourceEl || null };
+          wordEditBox.hidden = !editTarget;
+          if (editTarget) {
+            wordEditInput.value = word;
+            wordEditInput.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+            wordEditInput.setAttribute("lang", lang);
+            wordPopSaveEdit.textContent =
+              editTarget.field === "source" ? "احفظ وترجم" : "احفظ التعديل";
+            wordEditHint.textContent = editTarget.field === "source"
+              ? "اكتب الكلمة الصح ودوس «احفظ وترجم» — أو دوس «امسح الكلمة» تشيلها خالص، والترجمة هتتحدث لوحدها."
+              : "اكتب الكلمة الصح ودوس «احفظ التعديل» — أو دوس «امسح الكلمة» تشيلها خالص.";
           }
-          currentWord = { word: word, lang: lang, meaning: "", editField: editField, sourceEl: sourceEl || null };
-          wordPopEdit.hidden = !editField;
           clearSelectedWords();
           if (sourceEl) sourceEl.classList.add("selected");
           wordPopWord.textContent = word;
@@ -14591,6 +14778,15 @@
           wordPopMeaning.setAttribute("dir", lang === "en" ? "rtl" : "ltr");
           wordPopContext.textContent = context && context !== word ? "في الجملة: " + context : "";
           wordPop.hidden = false;
+          if (editTarget) {
+            /* Word selected and ready: typing replaces it, the delete
+               button removes it. No hunting through the sentence. */
+            setTimeout(function () {
+              if (wordPop.hidden || currentWord.editTarget !== editTarget) return;
+              wordEditInput.focus();
+              try { wordEditInput.select(); } catch (e) { /* ignore */ }
+            }, 30);
+          }
           fetchWordMeaning(word, lang).then(function (meaning) {
             if (seq !== wordSeq) return;
             currentWord.meaning = meaning;
@@ -14605,20 +14801,34 @@
           wordPop.hidden = true;
           clearSelectedWords();
         }
+        function wordPopCurrentText() {
+          if (!wordEditBox.hidden && wordEditInput.value.trim())
+            return wordEditInput.value.trim();
+          return currentWord.word;
+        }
         wordPopSpeak.addEventListener("click", function () {
-          if (currentWord.word) speakText(currentWord.word, currentWord.lang);
+          var text = wordPopCurrentText();
+          if (text) speakText(text, currentWord.lang);
         });
         wordPopCopy.addEventListener("click", function () {
-          if (currentWord.word) copyText(currentWord.word);
+          var text = wordPopCurrentText();
+          if (text) copyText(text);
         });
-        wordPopEdit.addEventListener("click", function () {
-          if (!currentWord.editField) return;
-          var field = currentWord.editField;
-          var container = field === "source" ? originalEl : translationEl;
-          var offset = currentWord.sourceEl ? wordOffsetIn(container, currentWord.sourceEl) : -1;
-          var len = currentWord.word.length;
-          closeWordPop();
-          openEditor(field, offset, len);
+        function saveWordPopEdit() {
+          if (!currentWord.editTarget) return;
+          if (applyWordEdit(currentWord.editTarget, wordEditInput.value))
+            closeWordPop();
+        }
+        wordPopSaveEdit.addEventListener("click", saveWordPopEdit);
+        wordPopDeleteWord.addEventListener("click", function () {
+          if (!currentWord.editTarget) return;
+          if (applyWordEdit(currentWord.editTarget, "")) closeWordPop();
+        });
+        wordEditInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); saveWordPopEdit(); }
+          else if (e.key === "Escape") {
+            e.preventDefault(); e.stopPropagation(); closeWordPop();
+          }
         });
         wordPopClose.addEventListener("click", closeWordPop);
         document.addEventListener("click", function (e) {
@@ -14644,7 +14854,7 @@
            has its own speak/type-Arabic box with fast English output.
            Where PiP is unavailable (in-app browser, old Chrome), the
            fallback is the compact mini-mode plus window-snapping steps. */
-        var pipWordState = { word: "", lang: "en" };
+        var pipWordState = { word: "", lang: "en", editTarget: null };
         var pipCache = {};
         function pipSupported() {
           return !!(window.documentPictureInPicture &&
@@ -14721,6 +14931,12 @@
             ".pip-wordbox[hidden]{display:none}",
             ".pip-word{font-size:26px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}",
             ".pip-meaning{font-size:22px;font-weight:800;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}",
+            ".pip-word-edit[hidden]{display:none}",
+            ".pip-word-input{width:100%;box-sizing:border-box;background:#0e1626;color:#eef3fb;",
+            "border:2px solid rgba(251,191,36,.65);border-radius:13px;padding:10px 13px;",
+            "font-family:inherit;font-size:24px;font-weight:800;line-height:1.4;min-height:54px}",
+            ".pip-btn.word-save{background:#0d9488;border-color:transparent;color:#fff}",
+            ".pip-btn.word-delete{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.6);color:#fecaca}",
             ".pip-replybox{margin-top:12px;padding:13px 14px;border:2px solid rgba(251,191,36,.55);border-radius:16px;background:#16233c}",
             ".pip-replybox[hidden]{display:none}",
             ".pip-reply-q{color:#9db0cc;font-size:14px;line-height:1.6;overflow-wrap:anywhere}",
@@ -14737,7 +14953,7 @@
               '<button type="button" class="pip-btn" id="pipMeetingBtn">صوت الاجتماع</button>' +
               '<button type="button" class="pip-btn speak" id="pipSpeakBtn">اتكلم عربي</button>' +
             "</div>" +
-            '<div class="pip-label" id="pipHeardLabel">اللي بيتقال بالإنجليزي — دوس على أي كلمة لمعناها ونطقها</div>' +
+            '<div class="pip-label" id="pipHeardLabel">اللي بيتقال بالإنجليزي — كلمة غلط؟ دوس عليها وعدّلها أو امسحها</div>' +
             '<div class="pip-heard" id="pipHeardEn" dir="ltr" lang="en"></div>' +
             '<div class="pip-label" id="pipTranslationLabel">الترجمة بالعربي</div>' +
             '<div class="pip-translation" id="pipHeardAr" dir="rtl"></div>' +
@@ -14750,6 +14966,14 @@
             "</div>" +
             '<div class="pip-wordbox" id="pipWordBox" hidden>' +
               '<div class="pip-word" id="pipWord" dir="auto"></div>' +
+              '<div class="pip-word-edit" id="pipWordEdit" hidden>' +
+                '<div class="pip-label">✎ عدّل الكلمة دي بس — أو امسحها خالص</div>' +
+                '<input type="text" class="pip-word-input" id="pipWordInput" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="اكتب الكلمة الصح" />' +
+                '<div class="pip-row">' +
+                  '<button type="button" class="pip-btn word-save" id="pipWordSave">احفظ وترجم</button>' +
+                  '<button type="button" class="pip-btn word-delete" id="pipWordDelete">امسح الكلمة</button>' +
+                "</div>" +
+              "</div>" +
               '<div class="pip-meaning" id="pipMeaning" dir="auto"></div>' +
               '<div class="pip-row">' +
                 '<button type="button" class="pip-btn" id="pipWordSpeak">اسمع نطق الكلمة</button>' +
@@ -14765,7 +14989,7 @@
               '<button type="button" class="pip-btn" id="pipTranslateBtn">ترجم</button>' +
               '<button type="button" class="pip-btn" id="pipSpeakPlay">اسمع الإنجليزي</button>' +
             "</div>" +
-            '<div class="pip-hint">النافذة دي هتفضل فوق الاجتماع وفيديو الشرح. اسحبها لجنب الشاشة، وكبّرها أو صغّرها من طرفها. دوس على أي كلمة عشان معناها ونطقها.</div>';
+            '<div class="pip-hint">النافذة دي هتفضل فوق الاجتماع وفيديو الشرح. اسحبها لجنب الشاشة، وكبّرها أو صغّرها من طرفها. كلمة اتكتبت غلط؟ دوس عليها وعدّلها أو امسحها، والترجمة هتتحدث لوحدها.</div>';
           pipEls = {
             status: doc.getElementById("pipStatus"),
             listenBtn: doc.getElementById("pipListenBtn"),
@@ -14783,6 +15007,10 @@
             wordBox: doc.getElementById("pipWordBox"),
             word: doc.getElementById("pipWord"),
             meaning: doc.getElementById("pipMeaning"),
+            wordEdit: doc.getElementById("pipWordEdit"),
+            wordInput: doc.getElementById("pipWordInput"),
+            wordSave: doc.getElementById("pipWordSave"),
+            wordDelete: doc.getElementById("pipWordDelete"),
             wordSpeak: doc.getElementById("pipWordSpeak"),
             wordClose: doc.getElementById("pipWordClose"),
             speakAr: doc.getElementById("pipSpeakAr"),
@@ -14816,7 +15044,32 @@
             if (overlayState.speakEn) speakText(overlayState.speakEn, "en");
           });
           pipEls.wordSpeak.addEventListener("click", function () {
-            if (pipWordState.word) speakText(pipWordState.word, pipWordState.lang);
+            var text = (!pipEls.wordEdit.hidden && pipEls.wordInput.value.trim())
+              ? pipEls.wordInput.value.trim() : pipWordState.word;
+            if (text) speakText(text, pipWordState.lang);
+          });
+          function savePipWordEdit() {
+            if (!pipWordState.editTarget) return;
+            if (applyWordEdit(pipWordState.editTarget, pipEls.wordInput.value)) {
+              pipEls.wordBox.hidden = true;
+              clearSelectedWords();
+            }
+          }
+          pipEls.wordSave.addEventListener("click", savePipWordEdit);
+          pipEls.wordDelete.addEventListener("click", function () {
+            if (!pipWordState.editTarget) return;
+            if (applyWordEdit(pipWordState.editTarget, "")) {
+              pipEls.wordBox.hidden = true;
+              clearSelectedWords();
+            }
+          });
+          pipEls.wordInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); savePipWordEdit(); }
+            else if (e.key === "Escape") {
+              e.preventDefault();
+              pipEls.wordBox.hidden = true;
+              clearSelectedWords();
+            }
           });
           pipEls.wordClose.addEventListener("click", function () {
             pipEls.wordBox.hidden = true;
@@ -14864,8 +15117,8 @@
           if (!pipWindow || pipWindow.closed || !pipEls.heardEn) return;
           if (pipEls.heardLabel) {
             pipEls.heardLabel.textContent = overlayState.speaker
-              ? overlayState.speaker + ": اللي قاله بالإنجليزي — دوس على أي كلمة لمعناها ونطقها"
-              : "اللي بيتقال بالإنجليزي — دوس على أي كلمة لمعناها ونطقها";
+              ? overlayState.speaker + ": اللي قاله بالإنجليزي — كلمة غلط؟ دوس عليها وعدّلها أو امسحها"
+              : "اللي بيتقال بالإنجليزي — كلمة غلط؟ دوس عليها وعدّلها أو امسحها";
           }
           if (pipEls.translationLabel) {
             pipEls.translationLabel.textContent = overlayState.speaker
@@ -14901,7 +15154,37 @@
         function openPipWord(word, lang, sourceEl) {
           if (!pipEls.wordBox) return;
           var seq = ++wordSeq;
-          pipWordState = { word: word, lang: lang };
+          /* Same one-tap fix as the main page, for the sentence the
+             overlay is mirroring right now. Reply words stay
+             meaning-only. */
+          var editTarget = null;
+          if (sourceEl && livePair) {
+            if (pipEls.heardEn && pipEls.heardEn.contains(sourceEl) &&
+                livePair.from === "en" &&
+                pipEls.heardEn.textContent.trim() === livePair.original.trim())
+              editTarget = makeWordEditTarget("source", null, pipEls.heardEn, sourceEl, word);
+            else if (pipEls.speakAr && pipEls.speakAr.contains(sourceEl) &&
+                livePair.from === "ar" &&
+                pipEls.speakAr.textContent.trim() === livePair.original.trim())
+              editTarget = makeWordEditTarget("source", null, pipEls.speakAr, sourceEl, word);
+            else if (pipEls.heardAr && pipEls.heardAr.contains(sourceEl) &&
+                livePair.to === "ar" && livePair.translated &&
+                pipEls.heardAr.textContent.trim() === livePair.translated.trim())
+              editTarget = makeWordEditTarget("translation", null, pipEls.heardAr, sourceEl, word);
+            else if (pipEls.speakEn && pipEls.speakEn.contains(sourceEl) &&
+                livePair.to === "en" && livePair.translated &&
+                pipEls.speakEn.textContent.trim() === livePair.translated.trim())
+              editTarget = makeWordEditTarget("translation", null, pipEls.speakEn, sourceEl, word);
+          }
+          pipWordState = { word: word, lang: lang, editTarget: editTarget };
+          pipEls.wordEdit.hidden = !editTarget;
+          if (editTarget) {
+            pipEls.wordInput.value = word;
+            pipEls.wordInput.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+            pipEls.wordInput.setAttribute("lang", lang);
+            pipEls.wordSave.textContent =
+              editTarget.field === "source" ? "احفظ وترجم" : "احفظ التعديل";
+          }
           clearSelectedWords();
           if (sourceEl) sourceEl.classList.add("selected");
           pipEls.word.textContent = word;
@@ -14909,6 +15192,14 @@
           pipEls.meaning.textContent = "بيجيب المعنى…";
           pipEls.meaning.setAttribute("dir", lang === "en" ? "rtl" : "ltr");
           pipEls.wordBox.hidden = false;
+          if (editTarget) {
+            setTimeout(function () {
+              if (!pipEls.wordInput || pipEls.wordBox.hidden ||
+                  pipWordState.editTarget !== editTarget) return;
+              pipEls.wordInput.focus();
+              try { pipEls.wordInput.select(); } catch (e) { /* ignore */ }
+            }, 30);
+          }
           fetchWordMeaning(word, lang).then(function (meaning) {
             if (seq === wordSeq && pipEls.meaning) pipEls.meaning.textContent = meaning;
           }).catch(function () {
