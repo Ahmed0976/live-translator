@@ -1177,6 +1177,23 @@
       }
       .search-clear[hidden] { display:none; }
       .search-empty { color:var(--faint); font-size:14.5px; line-height:1.7; margin:4px 2px; }
+      /* Clear ✕ inside the typed-translation box: one tap wipes the
+         written text (and its result) ready for a new translation. */
+      .manual-input-wrap { position:relative; flex:1; min-width:0; display:flex; }
+      .manual .manual-input-wrap textarea { width:100%; padding-left:56px; }
+      .manual-input-wrap[data-lang="en"] textarea { padding-left:13px; padding-right:56px; }
+      .manual button.manual-clear {
+        position:absolute; top:50%; transform:translateY(-50%);
+        inset-inline-end:7px; z-index:2;
+        width:44px; height:44px; min-height:44px; padding:0;
+        border-radius:50%; border:1px solid var(--line);
+        background:var(--panel-2); color:var(--text);
+        font-size:23px; font-weight:800; line-height:1;
+        display:grid; place-items:center;
+      }
+      .manual-input-wrap[data-lang="en"] .manual-clear { inset-inline-end:auto; right:7px; }
+      .manual button.manual-clear:hover { background:rgba(248,113,113,.18); border-color:rgba(248,113,113,.6); color:#fecaca; }
+      .manual button.manual-clear[hidden] { display:none; }
       .search-empty[hidden] { display:none; }
       .empty-state {
         border:1px dashed rgba(148,178,255,.35); border-radius:16px;
@@ -1731,7 +1748,10 @@
       <section class="panel manual-panel" aria-label="ترجمة مكتوبة">
         <span id="manualLabel" class="sr-only">اكتب وترجم</span>
         <div class="manual">
-          <textarea id="manualInput" rows="1" dir="auto" placeholder="اكتب هنا عربي أو إنجليزي…"></textarea>
+          <div class="manual-input-wrap" id="manualInputWrap">
+            <textarea id="manualInput" rows="1" dir="auto" placeholder="اكتب هنا عربي أو إنجليزي…"></textarea>
+            <button type="button" class="manual-clear" id="btnManualClear" aria-label="امسح الكلام المكتوب والترجمة" title="امسح الكلام المكتوب والترجمة" hidden>×</button>
+          </div>
           <button type="button" id="btnManual">ترجم</button>
         </div>
         <p class="manual-dir" id="manualDir" aria-live="polite">اكتب عربي أو إنجليزي ودوس «ترجم» — الأداة هتفهم لوحدها وتترجم للغة التانية.</p>
@@ -2166,6 +2186,7 @@
         var pauseState = $("pauseState");
         var autoSpeakEl = $("autoSpeak");
         var manualInput = $("manualInput"), btnManual = $("btnManual"), manualLabel = $("manualLabel"), manualDir = $("manualDir");
+        var btnManualClear = $("btnManualClear"), manualInputWrap = $("manualInputWrap");
         var phrasesEl = $("phrases");
         var historyEl = $("history"), historyEmpty = $("historyEmpty"), btnClearHistory = $("btnClearHistory");
         var toastEl = $("toast");
@@ -3200,20 +3221,20 @@
            link named in the source line. */
         var OFFICIAL_TOOL_TOPICS = {
           "Ansible": [
-            ["playbook", "playbook,playbooks,desired state", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst"],
+            ["playbook", "playbook,playbooks,play book,play-book,desired state", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html"]],
             ["idempotency", "idempotency,idempotent,final state,desired state", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html#idempotency", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_intro.rst", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/getting_started/introduction.rst"]],
-            ["inventory", "inventory,hosts file,host file", "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/inventory_guide/intro_inventory.rst"],
-            ["role", "role,roles", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_reuse_roles.rst"],
-            ["variable", "variable,variables", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_variables.rst"],
-            ["handler", "handler,handlers,notify", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_handlers.rst"],
-            ["module", "module,modules", "https://docs.ansible.com/ansible/latest/module_plugin_guide/modules_intro.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/module_plugin_guide/modules_intro.rst"],
+            ["inventory", "inventory,hosts file,host file", "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/inventory_guide/intro_inventory.rst", "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html"]],
+            ["role", "role,roles", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_reuse_roles.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html"]],
+            ["variable", "variable,variables", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_variables.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html"]],
+            ["handler", "handler,handlers,notify", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_handlers.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html"]],
+            ["module", "module,modules", "https://docs.ansible.com/ansible/latest/module_plugin_guide/modules_intro.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/module_plugin_guide/modules_intro.rst", "https://docs.ansible.com/ansible/latest/module_plugin_guide/modules_intro.html"]],
             ["vault", "vault,encrypt,encryption,secrets", "https://docs.ansible.com/ansible/latest/vault_guide/index.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/vault_guide/vault.rst", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/vault_guide/index.rst"]],
-            ["facts", "facts,gather_facts,gather facts", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_vars_facts.rst"],
-            ["loop", "loop,loops,looping", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_loops.rst"],
-            ["conditional", "conditional,conditionals,when condition", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_conditionals.rst"],
-            ["template", "template,templates,jinja,jinja2", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_templating.rst"],
-            ["ad hoc", "ad hoc,adhoc,ad-hoc", "https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/command_guide/intro_adhoc.rst"],
-            ["collection", "collection,collections,galaxy", "https://docs.ansible.com/ansible/latest/collections_guide/index.html", "https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/collections_guide/index.rst"]
+            ["facts", "facts,gather_facts,gather facts", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_vars_facts.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html"]],
+            ["loop", "loop,loops,looping", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_loops.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_loops.html"]],
+            ["conditional", "conditional,conditionals,when condition", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_conditionals.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_conditionals.html"]],
+            ["template", "template,templates,jinja,jinja2", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/playbook_guide/playbooks_templating.rst", "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_templating.html"]],
+            ["ad hoc", "ad hoc,adhoc,ad-hoc,adhook,ad hook,ad hock,adhock,add hook", "https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/command_guide/intro_adhoc.rst", "https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html"]],
+            ["collection", "collection,collections,galaxy", "https://docs.ansible.com/ansible/latest/collections_guide/index.html", ["https://raw.githubusercontent.com/ansible/ansible-documentation/devel/docs/docsite/rst/collections_guide/index.rst", "https://docs.ansible.com/ansible/latest/collections_guide/index.html"]]
           ],
           "Prometheus": [
             ["promql", "promql,query language,query,querying,rate", "https://prometheus.io/docs/prometheus/latest/querying/basics/", "https://raw.githubusercontent.com/prometheus/prometheus/main/docs/querying/basics.md"],
@@ -3404,6 +3425,288 @@
           });
           return best;
         }
+        /* Every official detail of one tool that a question
+           mentions, in the order mentioned: "difference between
+           ad hoc and playbook" is about BOTH Ansible details,
+           not only the longest one. A shorter name inside a
+           longer one ("sync" inside "sync waves") is the same
+           mention, not a second detail. */
+        function officialTopicsFor(tool, question) {
+          var q = String(question || "").toLowerCase();
+          var hits = [];
+          officialTopicList(tool).forEach(function (topic) {
+            var best = null;
+            topic.keys.forEach(function (key) {
+              var pattern = new RegExp("\\b" +
+                key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+                "(e?s)?\\b", "i");
+              var m = pattern.exec(q);
+              if (m && (!best || key.length > best.key.length))
+                best = { topic: topic, key: key, at: m.index,
+                  end: m.index + m[0].length };
+            });
+            if (best) hits.push(best);
+          });
+          hits.sort(function (a, b) {
+            return (b.key.length - a.key.length) || (a.at - b.at);
+          });
+          var kept = [];
+          hits.forEach(function (hit) {
+            var covered = kept.some(function (other) {
+              return hit.at >= other.at && hit.end <= other.end;
+            });
+            if (!covered) kept.push(hit);
+          });
+          kept.sort(function (a, b) { return a.at - b.at; });
+          return kept.map(function (hit) {
+            hit.topic.matchedKey = hit.key;
+            hit.topic.matchedAt = hit.at;
+            return hit.topic;
+          });
+        }
+        /* Misspelled / mis-heard technical terms are understood
+           as the term meant: "adhook" is Ansible's "ad hoc",
+           "play book" is a playbook, "ansibel" is Ansible.
+           Known phrase spellings first, then a one-edit fuzzy
+           match (two edits for long names) against distinctive
+           tool/detail names only, so ordinary English words
+           are never rewritten into a tool. */
+        function termEditDistance(a, b) {
+          var rows = [];
+          for (var i = 0; i <= a.length; i++) {
+            rows.push([i]);
+            for (var j = 1; j <= b.length; j++)
+              rows[i].push(i === 0 ? j : 0);
+          }
+          for (var x = 1; x <= a.length; x++) {
+            for (var y = 1; y <= b.length; y++) {
+              var cost = a[x - 1] === b[y - 1] ? 0 : 1;
+              rows[x][y] = Math.min(rows[x - 1][y] + 1,
+                rows[x][y - 1] + 1, rows[x - 1][y - 1] + cost);
+              if (x > 1 && y > 1 && a[x - 1] === b[y - 2] &&
+                  a[x - 2] === b[y - 1])
+                rows[x][y] = Math.min(rows[x][y],
+                  rows[x - 2][y - 2] + 1);
+            }
+          }
+          return rows[a.length][b.length];
+        }
+        var TERM_SPELLINGS = [
+          ["ansible", "Ansible"], ["terraform", "Terraform"],
+          ["kubernetes", "Kubernetes"], ["prometheus", "Prometheus"],
+          ["grafana", "Grafana"], ["alertmanager", "Alertmanager"],
+          ["docker", "Docker"], ["jenkins", "Jenkins"],
+          ["linux", "Linux"], ["python", "Python"],
+          ["nginx", "Nginx"], ["playbook", "playbook"],
+          ["inventory", "inventory"],
+          ["idempotency", "idempotency"], ["idempotent", "idempotent"],
+          ["promql", "PromQL"], ["exporter", "exporter"],
+          ["dashboard", "dashboard"], ["deployment", "deployment"],
+          ["configmap", "ConfigMap"], ["ingress", "Ingress"],
+          ["namespace", "namespace"], ["replicaset", "ReplicaSet"],
+          ["statefulset", "StatefulSet"], ["daemonset", "DaemonSet"],
+          ["dockerfile", "Dockerfile"], ["workflow", "workflow"],
+          ["jenkinsfile", "Jenkinsfile"], ["kernel", "kernel"],
+          ["filesystem", "filesystem"], ["systemd", "systemd"],
+          ["pipeline", "pipeline"], ["container", "container"],
+          ["kubectl", "kubectl"]
+        ];
+        function normalizeMisspelledTerms(text) {
+          var out = String(text || "")
+            .replace(/\b(?:ad[\s-]?hook|ad[\s-]?hock|adhock|add\s+hook)s?\b/gi, "ad hoc")
+            .replace(/\badhoc\b/gi, "ad hoc")
+            .replace(/\bplay[\s-]books?\b/gi, function (m) {
+              return /s$/i.test(m) ? "playbooks" : "playbook";
+            })
+            .replace(/\balert\s+manager\b/gi, "Alertmanager")
+            .replace(/\bargo\s*c\.?d\.?\b/gi, "Argo CD")
+            .replace(/\bgit\s*hub\s+actions?\b/gi, "GitHub Actions")
+            .replace(/\bkube\s*ctl\b/gi, "kubectl");
+          var guard = { handles: 1, handling: 1, difference: 1,
+            between: 1, explain: 1, describe: 1, service: 1,
+            services: 1, question: 1, questions: 1 };
+          return out.replace(/\b[A-Za-z]{5,}\b/g, function (word) {
+            var lower = word.toLowerCase();
+            if (guard[lower]) return word;
+            var exact = TERM_SPELLINGS.some(function (pair) {
+              return lower === pair[0] || lower === pair[0] + "s" ||
+                lower === pair[0] + "es";
+            });
+            if (exact) return word;
+            var best = null, bestDist = 99;
+            TERM_SPELLINGS.forEach(function (pair) {
+              var term = pair[0];
+              if (lower[0] !== term[0]) return;
+              if (Math.abs(lower.length - term.length) > 2) return;
+              var dist = termEditDistance(lower, term);
+              var allowed = term.length >= 9 ? 2 : 1;
+              if (dist <= allowed && dist < bestDist) {
+                best = pair[1]; bestDist = dist;
+              }
+            });
+            return best || word;
+          });
+        }
+        /* A question can name a tool's details without naming
+           the tool: "What is the difference between ad hoc and
+           playbook?" is an Ansible question. Infer the tool
+           from details that belong to it alone (playbook,
+           Pod, dashboard...); a detail shared by several tools
+           (variable, secret, job) never guesses on its own. */
+        function inferToolsFromTopics(question) {
+          var q = normalizeMisspelledTerms(question || "");
+          var keyOwners = {};
+          Object.keys(OFFICIAL_TOOL_TOPICS).forEach(function (tool) {
+            var seen = {};
+            officialTopicList(tool).forEach(function (topic) {
+              topic.keys.forEach(function (key) {
+                if (!seen[key]) {
+                  seen[key] = 1;
+                  keyOwners[key] = (keyOwners[key] || 0) + 1;
+                }
+              });
+            });
+          });
+          var found = [];
+          Object.keys(OFFICIAL_TOOL_TOPICS).forEach(function (tool) {
+            var topics = officialTopicsFor(tool, q);
+            if (!topics.length) return;
+            /* Words that appear in ordinary questions ("your
+               project", "this role", "the job") never infer a
+               tool on their own, even when one tool's detail
+               page happens to use the same word. */
+            var genericKeys = { project: 1, projects: 1,
+              application: 1, applications: 1, job: 1, jobs: 1,
+              role: 1, roles: 1, state: 1, service: 1,
+              services: 1, function: 1, functions: 1, class: 1,
+              classes: 1, object: 1, objects: 1, module: 1,
+              modules: 1, variable: 1, variables: 1, secret: 1,
+              secrets: 1, template: 1, templates: 1, loop: 1,
+              loops: 1, security: 1, build: 1, builds: 1,
+              release: 1, releases: 1, values: 1, image: 1,
+              images: 1, volume: 1, volumes: 1, network: 1,
+              networks: 1, history: 1, log: 1, remote: 1,
+              tag: 1, tags: 1, agent: 1, agents: 1, node: 1,
+              nodes: 1, label: 1, labels: 1, storage: 1,
+              alert: 1, alerts: 1, panel: 1, panels: 1,
+              query: 1, rate: 1, sync: 1, health: 1,
+              configuration: 1, dependency: 1, dependencies: 1,
+              repository: 1, registry: 1, hook: 1, hooks: 1,
+              chart: 1, charts: 1 };
+            var distinctive = topics.filter(function (topic) {
+              return keyOwners[topic.matchedKey] === 1 &&
+                !genericKeys[topic.matchedKey];
+            });
+            if (!distinctive.length) return;
+            found.push({ tool: tool, topics: topics,
+              distinctive: distinctive.length,
+              at: topics[0].matchedAt || 0 });
+          });
+          found.sort(function (a, b) {
+            return (b.distinctive - a.distinctive) ||
+              (b.topics.length - a.topics.length) || (a.at - b.at);
+          });
+          /* Keep every tool a comparison really names, in the
+             order named; drop a weaker tool whose only detail
+             was incidental next to a stronger match. */
+          var strong = found.filter(function (item, idx) {
+            return idx === 0 || item.distinctive >= 1;
+          }).slice(0, 3);
+          strong.sort(function (a, b) { return a.at - b.at; });
+          return strong;
+        }
+        /* Built-in one-sentence definitions of core details,
+           used only while the official page downloads or if it
+           cannot load — the answer still answers the detail
+           asked, never a request for clarification. */
+        var BUILTIN_DETAIL_DEFS = {
+          "Ansible::ad hoc": "An Ansible ad hoc command runs a single task on one or more managed nodes directly from the command line, so it is quick and easy for a one-off job but not reusable.",
+          "Ansible::playbook": "An Ansible playbook is a YAML file that declares an ordered set of plays and tasks, so the same configuration or deployment can be repeated, reused, and kept under source control.",
+          "Ansible::inventory": "An Ansible inventory lists the managed hosts and groups them, so a playbook or ad hoc command knows which machines to target.",
+          "Ansible::idempotency": "Idempotency in Ansible means running the same task again does not change the final state once the desired state is already achieved.",
+          "Ansible::role": "An Ansible role packages related tasks, variables, templates, and handlers in a standard folder structure so they can be reused across playbooks.",
+          "Ansible::handler": "An Ansible handler is a task that runs only when another task notifies it because something changed, such as restarting a service after its configuration changes.",
+          "Ansible::module": "An Ansible module is the unit of code that performs one action on a managed node, such as installing a package or copying a file.",
+          "Ansible::vault": "Ansible Vault encrypts sensitive data such as passwords and keys so they can be stored safely with the playbooks.",
+          "Ansible::facts": "Ansible facts are details gathered from a managed node, such as its operating system and network addresses, which playbooks can use in conditions and templates.",
+          "Ansible::variable": "An Ansible variable stores a value that tasks and templates can reuse, so the same playbook can behave differently per host or environment.",
+          "Ansible::template": "An Ansible template is a Jinja2 file rendered with variables before being copied to a managed node, so configuration files are generated from data.",
+          "Ansible::collection": "An Ansible collection packages modules, roles, and playbooks together so automation content can be distributed and reused.",
+          "Docker::image and container": "A Docker image is the read-only template built from a Dockerfile, while a container is a running instance created from that image.",
+          "Docker::compose": "Docker Compose defines and runs multi-container applications from one YAML file describing their services, networks, and volumes.",
+          "Docker::volume": "A Docker volume stores container data outside the container's writable layer so the data survives when the container is removed.",
+          "Docker::network": "A Docker network lets containers communicate with each other and the outside world under controlled connectivity rules.",
+          "Kubernetes::pod": "A Kubernetes Pod is the smallest deployable unit, running one or more tightly coupled containers that share networking and storage.",
+          "Kubernetes::service": "A Kubernetes Service gives a stable network endpoint that routes traffic to a changing set of Pods selected by labels.",
+          "Kubernetes::deployment": "A Kubernetes Deployment declares how many replicas of a Pod should run and manages rolling updates and rollbacks.",
+          "Kubernetes::configmap": "A Kubernetes ConfigMap stores non-confidential configuration data as key-value pairs that Pods can consume as environment variables or files.",
+          "Kubernetes::secret": "A Kubernetes Secret stores sensitive data such as passwords and tokens separately from the Pod definition that uses it.",
+          "Kubernetes::namespace": "A Kubernetes namespace partitions one cluster into virtual sub-clusters so teams and environments can be isolated.",
+          "Kubernetes::ingress": "A Kubernetes Ingress routes external HTTP and HTTPS traffic to Services based on host and path rules.",
+          "Terraform::state": "Terraform state records which real resources Terraform manages and their current attributes, so it can plan the difference between the configuration and reality.",
+          "Terraform::module": "A Terraform module is a reusable package of resources with inputs and outputs, so the same infrastructure pattern can be created consistently many times.",
+          "Terraform::provider": "A Terraform provider is the plugin that talks to a platform's API, such as AWS, so Terraform can create and manage its resources.",
+          "Terraform::variable": "A Terraform variable is an input value that parameterizes a configuration so it can be reused across environments.",
+          "Terraform::output": "A Terraform output exposes a value from the configuration, such as an IP address, for the user or another configuration to consume.",
+          "Terraform::plan and apply": "Terraform plan previews the changes needed to reach the declared configuration, and terraform apply executes those changes.",
+          "Prometheus::promql": "PromQL is Prometheus's query language for selecting and aggregating time-series metrics, for example to compute request rates.",
+          "Prometheus::exporter": "A Prometheus exporter exposes metrics from a system in Prometheus format so Prometheus can scrape and store them.",
+          "Prometheus::alerting rules": "Prometheus alerting rules evaluate PromQL expressions and fire alerts to Alertmanager when a condition holds for a set duration.",
+          "Grafana::dashboard": "A Grafana dashboard is a set of panels that visualize metrics and logs from data sources such as Prometheus.",
+          "Grafana::alerting": "Grafana alerting evaluates rules over dashboard data and sends notifications through contact points when a threshold is crossed.",
+          "Grafana::data source": "A Grafana data source is a configured connection to a backend such as Prometheus, from which panels query their data.",
+          "Git::branch": "A Git branch is a movable pointer to a commit, letting work proceed on an independent line that can later be merged back.",
+          "Git::merge": "Git merge combines the changes from one branch into another, creating a merge commit when the histories have diverged.",
+          "Git::rebase": "Git rebase replays commits onto a new base, producing a linear history instead of a merge commit.",
+          "Git::stash": "Git stash temporarily shelves uncommitted changes so the working directory is clean, and the changes can be restored later.",
+          "Git::commit": "A Git commit records a snapshot of staged changes with a message, forming the project's history.",
+          "Jenkins::pipeline": "A Jenkins pipeline is an automated sequence of stages, such as build, test, and deploy, defined as code and run by Jenkins.",
+          "Jenkins::jenkinsfile": "A Jenkinsfile is the text file, kept with the source code, that defines a Jenkins pipeline.",
+          "Jenkins::agent": "A Jenkins agent is a machine that executes pipeline steps, so builds can run on the right operating system or tools.",
+          "GitHub Actions::workflow": "A GitHub Actions workflow is an automated process defined in YAML that runs jobs when events such as a push occur.",
+          "GitHub Actions::job and runner": "A GitHub Actions job is a set of steps run on one runner, which is the virtual machine that executes the job.",
+          "Argo CD::sync": "Argo CD sync applies the desired state from Git to the cluster, and automated sync with self-heal keeps the cluster matching Git.",
+          "Argo CD::application": "An Argo CD Application declares which Git source to deploy to which cluster and namespace.",
+          "Helm::chart": "A Helm chart is a package of Kubernetes templates plus default values that can be installed as one release.",
+          "Helm::values": "Helm values are the configuration inputs that customize a chart's templates for a particular installation.",
+          "Helm::release": "A Helm release is one installed instance of a chart in a cluster, with its own revision history for upgrades and rollbacks.",
+          "Linux::kernel": "The Linux kernel is the core of the operating system that manages processes, memory, devices, and the filesystem.",
+          "Linux::systemd": "systemd is the init system and service manager that starts and supervises services on most Linux distributions.",
+          "Linux::permissions": "Linux file permissions control which users and groups may read, write, or execute a file, changed with commands such as chmod and chown.",
+          "Bash::variable": "A Bash variable stores a value in the shell, referenced with a dollar sign, and environment variables are passed to child processes.",
+          "Bash::loop": "A Bash loop repeats commands over a list or while a condition holds, using for, while, or until constructs.",
+          "Bash::function": "A Bash function groups commands under one name so they can be reused with different arguments in a script.",
+          "Python::function": "A Python function is a named block of code defined with def that takes arguments and can return a value.",
+          "Python::class": "A Python class defines a type of object with its own data and methods, and inheritance lets a class reuse another class's behavior.",
+          "Python::module": "A Python module is a file of Python code whose functions and classes other code can import and reuse.",
+          "Python::exception": "A Python exception signals an error at runtime, and try and except blocks let the program handle it instead of crashing.",
+          "Nginx::reverse proxy": "An Nginx reverse proxy receives client requests and forwards them to backend servers, hiding the backends behind one endpoint.",
+          "Nginx::load balancing": "Nginx load balancing distributes requests across a pool of upstream servers to share traffic and improve availability."
+        };
+        function builtinDetailDef(tool, topic) {
+          return BUILTIN_DETAIL_DEFS[tool + "::" + topic.label] || "";
+        }
+        /* The built-in answer for the exact details named, in
+           the order named, or "" when any named detail has no
+           built-in definition (the official page then decides). */
+        function builtinDetailAnswer(detailTopics, tools) {
+          var parts = [], labels = [];
+          var complete = true;
+          (tools || []).forEach(function (tool) {
+            ((detailTopics || {})[tool] || []).forEach(
+              function (topic) {
+                var def = builtinDetailDef(tool, topic);
+                if (!def) { complete = false; return; }
+                parts.push(def);
+                labels.push(topic.label);
+              });
+          });
+          if (!complete || !parts.length) return "";
+          if (labels.indexOf("ad hoc") >= 0 &&
+              labels.indexOf("playbook") >= 0)
+            parts.push("So ad hoc is best for a quick one-off task, while a playbook is best for repeatable, reusable automation.");
+          return parts.join(" ");
+        }
         function officialTopicKey(tool, topic) {
           return tool + "::" + topic.label;
         }
@@ -3433,7 +3736,17 @@
             var s = sentence.trim();
             if (s.length < 35 || s.length > 340) return;
             if (/[\u0600-\u06FF]/.test(s)) return;
-            if (/https?:|www\.|[{}<>|\\*]|^\W|^[a-z]/.test(s))
+            if (/https?:|www\.|[{}<>|\\*]|^\W/.test(s))
+              return;
+            /* A lowercase start is a fragment, unless the
+               detail itself is written lowercase at the start
+               of its sentence ("ad hoc commands are quick and
+               easy, but they are not reusable."). */
+            if (/^[a-z]/.test(s) &&
+                s.toLowerCase().indexOf(tool.toLowerCase()) !== 0 &&
+                !keys.some(function (key) {
+                  return s.toLowerCase().indexOf(key) === 0;
+                }))
               return;
             if (/\b(click|see the|learn more|read more|documentation|sign up|get started|AUTOTITLE|following (steps|example|image)|for more information|for a complete list|this (document|chapter|section|page|guide)|in this (section|chapter|guide)|you'?ll learn|find your role|sample|illustrates?)\b/i.test(s))
               return;
@@ -3441,6 +3754,9 @@
               return;
             if (/--|\$\s|link:|image::|:ref:|\bview displays\b|\bsort\b[^.]*\bby:|\bfor and\b|\b(a|an) (to|that) \w|field is set|toggling|spec\.|flag to true/i.test(s))
               return;
+            /* A question from the documentation ("So why learn
+               about ad hoc commands?") is not an answer. */
+            if (/\?\s*$/.test(s)) return;
             /* A heading merged into the sentence ("Ansible
                playbooks Ansible Playbooks provide...") is cut
                back to where the sentence itself starts. */
@@ -3463,6 +3779,33 @@
                     headingCut[1].toLowerCase());
                 }))
               s = headingCut[2];
+            /* A heading naming the detail, merged before the
+               sentence that names it again ("Use cases for ad
+               hoc tasks ad hoc tasks can be used..."), is cut
+               back to the sentence itself. */
+            keys.forEach(function (key) {
+              var esc = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              var occurrences = [];
+              var re = new RegExp("\\b" + esc + "(e?s)?\\b", "gi");
+              var m;
+              while ((m = re.exec(s)) !== null)
+                occurrences.push(m.index);
+              if (occurrences.length < 2) return;
+              var prefix = s.slice(0, occurrences[1]).trim();
+              /* Only a heading directly before the repeated
+                 name counts: at most two words between the two
+                 mentions and no pronoun or modal in between
+                 ("Verifying playbooks You may want to verify
+                 your playbooks..." is one real sentence). */
+              var between = s.slice(
+                occurrences[0] + key.length, occurrences[1])
+                .trim().split(/\s+/).filter(Boolean);
+              if (prefix.split(/\s+/).length <= 8 &&
+                  between.length <= 2 &&
+                  !/\b(is|are|was|were|can|could|may|might|will|would|should|must|does|do|has|have|provides?|allows?|you|your|we|they|it|this|that)\b/i
+                    .test(prefix))
+                s = s.slice(occurrences[1]);
+            });
             if (/^[a-z]/.test(s))
               s = s.charAt(0).toUpperCase() + s.slice(1);
             var lower = s.toLowerCase();
@@ -3476,9 +3819,9 @@
               var escKey = key.replace(
                 /[.*+?^${}()|[\]\\]/g, "\\$&");
               var defRe = new RegExp("\\b" + escKey +
-                "(e?s)?\\b[^.]{0,70}\\b(is|are|allows|lets|enables|provides|contains|consists|manages|controls|routes|sends|collects|stores|runs|creates|defines|specifies|represents|describes|automates|handles|keeps|watches|checks|does|introduces|supports|executes|performs|automate|define|describe|detects)\\b");
+                "(e?s)?\\b[^.]{0,70}\\b(is|are|allow|allows|let|lets|enable|enables|provide|provides|contain|contains|consist|consists|manage|manages|control|controls|route|routes|send|sends|collect|collects|store|stores|run|runs|create|creates|define|defines|specify|specifies|represent|represents|describe|describes|automate|automates|handle|handles|keep|keeps|watch|watches|check|checks|does|introduce|introduces|support|supports|execute|executes|perform|performs|detect|detects|use|uses|used|express|expresses|declare|declares|help|helps)\\b");
               var verbFirstRe = new RegExp(
-                "\\b(introduces|defines|describes|builds|creates|provides|allows|lets|enables)\\s+(a|an|the)?\\s*" +
+                "\\b(introduce|introduces|define|defines|describe|describes|build|builds|create|creates|provide|provides|allow|allows|let|lets|enable|enables)\\s+(a|an|the)?\\s*" +
                 escKey + "(e?s)?\\b");
               if (defRe.test(lower) || verbFirstRe.test(lower))
                 defBonus = true;
@@ -3498,6 +3841,15 @@
             if (idx < 30) score += 18 - idx * 0.5;
             if (/^(when|if|while|by default|for example|in contrast|as such)\b/i.test(s))
               score -= 10;
+            /* A sentence whose subject is something else ("Check
+               mode is also a valuable tool for troubleshooting
+               playbooks...") only mentions the detail in passing. */
+            var headWords = lower.split(/\s+/).slice(0, 5).join(" ");
+            if (headWords.indexOf(tool.toLowerCase()) < 0 &&
+                !keyHits.some(function (key) {
+                  return officialKeyInText(key, headWords);
+                }))
+              score -= 14;
             if (/\bkey aim\b|\baim of\b/i.test(s)) score -= 20;
             scored.push({ sentence: ensureSentence(s),
               score: score, idx: idx });
@@ -3586,8 +3938,13 @@
               if (!usable(cleaned)) return attempt();
               /* A detail topic may span two official pages
                  (image + container, dashboard overview + panels):
-                 keep the rest too, so the answer can use both. */
-              var rest = topic ? urls.slice() : [];
+                 keep the rest too, so the answer can use both.
+                 The topic's own official page in the list is
+                 only a fallback if the source page fails, not
+                 a second copy to append. */
+              var rest = topic ? urls.filter(function (u) {
+                return u !== info.url;
+              }) : [];
               function gather(text) {
                 if (!rest.length) return Promise.resolve(text);
                 return fetchOne(rest.shift()).then(
@@ -9241,6 +9598,13 @@
         // The typed box understands both languages on its own: as Ahmed
         // types, say which way it will translate and label the button.
         function refreshManualDir() {
+          /* The clear ✕ shows whenever there is written text to
+             wipe, even while a translation is running. */
+          if (btnManualClear)
+            btnManualClear.hidden = !manualInput.value.length;
+          if (manualInputWrap)
+            manualInputWrap.dataset.lang =
+              detectWrittenLang(manualInput.value.trim()) || "";
           if (!manualDir || btnManual.disabled) return;
           var lang = detectWrittenLang(manualInput.value.trim());
           if (lang === "ar") {
@@ -9289,8 +9653,24 @@
         }
         btnManual.addEventListener("click", submitManual);
         manualInput.addEventListener("input", refreshManualDir);
+        /* One tap on ✕: wipe the written text and its result,
+           cancel anything still translating, and put the cursor
+           back in the box ready for the next translation. */
+        function clearManual() {
+          manualInput.value = "";
+          btnManual.disabled = false;
+          stopSpeaking();
+          clearScreen();
+          refreshManualDir();
+          manualInput.focus();
+        }
+        if (btnManualClear)
+          btnManualClear.addEventListener("click", clearManual);
         manualInput.addEventListener("keydown", function (e) {
           if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitManual(); }
+          else if (e.key === "Escape" && manualInput.value) {
+            e.preventDefault(); clearManual();
+          }
         });
 
         /* ============ quick phrases ============ */
@@ -10676,15 +11056,38 @@
            conversation (without this utterance), used only to resolve
            short follow-ups that name nothing themselves. */
         function analyzeUtterance(rawText, contextText) {
-          var fullText = (rawText || "").trim();
+          /* Misspelled terms are read as the term meant
+             ("adhook" -> "ad hoc") for every decision below;
+             the card still shows his words exactly as heard. */
+          var fullText = normalizeMisspelledTerms(
+            (rawText || "").trim());
           /* "Our budget is $600. Is that okay?" — the question is the
              last sentence, but the amount he must answer about sits in
              the sentence before it. Intent follows the focus sentence;
              tools, deadline, request and topic are taken from the
              whole utterance so the reply can name them back. */
           var text = extractQuestion(fullText) || fullText;
-          var context = (contextText || "").trim();
+          var context = normalizeMisspelledTerms(
+            (contextText || "").trim());
           var tools = detectTools(fullText);
+          /* No tool named, but its details are: "difference
+             between ad hoc and playbook" is an Ansible question
+             even though "Ansible" was never said. */
+          var inferredTools = [];
+          if (!tools.length &&
+              /\b(what|how|why|when|where|which|explain|describe|difference|between|vs\.?|versus|compare|compared|used for|do you|have you|experience|know|use|used|using)\b/i
+                .test(fullText)) {
+            inferredTools = inferToolsFromTopics(fullText);
+            if (inferredTools.length)
+              tools = inferredTools.map(function (item) {
+                return item.tool;
+              });
+          }
+          var detailTopics = {};
+          tools.forEach(function (tool) {
+            var topics = officialTopicsFor(tool, fullText);
+            if (topics.length) detailTopics[tool] = topics;
+          });
           var contextTools = tools.length ? [] : detectTools(context);
           var topic = topicPhrase(text);
           if (!topic || topic.split(" ").length < 2) {
@@ -10692,8 +11095,11 @@
             if (fullTopic.split(" ").length > topic.split(" ").length) topic = fullTopic;
           }
           var a = {
-            text: fullText, focus: text, contextText: context,
+            text: fullText, originalText: (rawText || "").trim(),
+            focus: text, contextText: context,
             form: questionForm(text), tools: tools,
+            inferredTools: inferredTools,
+            detailTopics: detailTopics,
             contextTools: contextTools,
             deadline: extractDeadline(fullText) || extractDeadline(text),
             request: extractRequest(text) || extractRequest(fullText),
@@ -10764,6 +11170,33 @@
           if (/what (tools|technologies|tech stack|stack)|tools do you use|technologies do you/i.test(text))
             return set("toolsUsed", "سؤال عن الأدوات اللي بتستخدمها في شغلك");
 
+          /* A difference between DETAILS is understood even when
+             the tool itself was never named and even as a fragment
+             ("ad hoc vs playbook"): it answers from the official
+             documentation of each detail, never with a request
+             for clarification. Personal/project wording keeps its
+             own route below. */
+          var detailLabels = [];
+          tools.forEach(function (tool) {
+            (detailTopics[tool] || []).forEach(function (topic) {
+              detailLabels.push(topic.label);
+            });
+          });
+          var personalDetailWording =
+            /\b(your|my)\b[^?]*\bprojects?\b|graduation project|\byour (experience|work)\b|\b(did|do|have) you\b|\byou (used|built|chose|worked)\b/i
+              .test(text);
+          if (tools.length && detailLabels.length >= 2 &&
+              /\b(vs\.?|versus|difference|compare|compared|between)\b/i.test(text) &&
+              !personalDetailWording &&
+              !/why (did|do) you (choose|chose|use|pick)|how (did|do) you use/i.test(text))
+            return set(tools.length >= 2 ? "toolCompare" : "toolWhat",
+              "سؤال عام عن الفرق بين " + detailLabels.join(" و") +
+              " في " + tools.join(" و"));
+          if (tools.length && detailLabels.length === 1 &&
+              a.form === "question" &&
+              text.split(/\s+/).length <= 7 && !personalDetailWording)
+            return set("toolWhat",
+              "سؤال عام عن تفصيلة في " + tools[0] + ": " + detailLabels[0]);
           /* Tool questions beat generic project/experience wording:
              "experience with Terraform" is about Terraform. */
           if (tools.length >= 2 && a.form !== "statement" && /\b(vs\.?|versus|difference|or|compared)\b/i.test(text) &&
@@ -11088,7 +11521,13 @@
                       return false;
                     if (a.tools.length && ["toolWhat", "toolCompare"].indexOf(a.intent) >= 0 &&
                         !a.tools.some(function (t) {
-                          return wordInText(t.toLowerCase(), sentence.toLowerCase());
+                          return wordInText(t.toLowerCase(), sentence.toLowerCase()) ||
+                            ((a.detailTopics || {})[t] || []).some(function (topic) {
+                              return topic.keys.some(function (key) {
+                                return officialKeyInText(key,
+                                  sentence.toLowerCase());
+                              });
+                            });
                         })) return false;
                     return !projectNames.some(function (n) {
                       return sentence.toLowerCase().indexOf(n) >= 0;
@@ -11106,6 +11545,22 @@
                                [routeClean, "", routeSource]];
                   kbMain = routeClean;
                 }
+              }
+              /* A detail question needs every detail it named:
+                 a file passage about playbooks alone does not
+                 answer "ad hoc vs playbook" — the official
+                 documentation below answers both instead. */
+              if (kbReplies && generalRoute && a.detailTopics) {
+                var kbLower = kbMain.toLowerCase();
+                var missingDetail = a.tools.some(function (t) {
+                  return ((a.detailTopics || {})[t] || [])
+                    .some(function (topic) {
+                      return !topic.keys.some(function (key) {
+                        return officialKeyInText(key, kbLower);
+                      });
+                    });
+                });
+                if (missingDetail) kbReplies = null;
               }
               if (kbReplies && tool &&
                   ["toolExperience", "toolUse", "toolWhy"].indexOf(a.intent) >= 0) {
@@ -11137,47 +11592,64 @@
           if (generalRoute && a.tools.length &&
               ["toolWhat", "toolCompare"].indexOf(a.intent) >= 0) {
             var officialParts = [], officialSources = [],
-              officialPending = [], officialFailed = [];
+              officialPending = [], officialFailed = [],
+              officialComplete = true;
             a.tools.forEach(function (t) {
-              var topic = a.intent === "toolCompare" ? null
-                : officialTopicFor(t, a.text);
-              if (topic && !kbToolFiles(t).length) {
-                var topicRecord = officialTopicRecord(t, topic);
-                var detail = topicRecord
-                  ? officialDetailSentences(t, topicRecord.text,
-                      a.text, topic.keys, 3) : [];
-                if (detail.length) {
-                  officialParts.push(detail.join(" "));
-                  officialSources.push(
-                    officialTopicSource(t, topic));
-                  return;
-                }
-                /* Search the already-cached official text for
-                   the detail before downloading another page. */
-                var introRecord = officialDocRecord(t);
-                var introDetail = introRecord
-                  ? officialDetailSentences(t, introRecord.text,
-                      a.text, topic.keys, 3) : [];
-                if (introDetail.length >= 2) {
-                  officialParts.push(introDetail.join(" "));
-                  officialSources.push(officialDocSource(t));
-                  return;
-                }
-                var topicKey = officialTopicKey(t, topic);
-                if (officialDocsFailed[topicKey]) {
-                  officialFailed.push(topicKey);
-                  a.officialDetailFailed = t + " — " +
-                    topic.label;
-                } else {
-                  officialPending.push(topicKey);
-                }
-                if (introDetail.length === 1) {
-                  /* One official sentence now; the card
-                     re-renders with the full detail page once
-                     it downloads. */
-                  officialParts.push(introDetail.join(" "));
-                  officialSources.push(officialDocSource(t));
-                }
+              /* Every detail the question named, in order:
+                 "ad hoc vs playbook" downloads and answers
+                 from BOTH official Ansible pages. His own
+                 file already had its chance above, so a file
+                 that lacks the detail never blocks this. */
+              var topics = ((a.detailTopics || {})[t] || [])
+                .slice(0, 3);
+              if (topics.length) {
+                var topicParts = [];
+                topics.forEach(function (topic) {
+                  var perTopic = topics.length >= 2 ? 2 : 3;
+                  var topicRecord = officialTopicRecord(t, topic);
+                  var detail = topicRecord
+                    ? officialDetailSentences(t, topicRecord.text,
+                        a.text, topic.keys, perTopic) : [];
+                  if (detail.length) {
+                    topicParts.push(detail.join(" "));
+                    officialSources.push(
+                      officialTopicSource(t, topic));
+                    return;
+                  }
+                  /* Search the already-cached official text
+                     for the detail before downloading another
+                     page. */
+                  var introRecord = officialDocRecord(t);
+                  var introDetail = introRecord
+                    ? officialDetailSentences(t, introRecord.text,
+                        a.text, topic.keys, perTopic) : [];
+                  if (introDetail.length >= 2) {
+                    topicParts.push(introDetail.join(" "));
+                    officialSources.push(officialDocSource(t));
+                    return;
+                  }
+                  var topicKey = officialTopicKey(t, topic);
+                  if (officialDocsFailed[topicKey]) {
+                    officialFailed.push(topicKey);
+                    a.officialDetailFailed = (a.officialDetailFailed
+                      ? a.officialDetailFailed + " + " : "") +
+                      t + " \u2014 " + topic.label;
+                    officialComplete = false;
+                  } else {
+                    officialPending.push(topicKey);
+                  }
+                  if (introDetail.length === 1) {
+                    /* One official sentence now; the card
+                       re-renders with the full detail page
+                       once it downloads. */
+                    topicParts.push(introDetail.join(" "));
+                    officialSources.push(officialDocSource(t));
+                  } else {
+                    officialComplete = false;
+                  }
+                });
+                if (topicParts.length)
+                  officialParts.push(topicParts.join(" "));
                 return;
               }
               var sentences = officialDocSentences(t, a.text,
@@ -11185,8 +11657,8 @@
               if (sentences.length) {
                 officialParts.push(sentences.join(" "));
                 officialSources.push(officialDocSource(t));
-              } else if (officialDocInfo(t) &&
-                  !kbToolFiles(t).length) {
+              } else if (officialDocInfo(t)) {
+                officialComplete = false;
                 if (officialDocsFailed[t])
                   officialFailed.push(t);
                 else officialPending.push(t);
@@ -11196,11 +11668,24 @@
               a.officialPending = officialPending;
             if (officialFailed.length)
               a.officialFailedTools = officialFailed;
-            if (officialParts.length === a.tools.length &&
+            /* Only a complete official answer replaces the
+               built-in detail answer below: while one side of
+               a comparison is still downloading, he reads the
+               full difference, then the card re-renders from
+               the official pages. */
+            if (officialComplete &&
+                officialParts.length === a.tools.length &&
                 officialParts.length) {
               var officialText = officialParts.join(" ");
-              var officialSource = officialSources.length === 1
-                ? officialSources[0] : officialSources;
+              var seenSource = {}, uniqSources = [];
+              officialSources.filter(Boolean).forEach(function (src) {
+                var key = src.kind + ":" + src.name;
+                if (!seenSource[key]) {
+                  seenSource[key] = 1; uniqSources.push(src);
+                }
+              });
+              var officialSource = uniqSources.length === 1
+                ? uniqSources[0] : uniqSources;
               a.routeSource = "official";
               return [[officialText, "", officialSource],
                       [officialText, "", officialSource],
@@ -11728,6 +12213,21 @@
                 return [[cmpText, "", cmpSrc], [cmpText, "", cmpSrc],
                         [cmpText, "", cmpSrc]];
               }
+              /* Details named on either side answer as details,
+                 not as whole-tool definitions. */
+              var cmpDetailText = builtinDetailAnswer(
+                a.detailTopics, a.tools);
+              if (cmpDetailText) {
+                var cmpDetailSource = { kind: "general",
+                  name: a.officialDetailFailed
+                    ? "built-in general knowledge — official " +
+                      a.officialDetailFailed +
+                      " documentation could not be loaded"
+                    : "built-in general knowledge — official documentation is loading" };
+                return [[cmpDetailText, "", cmpDetailSource],
+                        [cmpDetailText, "", cmpDetailSource],
+                        [cmpDetailText, "", cmpDetailSource]];
+              }
               var p1 = TOOL_PROFILE[t1], p2 = TOOL_PROFILE[t2];
               var first = (p1 ? p1.whatEn : t1 + " is a tool I am still learning");
               var second = (p2 ? p2.whatEn : t2 + " is a tool I am still learning");
@@ -11784,9 +12284,16 @@
                       : "built-in general knowledge — official " + tool +
                         " documentation is loading" }
                 : { kind: "general", name: "built-in general knowledge" };
+              var detailText = builtinDetailAnswer(
+                a.detailTopics, a.tools);
+              if (detailText)
+                return [[detailText, "", whatSource],
+                        [detailText, "", whatSource],
+                        [detailText, "", whatSource]];
               if (!a.officialPending && officialDocInfo(tool) &&
                   !officialDocRecord(tool) &&
-                  !kbToolFiles(tool).length && !officialDocsFailed[tool])
+                  !officialDocsFailed[tool] &&
+                  !((a.detailTopics || {})[tool] || []).length)
                 a.officialPending = [tool];
               return [
                 [whatGeneral, whatGeneralAr, whatSource],
@@ -15861,6 +16368,13 @@
             return { replies: r.replies, intent: r.analysis.intent,
               route: r.analysis.route || "",
               labelAr: r.analysis.labelAr,
+              tools: r.analysis.tools || [],
+              detailTopics: Object.keys(
+                r.analysis.detailTopics || {}).map(function (t) {
+                  return t + ": " + r.analysis.detailTopics[t]
+                    .map(function (topic) { return topic.label; })
+                    .join(", ");
+                }),
               officialPending: r.analysis.officialPending || [],
               sourceKinds: r.analysis.replySourceKinds || [] };
           },
