@@ -1118,6 +1118,59 @@
       .edited-badge[hidden] { display:none; }
       .edit-hint { color:var(--muted); font-size:13px; font-weight:600; line-height:1.65; margin-top:10px; }
       .edit-hint[hidden] { display:none; }
+      /* Automatic mishearing correction: applied instantly, shown
+         as original -> corrected, with undo / edit / dismiss. */
+      .correction-bar {
+        position:relative;
+        display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+        margin-top:12px; padding:10px 12px;
+        border-radius:15px;
+        background:rgba(45,212,191,.09);
+        border:1px solid rgba(45,212,191,.45);
+      }
+      .correction-bar[hidden] { display:none; }
+      .correction-title { font-size:13.5px; font-weight:800; color:var(--teal); flex:none; }
+      .correction-item {
+        display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;
+        flex:1 1 100%; min-width:0; max-width:100%;
+        background:var(--bg-2); border:1px solid rgba(45,212,191,.4);
+        border-radius:999px; padding:4px 5px 4px 12px; min-height:44px;
+      }
+      .correction-change {
+        border:none; background:transparent; color:var(--text);
+        font-size:14.5px; font-weight:700; line-height:1.45; padding:6px 2px;
+        unicode-bidi:isolate; flex:1 1 auto; min-width:0;
+        overflow-wrap:anywhere; text-align:center;
+      }
+      .correction-change .corr-from { color:var(--muted); text-decoration:line-through; text-decoration-thickness:1.5px; }
+      .correction-change .corr-arrow { color:var(--teal); font-weight:800; margin:0 4px; }
+      .correction-change .corr-to { color:#fff; font-weight:800; }
+      .correction-undo, .correction-edit {
+        border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+        border-radius:999px; min-height:38px; padding:6px 10px; flex:none;
+        font-size:13px; font-weight:800; line-height:1.3;
+      }
+      @media (min-width:721px) {
+        .correction-bar { padding-inline-end:56px; }
+        .correction-item { flex:1 1 230px; }
+      }
+      .correction-undo:hover { border-color:rgba(248,113,113,.65); color:#fecaca; }
+      .correction-edit:hover { border-color:rgba(251,191,36,.7); color:var(--amber); }
+      .correction-dismiss {
+        position:absolute; top:8px; inset-inline-end:8px;
+        flex:none; width:38px; height:38px; border-radius:50%;
+        border:1px solid var(--line); background:transparent; color:var(--muted);
+        font-size:19px; font-weight:800; line-height:1; padding:0;
+      }
+      .word.corrected-word {
+        background:rgba(45,212,191,.20); color:#fff;
+        text-decoration-color:var(--teal); text-decoration-thickness:2px;
+      }
+      .turn-corrections, .h-corrections {
+        color:var(--teal); font-size:12.5px; font-weight:700; line-height:1.65;
+        margin-top:5px; unicode-bidi:isolate; overflow-wrap:anywhere;
+      }
+      .h-corrections { margin-top:6px; }
       .original[hidden], .translation[hidden] { display:none; }
       .inline-editor[hidden] { display:none; }
       .inline-editor textarea {
@@ -1796,6 +1849,7 @@
           </div>
         </div>
 
+        <div class="correction-bar" id="correctionBar" role="status" aria-live="polite" hidden></div>
         <div class="edit-hint" id="editHint" hidden>كلمة اتكتبت غلط؟ دوس على الكلمة نفسها مرة واحدة، عدّلها أو امسحها، والترجمة هتتحدث لوحدها.</div>
 
         <div class="panel-actions">
@@ -2282,7 +2336,7 @@
           <p>دوس أيقونة <b>«النافذة العائمة»</b> (أو اختصار <b>O</b>) وهتظهر نافذة مترجم صغيرة فوق Zoom أو Meet وفوق فيديو الشرح حتى والكاميرا شغالة، فيها اللي بيتقال وترجمته وخانة تكتب فيها عربي أو إنجليزي وتدوس «ترجم» فتطلع الترجمة للغة التانية قدامك على طول. ولو وقفت معاك كلمة، <b>دوس عليها</b> في أي نص — اللي اتقال، الترجمة، سجل المحادثة، أو إجابات المقابلة — هيظهر كارت فيه معناها وزرار سماعة تسمع نطقها. النافذة العائمة محتاجة Chrome على اللاب؛ لو مش متاحة عندك، «الوضع المصغّر» من الإعدادات بيخلي الصفحة صغيرة تحطها جنب الاجتماع.</p>
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
           <p>من خانة <b>«دقة السماع»</b> في قسم صوت الاجتماع تقدر تبدّل بين النموذج السريع (تحميل أول مرة حوالي ٨٠ ميجا) والنموذج الأدق Whisper Small (حوالي ٢٥٠ ميجا أول مرة، وبيحوّل أبطأ شوية بس بيسمع اللهجات والكلام السريع والمصطلحات أحسن). الصوت بيتنقّى قبل التحويل: دوشة وهمهمة أقل ومستوى صوت متظبط. لو الأدق طلع بطيء على جهازك أو معرفش يتحمّل، الصفحة هترجع للسريع لوحدها وتقولك، فمش هتقف في نص الاجتماع.</p>
-          <p>مصطلحات مجالك بتتصلح تلقائياً لو اتسمعت غلط، في الاتجاهين: زي terra form تبقى Terraform، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes قبل الترجمة، فالمعنى يطلع صح والمصطلح يفضل زي ما هو.</p>
+          <p>الكلمات اللي اتسمعت غلط بتتصلح <b>تلقائياً على طول</b> قبل الترجمة والرد المقترح، على حسب <b>سياق الجملة والمحادثة اللي قبلها ومجالك ومشروعك المركّز</b>، في الاتجاهين: زي adhook تبقى ad hoc لو الكلام عن Ansible، وterra form تبقى Terraform لو الكلام عن البنية، وcube ernetes تبقى Kubernetes، وترافورم وأنسابل وكوبرنيتس في كلامك العربي بيبقوا Terraform وAnsible وKubernetes. التصحيح بيظهر تحت الجملة بصيغة <b>الأصل ← الصح</b>، وتقدر تدوس <b>«تراجع»</b> ترجّع الكلمة زي ما اتسمعت، أو <b>«عدّل»</b> تصلحها بنفسك، والترجمة والرد بيتحدثوا لوحدهم.</p>
           <p>من الإعدادات ← <b>المصادر والملفات</b> تقدر تضيف <b>مصادر بالروابط</b> — اكتب اسم المصدر والصق رابطه (زي التوثيق الرسمي من الشركة الأساسية) ودوس «ضيف المصدر»، وضيف اللي بعده على طول، مصادر كتيرة براحتك لكل مجال. الأداة بتقرأ نص الصفحة وبتحفظه على جهازك، و<b>الردود بتعتمد على مصادرك دي الأول</b> ومكتوب اسم المصدر ورابطه تحت الرد، وبعدها ملفاتك والتوثيق الرسمي والمصادر الحرة. ولو موقع مانع التحميل المباشر، الرابط بيتحفظ وبيبان في كارته إن النص لسه متحمّلش مع زرار «حدّث النص من الرابط». وتقدر كمان ترفع <b>ملفاتك لكل مجال</b> — ملف أداة عام أو ملفات الشركة (TXT وMD وCSV وJSON وPDF وDOCX). <b>الـ CV اتشال خالص: مش بيضاف ومش بيستخدم في أي رد.</b> <b>مفيش ملف بيتربط بالمشروع المركّز عليه لوحده:</b> الملفات العامة بتفضل عامة من غير مشروع، وملف الأداة بيظهر له <b>اقتراح ربط</b> بس لو الأداة دي موجودة فعلاً في أدوات المشروع أو تفاصيله، وانت تأكد أو تغيّر المشروع أو تسيبه عام. كل ملف باينة حالته: <b>مربوط ومؤكد</b> بمشروع، أو <b>اقتراح ربط</b> لأن الأداة مستخدمة في المشروع فعلاً وانت تأكد أو تفك، أو <b>عام</b> من غير مشروع. والرد بيفرّق بين نوعين سؤال: السؤال العام عن أداة زي <b dir="ltr">What is Terraform?</b> أو <b dir="ltr">How does Terraform work?</b> بيرد <b>عام بس</b> من ملف الأداة العامة، أو من <b>توثيق الأداة الرسمي اللي الصفحة بتحمّله من موقعها الرسمي وبتحفظه على جهازك</b> لو مفيش ملف ليها (زي Ansible وGrafana)، أو المعرفة العامة لو التحميل فشل — والمصدر مكتوب تحت الرد بلينكه — ومش من مشروعك حتى لو الأداة مستخدمة فيه والمشروع مركّز عليه. وسؤال المشروع زي <b dir="ltr">What did you do with Terraform in your project?</b> بيرد <b>من المشروع بس</b> — الجزء اللي عملته بالأداة فيه — أو من ملف مربوط بالمشروع بتأكيدك، ومش تعريف عام من ملف. ولو السؤال فيه الجزئين، الرد بيفصلهم: جزء عام وجزء من المشروع. ويبان مصدر الرد تحت الكارت بسطر إنجليزي صغير. العناوين والكلام العربي المقلوب أو المتقطع اللي طالع من الملف مش هيتستخدم. الملفات بتتقرأ وتتحفظ على جهازك بس ومش بتتبعت لأي مكان، وكل ملف ليه علامة × لحذفه.</p>
           <p>ولو اللي قدامك <b>سأل سؤال</b>، هيظهر تحت الترجمة على طول <b>رد مقترح واحد</b> كامل ودقيق بيجاوب على كل أجزاء السؤال، تقوله زي ما هو. ولو السؤال عن <b>أداة واحدة في مشروعك</b> — Terraform أو Ansible أو Prometheus أو Grafana — الرد بيبقى عن <b>الجزء المحدد اللي عملته بالأداة دي</b> في مشروعك بالظبط، من غير ما يعدد باقي الأدوات ومن غير تعريف عام. أما لو السؤال <b>عام عن الأداة نفسها</b> زي <b dir="ltr">What is Terraform?</b> فالرد بيبقى تعريف عام بس، ومش بيجيب سيرة المشروع. كارت الرد <b>إنجليزي بس</b> من غير معنى بالعربي، وفيه مصدره وزرار سماعة تسمع نطقه وزرار نسخ. دوس على أي كلمة في الرد نفسه عشان معناها ونطقها. وتقدر تطلّع الاقتراح في أي وقت من زرار <b>«اقترح رد»</b> أو اختصار <b>R</b>، والرد بيظهر كمان في النافذة العائمة فوق الاجتماع.</p>
           <h3>نصايح لأحسن أداء</h3>
@@ -2400,6 +2454,7 @@
         var btnSrcEditSave = $("btnSrcEditSave"), btnSrcEditCancel = $("btnSrcEditCancel");
         var btnDstEditSave = $("btnDstEditSave"), btnDstEditCancel = $("btnDstEditCancel");
         var editHint = $("editHint");
+        var correctionBar = $("correctionBar");
         var summaryOutput = $("summaryOutput");
         var btnCopySummary = $("btnCopySummary"), btnDownloadSummary = $("btnDownloadSummary");
 
@@ -2423,7 +2478,7 @@
         /* Floating overlay (Document Picture-in-Picture) state: the latest
            heard English + Arabic, and the latest Arabic reply + English,
            mirrored live into the always-on-top window. */
-        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", speaker: "", replyQ: "", replyEn: "", replyAr: "", replyMeaning: "" };
+        var overlayState = { heardEn: "", heardAr: "", speakAr: "", speakEn: "", status: "", speaker: "", replyQ: "", replyEn: "", replyAr: "", replyMeaning: "", correctionNote: "" };
         var pipWindow = null;
         var pipEls = {};
         var pipResumeMeeting = false;
@@ -6432,14 +6487,16 @@
           [/\bauto\s*scaling\b/gi, "auto scaling"],
           [/\bsecurity\s*groups?\b/gi, function (m) { return /s$/i.test(m) ? "Security Groups" : "Security Group"; }],
           [/\bprivate\s*subnets?\b/gi, function (m) { return /s$/i.test(m) ? "private subnets" : "private subnet"; }],
-          [/\ba\s*w\s*s\b/gi, "AWS"],
+          [/\ba\s+w\s+s\b/gi, "AWS"],
           [/\bec\s*2\b/gi, "EC2"],
           [/\bs\s*3\s+(bucket|storage)\b/gi, "S3 $1"],
-          [/\bv\s*p\s*c\b/gi, "VPC"],
-          [/\bi\s*a\s*m\b/gi, "IAM"],
-          [/\bk\s*m\s*s\b/gi, "KMS"],
-          [/\bi\s*m\s*d\s*s\s*v\s*2\b/gi, "IMDSv2"],
-          [/\bs\s*s\s*h\b/gi, "SSH"],
+          [/\bv\s+p\s+c\b/gi, "VPC"],
+          [/\bi\s+a\s+m\b/gi, "IAM"],
+          [/\bk\s+m\s+s\b/gi, "KMS"],
+          [/\b(?:i\s+m\s+d\s+s|imds)\s*v\s*2\b/gi, "IMDSv2"],
+          [/\bs\s+s\s+h\b/gi, "SSH"],
+          [/\b(aws|vpc|iam|kms|ssh)\b/gi,
+            function (m) { return m.toUpperCase(); }],
           [/\bjenkins\b/gi, "Jenkins"],
           [/\bterraform\b/gi, "Terraform"],
           [/\bansible\b/gi, "Ansible"],
@@ -6693,26 +6750,820 @@
         }
         /*PRONOUN-END*/
 
-        function correctTranscript(text, from) {
-          if (!text) return text;
-          var out = fixPronounTranscript(text, from);
-          /* The DevOps mis-hearing tables only apply to tech fields;
-             every field gets its own table plus the user's own tools
-             spelled exactly as they wrote them. */
-          if (isTechField()) {
-            var table = from === "ar" ? MISHEARD_AR : MISHEARD_EN;
-            for (var i = 0; i < table.length; i++) out = out.replace(table[i][0], table[i][1]);
+        /* ============ automatic mishearing correction ============
+           A word heard wrong is fixed INSTANTLY, before translation
+           and before the suggested reply — never waiting for approval.
+           The decision is not a fixed list alone: the surrounding
+           sentence, the previous conversation turns, the active field,
+           his own tools and the focused project's tools all score the
+           candidate ("adhook" after Ansible talk is "ad hoc"; "terra
+           form" in infrastructure talk is Terraform). Every applied
+           correction is returned with its original wording so the UI
+           can show original -> corrected with undo/edit. Ordinary
+           sentences are guarded: common words are never fuzzy-rewritten
+           into a tool, and ambiguous phrases ("add hook", "see eye",
+           "play book") only change when the context says so. */
+        var CORRECTION_RELATED = {
+          "ad hoc": ["ansible", "playbook", "command", "task", "tasks", "hosts", "inventory", "configure", "server", "servers", "yaml", "difference", "versus", "أنسابل", "انسابل"],
+          "playbook": ["ansible", "yaml", "task", "tasks", "automation", "configure", "hosts", "inventory", "ad hoc", "difference", "أنسابل", "انسابل"],
+          "ansible": ["playbook", "ad hoc", "yaml", "inventory", "configure", "configuration", "hosts", "tasks", "automation", "server", "servers"],
+          "terraform": ["infrastructure", "aws", "cloud", "vpc", "subnet", "subnets", "ec2", "state", "plan", "apply", "module", "modules", "provider", "resource", "resources", "provision", "security group", "project", "بنية", "سحابة"],
+          "kubernetes": ["cluster", "pod", "pods", "container", "containers", "deployment", "namespace", "kubectl", "helm", "node", "nodes", "service", "كلاستر", "كونتينر"],
+          "kubectl": ["kubernetes", "cluster", "pod", "pods", "namespace", "deployment", "apply", "كوبرنيتس"],
+          "prometheus": ["metrics", "metric", "alert", "alerts", "alertmanager", "grafana", "scrape", "promql", "monitoring", "exporter", "مراقبة"],
+          "grafana": ["dashboard", "dashboards", "panel", "panels", "prometheus", "metrics", "monitoring", "chart", "charts", "مراقبة"],
+          "alertmanager": ["prometheus", "alert", "alerts", "telegram", "notification", "notifications", "monitoring", "تنبيه", "تنبيهات"],
+          "docker": ["container", "containers", "image", "images", "compose", "run", "build", "registry", "كونتينر"],
+          "jenkins": ["pipeline", "build", "ci", "cd", "job", "jobs", "deploy", "deployment"],
+          "github": ["repository", "repo", "commit", "commits", "pull request", "push", "code", "actions", "project"],
+          "github actions": ["github", "workflow", "pipeline", "ci", "cd", "build", "deploy", "repository"],
+          "aws": ["cloud", "ec2", "vpc", "s3", "iam", "account", "region", "سحابة"],
+          "linux": ["server", "servers", "command", "commands", "shell", "bash", "terminal", "ubuntu", "سيرفر"],
+          "nginx": ["server", "web", "reverse proxy", "proxy", "http", "https", "load balancer"],
+          "bastion": ["host", "ssh", "server", "private", "subnet", "access", "jump"],
+          "bastion host": ["ssh", "server", "private", "subnet", "access", "jump"],
+          "cloudtrail": ["aws", "audit", "logs", "log", "activity", "account", "trail"],
+          "cloudwatch": ["aws", "metrics", "logs", "alarm", "alarms", "monitoring"],
+          "cloudformation": ["aws", "template", "stack", "infrastructure", "resource", "resources"],
+          "security group": ["aws", "port", "ports", "inbound", "outbound", "firewall", "traffic", "vpc", "ec2"],
+          "security groups": ["aws", "port", "ports", "inbound", "outbound", "firewall", "traffic", "vpc", "ec2"],
+          "private subnet": ["aws", "vpc", "server", "servers", "bastion", "nat", "internet"],
+          "load balancer": ["traffic", "server", "servers", "aws", "alb", "elb", "requests"],
+          "auto scaling": ["aws", "ec2", "instances", "traffic", "capacity", "group"],
+          "helm": ["kubernetes", "chart", "charts", "release", "cluster"],
+          "argo cd": ["kubernetes", "gitops", "sync", "deployment", "cluster", "git"],
+          "promql": ["prometheus", "query", "metrics", "rate", "alert"],
+          "json": ["file", "format", "data", "response", "api", "config"],
+          "yaml": ["file", "format", "config", "ansible", "kubernetes", "playbook"],
+          "sql": ["database", "query", "table", "tables", "data"],
+          "mysql": ["database", "sql", "query", "table", "data"],
+          "postgresql": ["database", "sql", "query", "table", "data"],
+          "redis": ["cache", "database", "key", "keys", "session"],
+          "deployment": ["pipeline", "release", "production", "server", "kubernetes", "deploy", "نشر"],
+          "pipeline": ["ci", "cd", "build", "test", "deploy", "jenkins", "github actions"],
+          "infrastructure": ["aws", "cloud", "terraform", "server", "servers", "vpc", "network", "بنية"],
+          "meeting": ["tomorrow", "today", "schedule", "call", "team", "اجتماع"],
+          "deadline": ["tomorrow", "friday", "monday", "week", "finish", "deliver", "موعد"],
+          "presentation": ["slides", "slide", "project", "explain", "show", "عرض"],
+          "interview": ["job", "question", "questions", "experience", "role", "مقابلة"]
+        };
+        var CORRECTION_COMMON_EN = {};
+        ("the be to of and a in that it i was for on are as with his they at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run important children side feet car mile night walk white sea began grow took river four carry state once book hear stop without second later miss idea enough eat face watch far indian really almost let above girl sometimes mountains cut young talk soon list song being leave family it body music color stand sun questions fish area mark dog horse birds problem complete room knew since ever piece told usually didn't friends easy heard order red door sure become top ship across today during short better best however low hours black products happened whole measure remember early waves reached listen wind rock space covered fast several hold himself toward five step morning passed vowel true hundred against pattern numeral table north slowly money map busy pulled draw voice seen cold cried plan notice south sing war ground fall king town unit figure certain field travel wood fire upon done english road half ten fly gave box finally wait correct oh quickly person became produce fact street ago mouth note fear week strong verb stars front feel fact inches street decided contain course surface produce building ocean class note nothing rest carefully scientists inside wheels stay green known island week less machine base ago stood plane system behind ran round boat force brought understand warm bring explain dry though shape deep thousands yes clear equation yet government filled heat full hot check object am rule among noun power cannot able six size dark ball material special heavy fine pair circle include built can't matter square syllables perhaps bill felt sudden test direction center farmers ready anything divided general energy subject europe moon region return believe dance members picked simple cells paint mind love cause rain exercise eggs train blue wish drop developed window difference distance heart present heavy engine position arm wide sail material size vary settle speak weight general ice matter circle pair include divide syllable felt perhaps pick sudden count square reason length represent art subject region energy hunt probable bed brother egg ride cell believe fraction forest sit race window store summer train sleep prove lone leg exercise wall catch mount wish sky board joy winter sat written wild instrument kept glass grass cow job edge sign visit past soft fun bright gas weather month million bear finish happy hope flower clothe strange gone jump baby eight village meet root buy raise solve metal whether push seven paragraph third shall held hair describe cook either result burn hill safe cat century consider type law bit coast copy phrase silent tall sand soil roll temperature finger industry value fight lie beat excite natural view sense ear else quite broke case middle kill son lake moment scale loud spring observe child straight consonant nation dictionary milk speed method organ pay age section dress cloud surprise quiet stone tiny climb bad oil blood touch grew cent mix team wire cost lost brown wear garden equal sent choose fell fit flow fair bank collect save control decimal ear else quite broke case middle kill son lake moment scale loud spring observe child straight consonant nation dictionary milk speed method organ pay age section dress surprise quiet stone tiny climb bad oil blood touch grew cent mix team wire cost lost brown wear garden equal sent choose fell fit flow fair bank collect save control decimal gentleman captain practice separate difficult doctor please protect noon whose locate ring character insect caught period indicate radio spoke atom human history effect electric expect crop modern element hit student corner party supply whose imagine provide agree thus capital won't chair danger fruit rich thick soldier process operate practice separate difficult doctor please protect noon locate ring character insect caught period indicate radio spoke atom human history effect electric expect crop modern element student corner party supply imagine provide agree capital chair danger fruit rich thick soldier process operate village meet root buy raise solve metal push seven paragraph third held hair describe cook either result burn hill safe cat century consider type law coast copy phrase silent tall sand soil roll temperature finger industry value fight beat excite natural view sense else quite broke case middle kill son lake moment scale loud spring observe child straight dictionary milk speed method organ section dress surprise quiet stone tiny climb blood touch grew cent mix team wire cost lost brown wear garden equal sent choose fell flow fair bank collect save control decimal fault reads server service project manager alert cloud security private public system network application development production staging environment configuration database storage memory processor performance availability reliability scalability monitoring logging tracing security compliance automation orchestration containerization virtualization").split(" ")
+          .forEach(function (w) { CORRECTION_COMMON_EN[w] = 1; });
+        ("meeting meetings deadline deadlines presentation presentations interview interviews experience report reports schedule schedules question questions answer answers team teams manager managers customer customers client clients business company companies office offices email emails message messages document documents file files folder folders computer computers laptop laptops phone phones internet website websites password passwords account accounts user users system systems network networks service services application applications project projects server servers container containers deployment deployments pipeline pipelines dashboard dashboards database databases").split(" ")
+          .forEach(function (w) { CORRECTION_COMMON_EN[w] = 1; });
+        var CORRECTION_COMMON_AR = {};
+        ("أنا إحنا انت إنت هو هي هم ده دي دول اللي في من على إلى عن مع عند بعد قبل دلوقتي بكرة بكره النهاردة امبارح عايز عاوز هعمل هبدأ هبعت هشرح بشتغل اشتغلت مشروع المشروع شغل الشغل سيرفر السيرفر سيرفرات السيرفرات اجتماع الاجتماع مقابلة المقابلة خبرة الخبرة فريق الفريق كلام الجملة كلمة صح غلط تمام شكرا ممكن لو سمحت أقدر نقدر يقدر تكون يكون عندي عندك عندنا ليه ليها عليه عليها فيه فيها منه منها كدا كده كمان بس يعني عشان لما لو إذا هل ما مش لا أيوه نعم حاضر جاهز متاح أبدأ الأسبوع الشهر اليوم الساعة الوقت الموعد التسليم النشر المراقبة الأمان الشبكة البنية السحابية قاعدة البيانات التطبيق الخدمة الخدمات المشكلة الحل السبب النتيجة الأدوات الأداة").split(" ")
+          .forEach(function (w) { CORRECTION_COMMON_AR[w] = 1; });
+        var CORRECTION_AR_ALIASES = {
+          "Terraform": ["ترافورم", "تيرافورم", "تيرفورم", "ترا فورم", "تيرا فورم"],
+          "Ansible": ["أنسابل", "انسابل", "أنسبل", "انسبل", "أنسيبل"],
+          "Kubernetes": ["كوبرنيتس", "كيوبرنيتس", "كوبيرنيتس", "كوبر نيتس", "كيوب إرنيتس"],
+          "Prometheus": ["بروميثيوس", "برومثيوس", "بروميثوس"],
+          "Grafana": ["جرافانا", "غرافانا", "قرافانا"],
+          "Alertmanager": ["أليرت مانجر", "اليرت مانجر", "ألرت مانجر"],
+          "Docker": ["دوكر"],
+          "Docker Compose": ["دوكر كومبوز"],
+          "Jenkins": ["جينكنز", "جينكينز"],
+          "Linux": ["لينكس", "لينوكس"],
+          "Python": ["بايثون"],
+          "Nginx": ["إنجن إكس", "انجن اكس", "إنجين إكس"],
+          "Bastion": ["باستيون", "باسشن", "باستين"],
+          "CloudTrail": ["كلاود تريل", "كلاودتريل"],
+          "CloudWatch": ["كلاود واتش"],
+          "GitHub": ["جيت هب", "جيت هاب", "قيت هب"],
+          "GitHub Actions": ["جيت هب أكشنز", "جيت هب اكشنز", "جيت هاب أكشنز"],
+          "GitLab": ["جيت لاب", "قيت لاب"],
+          "Argo CD": ["أرجو سي دي", "ارجو سي دي", "أرجوسيدي"],
+          "Helm": ["هيلم"],
+          "kubectl": ["كوب كنترول", "كيوب كنترول", "كيوبي كنترول"],
+          "AWS": ["أي دبليو إس", "اي دبليو اس"],
+          "EC2": ["إي سي تو", "اي سي تو"],
+          "VPC": ["في بي سي"],
+          "IAM": ["آي إيه إم", "اي ايه ام"],
+          "SSH": ["إس إس إتش", "اس اس اتش"],
+          "CI/CD": ["سي آي سي دي", "سي اي سي دي"],
+          "ad hoc": ["أد هوك", "اد هوك", "أدهوك", "ادهوك"],
+          "playbook": ["بلاي بوك", "بلايبوك"],
+          "Security Group": ["سيكيوريتي جروب", "سيكيورتي جروب"],
+          "private subnet": ["برايفت سبنت", "برايفت سابنت"],
+          "load balancer": ["لود بالانسر"],
+          "auto scaling": ["أوتو سكيلنج", "اوتو سكيلينج"],
+          "deployment": ["ديبلويمنت"],
+          "pipeline": ["بايبلاين"],
+          "container": ["كونتينر"],
+          "dashboard": ["داشبورد"],
+          "rollback": ["رول باك", "رولباك"],
+          "YAML": ["يامل"],
+          "JSON": ["جيسون"]
+        };
+
+        function correctionConversationContext(opts) {
+          opts = opts || {};
+          var parts = [];
+          if (opts.contextText) parts.push(String(opts.contextText));
+          if (opts.bufferContext) parts.push(String(opts.bufferContext));
+          if (typeof conversationContext !== "undefined" && conversationContext) {
+            (conversationContext.en || []).slice(-6).forEach(function (t) { parts.push(t); });
+            (conversationContext.ar || []).slice(-6).forEach(function (t) { parts.push(t); });
           }
-          var fieldTable = fieldMisheard(from);
-          for (var j = 0; j < fieldTable.length; j++) out = out.replace(fieldTable[j][0], fieldTable[j][1]);
-          if (from === "en") {
-            profileToolsList().forEach(function (tool) {
-              if (!/^[A-Za-z][A-Za-z0-9 .+\/-]*$/.test(tool)) return;
-              var pattern = new RegExp("\\b" + tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
-              out = out.replace(pattern, tool);
+          if (typeof historyData !== "undefined" && historyData) {
+            historyData.slice(-6).forEach(function (entry) {
+              if (entry.original) parts.push(entry.original);
+              if (entry.translated) parts.push(entry.translated);
             });
           }
-          return out.replace(/\s{2,}/g, " ").trim();
+          /* The previous turn counts even while it is still
+             translating: "We use Ansible" then "What is adhook?"
+             must resolve from that context immediately. */
+          if (typeof pendingTurns !== "undefined" && pendingTurns) {
+            pendingTurns.slice(-4).forEach(function (turn) {
+              if (turn.original) parts.push(turn.original);
+              if (turn.translated) parts.push(turn.translated);
+            });
+          }
+          if (typeof livePair !== "undefined" && livePair) {
+            if (livePair.original) parts.push(livePair.original);
+            if (livePair.translated) parts.push(livePair.translated);
+          }
+          return parts.join(" \n ").slice(-4000);
+        }
+        function correctionNormalizeEn(s) {
+          return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        }
+        function correctionPhoneticEn(s) {
+          var t = correctionNormalizeEn(s)
+            .replace(/ph/g, "f").replace(/ck/g, "k").replace(/qu/g, "kw")
+            .replace(/x/g, "ks").replace(/c(?=[aou])/g, "k")
+            .replace(/c/g, "s").replace(/z/g, "s").replace(/v/g, "f")
+            .replace(/h/g, "").replace(/(.)\1+/g, "$1");
+          if (t.length > 4) t = t.charAt(0) + t.slice(1).replace(/[aeiou]/g, "");
+          return t;
+        }
+        function correctionNormalizeAr(s) {
+          return String(s || "")
+            .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+            .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه")
+            .replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+            .replace(/[^\u0600-\u06FF]+/g, "");
+        }
+        function correctionSimilarity(a, b) {
+          if (!a || !b) return 0;
+          if (a === b) return 1;
+          return 1 - termEditDistance(a, b) / Math.max(a.length, b.length);
+        }
+        function correctionCandidates() {
+          var map = {};
+          function add(name, boost, source) {
+            var clean = String(name || "").trim();
+            if (!clean || clean.length < 3) return;
+            var key = clean.toLowerCase();
+            if (!map[key] || boost > map[key].boost)
+              map[key] = { name: clean, boost: boost, source: source || "" };
+          }
+          var focus = (typeof focusedProject === "function") ? focusedProject() : null;
+          if (focus) {
+            projectToolsList(focus).forEach(function (t) { add(t, 0.16, "project"); });
+            if (focus.name) add(focus.name, 0.16, "project");
+          }
+          profileProjectTools().forEach(function (t) { add(t, focus ? 0.13 : 0.11, "project"); });
+          profileToolsList().forEach(function (t) { add(t, 0.12, "profile"); });
+          var def = fieldDef();
+          (def.tools || []).concat(def.terms || []).forEach(function (t) { add(t, 0.10, "field"); });
+          if (isTechField()) {
+            PROTECTED_TERMS.forEach(function (t) { add(t, 0.04, "field"); });
+            TERM_SPELLINGS.forEach(function (pair) { add(pair[1], 0.05, "field"); });
+            if (typeof knownToolNames === "function")
+              knownToolNames().forEach(function (t) { add(t, 0.05, "field"); });
+            ["ad hoc", "playbook", "inventory", "idempotency", "idempotent",
+             "Security Group", "Security Groups", "private subnet",
+             "load balancer", "auto scaling", "CloudTrail", "kubectl",
+             "PromQL", "ConfigMap", "Ingress", "namespace", "deployment",
+             "pipeline", "container", "dashboard", "exporter", "state file",
+             "Bastion host", "infrastructure", "monitoring", "rollback",
+             "uptime", "downtime", "health check", "GitOps", "DevOps",
+             "DevSecOps", "CI/CD", "Node Exporter", "Docker Compose"]
+              .forEach(function (t) { add(t, 0.07, "field"); });
+          }
+          ["meeting", "deadline", "presentation", "interview", "experience",
+           "project", "report", "schedule", "question", "answer"]
+            .forEach(function (t) { add(t, 0.03, "general"); });
+          return Object.keys(map).map(function (k) { return map[k]; });
+        }
+
+        function correctMisheard(text, from, opts) {
+          opts = opts || {};
+          var raw = String(text || "").trim();
+          if (!raw) return { text: raw, raw: raw, corrections: [] };
+          var out = raw;
+          var corrections = [];
+          var suppress = {};
+          (opts.suppress || []).forEach(function (item) {
+            if (!item) return;
+            var key = typeof item === "string" ? item
+              : String(item.original || "") + "|" + String(item.corrected || "");
+            suppress[key.toLowerCase()] = 1;
+          });
+          var contextText = correctionConversationContext(opts);
+          var sentenceLower = " " + raw.toLowerCase() + " ";
+          var contextLower = " " + contextText.toLowerCase() + " ";
+          function hasPhrase(hay, phrase) {
+            var p = String(phrase || "").toLowerCase().trim();
+            if (!p) return false;
+            if (/[\u0600-\u06FF]/.test(p)) return hay.indexOf(p) >= 0;
+            var re = new RegExp("(^|[^a-z0-9])" +
+              p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+              "([^a-z0-9]|$)", "i");
+            return re.test(hay);
+          }
+          function hasAny(words, where) {
+            var hay = where === "context" ? contextLower
+              : where === "sentence" ? sentenceLower
+              : sentenceLower + " " + contextLower;
+            return (words || []).some(function (w) { return hasPhrase(hay, w); });
+          }
+          function relatedBoost(name) {
+            var words = CORRECTION_RELATED[String(name || "").toLowerCase()] || [];
+            var boost = 0, reason = "";
+            if (hasPhrase(contextLower, name)) { boost += 0.18; reason = "اتقال في المحادثة اللي قبلها"; }
+            if (words.length && hasAny(words, "context")) { boost += 0.14; reason = reason || "سياق المحادثة اللي قبلها"; }
+            if (words.length && hasAny(words, "sentence")) { boost += 0.14; reason = reason || "سياق الجملة"; }
+            return { boost: boost, reason: reason };
+          }
+          function isSuppressed(original, corrected) {
+            return !!suppress[(String(original) + "|" + String(corrected)).toLowerCase()];
+          }
+          function record(original, corrected, offset, confidence, reason) {
+            if (!original || !corrected || original === corrected) return;
+            var lead = original.match(/^\s+/);
+            if (lead && /^\s/.test(corrected)) {
+              original = original.slice(lead[0].length);
+              corrected = corrected.replace(/^\s+/, "");
+              offset = (offset || 0) + lead[0].length;
+            }
+            original = original.replace(/\s+$/, "");
+            corrected = corrected.replace(/\s+$/, "");
+            if (!original || !corrected || original === corrected) return;
+            if (original.toLowerCase() === corrected.toLowerCase()) return;
+            if (isSuppressed(original, corrected)) return;
+            corrections.push({
+              original: original, corrected: corrected,
+              offset: Math.max(0, offset || 0),
+              confidence: Math.max(0.5, Math.min(0.99, confidence || 0.85)),
+              reason: reason || "سياق الجملة والمجال",
+              applied: true
+            });
+          }
+          function expandReplacement(replacement, match, groups) {
+            if (typeof replacement === "function")
+              return replacement.apply(null, [match].concat(groups));
+            return String(replacement).replace(/\$(\d+)/g, function (m, n) {
+              return groups[Number(n) - 1] || "";
+            });
+          }
+          function replaceWith(regex, replacement, confidence, reason, guard) {
+            var delta = 0;
+            out = out.replace(regex, function () {
+              var args = Array.prototype.slice.call(arguments);
+              var match = args[0];
+              var offset = args[args.length - 2];
+              var whole = args[args.length - 1];
+              var groups = args.slice(1, args.length - 2);
+              if (guard && !guard(match, offset, whole, groups)) return match;
+              var corrected = expandReplacement(replacement, match, groups);
+              if (!corrected || corrected === match) return match;
+              if (isSuppressed(match, corrected)) return match;
+              record(match, corrected, offset + delta, confidence, reason);
+              delta += corrected.length - match.length;
+              return corrected;
+            });
+          }
+
+          /* Pronouns heard wrong, only in the shapes that prove it. */
+          if (from === "en" || /[A-Za-z]/.test(out)) {
+            replaceWith(/\b(eye|i)\s+(am|yam)\b/gi, "I am", 0.94, "سياق الجملة");
+            replaceWith(/(^|[.!?]\s+)(ayam|i'm|im)\s+(ahmed|ready|available|sorry|going|looking|working|learning|happy|glad|based|from|a|an|the|not|still|also)\b/gi,
+              function (m, pre, heard, next) { return pre + "I am " + next; }, 0.9, "سياق الجملة");
+            replaceWith(/(^|[.!?]\s+)were\s+(going|looking|working|ready|building|using)\b/gi,
+              function (m, pre, verb) { return pre + "We are " + verb; }, 0.82, "سياق الجملة");
+            replaceWith(/\byour\s+(welcome|ready|right)\b/gi,
+              function (m, next) {
+                return (/^Y/.test(m) ? "You're " : "you're ") + next;
+              }, 0.92, "سياق الجملة");
+            replaceWith(/\b(their|there)\s+(going|working|looking|ready)\b/gi,
+              function (m, heard, verb) {
+                return (/^[A-Z]/.test(m) ? "They're " : "they're ") + verb;
+              }, 0.9, "سياق الجملة");
+            replaceWith(/\btheir\s+(is|are|was|were)\b/gi,
+              function (m, verb) {
+                return (/^[A-Z]/.test(m) ? "There " : "there ") + verb;
+              }, 0.9, "سياق الجملة");
+            replaceWith(/\b(he|she|it)\s+is\s+been\b/gi,
+              function (m, pronoun) { return pronoun + " has been"; }, 0.9, "سياق الجملة");
+          }
+          if (from === "ar" || /[\u0600-\u06FF]/.test(out)) {
+            replaceWith(/(^|[.!؟]\s+)(أيام|ايام|آيام)\s+(أحمد|مهندس|متاح|جاهز|من مصر|بشتغل|بحاول|بفكر|هعمل|هبدأ|هشرح|هبعت|أقدر|عايز|عاوز|لسه|دلوقتي|مش|تمام)/g,
+              function (m, pre, heard, next) { return pre + "أنا " + next; },
+              0.92, "سياق الجملة");
+          }
+
+          /* Ambiguous phrases: the sentence + conversation decide. */
+          var ansibleContext = hasAny(["ansible", "playbook", "yaml", "inventory", "أنسابل", "انسابل"], "any");
+          var gitContext = hasAny(["git", "github", "webhook", "repository", "repo", "commit", "pull request"], "any");
+          replaceWith(/\b(?:ad[\s-]?hook|ad[\s-]?hock|adhock|adhoc)s?\b/gi, "ad hoc",
+            ansibleContext ? 0.98 : 0.9,
+            ansibleContext ? "الكلام عن Ansible" : "مصطلح مجالك");
+          replaceWith(/\badd\s+hooks?\b/gi, "ad hoc",
+            ansibleContext ? 0.96 : 0.8,
+            ansibleContext ? "الكلام عن Ansible" : "سياق الجملة والمجال",
+            function () {
+              if (gitContext && !ansibleContext) return false;
+              return ansibleContext || isTechField() &&
+                hasAny(["command", "commands", "task", "tasks", "difference", "versus", "explain", "what is", "how does"], "any");
+            });
+          replaceWith(/\bplay[\s-]books?\b/gi,
+            function (m) { return /s$/i.test(m) ? "playbooks" : "playbook"; },
+            ansibleContext ? 0.97 : 0.84,
+            ansibleContext ? "الكلام عن Ansible" : "سياق الجملة والمجال",
+            function () {
+              if (hasAny(["children", "child", "story", "stories", "read", "reading", "book club"], "sentence") &&
+                  !ansibleContext) return false;
+              return ansibleContext || isTechField();
+            });
+          replaceWith(/\bsee\s+eye\s+see\s+dee\b/gi, "CI/CD", 0.94, "سياق الجملة والمجال");
+          replaceWith(/\bsee\s+eye\b/gi, "CI", 0.9, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["pipeline", "build", "test", "tests", "integration", "difference", "versus", "cd", "deploy", "deployment"], "any");
+            });
+          replaceWith(/\bsee\s+dee\b/gi, "CD", 0.9, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["pipeline", "delivery", "deployment", "deploy", "difference", "versus", "ci", "release"], "any");
+            });
+          replaceWith(/\bdock\s+her\b/gi, "Docker", 0.9, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["container", "containers", "image", "images", "compose", "run", "deploy"], "any");
+            });
+          replaceWith(/\bcube\s+control\b/gi, "kubectl", 0.92, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["kubernetes", "cluster", "pod", "pods", "namespace", "deployment"], "any") || isTechField();
+            });
+          replaceWith(/\bdeploy\s+meant\b/gi, "deployment", 0.9, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["pipeline", "release", "production", "server", "kubernetes", "deploy"], "any");
+            });
+          replaceWith(/\binfra\s+structure\b/gi, "infrastructure", 0.9, "سياق الجملة والمجال",
+            function () {
+              return hasAny(["aws", "cloud", "terraform", "server", "servers", "vpc", "network", "project"], "any") || isTechField();
+            });
+          replaceWith(/\bright\s+(the\s+)?(code|script|playbook|file|test|tests|documentation)\b/gi,
+            function (m, article, noun) {
+              return (/^[A-Z]/.test(m) ? "Write " : "write ") +
+                (article || "") + noun;
+            }, 0.88, "سياق الجملة");
+          replaceWith(/\bsea\s+(the\s+)?(logs?|results?|dashboard|error|errors|metrics)\b/gi,
+            function (m, article, noun) {
+              return (/^[A-Z]/.test(m) ? "See " : "see ") +
+                (article || "") + noun;
+            }, 0.88, "سياق الجملة");
+          replaceWith(/\bhear\s+is\b/gi,
+            function (m) { return /^[A-Z]/.test(m) ? "Here is" : "here is"; },
+            0.86, "سياق الجملة");
+          replaceWith(/\b(with|on|in|to|for)\s+are\s+(server|servers|project|team|code|infrastructure)\b/gi,
+            function (m, prep, noun) { return prep + " our " + noun; },
+            0.86, "سياق الجملة");
+          replaceWith(/\bto\s+(many|much)\b/gi,
+            function (m, next) { return "too " + next; }, 0.9, "سياق الجملة");
+          replaceWith(/\bits\s+(a|an|the)\b/gi,
+            function (m, article) { return "it's " + article; }, 0.88, "سياق الجملة");
+          replaceWith(/\blets\s+(deploy|start|check|use|build|go|see|try|move|continue)\b/gi,
+            function (m, verb) { return "let's " + verb; }, 0.9, "سياق الجملة");
+          replaceWith(/\bsecurity\s+gropes?\b/gi,
+            function (m) { return /s$/i.test(m) ? "Security Groups" : "Security Group"; },
+            0.92, "سياق الجملة والمجال");
+          replaceWith(/\bprivate\s+sub\s+nets?\b/gi,
+            function (m) { return /s$/i.test(m) ? "private subnets" : "private subnet"; },
+            0.94, "سياق الجملة والمجال");
+          replaceWith(/\bload\s+balance\s+her\b/gi, "load balancer", 0.9, "سياق الجملة والمجال");
+          replaceWith(/\broute\s+fifty[\s-]?three\b/gi, "Route 53", 0.92, "سياق الجملة والمجال",
+            function () { return hasAny(["dns", "domain", "aws", "route"], "any") || isTechField(); });
+          replaceWith(/\bjay\s+son\b/gi, "JSON", 0.9, "سياق الجملة والمجال",
+            function () { return hasAny(["file", "format", "data", "response", "api", "config"], "any"); });
+
+          /* Arabic spellings of field terms, with the definite article
+             dropped the way he would write the tool name itself. */
+          replaceWith(/(^|[\s،,.!?؟])ال(ترافورم|تيرافورم|أنسابل|انسابل|كوبرنيتس|دوكر|جرافانا|بروميثيوس|باستيون|جينكنز|كلاود تريل|كونتينر|داشبورد|بايبلاين|ديبلويمنت)(?=$|[\s،,.!?؟])/g,
+            function (m, pre, heard) {
+              var map = { "ترافورم": "Terraform", "تيرافورم": "Terraform",
+                "أنسابل": "Ansible", "انسابل": "Ansible",
+                "كوبرنيتس": "Kubernetes", "دوكر": "Docker",
+                "جرافانا": "Grafana", "بروميثيوس": "Prometheus",
+                "باستيون": "Bastion", "جينكنز": "Jenkins",
+                "كلاود تريل": "CloudTrail", "كونتينر": "container",
+                "داشبورد": "dashboard", "بايبلاين": "pipeline",
+                "ديبلويمنت": "deployment" };
+              return pre + (map[heard] || heard);
+            }, 0.95, "مصطلح مجالك");
+          replaceWith(/(^|[\s،,.!?؟])(وال|و|بال|لل)(ترافورم|تيرافورم|أنسابل|انسابل|كوبرنيتس|دوكر|جرافانا|بروميثيوس|باستيون|جينكنز|كلاود تريل|بلاي بوك|أد هوك|اد هوك|كونتينر|داشبورد|بايبلاين|ديبلويمنت)(?=$|[\s،,.!?؟])/g,
+            function (m, pre, prefix, heard) {
+              var map = { "ترافورم": "Terraform", "تيرافورم": "Terraform",
+                "أنسابل": "Ansible", "انسابل": "Ansible",
+                "كوبرنيتس": "Kubernetes", "دوكر": "Docker",
+                "جرافانا": "Grafana", "بروميثيوس": "Prometheus",
+                "باستيون": "Bastion", "جينكنز": "Jenkins",
+                "كلاود تريل": "CloudTrail", "بلاي بوك": "playbook",
+                "أد هوك": "ad hoc", "اد هوك": "ad hoc",
+                "كونتينر": "container", "داشبورد": "dashboard",
+                "بايبلاين": "pipeline", "ديبلويمنت": "deployment" };
+              return pre + (prefix === "وال" ? "و" : prefix) + " " +
+                (map[heard] || heard);
+            }, 0.95, "مصطلح مجالك");
+          replaceWith(/أد\s*هوك|اد\s*هوك|أدهوك|ادهوك/g, "ad hoc",
+            ansibleContext ? 0.97 : 0.9,
+            ansibleContext ? "الكلام عن Ansible" : "مصطلح مجالك");
+          replaceWith(/بلاي\s*بوك/g, "playbook",
+            ansibleContext ? 0.97 : 0.9,
+            ansibleContext ? "الكلام عن Ansible" : "مصطلح مجالك");
+          replaceWith(/كلاود\s*تريل|كلاودتريل/g, "CloudTrail", 0.94, "مصطلح مجالك");
+          replaceWith(/كوب\s*كنترول|كيوب\s*كنترول|كيوبي\s*كنترول/g, "kubectl", 0.92, "مصطلح مجالك");
+          replaceWith(/كوبرنيتيس|كيوبيرنيتس|كوبر\s*نتس|كيوب\s*إرنيتس/g, "Kubernetes", 0.94, "مصطلح مجالك");
+          replaceWith(/باستين/g, "Bastion", 0.88, "مصطلح مجالك");
+          replaceWith(/سيكيورتي\s*جروب/g, "Security Group", 0.92, "مصطلح مجالك");
+
+          /* Known mis-hearing tables for his field, both scripts: an
+             English tool name can be misheard inside Arabic speech and
+             an Arabic spelling inside English speech. A few table rows
+             are skipped when the sentence proves the ordinary meaning
+             ("alert manager about it", "roll back to the old version"). */
+          function tableGuard(pattern) {
+            var src = pattern.source;
+            if (/alert/.test(src) &&
+                /\b(please|can you|could you|to)\s+alert\s+manager\s+(about|that)\b/i.test(sentenceLower))
+              return false;
+            if (/roll/.test(src) &&
+                /\broll\s+back\s+(the|to|a|an|it|that)\b/i.test(sentenceLower) &&
+                !/\b(a|the|do|did|perform|performed)\s+roll\s*back\b/i.test(sentenceLower))
+              return false;
+            if (/engine/.test(src) &&
+                hasAny(["car", "motor", "vehicle"], "sentence") &&
+                !hasAny(["server", "web", "proxy", "http", "nginx"], "any"))
+              return false;
+            if (/bastian/.test(src) &&
+                hasAny(["mr", "mister", "mrs", "ms", "name", "called",
+                        "friend", "person", "he", "she", "his", "her"],
+                       "sentence") &&
+                !hasAny(["host", "ssh", "server", "servers", "private",
+                         "subnet", "access", "jump", "connect", "through"],
+                        "any"))
+              return false;
+            if (/get/.test(src) && /hub/.test(src) &&
+                hasAny(["car", "wheel", "bike", "bicycle"], "sentence") &&
+                !gitContext)
+              return false;
+            if (/terra/.test(src) &&
+                hasAny(["geology", "land", "earth", "soil", "planet"], "sentence") &&
+                !hasAny(["aws", "cloud", "infrastructure", "vpc", "ec2", "state", "plan", "apply", "module", "provider", "resource", "project"], "any"))
+              return false;
+            if (/up/.test(src) && /time/.test(src) &&
+                hasAny(["wake", "get up", "morning"], "sentence"))
+              return false;
+            if (/cloud/.test(src) &&
+                hasAny(["weather", "sky", "rain", "storm", "cold front"],
+                       "sentence") &&
+                !hasAny(["aws", "metrics", "logs", "alarm", "alarms",
+                         "template", "stack", "cdn", "distribution"], "any"))
+              return false;
+            return true;
+          }
+          if (isTechField()) {
+            MISHEARD_EN.forEach(function (pair) {
+              if (tableGuard(pair[0]))
+                replaceWith(pair[0], pair[1], 0.94, "مصطلح مجالك");
+            });
+            MISHEARD_AR.forEach(function (pair) {
+              replaceWith(pair[0], pair[1], 0.94, "مصطلح مجالك",
+                function (match, offset, whole) {
+                  /* Never cut a term out of a longer Arabic word
+                     ("الكونتينرز" is containers, not ال + container + ز).
+                     Attached و/ال prefixes were handled above. */
+                  var before = offset > 0 ? whole.charAt(offset - 1) : "";
+                  var after = whole.charAt(offset + match.length) || "";
+                  if (/[\u0600-\u06FF]/.test(after)) return false;
+                  if (/[\u0600-\u06FF]/.test(before)) {
+                    var head = whole.slice(Math.max(0, offset - 3), offset);
+                    if (!/(^|[\s،,.!?؟])(وال|ال|و|بال|لل)$/.test(head))
+                      return false;
+                  }
+                  return true;
+                });
+            });
+          }
+          fieldMisheard("en").forEach(function (pair) {
+            replaceWith(pair[0], pair[1], 0.92, "مصطلح مجالك");
+          });
+          fieldMisheard("ar").forEach(function (pair) {
+            replaceWith(pair[0], pair[1], 0.92, "مصطلح مجالك");
+          });
+
+          /* Dynamic fuzzy stage: candidates come from the focused
+             project first, then his tools, his field, and general
+             meeting words. Sentence words, conversation history and
+             candidate source all add to the score, so the same heard
+             word can resolve differently as the talk changes. */
+          var candidates = correctionCandidates();
+          var existingSpans = corrections.map(function (c) {
+            return { start: c.offset, end: c.offset + c.corrected.length };
+          });
+          function overlapsExisting(start, end) {
+            return existingSpans.some(function (span) {
+              return start < span.end && end > span.start;
+            });
+          }
+          function applyProposals(proposals) {
+            if (!proposals.length) return;
+            proposals.sort(function (a, b) { return a.start - b.start; });
+            var rebuilt = "", cursor = 0;
+            proposals.forEach(function (p) {
+              rebuilt += out.slice(cursor, p.start) + p.corrected;
+              record(p.original, p.corrected,
+                rebuilt.length - p.corrected.length, p.confidence, p.reason);
+              cursor = p.end;
+            });
+            rebuilt += out.slice(cursor);
+            out = rebuilt;
+            existingSpans = corrections.map(function (c) {
+              return { start: c.offset, end: c.offset + c.corrected.length };
+            });
+          }
+          function bestProposals(windows, scoreWindow) {
+            var proposals = [];
+            windows.forEach(function (win) {
+              if (overlapsExisting(win.start, win.end)) return;
+              var best = scoreWindow(win);
+              if (best) proposals.push(best);
+            });
+            proposals.sort(function (a, b) { return b.score - a.score; });
+            var kept = [];
+            proposals.forEach(function (p) {
+              var clash = kept.some(function (other) {
+                return p.start < other.end && p.end > other.start;
+              });
+              if (!clash) kept.push(p);
+            });
+            return kept;
+          }
+
+          /* English / Latin-script fuzzy correction. */
+          (function () {
+            var wordRe = /[A-Za-z][A-Za-z0-9+#]*/g, words = [], m;
+            while ((m = wordRe.exec(out)) !== null)
+              words.push({ word: m[0], start: m.index, end: m.index + m[0].length });
+            var windows = [];
+            for (var i = 0; i < words.length; i++) {
+              for (var len = 1; len <= 3 && i + len <= words.length; len++) {
+                var slice = words.slice(i, i + len);
+                var start = slice[0].start, end = slice[slice.length - 1].end;
+                var original = out.slice(start, end);
+                var joined = correctionNormalizeEn(original);
+                if (joined.length < 5 || /\d/.test(joined)) continue;
+                if (len === 1 && CORRECTION_COMMON_EN[slice[0].word.toLowerCase()])
+                  continue;
+                windows.push({ original: original, joined: joined,
+                  start: start, end: end, words: slice });
+              }
+            }
+            var exactCandidateNames = {};
+            candidates.forEach(function (candidate) {
+              exactCandidateNames[candidate.name.toLowerCase()] = 1;
+            });
+            var proposals = bestProposals(windows, function (win) {
+              /* Already a correct term ("idempotency", "meeting"):
+                 a near neighbour ("idempotent", "meetings") must not
+                 rewrite it. Split spellings ("terra form") are not
+                 exact names, so they still correct below. */
+              if (exactCandidateNames[win.original.toLowerCase()])
+                return null;
+              var best = null;
+              candidates.forEach(function (candidate) {
+                var candJoined = correctionNormalizeEn(candidate.name);
+                if (candJoined.length < 5) return;
+                if (Math.abs(candJoined.length - win.joined.length) > 3) return;
+                if (win.original.toLowerCase() === candidate.name.toLowerCase()) return;
+                /* A window that already contains the exact candidate
+                   plus ordinary words is a normal sentence ("We use
+                   Ansible"), never a mishearing of the candidate. */
+                var candWords = candidate.name.toLowerCase()
+                  .split(/[^a-z0-9]+/).filter(Boolean);
+                var winLowers = win.words.map(function (w) {
+                  return w.word.toLowerCase();
+                });
+                if (candWords.length === 1 &&
+                    winLowers.indexOf(candWords[0]) >= 0) return;
+                if (winLowers.some(function (w) {
+                      return candWords.indexOf(w) >= 0;
+                    }) &&
+                    winLowers.every(function (w) {
+                      return candWords.indexOf(w) >= 0 ||
+                        CORRECTION_COMMON_EN[w];
+                    })) return;
+                var exactJoined = win.joined === candJoined;
+                /* Split spellings that are also ordinary phrases stay
+                   ordinary when the sentence proves that meaning. */
+                if (/^(?:the\s+|a\s+)?play[\s-]books?$/i.test(win.original) &&
+                    hasAny(["children", "child", "story", "stories", "read", "reading"], "sentence") &&
+                    !ansibleContext) return;
+                if (/^alert\s+manager$/i.test(win.original) &&
+                    /\b(please|can you|could you|to)\s+alert\s+manager\s+(about|that)\b/i.test(sentenceLower))
+                  return;
+                if (/^roll\s+back$/i.test(win.original) &&
+                    /\broll\s+back\s+(the|to|a|an|it|that)\b/i.test(sentenceLower))
+                  return;
+                if (/^(?:the\s+|a\s+)?terra\s+form$/i.test(win.original) &&
+                    hasAny(["geology", "land", "earth", "soil", "planet"], "sentence") &&
+                    !hasAny(["aws", "cloud", "infrastructure", "vpc", "ec2", "state", "plan", "apply", "module", "provider", "resource", "project"], "any"))
+                  return;
+                if (/^(?:the\s+|a\s+)?(cloud\s+watch|cloud\s+formation|cloud\s+front)$/i.test(win.original) &&
+                    hasAny(["weather", "sky", "rain", "storm"], "sentence") &&
+                    !hasAny(["aws", "metrics", "logs", "alarm", "template", "stack"], "any"))
+                  return;
+                if (/^(?:the\s+|a\s+)?up\s+time$/i.test(win.original) &&
+                    hasAny(["wake", "get up", "morning"], "sentence"))
+                  return;
+                if (/^(?:the\s+|a\s+)?get\s+hub$/i.test(win.original) &&
+                    hasAny(["car", "wheel", "bike", "bicycle"], "sentence") &&
+                    !gitContext)
+                  return;
+                if (/^bastian$/i.test(win.original) &&
+                    hasAny(["mr", "mister", "mrs", "ms", "name", "called",
+                            "friend", "person", "he", "she", "his", "her"],
+                           "sentence") &&
+                    !hasAny(["host", "ssh", "server", "servers", "private",
+                             "subnet", "access", "jump", "connect", "through"],
+                            "any"))
+                  return;
+                if (/^(?:the\s+|a\s+)?engine\s+x$/i.test(win.original) &&
+                    hasAny(["car", "motor", "vehicle"], "sentence") &&
+                    !hasAny(["server", "web", "proxy", "http", "nginx"], "any"))
+                  return;
+                if (/^add\s+hooks?$/i.test(win.original) &&
+                    gitContext && !ansibleContext)
+                  return;
+                /* A plural/singular difference alone is grammar the
+                   speaker chose, not a mishearing ("meeting" must not
+                   become "meetings", "server" not "servers"). */
+                if (candJoined === win.joined + "s" ||
+                    candJoined === win.joined + "es" ||
+                    win.joined === candJoined + "s" ||
+                    win.joined === candJoined + "es")
+                  return;
+                var allCommon = win.words.every(function (w) {
+                  return CORRECTION_COMMON_EN[w.word.toLowerCase()];
+                });
+                if (allCommon && !exactJoined) return;
+                var sim = correctionSimilarity(win.joined, candJoined);
+                var phoneticSim = correctionSimilarity(
+                  correctionPhoneticEn(win.joined),
+                  correctionPhoneticEn(candJoined));
+                var base = Math.max(sim, phoneticSim * 0.98);
+                if (!exactJoined && base < 0.72) return;
+                /* Multi-word windows need a closer match: joining
+                   ordinary neighbouring words must not swallow one. */
+                if (!exactJoined && win.words.length > 1 && base < 0.78)
+                  return;
+                var rel = relatedBoost(candidate.name);
+                var questionBoost = hasAny(
+                  ["what is", "what does", "how does", "explain", "difference", "versus", "compare"],
+                  "sentence") ? 0.06 : 0;
+                var score = (exactJoined ? 0.99 : base) +
+                  candidate.boost + rel.boost + questionBoost;
+                var apply = exactJoined || base >= 0.87 ||
+                  (base >= 0.72 && score >= 0.94);
+                if (!apply || isSuppressed(win.original, candidate.name)) return;
+                var reason = rel.reason ||
+                  (candidate.source === "project" ? "من أدوات مشروعك المركّز"
+                    : candidate.source === "profile" ? "من أدواتك"
+                    : candidate.source === "field" ? "مصطلح مجالك"
+                    : "سياق الجملة");
+                if (!best || score > best.score) {
+                  best = { original: win.original, corrected: candidate.name,
+                    start: win.start, end: win.end, score: score,
+                    confidence: Math.min(0.98, Math.max(0.68, score - 0.08)),
+                    reason: reason };
+                }
+              });
+              return best;
+            });
+            applyProposals(proposals);
+          })();
+
+          /* Arabic-script fuzzy correction toward his field terms:
+             "كوبرنتس" in cluster talk is Kubernetes, while ordinary
+             Arabic words are guarded and never rewritten. */
+          (function () {
+            var aliasCandidates = [];
+            candidates.forEach(function (candidate) {
+              var aliases = CORRECTION_AR_ALIASES[candidate.name];
+              if (aliases) aliasCandidates.push({ candidate: candidate, aliases: aliases });
+            });
+            if (!aliasCandidates.length) return;
+            var wordRe = /[\u0600-\u06FF]+/g, words = [], m;
+            while ((m = wordRe.exec(out)) !== null)
+              words.push({ word: m[0], start: m.index, end: m.index + m[0].length });
+            var windows = [];
+            for (var i = 0; i < words.length; i++) {
+              for (var len = 1; len <= 3 && i + len <= words.length; len++) {
+                var slice = words.slice(i, i + len);
+                var start = slice[0].start, end = slice[slice.length - 1].end;
+                var original = out.slice(start, end);
+                var joined = correctionNormalizeAr(original);
+                if (joined.indexOf("ال") === 0 && joined.length > 4)
+                  joined = joined.slice(2);
+                if (joined.length < 4) continue;
+                if (len === 1 && CORRECTION_COMMON_AR[slice[0].word]) continue;
+                windows.push({ original: original, joined: joined,
+                  start: start, end: end, words: slice });
+              }
+            }
+            var proposals = bestProposals(windows, function (win) {
+              var best = null;
+              aliasCandidates.forEach(function (entry) {
+                var candidate = entry.candidate;
+                entry.aliases.forEach(function (alias) {
+                  var aliasJoined = correctionNormalizeAr(alias);
+                  if (Math.abs(aliasJoined.length - win.joined.length) > 2) return;
+                  /* Exact alias plus ordinary Arabic words is a normal
+                     sentence, not a mishearing to collapse. */
+                  var aliasWords = alias.split(/\s+/).map(function (w) {
+                    return correctionNormalizeAr(w);
+                  });
+                  var winNorm = win.words.map(function (w) {
+                    var n = correctionNormalizeAr(w.word);
+                    return n.indexOf("ال") === 0 && n.length > 4
+                      ? n.slice(2) : n;
+                  });
+                  if (win.joined !== aliasJoined &&
+                      winNorm.some(function (w) {
+                        return aliasWords.indexOf(w) >= 0;
+                      }) &&
+                      win.words.every(function (w, wi) {
+                        return aliasWords.indexOf(winNorm[wi]) >= 0 ||
+                          CORRECTION_COMMON_AR[w.word];
+                      })) return;
+                  /* An exact Arabic spelling still present here was not
+                     converted by the tables (e.g. a non-tech field whose
+                     own tools include it), so convert it now. */
+                  var base = correctionSimilarity(win.joined, aliasJoined);
+                  if (base < 0.72) return;
+                  var rel = relatedBoost(candidate.name);
+                  var score = base + candidate.boost + rel.boost;
+                  var apply = base >= 0.88 || score >= 0.98;
+                  if (!apply || isSuppressed(win.original, candidate.name)) return;
+                  var reason = rel.reason ||
+                    (candidate.source === "project" ? "من أدوات مشروعك المركّز"
+                      : "مصطلح مجالك");
+                  if (!best || score > best.score) {
+                    best = { original: win.original, corrected: candidate.name,
+                      start: win.start, end: win.end, score: score,
+                      confidence: Math.min(0.97, Math.max(0.7, score - 0.08)),
+                      reason: reason };
+                  }
+                });
+              });
+              return best;
+            });
+            applyProposals(proposals);
+          })();
+
+          /* His own tools spelled exactly as he wrote them (case only,
+             so this part is not shown as a correction). */
+          profileToolsList().concat(profileProjectTools()).forEach(function (tool) {
+            if (!/^[A-Za-z][A-Za-z0-9 .+\/-]*$/.test(tool)) return;
+            var pattern = new RegExp("\\b" +
+              tool.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+            out = out.replace(pattern, tool);
+          });
+          out = out.replace(/\s{2,}/g, " ").trim();
+
+          /* Remap offsets onto the final text and drop duplicates, so
+             undo/edit always land on the corrected occurrence shown. */
+          corrections.sort(function (a, b) { return a.offset - b.offset; });
+          var cursor = 0, seen = {}, finalCorrections = [];
+          corrections.forEach(function (c) {
+            var key = c.original.toLowerCase() + "|" + c.corrected.toLowerCase() + "|" + c.offset;
+            if (seen[key]) return;
+            seen[key] = 1;
+            var at = out.indexOf(c.corrected, cursor);
+            if (at < 0) at = out.indexOf(c.corrected);
+            if (at >= 0) {
+              c.offset = at;
+              cursor = at + c.corrected.length;
+            }
+            finalCorrections.push(c);
+          });
+          return { text: out, raw: raw, corrections: finalCorrections };
+        }
+        function correctTranscript(text, from, opts) {
+          if (!text) return text;
+          return correctMisheard(text, from, opts).text;
         }
 
         function applyReplacements(text, table) {
@@ -7201,6 +8052,248 @@
         var livePair = null;
         var editingField = null;
 
+        /* Automatic corrections are applied before translation/reply
+           and shown here as original -> corrected. Undo puts the heard
+           wording back and re-translates; edit opens the corrected
+           word in the sentence editor. The X only dismisses the bar —
+           the correction stays applied. */
+        var correctionBarOwner = null;
+        var correctionDismissedSignature = "";
+        function correctionSignature(corrections) {
+          return (corrections || []).map(function (c) {
+            return c.original + "|" + c.corrected + "|" + c.offset;
+          }).join(";");
+        }
+        function highlightCorrectedWords(corrections) {
+          if (!originalEl || !corrections || !corrections.length) return;
+          originalEl.querySelectorAll(".word").forEach(function (wordEl) {
+            var offset = wordOffsetIn(originalEl, wordEl);
+            var hit = corrections.some(function (c) {
+              return offset >= c.offset &&
+                offset < c.offset + c.corrected.length;
+            });
+            if (hit) wordEl.classList.add("corrected-word");
+          });
+        }
+        function hideCorrectionBar() {
+          correctionBarOwner = null;
+          if (correctionBar) {
+            correctionBar.hidden = true;
+            correctionBar.innerHTML = "";
+          }
+          overlayState.correctionNote = "";
+          if (typeof syncPip === "function") syncPip();
+        }
+        function renderCorrectionBar(corrections, owner) {
+          if (!correctionBar) return;
+          corrections = corrections || [];
+          if (!corrections.length) { hideCorrectionBar(); return; }
+          correctionBarOwner = owner || correctionBarOwner;
+          highlightCorrectedWords(corrections);
+          overlayState.correctionNote = corrections.map(function (c) {
+            return c.original + " → " + c.corrected;
+          }).join(" · ");
+          if (correctionSignature(corrections) === correctionDismissedSignature) {
+            correctionBar.hidden = true;
+            if (typeof syncPip === "function") syncPip();
+            return;
+          }
+          correctionBar.innerHTML = "";
+          var title = document.createElement("span");
+          title.className = "correction-title";
+          title.textContent = "اتصلحت تلقائياً:";
+          correctionBar.appendChild(title);
+          corrections.forEach(function (c, index) {
+            var item = document.createElement("span");
+            item.className = "correction-item";
+            var change = document.createElement("button");
+            change.type = "button";
+            change.className = "correction-change";
+            var arabicOriginal = /[\u0600-\u06FF]/.test(c.original);
+            change.setAttribute("dir", arabicOriginal ? "rtl" : "ltr");
+            change.title = (c.reason || "سياق الجملة والمجال") +
+              " — دوس للتعديل";
+            change.setAttribute("aria-label",
+              "اتسمعت " + c.original + " واتصلحت تلقائياً إلى " +
+              c.corrected + ". دوس للتعديل");
+            var fromSpan = document.createElement("span");
+            fromSpan.className = "corr-from";
+            fromSpan.textContent = c.original;
+            var arrow = document.createElement("span");
+            arrow.className = "corr-arrow";
+            arrow.textContent = arabicOriginal ? "←" : "→";
+            arrow.setAttribute("aria-hidden", "true");
+            var toSpan = document.createElement("span");
+            toSpan.className = "corr-to";
+            toSpan.textContent = c.corrected;
+            change.appendChild(fromSpan);
+            change.appendChild(arrow);
+            change.appendChild(toSpan);
+            change.addEventListener("click", function () {
+              editCorrection(index);
+            });
+            var undo = document.createElement("button");
+            undo.type = "button";
+            undo.className = "correction-undo";
+            undo.textContent = "تراجع";
+            undo.setAttribute("aria-label",
+              "تراجع عن تصحيح " + c.original + " إلى " + c.corrected);
+            undo.addEventListener("click", function () {
+              undoCorrection(index);
+            });
+            var edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "correction-edit";
+            edit.textContent = "عدّل";
+            edit.setAttribute("aria-label", "عدّل كلمة " + c.corrected);
+            edit.addEventListener("click", function () {
+              editCorrection(index);
+            });
+            item.appendChild(change);
+            item.appendChild(undo);
+            item.appendChild(edit);
+            correctionBar.appendChild(item);
+          });
+          var dismiss = document.createElement("button");
+          dismiss.type = "button";
+          dismiss.className = "correction-dismiss";
+          dismiss.textContent = "×";
+          dismiss.setAttribute("aria-label",
+            "اقفل شريط التصحيح — التصحيح يفضل مطبق");
+          dismiss.addEventListener("click", function () {
+            correctionDismissedSignature = correctionSignature(corrections);
+            correctionBar.hidden = true;
+          });
+          correctionBar.appendChild(dismiss);
+          correctionBar.hidden = false;
+          if (typeof syncPip === "function") syncPip();
+        }
+        function correctionOccurrence(text, correction) {
+          if (text.substr(correction.offset, correction.corrected.length) ===
+              correction.corrected)
+            return correction.offset;
+          var at = text.indexOf(correction.corrected,
+            Math.max(0, correction.offset - 24));
+          if (at < 0) at = text.indexOf(correction.corrected);
+          return at;
+        }
+        function undoCorrection(index) {
+          var owner = correctionBarOwner;
+          if (!owner) return;
+          if (owner.kind === "buffer") {
+            if (typeof utteranceBuffer === "undefined" ||
+                !utteranceBuffer.text ||
+                !utteranceBuffer.corrections ||
+                !utteranceBuffer.corrections[index]) {
+              toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+              return;
+            }
+            var bc = utteranceBuffer.corrections[index];
+            var bat = correctionOccurrence(utteranceBuffer.text, bc);
+            if (bat < 0) {
+              toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+              return;
+            }
+            var bNew = utteranceBuffer.text.slice(0, bat) + bc.original +
+              utteranceBuffer.text.slice(bat + bc.corrected.length);
+            utteranceBuffer.text = bNew;
+            utteranceBuffer.undoneCorrections =
+              utteranceBuffer.undoneCorrections || [];
+            utteranceBuffer.undoneCorrections.push(
+              { original: bc.original, corrected: bc.corrected });
+            utteranceBuffer.corrections.splice(index, 1);
+            var bDelta = bc.original.length - bc.corrected.length;
+            utteranceBuffer.corrections.forEach(function (c) {
+              if (c.offset > bat) c.offset += bDelta;
+            });
+            correctionDismissedSignature = "";
+            lastFinalOriginal = bNew;
+            renderOriginal(bNew, "");
+            renderCorrectionBar(utteranceBuffer.corrections,
+              { kind: "buffer" });
+            if (typeof renderConversationFeed === "function")
+              renderConversationFeed();
+            scheduleInterimTranslation(bNew,
+              utteranceBuffer.from, utteranceBuffer.to);
+            if (utteranceBuffer.from === "en")
+              maybeSuggestReply(bNew, "", false);
+            toast("رجعت الكلمة زي ما اتسمعت: " + bc.original);
+            return;
+          }
+          var pair = owner.pair;
+          if (!pair || livePair !== pair || !pair.corrections ||
+              !pair.corrections[index]) {
+            toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+            return;
+          }
+          var c = pair.corrections[index];
+          var at = correctionOccurrence(pair.original, c);
+          if (at < 0) {
+            toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+            return;
+          }
+          var newText = pair.original.slice(0, at) + c.original +
+            pair.original.slice(at + c.corrected.length);
+          pair.undoneCorrections = pair.undoneCorrections || [];
+          pair.undoneCorrections.push(
+            { original: c.original, corrected: c.corrected });
+          pair.corrections.splice(index, 1);
+          var delta = c.original.length - c.corrected.length;
+          pair.corrections.forEach(function (other) {
+            if (other.offset > at) other.offset += delta;
+          });
+          correctionDismissedSignature = "";
+          srcEditInput.value = newText;
+          saveSourceEdit();
+          toast("رجعت الكلمة زي ما اتسمعت: " + c.original +
+            " — وبيعيد الترجمة والرد");
+        }
+        function editCorrection(index) {
+          var owner = correctionBarOwner;
+          if (!owner) return;
+          if (owner.kind === "buffer") {
+            var bc = (typeof utteranceBuffer !== "undefined" &&
+              utteranceBuffer.corrections)
+              ? utteranceBuffer.corrections[index] : null;
+            if (!bc) {
+              toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+              return;
+            }
+            var offset = bc.offset, length = bc.corrected.length;
+            flushUtterance("correction-edit");
+            if (livePair) openEditor("source", offset, length);
+            return;
+          }
+          var pair = owner.pair;
+          if (!pair || livePair !== pair || !pair.corrections ||
+              !pair.corrections[index]) {
+            toast("الجملة اتغيرت — التصحيح ده مبقاش على الشاشة");
+            return;
+          }
+          var c = pair.corrections[index];
+          var at = correctionOccurrence(pair.original, c);
+          openEditor("source", at >= 0 ? at : c.offset, c.corrected.length);
+        }
+        function prunePairCorrections(pair) {
+          if (!pair || !pair.corrections) return;
+          var cursor = 0, kept = [];
+          pair.corrections.forEach(function (c) {
+            var at = pair.original.indexOf(c.corrected, cursor);
+            if (at < 0) at = pair.original.indexOf(c.corrected);
+            if (at < 0) return;
+            c.offset = at;
+            cursor = at + c.corrected.length;
+            kept.push(c);
+          });
+          pair.corrections = kept;
+        }
+        function correctionNoteText(corrections) {
+          if (!corrections || !corrections.length) return "";
+          return "اتصلحت تلقائياً: " + corrections.map(function (c) {
+            return c.original + " → " + c.corrected;
+          }).join(" · ");
+        }
+
         function updateEditUI() {
           var canEdit = !!(livePair && !livePair.pending && livePair.original);
           var canEditTranslation = canEdit && !!livePair.translated;
@@ -7237,6 +8330,13 @@
           entry.translated = livePair.translated;
           entry.sourceEdited = livePair.sourceEdited;
           entry.translationEdited = livePair.translationEdited;
+          entry.corrections = livePair.corrections || [];
+          entry.rawOriginal = livePair.rawOriginal || entry.rawOriginal || "";
+          if (entry.correctionEl) {
+            entry.correctionEl.textContent =
+              correctionNoteText(entry.corrections);
+            entry.correctionEl.hidden = !entry.corrections.length;
+          }
           if (entry.origEl) renderClickable(entry.origEl, entry.original, entry.from, false);
           if (entry.transEl) renderClickable(entry.transEl, entry.translated, entry.to, false);
           if (entry.editedBadge) entry.editedBadge.hidden = !(entry.sourceEdited || entry.translationEdited);
@@ -7253,7 +8353,11 @@
           return found;
         }
         function openEditor(field, selectOffset, selectLength) {
-          if (!livePair || livePair.pending || !livePair.original) {
+          /* The source can be edited while its translation is still
+             running — saving cancels the stale translation and
+             re-translates from the corrected words. */
+          if (!livePair || !livePair.original ||
+              (livePair.pending && field === "translation")) {
             toast(field === "translation"
               ? "لسه مفيش ترجمة تتعدل — استنى لما الترجمة تظهر هنا وبعدين دوس على الكلمة الغلط"
               : "لسه مفيش كلام يتعدل — اسمع أو اكتب جملة الأول وبعدين دوس على الكلمة الغلط");
@@ -7310,12 +8414,15 @@
           if (text === pair.original && pair.translated) { closeEditor(); return; }
           if (text !== pair.original) pair.sourceEdited = true;
           pair.original = text;
+          prunePairCorrections(pair);
           var wasTranslationEdited = pair.translationEdited;
           pair.translationEdited = false;
           pair.pending = true;
           lastFinalOriginal = text;
           closeEditor();
           renderOriginal(text, "");
+          renderCorrectionBar(pair.corrections || [],
+            { kind: "pair", pair: pair });
           syncHistoryEntry();
           updateEditUI();
           hideAlert();
@@ -7338,7 +8445,8 @@
             // sentence so the conversation shows it too.
             if (!pair.history)
               pair.history = addHistory(text, out, pair.from, pair.to,
-                pair.speakerId, pair.speakerConfidence, pair.speakerFeatures);
+                pair.speakerId, pair.speakerConfidence, pair.speakerFeatures,
+                pair.corrections || [], pair.rawOriginal || "");
             rememberPair(text, out, pair.from, pair.to);
             renderTranslation(out, pair.to, false);
             syncHistoryEntry();
@@ -7531,6 +8639,8 @@
           currentTranslation = "";
           overlayState.heardEn = ""; overlayState.heardAr = "";
           overlayState.speakAr = ""; overlayState.speakEn = "";
+          correctionDismissedSignature = "";
+          hideCorrectionBar();
           hideReplySuggestion();
           closeWordPop();
           syncPip();
@@ -7875,7 +8985,8 @@
         var historyData = [];
 
         function addHistory(original, translated, from, to, speakerId,
-                            speakerConfidence, speakerFeatures) {
+                            speakerConfidence, speakerFeatures,
+                            corrections, rawOriginal) {
           historyEmpty.hidden = true;
           btnClearHistory.hidden = false;
           var entry = {
@@ -7891,7 +9002,8 @@
                lastSpeakerAssignment.speakerId === speakerId
                  ? lastSpeakerAssignment.features : null),
             time: new Date(), sourceEdited: false, translationEdited: false,
-            origEl: null, transEl: null, editedBadge: null,
+            corrections: corrections || [], rawOriginal: rawOriginal || "",
+            origEl: null, transEl: null, editedBadge: null, correctionEl: null,
             speakerChip: null, speakerChipName: null, speakerSelect: null
           };
           historyData.push(entry);
@@ -7928,6 +9040,11 @@
           renderClickable(trans, translated, to, false);
           entry.origEl = orig;
           entry.transEl = trans;
+          var correctionLine = document.createElement("div");
+          correctionLine.className = "h-corrections";
+          correctionLine.textContent = correctionNoteText(entry.corrections);
+          correctionLine.hidden = !entry.corrections.length;
+          entry.correctionEl = correctionLine;
 
           var actions = document.createElement("div");
           actions.className = "h-actions";
@@ -7956,6 +9073,7 @@
 
           item.appendChild(meta);
           item.appendChild(orig);
+          item.appendChild(correctionLine);
           item.appendChild(trans);
           item.appendChild(actions);
           /* Chronological, like a conversation — newest at the bottom. */
@@ -8296,6 +9414,7 @@
             historyData.slice(-30).forEach(function (entry, i) {
               turns.push({ original: entry.original,
                 translated: entry.translated,
+                corrections: entry.corrections || [],
                 from: entry.from, to: entry.to, time: entry.time,
                 live: false, entryIndex: startIndex + i });
             });
@@ -8310,6 +9429,7 @@
                 liveTurnTranslation.forText.indexOf(liveText) === 0))
                 ? liveTurnTranslation.text : "";
             turns.push({ original: liveText, translated: liveTranslation,
+              corrections: utteranceBuffer.corrections || [],
               from: utteranceBuffer.from, to: utteranceBuffer.to,
               time: null, live: true });
           }
@@ -8342,6 +9462,13 @@
               renderClickable(orig, turn.original, turn.from, false);
             else orig.textContent = turn.original;
             item.appendChild(orig);
+            if (turn.corrections && turn.corrections.length) {
+              var correctionLine = document.createElement("div");
+              correctionLine.className = "turn-corrections";
+              correctionLine.textContent =
+                correctionNoteText(turn.corrections);
+              item.appendChild(correctionLine);
+            }
             var trans = document.createElement("div");
             trans.className = "turn-translation" +
               (turn.translated ? "" : " waiting");
@@ -8868,10 +9995,13 @@
         }
 
         /* The utterance being built across pauses. */
-        var utteranceBuffer = { text: "", from: "", to: "", source: "",
+        var utteranceBuffer = { text: "", rawText: "", corrections: [],
+                                undoneCorrections: [],
+                                from: "", to: "", source: "",
                                 speakerId: null, speakerConfidence: null,
                                 speakerFeatures: null,
                                 timer: null, lastSegment: "",
+                                lastRawSegment: "",
                                 lastSegmentAt: 0 };
         var utteranceFlushOnNextSegment = false;
         function armUtteranceTimer() {
@@ -8889,31 +10019,74 @@
         function cancelUtteranceBuffer() {
           clearTimeout(utteranceBuffer.timer);
           utteranceBuffer.text = "";
+          utteranceBuffer.rawText = "";
+          utteranceBuffer.corrections = [];
+          utteranceBuffer.undoneCorrections = [];
           utteranceBuffer.from = "";
           utteranceBuffer.source = "";
           utteranceBuffer.speakerId = null;
           utteranceBuffer.speakerConfidence = null;
           utteranceBuffer.speakerFeatures = null;
           utteranceBuffer.lastSegment = "";
+          utteranceBuffer.lastRawSegment = "";
+          if (correctionBarOwner && correctionBarOwner.kind === "buffer")
+            hideCorrectionBar();
         }
         function flushUtterance(reason) {
           clearTimeout(utteranceBuffer.timer);
           if (!utteranceBuffer.text) return null;
           var text = utteranceBuffer.text;
+          var rawText = utteranceBuffer.rawText || text;
+          var corrections = (utteranceBuffer.corrections || []).slice();
+          var undoneCorrections =
+            (utteranceBuffer.undoneCorrections || []).slice();
           var from = utteranceBuffer.from, to = utteranceBuffer.to;
           var speakerId = utteranceBuffer.speakerId;
           var speakerConfidence = utteranceBuffer.speakerConfidence;
           var speakerFeatures = utteranceBuffer.speakerFeatures;
+          /* The full sentence is re-checked once its context is
+             complete: a phrase that was ambiguous in the first
+             segment ("add hook") can resolve when the rest arrives
+             ("...in Ansible"). Corrections he undid stay undone. */
+          var recheck = correctMisheard(text, from,
+            { suppress: undoneCorrections });
+          if (recheck.corrections.length) {
+            text = recheck.text;
+            var cursor = 0, merged = [];
+            corrections.forEach(function (c) {
+              var at = text.indexOf(c.corrected, cursor);
+              if (at < 0) at = text.indexOf(c.corrected);
+              if (at >= 0) {
+                c.offset = at;
+                cursor = at + c.corrected.length;
+                merged.push(c);
+              }
+            });
+            recheck.corrections.forEach(function (c) {
+              var duplicate = merged.some(function (other) {
+                return other.original === c.original &&
+                  other.corrected === c.corrected &&
+                  other.offset === c.offset;
+              });
+              if (!duplicate) merged.push(c);
+            });
+            merged.sort(function (a, b) { return a.offset - b.offset; });
+            corrections = merged;
+          }
           cancelUtteranceBuffer();
           lastUtteranceEndedAt = Date.now();
           pendingTurns.push({ speakerId: speakerId, original: text,
+            rawOriginal: rawText, corrections: corrections,
             translated: (liveTurnTranslation.forText === text
               ? liveTurnTranslation.text : ""),
             from: from, to: to, time: new Date(), live: false });
           renderConversationFeed();
           var job = handleFinalSentence(text, from, to,
             { speakerId: speakerId, speakerConfidence: speakerConfidence,
-              speakerFeatures: speakerFeatures });
+              speakerFeatures: speakerFeatures,
+              corrections: corrections, rawOriginal: rawText,
+              undoneCorrections: undoneCorrections,
+              alreadyCorrected: true });
           if (pipResumeMeeting && from === "ar" && reason !== "cancel") {
             pipResumeMeeting = false;
             clearTimeout(pipSpeakTimer);
@@ -8932,14 +10105,14 @@
           return job;
         }
         function bufferUtteranceSegment(text, from, to, source, features) {
-          var segment = String(text || "").trim();
-          if (!segment) return;
+          var rawSegment = String(text || "").trim();
+          if (!rawSegment) return;
           var now = Date.now();
           var speakerId = assignSpeakerForSegment(features || null, source);
           /* A repeated short reply ("Yes.") from a DIFFERENT voice
              is a new turn, not a duplicate: only the same speaker
              repeating the same segment is dropped. */
-          if (segment === utteranceBuffer.lastSegment &&
+          if (rawSegment === utteranceBuffer.lastRawSegment &&
               now - utteranceBuffer.lastSegmentAt < 2500 &&
               utteranceBuffer.text &&
               utteranceBuffer.speakerId === speakerId) return;
@@ -8972,15 +10145,47 @@
               assignment.speakerId === speakerId
               ? assignment.features : null;
           }
-          utteranceBuffer.text = joinUtterance(utteranceBuffer.text, segment);
+          /* Fix this segment instantly, using the words already in
+             this utterance plus the conversation before it, his field
+             and the focused project. The corrected segment is what is
+             shown, preview-translated and answered from. */
+          var previousText = utteranceBuffer.text;
+          var correctionResult = correctMisheard(rawSegment, from, {
+            bufferContext: previousText,
+            suppress: utteranceBuffer.undoneCorrections || []
+          });
+          var segment = correctionResult.text;
+          var joined = joinUtterance(previousText, segment);
+          if (joined === segment && previousText &&
+              segment.indexOf(previousText) === 0) {
+            /* Recognizer re-sent the whole utterance expanded. */
+            utteranceBuffer.corrections = correctionResult.corrections;
+          } else if (joined !== previousText) {
+            var base = joined.length - segment.length;
+            if (base < 0 || joined.slice(base) !== segment)
+              base = Math.max(0, joined.indexOf(segment,
+                Math.max(0, previousText.length - 2)));
+            correctionResult.corrections.forEach(function (c) {
+              var copy = { original: c.original, corrected: c.corrected,
+                offset: base + c.offset, confidence: c.confidence,
+                reason: c.reason, applied: true };
+              utteranceBuffer.corrections.push(copy);
+            });
+          }
+          utteranceBuffer.text = joined;
+          utteranceBuffer.rawText =
+            joinUtterance(utteranceBuffer.rawText, rawSegment);
           utteranceBuffer.from = from;
           utteranceBuffer.to = to;
           utteranceBuffer.source = source;
           utteranceBuffer.speakerId = speakerId;
           utteranceBuffer.lastSegment = segment;
+          utteranceBuffer.lastRawSegment = rawSegment;
           utteranceBuffer.lastSegmentAt = now;
           lastFinalOriginal = utteranceBuffer.text;
           renderOriginal(utteranceBuffer.text, "");
+          renderCorrectionBar(utteranceBuffer.corrections,
+            { kind: "buffer" });
           renderConversationFeed();
           /* Live interim translation while waiting for the speaker
              to continue — the utterance stays open. */
@@ -9025,7 +10230,19 @@
 
         function handleFinalSentence(text, from, to, opts) {
           opts = opts || {};
-          text = correctTranscript(text, from);
+          /* Correct instantly from sentence + conversation + field +
+             focused-project context, then translate and answer from
+             the corrected sentence only. Buffered utterances arrive
+             already corrected segment by segment. */
+          var correctionResult = opts.alreadyCorrected
+            ? { text: String(text || "").trim(),
+                raw: opts.rawOriginal || text,
+                corrections: opts.corrections || [] }
+            : correctMisheard(text, from, {
+                contextText: opts.contextText || "",
+                suppress: opts.undoneCorrections || []
+              });
+          text = correctionResult.text;
           var generation = queueGeneration;
           lastFinalOriginal = text;
           var pair = { original: text, translated: "", from: from, to: to,
@@ -9039,11 +10256,17 @@
               (lastSpeakerAssignment &&
                lastSpeakerAssignment.speakerId === opts.speakerId
                  ? lastSpeakerAssignment.features : null),
+            corrections: correctionResult.corrections || [],
+            rawOriginal: correctionResult.raw || text,
+            undoneCorrections: opts.undoneCorrections || [],
             sourceEdited: false, translationEdited: false, history: null, pending: true };
           updateLiveSpeakerChip(pair.speakerId, pair.speakerConfidence);
           livePair = pair;
           closeEditor();
           renderOriginal(text, "");
+          correctionDismissedSignature = "";
+          renderCorrectionBar(pair.corrections,
+            { kind: "pair", pair: pair });
           // Reply suggestion is local and instant: show it as soon as a
           // question is heard, without waiting for the translation.
           if (from === "en") maybeSuggestReply(text, "", false);
@@ -9062,7 +10285,8 @@
                   turn.translated = out;
               });
               var entry = addHistory(text, out, from, to, pair.speakerId,
-                pair.speakerConfidence, pair.speakerFeatures);
+                pair.speakerConfidence, pair.speakerFeatures,
+                pair.corrections || [], pair.rawOriginal || "");
               if (utteranceBuffer.text) {
                 scheduleInterimTranslation(utteranceBuffer.text,
                   utteranceBuffer.from, utteranceBuffer.to);
@@ -9109,11 +10333,15 @@
             }
             interimController = ("AbortController" in window) ? new AbortController() : null;
             var seq = translateSeq;
-            translate(correctTranscript(text, from), from, to, {
+            var correctedText = correctMisheard(text, from, {
+              suppress: (typeof utteranceBuffer !== "undefined" &&
+                utteranceBuffer.undoneCorrections) || []
+            }).text;
+            translate(correctedText, from, to, {
               signal: interimController ? interimController.signal : null,
               noContext: true
             }).then(function (out) {
-              liveTurnTranslation = { forText: text, text: out };
+              liveTurnTranslation = { forText: correctedText, text: out };
               if (typeof renderConversationFeed === "function")
                 renderConversationFeed();
               if (seq === translateSeq && !editingField &&
@@ -9243,9 +10471,20 @@
             if (interim) {
               noteUtteranceActivity();
               var shownFinal = utteranceBuffer.text || lastFinalOriginal;
-              renderOriginal(shownFinal, interim);
+              /* Even interim words are shown corrected instantly;
+                 the correction bar itself waits for the final segment
+                 so it never flickers while recognition is settling. */
+              var correctedInterim = correctMisheard(interim,
+                MODES[mode].from, {
+                  bufferContext: utteranceBuffer.text,
+                  suppress: utteranceBuffer.undoneCorrections || []
+                }).text;
+              renderOriginal(shownFinal, correctedInterim);
+              if (utteranceBuffer.corrections &&
+                  utteranceBuffer.corrections.length)
+                highlightCorrectedWords(utteranceBuffer.corrections);
               scheduleInterimTranslation(
-                joinUtterance(utteranceBuffer.text, interim),
+                joinUtterance(utteranceBuffer.text, correctedInterim),
                 MODES[mode].from, MODES[mode].to);
             }
           };
@@ -10206,9 +11445,11 @@
             var phraseEntry = addHistory(pair[0], pair[1], "ar", "en",
               assignSpeakerForSegment(null, "manual"));
             livePair = { original: pair[0], translated: pair[1], from: "ar", to: "en",
+              corrections: [], rawOriginal: pair[0],
               sourceEdited: false, translationEdited: false, history: phraseEntry, pending: false };
             closeEditor();
             renderOriginal(pair[0], "");
+            hideCorrectionBar();
             renderTranslation(pair[1], "en", false);
             setStatus("ready", "قولها بصوتك زي ما سمعتها");
             speakText(pair[1], "en", { localSrc: "assets/phrase-" + (phraseIdx + 1) + ".mp3" });
@@ -10265,9 +11506,11 @@
           overlayState.speakEn = en;
           var entry = addHistory(ar, en, "ar", "en", assignSpeakerForSegment(null, "manual"));
           livePair = { original: ar, translated: en, from: "ar", to: "en",
+            corrections: [], rawOriginal: ar,
             sourceEdited: false, translationEdited: false, history: entry, pending: false };
           closeEditor();
           renderOriginal(ar, "");
+          hideCorrectionBar();
           renderTranslation(en, "en", false);
           setStatus("ready", "قولها بصوتك زي ما سمعتها");
           speakText(en, "en");
@@ -10384,9 +11627,11 @@
           var pinEntry = addHistory(pin.ar, pin.en, "ar", "en",
             assignSpeakerForSegment(null, "manual"));
           livePair = { original: pin.ar, translated: pin.en, from: "ar", to: "en",
+            corrections: [], rawOriginal: pin.ar,
             sourceEdited: false, translationEdited: false, history: pinEntry, pending: false };
           closeEditor();
           renderOriginal(pin.ar, "");
+          hideCorrectionBar();
           renderTranslation(pin.en, "en", false);
           updateEditUI();
           setStatus("ready", "قولها بصوتك زي ما سمعتها");
@@ -15673,6 +16918,9 @@
             ".pip-replybox[hidden]{display:none}",
             ".pip-reply-q{color:#9db0cc;font-size:14px;line-height:1.6;overflow-wrap:anywhere}",
             ".pip-reply-en{font-size:23px;font-weight:800;line-height:1.55;overflow-wrap:anywhere;margin-top:6px;direction:ltr;text-align:left;unicode-bidi:isolate}",
+            ".pip-correction{margin:0 0 12px;padding:11px 13px;border:1px solid rgba(45,212,191,.5);border-radius:15px;background:rgba(45,212,191,.09);color:#eef3fb;font-size:14.5px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}",
+            ".pip-correction[hidden]{display:none}",
+            ".pip-correction .pip-btn{margin-top:9px;width:100%}",
             ".pip-hint{color:#9db0cc;font-size:13px;line-height:1.7;margin-top:14px}"
           ].join("");
           doc.head.appendChild(style);
@@ -15684,6 +16932,10 @@
               '<button type="button" class="pip-btn" id="pipListenBtn">اسمع إنجليزي</button>' +
               '<button type="button" class="pip-btn" id="pipMeetingBtn">صوت الاجتماع</button>' +
               '<button type="button" class="pip-btn speak" id="pipSpeakBtn">اتكلم عربي</button>' +
+            "</div>" +
+            '<div class="pip-correction" id="pipCorrectionBox" hidden>' +
+              '<div id="pipCorrectionText"></div>' +
+              '<button type="button" class="pip-btn" id="pipCorrectionUndo">تراجع عن آخر تصحيح</button>' +
             "</div>" +
             '<div class="pip-label" id="pipHeardLabel">اللي بيتقال بالإنجليزي — كلمة غلط؟ دوس عليها وعدّلها أو امسحها</div>' +
             '<div class="pip-heard" id="pipHeardEn" dir="ltr" lang="en"></div>' +
@@ -15727,6 +16979,9 @@
             listenBtn: doc.getElementById("pipListenBtn"),
             meetingBtn: doc.getElementById("pipMeetingBtn"),
             speakBtn: doc.getElementById("pipSpeakBtn"),
+            correctionBox: doc.getElementById("pipCorrectionBox"),
+            correctionText: doc.getElementById("pipCorrectionText"),
+            correctionUndo: doc.getElementById("pipCorrectionUndo"),
             heardLabel: doc.getElementById("pipHeardLabel"),
             translationLabel: doc.getElementById("pipTranslationLabel"),
             heardEn: doc.getElementById("pipHeardEn"),
@@ -15761,6 +17016,13 @@
             syncPip();
           });
           pipEls.speakBtn.addEventListener("click", pipSpeakArabic);
+          pipEls.correctionUndo.addEventListener("click", function () {
+            var list = correctionBarOwner &&
+              correctionBarOwner.kind === "buffer"
+              ? utteranceBuffer.corrections
+              : (livePair && livePair.corrections);
+            if (list && list.length) undoCorrection(list.length - 1);
+          });
           pipEls.translateBtn.addEventListener("click", pipTranslateTyped);
           pipEls.input.addEventListener("input", refreshPipTranslateBtn);
           pipEls.input.addEventListener("keydown", function (e) {
@@ -15856,6 +17118,12 @@
             pipEls.translationLabel.textContent = overlayState.speaker
               ? "ترجمة " + overlayState.speaker + ":"
               : "الترجمة بالعربي";
+          }
+          if (pipEls.correctionBox) {
+            pipEls.correctionBox.hidden = !overlayState.correctionNote;
+            if (overlayState.correctionNote && pipEls.correctionText)
+              pipEls.correctionText.textContent =
+                "اتصلحت تلقائياً: " + overlayState.correctionNote;
           }
           pipField(pipEls.heardEn, "heardEn", overlayState.heardEn, "en",
             "English will appear here as it is spoken…");
@@ -18740,6 +20008,28 @@
               sourceKinds: r.analysis.replySourceKinds || [] };
           },
           show: function (q) { return showReplySuggestion(q, ""); },
+          correct: function (text, from, contextText) {
+            return correctMisheard(text, from || "en",
+              { contextText: contextText || "" });
+          },
+          correctionState: function () {
+            return {
+              barHidden: correctionBar ? correctionBar.hidden : true,
+              barText: correctionBar
+                ? correctionBar.textContent.replace(/\s+/g, " ").trim() : "",
+              owner: correctionBarOwner ? correctionBarOwner.kind : "",
+              liveOriginal: livePair ? livePair.original : "",
+              liveRawOriginal: livePair ? (livePair.rawOriginal || "") : "",
+              liveCorrections: livePair ? (livePair.corrections || []) : [],
+              bufferText: utteranceBuffer.text,
+              bufferRawText: utteranceBuffer.rawText || "",
+              bufferCorrections: utteranceBuffer.corrections || []
+            };
+          },
+          undoCorrection: undoCorrection,
+          handleFinal: function (text, from, to) {
+            return handleFinalSentence(text, from || "en", to || "ar");
+          },
           chunks: kbChunks,
           search: function (q, opts) {
             var hit = searchKnowledge(q, opts || {});
