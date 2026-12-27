@@ -1698,9 +1698,118 @@
       @media (max-width:720px) {
         .focus-questions { flex:1 1 100%; justify-content:center; min-height:50px; font-size:15.5px; }
       }
+    
+      /* ---------- side rail layout: essentials in the middle,
+         everything else on a slim rail at the side ---------- */
+      :root { --rail-w: 70px; }
+      body { padding-inline-start: var(--rail-w); }
+      .side-rail {
+        position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 70;
+        width: var(--rail-w);
+        display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 6px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(13, 22, 38, 0.97);
+        border-inline-end: 1px solid var(--line);
+        overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+      }
+      .side-rail::-webkit-scrollbar { display: none; }
+      .rail-btn, .side-rail .tool-btn {
+        position: relative; flex: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+        min-height: 58px; padding: 8px 2px; border-radius: 15px;
+        border: 1px solid transparent; background: transparent; color: var(--muted);
+        font-size: 11px; font-weight: 800; line-height: 1.25; text-align: center;
+      }
+      .rail-btn svg, .side-rail .tool-btn svg { width: 23px; height: 23px; flex: none; color: inherit; }
+      .rail-btn:hover, .side-rail .tool-btn:hover { background: var(--panel-2); color: var(--text); }
+      .rail-btn.active, .side-rail .tool-btn.active {
+        background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.55); color: var(--teal);
+      }
+      .rail-btn:focus-visible, .side-rail .tool-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+      .side-rail #btnSettings { margin-top: auto; }
+      .side-rail .attn-dot { top: 6px; inset-inline-end: 8px; }
+      body.mini-mode { padding-inline-start: 0; }
+      body.mini-mode .side-rail { display: none; }
+
+      /* main screen: only the essentials, roomier */
+      .wrap { max-width: 980px; }
+      .tabs { display: none; }
+      .toolbar { grid-template-columns: 1fr; }
+      #btnMeetingAudio {
+        flex-direction: row; gap: 10px; min-height: 54px;
+        font-size: 16.5px; border-radius: 16px;
+      }
+      #btnMeetingAudio svg { width: 24px; height: 24px; }
+      .translation { font-size: clamp(30px, 6vw, 42px); }
+      .gh-main { margin-top: 10px; }
+      .gh-main .gh-import { padding: 12px 14px; margin: 0; }
+      .gh-main .gh-import h4 { font-size: 16.5px; }
+      .gh-main .gh-import p { font-size: 13px; line-height: 1.65; }
+      .gh-main .gh-preview { margin-top: 10px; }
+      @media (min-width: 640px) {
+        .gh-main .gh-import-row { flex-direction: row; }
+        .gh-main .gh-import-row input { flex: 1 1 auto; min-width: 220px; }
+        .gh-main .gh-import-row .action-btn { flex: 0 0 auto; width: auto; }
+      }
+
+      /* rail features open as a drawer panel beside the rail, X returns */
+      [data-tabpanel] {
+        position: fixed; top: 0; bottom: 0; inset-inline-start: var(--rail-w); z-index: 55;
+        width: min(580px, calc(100vw - var(--rail-w)));
+        margin: 0; padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-y: auto; overscroll-behavior: contain;
+        background: var(--bg-2); border: none; border-inline-end: 1px solid var(--line);
+        border-radius: 0; box-shadow: -18px 0 44px rgba(0,0,0,0.45);
+        animation: drawer-in 0.18s ease;
+      }
+      [data-tabpanel][hidden] { display: none !important; }
+      @keyframes drawer-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+      [data-tabpanel] .answer-box { position: static; }
+      [data-tabpanel] .panel-head {
+        position: sticky; top: 0; z-index: 6;
+        background: var(--bg-2); padding: 6px 0 10px; margin-top: -6px;
+      }
+      [data-tabpanel] .panel-close.static { position: relative; z-index: 7; }
+      [data-tabpanel] .interview-grid { display: block; }
+      [data-tabpanel] .history { display: flex; flex-direction: column; }
+      [data-tabpanel] .pinned-strip { margin-bottom: 14px; }
+      [data-tabpanel] .conversation-panel { margin-bottom: 14px; }
+      .settings-overlay { inset-inline-start: var(--rail-w); z-index: 60; }
+      .settings-sheet { width: min(540px, 100%); }
+      body.mini-mode [data-tabpanel] { display: none !important; }
+      @media (max-width: 720px) {
+        :root { --rail-w: 56px; }
+        .rail-btn, .side-rail .tool-btn { min-height: 54px; font-size: 9.5px; padding: 7px 1px; border-radius: 13px; }
+        .rail-btn svg, .side-rail .tool-btn svg { width: 21px; height: 21px; }
+        [data-tabpanel] { padding-inline: 12px; }
+        .translation { font-size: clamp(28px, 8vw, 36px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-tabpanel] { animation: none; }
+      }
     </style>
   </head>
   <body>
+    <nav class="side-rail" aria-label="شريط الأدوات الجانبي — دوس على أيقونة تفتحها، واقفلها بـ ×">
+<button type="button" class="rail-btn" id="railPhrases" title="جمل سريعة وجمل اجتماعات DevOps وقاموس المصطلحات" aria-label="جمل سريعة وجمل اجتماعات DevOps وقاموس المصطلحات" aria-pressed="false" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>جمل سريعة</span></button>
+<button title="وضع المقابلة" aria-label="وضع المقابلة" type="button" class="tool-btn rail-btn" id="btnToolInterview" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>مقابلة</span>
+        </button>
+<button title="ملخص الاجتماع" aria-label="ملخص الاجتماع" type="button" class="tool-btn rail-btn" id="btnToolSummary" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>ملخص</span>
+        </button>
+<button type="button" class="rail-btn" id="railHistory" title="المحادثة كاملة وسجل الجمل المترجمة" aria-label="المحادثة كاملة وسجل الجمل المترجمة" aria-pressed="false" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>المحادثة</span></button>
+<button type="button" class="rail-btn" id="railPinned" title="جملك المثبتة" aria-label="جملك المثبتة" aria-pressed="false" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 3 3H5l3-3z"/></svg><span>مثبتة</span></button>
+<button title="النافذة العائمة فوق الاجتماع" aria-label="النافذة العائمة فوق الاجتماع" type="button" class="tool-btn rail-btn" id="btnPip" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><rect width="9" height="6" x="11" y="9" rx="1" fill="currentColor" stroke="none"/></svg><span id="pipBtnLabel">عائمة</span>
+        </button>
+<button type="button" class="rail-btn" id="railMic" title="فحص المايك وإعدادات الصوت" aria-label="فحص المايك وإعدادات الصوت" aria-pressed="false" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>المايك</span></button>
+<button type="button" class="rail-btn" id="railHelp" title="المساعدة وطريقة الاستخدام" aria-label="المساعدة وطريقة الاستخدام" aria-pressed="false" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>مساعدة</span></button>
+<button title="الإعدادات: المجالات والمشاريع والملفات والصوت" aria-label="الإعدادات: المجالات والمشاريع والملفات والصوت" type="button" class="tool-btn rail-btn" id="btnSettings" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg><span>إعدادات</span><span class="attn-dot" aria-hidden="true"></span>
+        </button>
+</nav>
+
     <main class="wrap">
       <div class="topbar">
         <span class="status ready" id="status" role="status" aria-live="polite">
@@ -1729,6 +1838,32 @@
         <button type="button" class="focus-add" id="btnFocusAdd" aria-label="ضيف مشروع من لينك GitHub">+ ضيف مشروع من لينك GitHub</button>
       </div>
       <div class="focus-tools" id="focusToolMarking" hidden></div>
+      <div class="gh-main"><div class="gh-import" id="ghImportBox" aria-label="ضيف مشروع من لينك GitHub">
+            <h4><span class="gh-badge">ابدأ من هنا</span>ضيف مشروع من لينك GitHub</h4>
+            <p><b>١- الصق لينك مشروعك</b> على GitHub (أو لينك الـ README نفسه) في الخانة اللي تحت، <b>٢- ودوس «هات المشروع من اللينك»</b> — والصفحة هتقرأ الـ README وتملأ <b>اسم المشروع وعملت إيه والأدوات والنتيجة</b> لوحدها، من غير ما تكتب كل حاجة. هتراجع وتعدّل قبل ما يتحفظ. المشروع لازم يكون <b>عام (public)</b> عشان يتقرأ من غير حساب.</p>
+            <div class="gh-import-row">
+              <input type="url" id="ghImportUrl" placeholder="https://github.com/username/project" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="لينك المشروع على GitHub أو لينك README" />
+              <button type="button" class="action-btn primary" id="btnGhImport">هات المشروع من اللينك</button>
+            </div>
+            <p class="gh-state" id="ghImportState" role="status" aria-live="polite"></p>
+          </div><div class="gh-preview" id="ghPreview" hidden aria-label="معاينة المشروع قبل الحفظ">
+            <div class="gh-preview-head">
+              <h4>راجع المشروع قبل ما يتحفظ</h4>
+              <button type="button" class="project-delete" id="btnGhPreviewClose" aria-label="اقفل المعاينة من غير حفظ">×</button>
+            </div>
+            <p class="gh-preview-note">دي البيانات اللي اتاخدت من الـ README. <b>عدّل أي حاجة</b> — خصوصاً دورك انت لو المشروع جماعي — وبعدين دوس حفظ. لسه <b>متحفظش</b> لحد ما تدوس.</p>
+            <p class="gh-source" id="ghPreviewSource"></p>
+            <div class="gh-tools-box" aria-label="الأدوات اللي لقيناها في المشروع">
+              <h5>الأدوات اللي لقيناها في المشروع من الـ README:</h5>
+              <div class="gh-tools-chips" id="ghToolsChips"></div>
+              <p class="gh-tools-empty" id="ghToolsEmpty" hidden>ملقيناش أدوات واضحة في الـ README — اكتب أدواتك بنفسك في خانة «الأدوات» اللي تحت.</p>
+            </div>
+            <div id="ghPreviewFields" style="display:flex;flex-direction:column;gap:10px"></div>
+            <div class="gh-preview-actions">
+              <button type="button" class="action-btn primary" id="btnGhPreviewSave">احفظ المشروع ده</button>
+              <button type="button" class="action-btn" id="btnGhPreviewCancel">إلغاء — متحفظش</button>
+            </div>
+          </div></div>
 
       <div class="webview-note has-close" id="webviewNote" role="note">
         <button type="button" class="panel-close" data-close="webviewNote" aria-label="اقفل التنبيه">×</button>
@@ -1759,18 +1894,10 @@
         <button type="button" class="tool-btn" id="btnMeetingAudio" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/><path d="M10 8.5a2.5 2.5 0 0 1 4 0"/><path d="M7.5 6a6 6 0 0 1 9 0"/></svg><span id="meetingBtnLabel">صوت الاجتماع</span>
         </button>
-        <button type="button" class="tool-btn" id="btnPip" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><rect width="9" height="6" x="11" y="9" rx="1" fill="currentColor" stroke="none"/></svg><span id="pipBtnLabel">النافذة العائمة</span>
-        </button>
-        <button type="button" class="tool-btn" id="btnToolInterview" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>مقابلة</span>
-        </button>
-        <button type="button" class="tool-btn" id="btnToolSummary" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>ملخص</span>
-        </button>
-        <button type="button" class="tool-btn" id="btnSettings" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg><span>إعدادات</span><span class="attn-dot" aria-hidden="true"></span>
-        </button>
+        
+        
+        
+        
       </nav>
 
         <div class="profile-prompt" id="profilePrompt" hidden>
@@ -1779,10 +1906,7 @@
         <button type="button" class="profile-prompt-x" id="btnProfileDismiss" aria-label="اقفل التنبيه">×</button>
       </div>
 
-      <section class="pinned-strip" id="pinnedStrip" aria-label="جملك المثبتة" hidden>
-        <div class="pinned-head"><span>جملك المثبتة</span><span class="pinned-head-sub">دوس على الجملة تظهر وتتنطق على طول</span></div>
-        <div class="pinned-chips" id="pinnedChips"></div>
-      </section>
+      
 
 
       <div class="level-row" id="meetingLevelRow" aria-hidden="true">
@@ -1892,13 +2016,7 @@
         </div>
       </section>
 
-      <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة">
-        <div class="conversation-head">
-          <h2>المحادثة</h2>
-          <span class="conversation-head-sub">كل الكلام بيظهر هنا بالترتيب وترجمته تحته على طول. كلمة اتكتبت غلط؟ دوس عليها وعدّلها أو امسحها.</span>
-        </div>
-        <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
-      </section>
+      
 
       <section class="panel reply-panel has-close" id="replyPanel" aria-label="Suggested reply" dir="ltr" lang="en">
         <div class="reply-head">
@@ -1932,9 +2050,13 @@
 
       <section class="panel tab-panel has-close" id="tabPhrases" data-tabpanel="phrases" aria-label="جمل سريعة للاجتماع" hidden>
 <div class="panel-head"><div class="ph-text"><h2>جمل سريعة</h2><p>دوس على الجملة تسمع نطقها وتظهر ترجمتها فوق.</p></div><button type="button" class="panel-close static" data-close-tab="phrases" aria-label="اقفل الجمل السريعة">×</button></div>
+        <section class="pinned-strip" id="pinnedStrip" aria-label="جملك المثبتة" hidden>
+        <div class="pinned-head"><span>جملك المثبتة</span><span class="pinned-head-sub">دوس على الجملة تظهر وتتنطق على طول</span></div>
+        <div class="pinned-chips" id="pinnedChips"></div>
+      </section>
         <div class="pinned-manager" id="pinnedManager">
           <h3>جملك المثبتة</h3>
-          <p class="pm-sub">جمل بتقولها دايماً، محفوظة فوق على الشاشة الرئيسية بضغطة واحدة. ثبّت أي جملة من زرار «ثبّت الجملة» جنب الترجمة أو من سجل المحادثة، أو اكتب جملة جديدة هنا.</p>
+          <p class="pm-sub">جمل بتقولها دايماً، تلاقيها في أي وقت من أيقونة «مثبتة» في الشريط الجانبي. ثبّت أي جملة من زرار «ثبّت الجملة» جنب الترجمة أو من سجل المحادثة، أو اكتب جملة جديدة هنا.</p>
           <div class="pinned-list" id="pinnedList"></div>
           <p class="pinned-empty" id="pinnedEmpty">لسه مفيش جمل مثبتة — اكتب أول جملة تحت، واكتبها بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده.</p>
           <form class="pin-form" id="pinForm">
@@ -2013,6 +2135,13 @@
 
       <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
 <div class="panel-head"><div class="ph-text"><h2>المحادثة</h2><p>المحادثة كاملة بالترتيب، كل جملة وترجمتها. تقدر تنطقها أو تنسخها.</p></div><button type="button" class="panel-close static" data-close-tab="history" aria-label="اقفل المحادثة">×</button></div><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="historySearch" placeholder="دوّر في المحادثة…" aria-label="دوّر في المحادثة…" data-search-for="history" data-search-items=".h-item" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="historySearch" aria-label="امسح البحث" hidden>×</button></div>
+      <section class="panel conversation-panel" id="conversationPanel" aria-label="المحادثة">
+        <div class="conversation-head">
+          <h2>المحادثة</h2>
+          <span class="conversation-head-sub">كل الكلام بيظهر هنا بالترتيب وترجمته تحته على طول. كلمة اتكتبت غلط؟ دوس عليها وعدّلها أو امسحها.</span>
+        </div>
+        <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
+      </section>
       <div class="history-head">
         <span></span>
         <button type="button" class="clear-history" id="btnClearHistory" hidden>امسح الكل</button>
@@ -2116,35 +2245,10 @@
 </div>
 </section>
 <section class="settings-section" data-settings-section="projects" aria-label="مشاريعي في المجال المفعّل" hidden>
-          <div class="gh-import" id="ghImportBox" aria-label="ضيف مشروع من لينك GitHub">
-            <h4><span class="gh-badge">ابدأ من هنا</span>ضيف مشروع من لينك GitHub</h4>
-            <p><b>١- الصق لينك مشروعك</b> على GitHub (أو لينك الـ README نفسه) في الخانة اللي تحت، <b>٢- ودوس «هات المشروع من اللينك»</b> — والصفحة هتقرأ الـ README وتملأ <b>اسم المشروع وعملت إيه والأدوات والنتيجة</b> لوحدها، من غير ما تكتب كل حاجة. هتراجع وتعدّل قبل ما يتحفظ. المشروع لازم يكون <b>عام (public)</b> عشان يتقرأ من غير حساب.</p>
-            <div class="gh-import-row">
-              <input type="url" id="ghImportUrl" placeholder="https://github.com/username/project" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="لينك المشروع على GitHub أو لينك README" />
-              <button type="button" class="action-btn primary" id="btnGhImport">هات المشروع من اللينك</button>
-            </div>
-            <p class="gh-state" id="ghImportState" role="status" aria-live="polite"></p>
-          </div>
+          
 <div class="settings-section-head"><span class="ss-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><div><h3>مشاريعي في المجال المفعّل</h3><p>الرد المقترح بيتاخد من مشاريعك دي. ركّز على مشروع واحد لو المقابلة عنه بس.</p></div></div>
 <div class="profile-form">
-          <div class="gh-preview" id="ghPreview" hidden aria-label="معاينة المشروع قبل الحفظ">
-            <div class="gh-preview-head">
-              <h4>راجع المشروع قبل ما يتحفظ</h4>
-              <button type="button" class="project-delete" id="btnGhPreviewClose" aria-label="اقفل المعاينة من غير حفظ">×</button>
-            </div>
-            <p class="gh-preview-note">دي البيانات اللي اتاخدت من الـ README. <b>عدّل أي حاجة</b> — خصوصاً دورك انت لو المشروع جماعي — وبعدين دوس حفظ. لسه <b>متحفظش</b> لحد ما تدوس.</p>
-            <p class="gh-source" id="ghPreviewSource"></p>
-            <div class="gh-tools-box" aria-label="الأدوات اللي لقيناها في المشروع">
-              <h5>الأدوات اللي لقيناها في المشروع من الـ README:</h5>
-              <div class="gh-tools-chips" id="ghToolsChips"></div>
-              <p class="gh-tools-empty" id="ghToolsEmpty" hidden>ملقيناش أدوات واضحة في الـ README — اكتب أدواتك بنفسك في خانة «الأدوات» اللي تحت.</p>
-            </div>
-            <div id="ghPreviewFields" style="display:flex;flex-direction:column;gap:10px"></div>
-            <div class="gh-preview-actions">
-              <button type="button" class="action-btn primary" id="btnGhPreviewSave">احفظ المشروع ده</button>
-              <button type="button" class="action-btn" id="btnGhPreviewCancel">إلغاء — متحفظش</button>
-            </div>
-          </div>
+          
           <p class="projects-note">أو اكتب مشروعك يدوي تحت: اكتب «عملت إيه» و«النتيجة» بجمل إنجليزي قصيرة عشان تتقال في الرد زي ما هي. بتتحفظ لوحدها وانت بتكتب، وكل مجال ليه مشاريعه.</p>
           <label class="profile-field">
             <span>المشروع المركّز عليه (الردود والمقابلة على قده)</span>
@@ -2323,15 +2427,15 @@
           <h3>وضع المقابلة وتلخيص الاجتماع</h3>
           <p>قبل أي مقابلة، افتح <b>«وضع المقابلة»</b> واتدرب على الأسئلة المتوقعة وإجاباتها الجاهزة وجمل الربط بصوت عالي. وبعد أي اجتماع، دوس <b>«لخّص الاجتماع»</b> عشان يطلع لك ملخص بالعربي من سجل المحادثة: اللي اتقال، القرارات، والمطلوب منك، وتقدر تنسخه أو تنزّله ملف نصي.</p>
           <h3>أسئلة عن المشروع ده ووضع اجتماعات الشغل</h3>
-          <p>اختار مشروعك من <b>«المشروع المركّز»</b> فوق، وبعدين دوس <b>«أسئلة عن المشروع ده»</b> اللي جنبه: هتلاقي المشروع ده متفصص بكل تفاصيله — عملت إيه، أدواته، نتيجته، وملفاته المرتبطة بيه بتأكيدك — وتحت أسئلة خاصة بالمشروع ده بس، سؤال عن كل أداة فيه وأسئلة عن الأمان والمراقبة وباقي تفاصيله اللي مكتوبة فعلاً، وكل سؤال بإجابته الإنجليزية الجاهزة تقراها أو تسمعها أو تنسخها. نفس الأسئلة دي بتظهر كمان في <b>«وضع المقابلة»</b> تحت تصنيف المشروع طول ما المشروع ده مركّز عليه. وفي تبويب <b>«جمل سريعة»</b> هتلاقي <b>وضع اجتماعات الشغل</b>: جمل اجتماعات DevOps وكلاود جاهزة، و<b>قاموس مصطلحات</b> بيشرح المصطلح بمعناه الصح في المجال مش ترجمة حرفية، ودوسة على أي جملة أو مصطلح بتظهره وتنطقه على طول.</p>
+          <p>اختار مشروعك من <b>«المشروع المركّز»</b> فوق، وبعدين دوس <b>«أسئلة عن المشروع ده»</b> اللي جنبه: هتلاقي المشروع ده متفصص بكل تفاصيله — عملت إيه، أدواته، نتيجته، وملفاته المرتبطة بيه بتأكيدك — وتحت أسئلة خاصة بالمشروع ده بس، سؤال عن كل أداة فيه وأسئلة عن الأمان والمراقبة وباقي تفاصيله اللي مكتوبة فعلاً، وكل سؤال بإجابته الإنجليزية الجاهزة تقراها أو تسمعها أو تنسخها. نفس الأسئلة دي بتظهر كمان في <b>«وضع المقابلة»</b> تحت تصنيف المشروع طول ما المشروع ده مركّز عليه. ومن أيقونة <b>«جمل سريعة»</b> في الشريط الجانبي هتلاقي <b>وضع اجتماعات الشغل</b>: جمل اجتماعات DevOps وكلاود جاهزة، و<b>قاموس مصطلحات</b> بيشرح المصطلح بمعناه الصح في المجال مش ترجمة حرفية، ودوسة على أي جملة أو مصطلح بتظهره وتنطقه على طول.</p>
           <h3>الترجمة بالمعنى مش حرفية</h3>
           <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
           <h3>الوقفات</h3>
           <p>لو اللي بيتكلم وقف <b>ثانية لتلات ثواني</b> في نص كلامه — في سماع الإنجليزي أو صوت الاجتماع أو وانت بتتكلم عربي — الجملة <b>مش هتتقفل</b>: الصفحة هتفضل سامعة ومستنية، والترجمة الحية ظاهرة، واللي يتقال بعد الوقفة هيتضم لنفس الجملة. القفل بيحصل بعد سكوت أطول (الافتراضي <b>٩ ثواني</b>، وتقدر تغيره من الإعدادات ← الصوت)، أو لما توقف بنفسك.</p>
           <h3>ضيف مشروعك من لينك</h3>
-          <p>مش لازم تكتب مشروعك كله بإيدك: من الإعدادات ← <b>المشاريع</b> الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فأسئلة المشروع وأسئلة المقابلة بيتاخدوا منه على طول. ولو السؤال عن أداة واحدة <b>في مشروعك</b> زي <b dir="ltr">What did you do with Terraform in your project?</b> الرد بيبقى بالجزء اللي عملته بيها في المشروع ده بس، أما السؤال العام عن الأداة زي <b dir="ltr">What is Terraform?</b> فبيرد عام ومش من المشروع.</p>
+          <p>مش لازم تكتب مشروعك كله بإيدك: من خانة «ضيف مشروع من لينك GitHub» في الشاشة الرئيسية الصق لينك مشروعك على <b>GitHub</b> أو لينك الـ <b>README</b>، والصفحة هتقرأ الـ README وتملأ اسم المشروع وعملت إيه والأدوات والنتيجة لوحدها، وتعرضهالك <b>تراجعها وتعدّلها قبل ما تتحفظ</b>. المشروع لازم يكون عام (public). بعد الحفظ بيبقى هو المشروع المركّز عليه، فأسئلة المشروع وأسئلة المقابلة بيتاخدوا منه على طول. ولو السؤال عن أداة واحدة <b>في مشروعك</b> زي <b dir="ltr">What did you do with Terraform in your project?</b> الرد بيبقى بالجزء اللي عملته بيها في المشروع ده بس، أما السؤال العام عن الأداة زي <b dir="ltr">What is Terraform?</b> فبيرد عام ومش من المشروع.</p>
           <h3>جملك المثبتة</h3>
-          <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها في تبويب <b>«جمل سريعة»</b> تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة بتظهر فوق على الشاشة الرئيسية، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
+          <p>الجمل اللي بتقولها في كل اجتماع — تعريفك بنفسك، خبرتك، إنك متاح تبدأ — ثبّتها مرة واحدة وخلاص: دوس <b>«ثبّت الجملة»</b> جنب أي ترجمة، أو <b>«ثبّتها»</b> من سجل المحادثة، أو اكتبها من أيقونة <b>«جمل سريعة»</b> في الشريط الجانبي تحت «جملك المثبتة» (بالعربي بس وسيب الإنجليزي فاضي وهيتترجم لوحده). الجمل المثبتة تلاقيها من أيقونة «مثبتة» في الشريط الجانبي، ودوسة واحدة عليها بتظهرها وتنطقها على طول. علامة × جنبها بتشيلها، وهي محفوظة على جهازك فهتلاقيها كل مرة تفتح الصفحة.</p>
           <h3>النافذة العائمة والضغط على الكلمات</h3>
           <p>دوس أيقونة <b>«النافذة العائمة»</b> (أو اختصار <b>O</b>) وهتظهر نافذة مترجم صغيرة فوق Zoom أو Meet وفوق فيديو الشرح حتى والكاميرا شغالة، فيها اللي بيتقال وترجمته وخانة تكتب فيها عربي أو إنجليزي وتدوس «ترجم» فتطلع الترجمة للغة التانية قدامك على طول. ولو وقفت معاك كلمة، <b>دوس عليها</b> في أي نص — اللي اتقال، الترجمة، سجل المحادثة، أو إجابات المقابلة — هيظهر كارت فيه معناها وزرار سماعة تسمع نطقها. النافذة العائمة محتاجة Chrome على اللاب؛ لو مش متاحة عندك، «الوضع المصغّر» من الإعدادات بيخلي الصفحة صغيرة تحطها جنب الاجتماع.</p>
           <h3>دقة السماع، تصحيح المصطلحات، واقتراح الرد</h3>
@@ -12598,7 +12702,7 @@
             ep.className = "pq-empty";
             ep.innerHTML = allProfileProjects().length
               ? "<b>اختار مشروع من «المشروع المركّز» فوق الأول</b>، وبعدين دوس «أسئلة عن المشروع ده» — هتلاقي المشروع متفصص بكل تفاصيله وأسئلة خاصة بيه هو بس."
-              : "<b>لسه مفيش مشاريع.</b> ضيف مشروعك من الإعدادات ← المشاريع أو من لينك GitHub، واختاره كمشروع مركّز، وهتظهر هنا أسئلته الخاصة بيه.";
+              : "<b>لسه مفيش مشاريع.</b> ضيف مشروعك من خانة «ضيف مشروع من لينك GitHub» في الشاشة الرئيسية أو من الإعدادات ← المشاريع، واختاره كمشروع مركّز، وهتظهر هنا أسئلته الخاصة بيه.";
             empty.appendChild(ep);
             box.appendChild(empty);
             return;
@@ -17354,12 +17458,10 @@
           btn.addEventListener("click", function () { showTab(btn.getAttribute("data-tab"), true); });
         });
         $("btnToolInterview").addEventListener("click", function () {
-          var openName = showTab("interview", true);
-          if (openName) interviewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showTab("interview", true); /* drawer beside the rail: already in view */
         });
         $("btnToolSummary").addEventListener("click", function () {
-          var openName = showTab("summary", true);
-          if (openName) $("summaryPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          showTab("summary", true); /* drawer beside the rail: already in view */
         });
         /* ---- saved field profiles: switch / create / rename / delete.
            Editing always edits the ACTIVE profile only; the others
@@ -19916,21 +20018,17 @@
           });
         });
         $("btnFocusAdd").addEventListener("click", function () {
-          fillProfileForm();
-          openSettings("projects");
-          showSettingsTab("projects", true);
-          /* Land right on the link box: top of the sheet, cursor
-             in the input, ready to paste — no scrolling, no hunting. */
-          var sheet = document.querySelector(".settings-sheet");
-          if (sheet) sheet.scrollTop = 0;
+          /* The GitHub box lives on the main screen now: land right
+             on it, cursor in the input, ready to paste. */
+          var box = $("ghImportBox");
+          if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
           var input = $("ghImportUrl");
           if (input) {
             try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
           }
         });
         $("btnHistoryPhrases").addEventListener("click", function () {
-          showTab("phrases", false);
-          $("tabPhrases").scrollIntoView({ behavior: "smooth", block: "start" });
+          showTab("phrases", false); /* drawer beside the rail */
         });
         updateSettingsNavCounts();
 
@@ -19942,7 +20040,7 @@
             var name = tabBtn.getAttribute("data-close-tab");
             var panel = document.querySelector('[data-tabpanel="' + name + '"]');
             if (panel && !panel.hidden) showTab(name, true);
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo({ top: 0, behavior: "auto" });
             return;
           }
           if (e.target.closest && e.target.closest("[data-close-player]")) {
@@ -20254,6 +20352,66 @@
           chromeNote.innerHTML = "السماع المباشر جاهز — حط الصفحة جنب <b>Zoom أو Meet</b> في Chrome وابدأ";
           setStatus("ready", "جاهز — دوس «اسمع إنجليزي»");
         }
+      })();
+    </script>
+  
+    <script>
+      /* Side rail: every icon opens its feature panel; the panel's
+         own X (or tapping the icon again / Esc) returns to the
+         clean main screen. Reuses the existing tab/settings wiring. */
+      (function () {
+        function $(id) { return document.getElementById(id); }
+        function tabBtn(name) { return document.querySelector('[data-tab="' + name + '"]'); }
+        function panel(name) { return document.querySelector('[data-tabpanel="' + name + '"]'); }
+        function openTab(name) { var b = tabBtn(name); if (b) b.click(); }
+        function openSettingsTab(name) {
+          var sb = $("btnSettings");
+          if (sb) sb.click();
+          var nav = document.querySelector('[data-settings-tab="' + name + '"]');
+          if (nav) nav.click();
+        }
+        var rp = $("railPhrases"), rh = $("railHistory"), rpin = $("railPinned");
+        if (rp) rp.addEventListener("click", function () { openTab("phrases"); });
+        if (rh) rh.addEventListener("click", function () { openTab("history"); });
+        if (rpin) rpin.addEventListener("click", function () {
+          var p = panel("phrases");
+          if (p && p.hidden) openTab("phrases");
+          var mgr = $("pinnedManager");
+          if (mgr) setTimeout(function () { mgr.scrollIntoView({ behavior: "auto", block: "start" }); }, 60);
+        });
+        var rm = $("railMic"), rhelp = $("railHelp");
+        if (rm) rm.addEventListener("click", function () { openSettingsTab("audio"); });
+        if (rhelp) rhelp.addEventListener("click", function () { openSettingsTab("help"); });
+
+        function syncRail() {
+          var phrasesOpen = panel("phrases") && !panel("phrases").hidden;
+          var historyOpen = panel("history") && !panel("history").hidden;
+          if (rp) { rp.classList.toggle("active", !!phrasesOpen); rp.setAttribute("aria-pressed", phrasesOpen ? "true" : "false"); }
+          if (rh) { rh.classList.toggle("active", !!historyOpen); rh.setAttribute("aria-pressed", historyOpen ? "true" : "false"); }
+          var sp = $("settingsPanel"), sb = $("btnSettings");
+          if (sb && sp) sb.classList.toggle("active", !sp.hidden);
+        }
+        if (window.MutationObserver) {
+          var mo = new MutationObserver(syncRail);
+          document.querySelectorAll("[data-tabpanel]").forEach(function (p) {
+            mo.observe(p, { attributes: true, attributeFilter: ["hidden"] });
+          });
+          var sp = $("settingsPanel");
+          if (sp) mo.observe(sp, { attributes: true, attributeFilter: ["hidden"] });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          var wp = $("wordPop");
+          if (wp && !wp.hidden) return;
+          var sp = $("settingsPanel");
+          if (sp && !sp.hidden) { var c = $("btnSettingsClose"); if (c) c.click(); return; }
+          var open = document.querySelector("[data-tabpanel]:not([hidden])");
+          if (open) {
+            var x = open.querySelector("[data-close-tab]");
+            if (x) x.click();
+          }
+        });
+        syncRail();
       })();
     </script>
   </body>
