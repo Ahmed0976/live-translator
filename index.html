@@ -1595,6 +1595,56 @@
       .kb-source-link { direction:ltr; text-align:left; unicode-bidi:isolate; font-size:13px; overflow-wrap:anywhere; }
       .kb-source-link a { color:var(--violet); font-weight:700; }
       .kb-actions a.action-btn { text-decoration:none; display:inline-flex; align-items:center; }
+
+      /* ---------- project questions + specialized meeting mode ---------- */
+      .focus-questions {
+        flex:none; display:inline-flex; align-items:center; gap:7px;
+        min-height:44px; padding:8px 16px; border-radius:999px;
+        border:2px solid rgba(251,191,36,.75); background:rgba(251,191,36,.14);
+        color:var(--amber); font-size:14.5px; font-weight:800; line-height:1.35;
+      }
+      .focus-questions svg { width:18px; height:18px; flex:none; }
+      .focus-questions:hover:not(:disabled) { background:rgba(251,191,36,.24); }
+      .focus-questions:disabled { opacity:.45; cursor:not-allowed; border-color:var(--line); color:var(--muted); background:var(--panel-2); }
+      .pq-breakdown {
+        background:var(--bg-2); border:1px solid rgba(251,191,36,.4);
+        border-radius:18px; padding:15px 16px; margin-bottom:14px;
+      }
+      .pq-breakdown h3 { margin:0 0 4px; font-size:18px; font-weight:800; color:var(--amber); overflow-wrap:anywhere; }
+      .pq-breakdown .pq-sub { color:var(--muted); font-size:13.5px; line-height:1.65; margin:0 0 12px; }
+      .pq-row { padding:9px 0; border-top:1px solid var(--line); }
+      .pq-row:first-of-type { border-top:none; }
+      .pq-label { font-size:13px; font-weight:800; color:var(--teal); margin-bottom:3px; }
+      .pq-text { font-size:15.5px; line-height:1.75; overflow-wrap:anywhere; }
+      .pq-text[dir="ltr"] { text-align:left; }
+      .pq-tools { display:flex; flex-wrap:wrap; gap:7px; margin-top:4px; }
+      .pq-tool {
+        border:1px solid rgba(45,212,191,.45); background:rgba(45,212,191,.10);
+        color:var(--text); border-radius:999px; padding:5px 13px;
+        font-size:13.5px; font-weight:800; direction:ltr;
+      }
+      .pq-empty { color:var(--muted); font-size:15px; line-height:1.8; margin:0; }
+      .pq-empty b { color:var(--text); }
+      .pq-group-title { font-size:15.5px; font-weight:800; margin:16px 0 9px; color:var(--violet); }
+      .pq-group-title:first-child { margin-top:0; }
+      .glossary-grid { display:grid; grid-template-columns:1fr; gap:9px; margin-top:10px; }
+      .glossary-item {
+        text-align:start; border:1px solid var(--line); background:var(--bg-2);
+        color:var(--text); border-radius:15px; padding:12px 15px; min-height:52px; width:100%;
+      }
+      .glossary-item:hover { border-color:rgba(45,212,191,.55); }
+      .glossary-term { display:block; font-size:16px; font-weight:800; direction:ltr; text-align:left; }
+      .glossary-meaning { display:block; color:var(--muted); font-size:14px; font-weight:600; line-height:1.65; margin-top:2px; }
+      .meeting-mode-note {
+        background:rgba(45,212,191,.08); border:1px solid rgba(45,212,191,.4);
+        border-radius:15px; padding:12px 15px; margin-bottom:14px;
+        font-size:14.5px; line-height:1.75; color:var(--muted);
+      }
+      .meeting-mode-note b { color:var(--text); }
+      @media (min-width:900px) { .glossary-grid { grid-template-columns:1fr 1fr; } }
+      @media (max-width:720px) {
+        .focus-questions { flex:1 1 100%; justify-content:center; min-height:50px; font-size:15.5px; }
+      }
     </style>
   </head>
   <body>
@@ -1619,6 +1669,10 @@
         <span class="focus-dot" aria-hidden="true"></span>
         <label for="focusProjectSelect">المشروع المركّز:</label>
         <select id="focusProjectSelect" aria-label="المشروع المركّز عليه — الردود والمقابلة على قده"></select>
+        <button type="button" class="focus-questions" id="btnProjectQuestions" disabled title="اختار مشروع الأول عشان تظهر أسئلته">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span id="btnProjectQuestionsLabel">أسئلة عن المشروع ده</span>
+        </button>
         <button type="button" class="focus-add" id="btnFocusAdd" aria-label="ضيف مشروع من لينك GitHub">+ ضيف مشروع من لينك GitHub</button>
       </div>
       <div class="focus-tools" id="focusToolMarking" hidden></div>
@@ -1838,6 +1892,12 @@
         <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="phraseSearch" placeholder="دوّر في الجمل السريعة…" aria-label="دوّر في الجمل السريعة…" data-search-for="phrases" data-search-items=".phrase" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="phraseSearch" aria-label="امسح البحث" hidden>×</button></div>
         <div class="phrases" id="phrases"></div>
         <p class="search-empty" id="phraseSearchEmpty" hidden>مفيش جملة مطابقة لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+        <h3 class="linking-title">وضع اجتماعات الشغل — جمل جاهزة لمجالك</h3>
+        <p class="linking-sub">جمل اجتماعات DevOps وكلاود جاهزة تقولها على طول، دوس عليها تسمعها وتظهر فوق. ولو اللي قدامك سأل، الرد المقترح بيظهر تحت الترجمة على حسب اللي اتقال.</p>
+        <div class="phrases" id="meetingPhrases"></div>
+        <h3 class="linking-title">قاموس مصطلحات DevOps والكلاود</h3>
+        <p class="linking-sub">المصطلح بمعناه الصح في المجال، مش ترجمة حرفية. دوس على المصطلح تسمع نطقه في جملة جاهزة.</p>
+        <div class="glossary-grid" id="devopsGlossary"></div>
       </section>
 
       <section class="panel tab-panel has-close" id="interviewPanel" data-tabpanel="interview" aria-label="وضع المقابلة" hidden>
@@ -1867,6 +1927,34 @@
         </div>
         <h3 class="linking-title">جمل الربط</h3>
         <div class="phrases" id="linkingPhrases"></div>
+      </section>
+
+      <section class="panel tab-panel has-close" id="projectQuestionsPanel" data-tabpanel="projectq" aria-label="أسئلة عن المشروع المركّز" hidden>
+<div class="panel-head"><div class="ph-text"><h2 id="pqTitle">أسئلة عن المشروع ده</h2><p>المشروع المركّز متفصص تحت بكل تفاصيله، والأسئلة دي خاصة بيه هو بس — كل سؤال بإجابته الإنجليزية الجاهزة من شغلك فيه.</p></div><button type="button" class="panel-close static" data-close-tab="projectq" aria-label="اقفل أسئلة المشروع">×</button></div>
+        <div id="pqBreakdown"></div>
+        <div class="interview-grid">
+          <div>
+            <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="pqSearch" placeholder="دوّر في أسئلة المشروع…" aria-label="دوّر في أسئلة المشروع…" data-search-for="pqList" data-search-items=".q-btn" autocomplete="off" /><button type="button" class="search-clear" data-clear-search="pqSearch" aria-label="امسح البحث" hidden>×</button></div>
+            <div id="pqList"></div>
+            <p class="search-empty" id="pqSearchEmpty" hidden>مفيش سؤال مطابق لبحثك — جرّب كلمة تانية أو امسح البحث.</p>
+          </div>
+          <div class="answer-box has-close" id="pqAnswerBox" aria-live="polite">
+            <button type="button" class="panel-close" id="btnPqAnswerClose" aria-label="امسح الإجابة">×</button>
+            <div class="answer-q" id="pqAnswerQuestion">اختار سؤال من أسئلة المشروع…</div>
+            <div class="answer-en" id="pqAnswerEnglish" dir="ltr" lang="en">Your ready answer about this project will appear here.</div>
+            <div class="answer-ar" id="pqAnswerArabic" dir="rtl" lang="ar"></div>
+            <div class="answer-actions">
+              <button type="button" class="action-btn primary" id="btnPqSpeak" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                انطق الإجابة
+              </button>
+              <button type="button" class="action-btn" id="btnPqCopy" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                انسخ الإجابة
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <div class="tab-panel has-close" id="tabHistory" data-tabpanel="history" hidden>
@@ -2180,6 +2268,8 @@
           <p>الأقوى: أيقونة <b>«صوت الاجتماع»</b> فوق. الصفحة بتسمع صوت الاجتماع من التبويب نفسه، فتقدر تلبس سماعة الراس والترجمة توصلك نضيفة من غير صدى. الخطوات مكتوبة في الإعدادات تحت «صوت الاجتماع»، وأهمها تعلّم على <b>«مشاركة صوت التبويب / Share tab audio»</b> في مربع المشاركة. ولو مش عايز تشارك التبويب، البديل القديم شغال: «اسمع إنجليزي» بالمايك مع تشغيل صوت الاجتماع على <b>سماعة اللاب الخارجية</b>، وقفل مايكك في Zoom/Meet وانت بتسمع عشان ميحصلش صدى.</p>
           <h3>وضع المقابلة وتلخيص الاجتماع</h3>
           <p>قبل أي مقابلة، افتح <b>«وضع المقابلة»</b> واتدرب على الأسئلة المتوقعة وإجاباتها الجاهزة وجمل الربط بصوت عالي. وبعد أي اجتماع، دوس <b>«لخّص الاجتماع»</b> عشان يطلع لك ملخص بالعربي من سجل المحادثة: اللي اتقال، القرارات، والمطلوب منك، وتقدر تنسخه أو تنزّله ملف نصي.</p>
+          <h3>أسئلة عن المشروع ده ووضع اجتماعات الشغل</h3>
+          <p>اختار مشروعك من <b>«المشروع المركّز»</b> فوق، وبعدين دوس <b>«أسئلة عن المشروع ده»</b> اللي جنبه: هتلاقي المشروع ده متفصص بكل تفاصيله — عملت إيه، أدواته، نتيجته، وملفاته المرتبطة بيه بتأكيدك — وتحت أسئلة خاصة بالمشروع ده بس، سؤال عن كل أداة فيه وأسئلة عن الأمان والمراقبة وباقي تفاصيله اللي مكتوبة فعلاً، وكل سؤال بإجابته الإنجليزية الجاهزة تقراها أو تسمعها أو تنسخها. نفس الأسئلة دي بتظهر كمان في <b>«وضع المقابلة»</b> تحت تصنيف المشروع طول ما المشروع ده مركّز عليه. وفي تبويب <b>«جمل سريعة»</b> هتلاقي <b>وضع اجتماعات الشغل</b>: جمل اجتماعات DevOps وكلاود جاهزة، و<b>قاموس مصطلحات</b> بيشرح المصطلح بمعناه الصح في المجال مش ترجمة حرفية، ودوسة على أي جملة أو مصطلح بتظهره وتنطقه على طول.</p>
           <h3>الترجمة بالمعنى مش حرفية</h3>
           <p>الصفحة مظبوطة على كلام الاجتماعات ومجال DevOps: التعابير الإنجليزية بتتترجم بمعناها (زي «went sideways» بمعنى حصلت مشكلة، و«walk me through» بمعنى اشرح لي خطوة بخطوة)، والمصطلحات التقنية زي Terraform وKubernetes وdeployment وrollback بتفضل صح زي ما هي، وكلامك بالمصري بيتفهم ويتترجم لإنجليزي طبيعي تقدر تقوله. وكل جملة بتتترجم بسياق المحادثة: آخر كام جملة اتقالت — منك ومن اللي قدامك — بتتاخد في الاعتبار، فالضماير والإشارات زي «it» و«that one» و«هو» و«دي» بتتفهم على اللي قبلها وتطلع صح. والأسماء والأرقام والأكواد بتفضل زي ما هي بالحرف: اسم شخص أو شركة، رقم أو نسبة أو مبلغ، IP أو إصدار زي v1.2.3، اسم ملف زي main.tf، أو كود — كلها بتعدي من الترجمة من غير ما تتغير أو تتلخبط.</p>
           <h3>الوقفات</h3>
@@ -10129,6 +10219,89 @@
           phrasesEl.appendChild(btn);
         });
 
+        /* ============ specialized meeting mode (DevOps / cloud) ============
+           Ready work-meeting sentences plus a field glossary: each
+           term explained by what it means in DevOps, never a literal
+           translation. Tapping shows + speaks it like a quick phrase. */
+        var MEETING_PHRASES = [
+          ["خليني أوريك حالة السيرفرات على لوحة المراقبة", "Let me show you the server status on the monitoring dashboard."],
+          ["النشر خلص من غير أي مشاكل", "The deployment finished without any issues."],
+          ["رجعنا للإصدار اللي قبله عشان الخدمة ترجع بسرعة", "We rolled back to the previous version so the service could recover quickly."],
+          ["التنبيه وصلني على طول وبدأت أتحقق من السبب", "I received the alert immediately and started checking the root cause."],
+          ["البنية كلها مكتوبة ككود، فأقدر أبنيها تاني بنفس الشكل", "The whole infrastructure is written as code, so I can rebuild it exactly the same way."],
+          ["السيرفرات في شبكات خاصة ومش مكشوفة للإنترنت", "The servers are in private subnets and are not exposed to the internet."],
+          ["هتحقق من اللوجز وآخر تغيير حصل قبل المشكلة", "I will check the logs and the last change that happened before the problem."],
+          ["محتاج أراجع خطة النشر قبل ما أنفذها على الإنتاج", "I need to review the deployment plan before I apply it to production."],
+          ["هبعت لك تحديث مكتوب بعد الاجتماع على طول", "I will send you a written update right after the meeting."],
+          ["لو في حاجة موقفاني هقول بدري مش هستنى", "If something is blocking me, I will say it early instead of waiting."]
+        ];
+        var DEVOPS_GLOSSARY = [
+          ["deployment", "النشر — نزول نسخة جديدة من التطبيق على السيرفرات", "The deployment finished without any issues."],
+          ["rollback", "الرجوع للإصدار اللي كان شغال قبل النشر اللي عمل مشكلة", "We did a rollback to restore the service."],
+          ["pipeline", "خطوات تلقائية: بناء واختبار ونشر، بتحصل مع كل تعديل", "The pipeline runs the tests before every deployment."],
+          ["infrastructure as code", "البنية التحتية مكتوبة ككود، تتبني وتتعدل من الكود مش يدوي", "I manage the infrastructure as code with Terraform."],
+          ["private subnet", "شبكة فرعية خاصة جوه السحابة، السيرفرات فيها مش مكشوفة للإنترنت", "The servers stay in private subnets."],
+          ["Bastion host", "سيرفر وسيط واحد بس هو باب الدخول الآمن لباقي السيرفرات", "Access goes through a Bastion host."],
+          ["monitoring", "المراقبة — متابعة صحة السيرفرات وقياساتها على طول", "Monitoring shows me the health of every server."],
+          ["alert", "تنبيه بيوصلك فوراً لما قياس يعدي حد خطر", "I get an alert as soon as a metric crosses the threshold."],
+          ["least privilege", "أقل صلاحيات ممكنة — كل خدمة تاخد اللي تحتاجه بس", "I used IAM roles with least privilege."],
+          ["root cause", "السبب الأساسي للمشكلة، مش بس العرض اللي ظهر", "I investigated the root cause after restoring the service."],
+          ["downtime", "وقت توقف الخدمة عن الشغل قدام المستخدمين", "We restored the service with almost no downtime."],
+          ["staging", "بيئة تجربة شبه الإنتاج، بنجرب عليها قبل النشر الحقيقي", "I tested the change on staging first."]
+        ];
+        function showReadySentence(ar, en) {
+          if (isTranscribing) { toast("استنى ثواني، بيحوّل صوتك لنص دلوقتي"); return; }
+          cancelRecording();
+          cancelUtteranceBuffer();
+          if (wantListening) stopRecognition(true);
+          stopSpeakerMicCapture();
+          mode = "speak";
+          updateModeUI();
+          translateSeq++;
+          queueGeneration++;
+          rememberPair(ar, en, "ar", "en");
+          lastFinalOriginal = ar;
+          overlayState.speakAr = ar;
+          overlayState.speakEn = en;
+          var entry = addHistory(ar, en, "ar", "en", assignSpeakerForSegment(null, "manual"));
+          livePair = { original: ar, translated: en, from: "ar", to: "en",
+            sourceEdited: false, translationEdited: false, history: entry, pending: false };
+          closeEditor();
+          renderOriginal(ar, "");
+          renderTranslation(en, "en", false);
+          setStatus("ready", "قولها بصوتك زي ما سمعتها");
+          speakText(en, "en");
+          if (window.innerWidth < 900) translationEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        (function renderMeetingMode() {
+          var mp = $("meetingPhrases"), gl = $("devopsGlossary");
+          if (mp) MEETING_PHRASES.forEach(function (pair) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "phrase";
+            btn.textContent = pair[0];
+            btn.addEventListener("click", function () { showReadySentence(pair[0], pair[1]); });
+            mp.appendChild(btn);
+          });
+          if (gl) DEVOPS_GLOSSARY.forEach(function (item) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "glossary-item";
+            var term = document.createElement("span");
+            term.className = "glossary-term";
+            term.textContent = item[0];
+            var meaning = document.createElement("span");
+            meaning.className = "glossary-meaning";
+            meaning.textContent = item[1];
+            btn.appendChild(term);
+            btn.appendChild(meaning);
+            btn.addEventListener("click", function () {
+              showReadySentence(item[0] + " — " + item[1], item[2]);
+            });
+            gl.appendChild(btn);
+          });
+        })();
+
         /* ============ pinned phrases: his own sentences, one tap ============
            Sentences he says in every meeting, pinned above the live
            panel and managed in the quick-phrases tab. Stored on this
@@ -10982,6 +11155,319 @@
           }
         }
 
+        /* ============ questions about the focused project ============
+           The selected project is dissected from its own saved
+           details only — what he did, its tools, its result, its
+           source link and its confirmed linked files — and turned
+           into questions specific to that project, each with a
+           ready English answer composed from those same details.
+           Nothing about another project, and nothing invented:
+           a topic the project does not mention gets no question. */
+        function projectSentences(p) {
+          var out = [];
+          [p.did || "", p.result || ""].forEach(function (text) {
+            if (/[\u0600-\u06FF]/.test(text)) return;
+            kbSentences(text).forEach(function (s) {
+              var clean = kbComposeSentence(s) || kbCompleteEnglishSentence(s);
+              if (clean && out.indexOf(clean) < 0) out.push(clean);
+            });
+          });
+          return out;
+        }
+        function projectSentenceWith(p, pattern) {
+          var hit = projectSentences(p).filter(function (s) { return pattern.test(s); })[0];
+          return hit || "";
+        }
+        function projectQuestions(p) {
+          if (!p) return [];
+          var name = (p.name || "").trim() || "my project";
+          var quoted = projectNameQuoted(p);
+          var tools = projectToolsList(p);
+          var did = projectDidSentence(p);
+          var didAr = projectDidAr(p);
+          var result = projectResultSentence(p);
+          var resultAr = projectResultAr(p);
+          var replies = projectReplies(p);
+          var source = { kind: "project", name: name, focused: true };
+          var hay = ((p.did || "") + " " + (p.result || "") + " " + tools.join(" ") +
+                     " " + (p.didAr || "") + " " + (p.resultAr || "")).toLowerCase();
+          var items = [];
+          function add(group, q, qa, a, aa) {
+            if (!a) return;
+            if (items.some(function (x) { return x.q === q; })) return;
+            items.push({ cat: "project", group: group, q: q, qa: qa, a: a, aa: aa || "", source: source });
+          }
+          /* --- overview: the project itself --- */
+          add("عن المشروع", "Tell me about your project " + quoted + ".",
+            "احكي عن مشروعك «" + name + "»", replies[2][0], replies[2][1]);
+          add("عن المشروع", "Walk me through " + quoted + " step by step.",
+            "اشرح «" + name + "» خطوة بخطوة",
+            (did ? ensureSentence(did) : replies[0][0]) +
+              (result ? " " + result : "") +
+              " I can explain each part in detail: what I did, why I did it, and what the result was.",
+            didAr + (resultAr ? " " + resultAr : ""));
+          add("عن المشروع", "What was your own role in " + quoted + "?",
+            "إيه دورك انت شخصياً في «" + name + "»؟",
+            "I built " + quoted + " myself. " + (did || replies[0][0]) +
+              (tools.length ? " The tools I used were " + tools.join(", ") + "." : ""),
+            "أنا بنيت «" + name + "» بنفسي. " + didAr);
+          if (result) {
+            add("عن المشروع", "What was the result of " + quoted + "?",
+              "إيه نتيجة «" + name + "»؟",
+              result + (did ? " That came from the way I built it: " +
+                decapitalize(did.replace(/\.$/, "")) + "." : ""),
+              resultAr);
+          }
+          /* --- one question per tool actually in this project --- */
+          tools.slice(0, 10).forEach(function (tool) {
+            var spec = toolSpecificSentence(p, tool);
+            var main = spec ? spec.sentence
+              : "In " + quoted + ", " + tool + " is one of the tools I built and used myself in that project.";
+            var why = TOOL_WHY[tool] || "";
+            add("الأدوات اللي في المشروع",
+              "What did you do with " + tool + " in " + quoted + "?",
+              "عملت إيه بـ " + tool + " في «" + name + "»؟",
+              main + (why ? " " + why : ""), "");
+            if (why) {
+              add("الأدوات اللي في المشروع",
+                "Why did you choose " + tool + " for " + quoted + "?",
+                "ليه اخترت " + tool + " في «" + name + "»؟",
+                why + " " + main, "");
+            }
+          });
+          if (tools.length > 1) {
+            add("الأدوات اللي في المشروع",
+              "How do the tools in " + quoted + " work together?",
+              "أدوات «" + name + "» بتشتغل مع بعض إزاي؟",
+              "Each tool in " + quoted + " has a clear role: " + tools.join(", ") + ". " +
+                (did || replies[0][0]),
+              "كل أداة في «" + name + "» ليها دور واضح: " + tools.join(" و") + ". " + didAr);
+          }
+          /* --- deep topics, only when this project mentions them --- */
+          var topics = [
+            [/secur|private subnet|bastion|iam|encrypt|least privilege|security group|ssh|آمن|أمان|خاصة|صلاحيات/,
+             "How did you secure " + quoted + "?", "أمّنت «" + name + "» إزاي؟",
+             /secur|private|bastion|iam|encrypt|least|security|ssh/i],
+            [/monitor|prometheus|grafana|alert|metric|dashboard|مراقبة|تنبيه/,
+             "How does monitoring and alerting work in " + quoted + "?",
+             "المراقبة والتنبيهات في «" + name + "» شغالة إزاي؟",
+             /monitor|prometheus|grafana|alert|metric/i],
+            [/terraform|infrastructure as code|as code|كود/,
+             "How is the infrastructure in " + quoted + " built and rebuilt?",
+             "بنية «" + name + "» بتتبني وتتعاد إزاي؟",
+             /terraform|as code/i],
+            [/ansible|configur|install|packages|services|ضبط|تثبيت/,
+             "How are the servers in " + quoted + " configured?",
+             "سيرفرات «" + name + "» بتتضبط إزاي؟",
+             /ansible|configur|install|packages|services/i],
+            [/cloudtrail|audit|records|activity|يسجل|نشاط/,
+             "How do you track activity and changes in " + quoted + "?",
+             "بتتابع النشاط والتغييرات في «" + name + "» إزاي؟",
+             /cloudtrail|audit|records|activity/i],
+            [/deploy|ci\/cd|pipeline|github actions|نشر/,
+             "How do you deploy changes in " + quoted + "?",
+             "بتنشر التغييرات في «" + name + "» إزاي؟",
+             /deploy|pipeline|github actions/i],
+            [/docker|container|kubernetes|حاوية/,
+             "How are containers used in " + quoted + "?",
+             "الحاويات مستخدمة إزاي في «" + name + "»؟",
+             /docker|container|kubernetes/i],
+            [/backup|restore|نسخ احتياطي|استرجاع/,
+             "How do backups and recovery work in " + quoted + "?",
+             "النسخ الاحتياطي والاسترجاع في «" + name + "» إزاي؟",
+             /backup|restore/i]
+          ];
+          topics.forEach(function (t) {
+            if (!t[0].test(hay)) return;
+            var sentence = projectSentenceWith(p, t[3]);
+            add("تفاصيل المشروع من جوه", t[1], t[2],
+              (sentence || did || replies[0][0]) + (result && sentence !== result ? " " + result : ""),
+              didAr + (resultAr ? " " + resultAr : ""));
+          });
+          /* --- challenge / next step, answered from his own details --- */
+          add("تفاصيل المشروع من جوه",
+            "What was the hardest part of " + quoted + "?",
+            "إيه أصعب جزء في «" + name + "»؟",
+            "The hardest part was making every part of " + quoted +
+              " work together correctly in practice, not just on paper. " +
+              (did || replies[0][0]) +
+              (result ? " In the end, " + decapitalize(result.replace(/\.$/, "")) + "." : ""),
+            didAr + (resultAr ? " " + resultAr : ""));
+          add("تفاصيل المشروع من جوه",
+            "What would you improve in " + quoted + " next?",
+            "هتحسّن إيه في «" + name + "» بعد كدا؟",
+            "Next, I would keep the same design of " + quoted +
+              " and improve it step by step: stronger checks before every change, " +
+              "clearer dashboards, and more automation, so the result stays the same or better: " +
+              (result ? decapitalize(result) : "a system I can rebuild and explain with confidence."),
+            resultAr);
+          /* --- confirmed linked files of this project only --- */
+          try {
+            scopedKnowledgeFiles({ projectId: p.id }).slice(0, 4).forEach(function (file) {
+              var first = (file.chunks || []).filter(function (c) {
+                return kbCleanPassage(c).length >= 40;
+              })[0];
+              if (!first) return;
+              var passage = kbCleanPassage(first, 420);
+              if (!passage) return;
+              items.push({ cat: "project", group: "من ملفات المشروع",
+                q: "Tell me about what is in your file \"" + file.name + "\" for " + quoted + ".",
+                qa: "احكي عن اللي في ملفك «" + file.name + "» الخاص بـ «" + name + "»",
+                a: passage, aa: "", source: file.name });
+            });
+          } catch (e) { /* files are an extra, never a blocker */ }
+          return items;
+        }
+        var pqCurrentAnswer = "";
+        function renderProjectQuestions() {
+          var panel = $("projectQuestionsPanel");
+          if (!panel) return;
+          var focus = focusedProject();
+          var btn = $("btnProjectQuestions");
+          if (btn) {
+            btn.disabled = !focus;
+            btn.title = focus
+              ? "أسئلة خاصة بمشروع «" + (focus.name || "") + "» بس"
+              : "اختار مشروع الأول عشان تظهر أسئلته";
+            var label = $("btnProjectQuestionsLabel");
+            if (label) label.textContent = "أسئلة عن المشروع ده";
+            btn.setAttribute("aria-label", focus
+              ? "أسئلة عن المشروع ده: " + (focus.name || "")
+              : "أسئلة عن المشروع ده — اختار مشروع الأول");
+          }
+          var title = $("pqTitle");
+          var box = $("pqBreakdown");
+          var list = $("pqList");
+          if (!box || !list) return;
+          box.innerHTML = "";
+          list.innerHTML = "";
+          pqCurrentAnswer = "";
+          var speakBtn = $("btnPqSpeak"), copyBtn = $("btnPqCopy");
+          if (speakBtn) speakBtn.disabled = true;
+          if (copyBtn) copyBtn.disabled = true;
+          if (!focus) {
+            if (title) title.textContent = "أسئلة عن المشروع ده";
+            var empty = document.createElement("div");
+            empty.className = "pq-breakdown";
+            var ep = document.createElement("p");
+            ep.className = "pq-empty";
+            ep.innerHTML = allProfileProjects().length
+              ? "<b>اختار مشروع من «المشروع المركّز» فوق الأول</b>، وبعدين دوس «أسئلة عن المشروع ده» — هتلاقي المشروع متفصص بكل تفاصيله وأسئلة خاصة بيه هو بس."
+              : "<b>لسه مفيش مشاريع.</b> ضيف مشروعك من الإعدادات ← المشاريع أو من لينك GitHub، واختاره كمشروع مركّز، وهتظهر هنا أسئلته الخاصة بيه.";
+            empty.appendChild(ep);
+            box.appendChild(empty);
+            return;
+          }
+          var name = (focus.name || "").trim() || "مشروع من غير اسم";
+          if (title) title.textContent = "أسئلة عن مشروع «" + name + "»";
+          /* dissection: every saved detail of this one project */
+          var card = document.createElement("div");
+          card.className = "pq-breakdown";
+          var h = document.createElement("h3");
+          h.textContent = name;
+          card.appendChild(h);
+          var sub = document.createElement("p");
+          sub.className = "pq-sub";
+          sub.textContent = "ده تفصيص المشروع المركّز بس — الأسئلة اللي تحت متاخدة من التفاصيل دي، مش من أي مشروع تاني.";
+          card.appendChild(sub);
+          function pqRow(labelText, text, dir) {
+            if (!text) return;
+            var row = document.createElement("div");
+            row.className = "pq-row";
+            var lab = document.createElement("div");
+            lab.className = "pq-label";
+            lab.textContent = labelText;
+            var body = document.createElement("div");
+            body.className = "pq-text";
+            if (dir) { body.setAttribute("dir", dir); if (dir === "ltr") body.setAttribute("lang", "en"); }
+            body.textContent = text;
+            row.appendChild(lab);
+            row.appendChild(body);
+            card.appendChild(row);
+          }
+          pqRow("عملت إيه في المشروع", projectDidAr(focus) || focus.did || "");
+          if (focus.did && !/[\u0600-\u06FF]/.test(focus.did)) pqRow("What I did (English)", focus.did, "ltr");
+          var tools = projectToolsList(focus);
+          if (tools.length) {
+            var trow = document.createElement("div");
+            trow.className = "pq-row";
+            var tlab = document.createElement("div");
+            tlab.className = "pq-label";
+            tlab.textContent = "الأدوات اللي في المشروع ده (" + tools.length + ")";
+            var chips = document.createElement("div");
+            chips.className = "pq-tools";
+            tools.forEach(function (tool) {
+              var chip = document.createElement("span");
+              chip.className = "pq-tool";
+              chip.textContent = tool;
+              chips.appendChild(chip);
+            });
+            trow.appendChild(tlab);
+            trow.appendChild(chips);
+            card.appendChild(trow);
+          }
+          pqRow("النتيجة", projectResultAr(focus) || focus.result || "");
+          if (focus.url) pqRow("لينك المشروع", focus.url, "ltr");
+          try {
+            var linked = scopedKnowledgeFiles({ projectId: focus.id });
+            if (linked.length) {
+              pqRow("ملفات مرتبطة بالمشروع ده بتأكيدك",
+                linked.map(function (f) { return f.name; }).join("، "));
+            }
+          } catch (e) { /* ignore */ }
+          box.appendChild(card);
+          /* questions, grouped */
+          var items = projectQuestions(focus);
+          var lastGroup = "";
+          items.forEach(function (item) {
+            if (item.group && item.group !== lastGroup) {
+              lastGroup = item.group;
+              var gt = document.createElement("h3");
+              gt.className = "pq-group-title";
+              gt.textContent = lastGroup + " (" +
+                items.filter(function (x) { return x.group === lastGroup; }).length + ")";
+              list.appendChild(gt);
+            }
+            var qbtn = document.createElement("button");
+            qbtn.type = "button";
+            qbtn.className = "q-btn";
+            qbtn.setAttribute("dir", "ltr");
+            qbtn.setAttribute("lang", "en");
+            qbtn.textContent = item.q;
+            var ar = document.createElement("span");
+            ar.className = "q-ar";
+            ar.setAttribute("dir", "rtl");
+            ar.textContent = item.qa;
+            qbtn.appendChild(ar);
+            qbtn.addEventListener("click", function () {
+              list.querySelectorAll(".q-btn").forEach(function (s) { s.classList.remove("selected"); });
+              qbtn.classList.add("selected");
+              pqCurrentAnswer = item.a;
+              $("pqAnswerQuestion").textContent = item.q + " — " + item.qa;
+              renderClickable($("pqAnswerEnglish"), item.a, "en", false);
+              if (item.aa) renderClickable($("pqAnswerArabic"), item.aa, "ar", false);
+              else {
+                $("pqAnswerArabic").textContent = "";
+                fillArabicMeaning(item.a, function (arabicText) {
+                  if (pqCurrentAnswer !== item.a) return;
+                  renderClickable($("pqAnswerArabic"), arabicText, "ar", false);
+                });
+              }
+              if (speakBtn) speakBtn.disabled = !item.a;
+              if (copyBtn) copyBtn.disabled = !item.a;
+              if (window.innerWidth < 900) $("pqAnswerBox").scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            list.appendChild(qbtn);
+          });
+          var search = $("pqSearch");
+          if (search && search.value) search.dispatchEvent(new Event("input"));
+        }
+        function openProjectQuestions() {
+          renderProjectQuestions();
+          var openName = showTab("projectq", false);
+          if (openName) $("projectQuestionsPanel").scrollIntoView({ behavior: "auto", block: "start" });
+        }
+
         /* Interview answers search the active profile's knowledge
            files too: a strong passage match replaces the ready answer
            and names its file; each scoped file also gets its own
@@ -11031,6 +11517,16 @@
               qa: "احكي عن مشروعك «" + (p.name || "") + "»",
               a: r[2][0], aa: r[2][1] };
           });
+          /* With a focused project, the interview's project category
+             is that project's own dissected questions (overview, each
+             tool, its deep topics) — the same set as the
+             «أسئلة عن المشروع ده» button, filtered to this project. */
+          var focusProj = focusedProject();
+          if (focusProj) {
+            projectItems = projectQuestions(focusProj).filter(function (item) {
+              return item.group !== "من ملفات المشروع";
+            });
+          }
           if (P.isDevOps) {
             var devopsItems = INTERVIEW.slice();
             if (projectItems.length) devopsItems.splice(2, 0, projectItems[0]);
@@ -11169,6 +11665,29 @@
           });
           linkingPhrasesEl.appendChild(btn);
         });
+        var btnProjectQuestions = $("btnProjectQuestions");
+        if (btnProjectQuestions) btnProjectQuestions.addEventListener("click", function () {
+          if (!focusedProject()) { toast("اختار مشروع من «المشروع المركّز» الأول"); return; }
+          openProjectQuestions();
+        });
+        var btnPqSpeak = $("btnPqSpeak"), btnPqCopy = $("btnPqCopy");
+        if (btnPqSpeak) btnPqSpeak.addEventListener("click", function () {
+          if (pqCurrentAnswer) speakText(pqCurrentAnswer, "en");
+        });
+        if (btnPqCopy) btnPqCopy.addEventListener("click", function () {
+          if (pqCurrentAnswer) copyText(pqCurrentAnswer);
+        });
+        var btnPqAnswerClose = $("btnPqAnswerClose");
+        if (btnPqAnswerClose) btnPqAnswerClose.addEventListener("click", function () {
+          pqCurrentAnswer = "";
+          $("pqAnswerQuestion").textContent = "اختار سؤال من أسئلة المشروع…";
+          $("pqAnswerEnglish").textContent = "Your ready answer about this project will appear here.";
+          $("pqAnswerArabic").textContent = "";
+          if (btnPqSpeak) btnPqSpeak.disabled = true;
+          if (btnPqCopy) btnPqCopy.disabled = true;
+          $("pqList").querySelectorAll(".q-btn.selected").forEach(function (b) { b.classList.remove("selected"); });
+        });
+        renderProjectQuestions();
         btnAnswerSpeak.addEventListener("click", function () {
           if (currentAnswer) speakText(currentAnswer, "en");
         });
@@ -16656,6 +17175,7 @@
           var bar = $("focusBar");
           if (bar) bar.hidden = false;
           renderFocusToolMarking();
+          if (typeof renderProjectQuestions === "function") renderProjectQuestions();
           var addBtn = $("btnFocusAdd");
           /* Always visible: adding a project from a GitHub link
              must be findable even when projects already exist. */
@@ -17921,6 +18441,7 @@
         }
         function refreshProfileDependents() {
           renderInterview();
+          renderProjectQuestions();
           resetAnswerBox();
           /* A reply already on screen must answer in the new field. */
           if (replyPanel.classList.contains("show") && overlayState.replyQ) {
